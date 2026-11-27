@@ -1,0 +1,12 @@
+{
+  "artifactSha256": "df24cb617d529905b861a8b42cfcd4b8331bb9e64f3b5500dde437198715f701",
+  "artifact": "backend/target/backend-0.0.1.jar",
+  "scope": "packaged JAR with actual development MySQL; no account/business data creation; expiry/bootstrap disabled for smoke",
+  "healthStatus": 200,
+  "csrfStatus": 200,
+  "sessionCookieHttpOnlySameSite": true,
+  "protectedMeStatus": 401,
+  "flywayV3AndJpaStartup": "PASS",
+  "status": "PASS",
+  "ownedProcessStopped": true
+}

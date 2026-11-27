@@ -1,0 +1,92 @@
+[
+  {
+    "file": "docs/uml/01-use-case.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/02-domain-model.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/03-domain-class.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/04-matching-class.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/05-application-class.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/06-seq-matching.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/07-seq-submit-booking.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/08-seq-accept-booking.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/09-seq-cancel-booking.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/10-seq-tracking.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/11-activity-matching.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/12-activity-booking.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/13-state-booking.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/14-state-trip.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/15-state-request.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/16-component.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/17-deployment.puml",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/18-erd.puml",
+    "exitCode": 200,
+    "output": "Some diagram description contains errors\n"
+  }
+]

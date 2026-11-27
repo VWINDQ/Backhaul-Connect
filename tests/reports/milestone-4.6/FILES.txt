@@ -1,0 +1,25 @@
+Affected file scope, current paths; later milestones may have refined shared files. See REPORT.md for introduction/change details. Not a historical Git diff.
+
+backend/src/main/java/com/backhaulconnect/booking/application/BookingExpiry.java
+backend/src/main/java/com/backhaulconnect/booking/application/BookingService.java
+backend/src/main/java/com/backhaulconnect/booking/domain/ActorRef.java
+backend/src/main/java/com/backhaulconnect/booking/domain/Booking.java
+backend/src/main/java/com/backhaulconnect/booking/domain/BookingInputSnapshot.java
+backend/src/main/java/com/backhaulconnect/booking/domain/BookingReason.java
+backend/src/main/java/com/backhaulconnect/booking/domain/BookingRepository.java
+backend/src/main/java/com/backhaulconnect/booking/domain/BookingStatus.java
+backend/src/main/java/com/backhaulconnect/booking/domain/BookingStatusEvent.java
+backend/src/main/java/com/backhaulconnect/booking/domain/FreightQuote.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/BookingInputJson.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/persistence/BookingJpaEntity.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/persistence/BookingJpaRepository.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/persistence/JpaBookingRepository.java
+backend/src/main/java/com/backhaulconnect/booking/web/BookingController.java
+backend/src/main/java/com/backhaulconnect/booking/web/BookingProjection.java
+backend/src/main/java/com/backhaulconnect/shared/domain/WriteOutcome.java
+backend/src/main/resources/db/migration/V3__immutable_booking_input_snapshot.sql
+backend/src/test/java/com/backhaulconnect/BookingDomainTest.java
+backend/src/test/java/com/backhaulconnect/BookingHttpIT.java
+backend/src/test/java/com/backhaulconnect/BookingHttpSupport.java
+backend/src/test/java/com/backhaulconnect/FaultingBookingRepository.java
+docs/contracts/booking-input-v1.schema.json

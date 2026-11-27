@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:backhaul-connect:schema:route-metrics:1.0.0",
+  "title": "Backhaul Connect internal route metrics evidence version 1",
+  "description": "Private route evidence; km, decimal seconds, UTC microseconds. Schema plus domain equations in docs/12-PHASE4-CONTRACTS.md. Never serialize raw evidence to unrelated API clients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "source",
+    "fixture",
+    "computedAt",
+    "evaluatedAt",
+    "originalDistanceKm",
+    "newDistanceKm",
+    "detourKm",
+    "originalDurationSeconds",
+    "legDurationsSeconds",
+    "originalGeometry",
+    "newGeometry",
+    "etas"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "provider",
+        "profile",
+        "datasetVersion",
+        "fixtureId"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "LIVE",
+            "FIXTURE"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "datasetVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fixtureId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "fixture": {
+      "type": "boolean"
+    },
+    "computedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+    },
+    "evaluatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+    },
+    "originalDistanceKm": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+    },
+    "newDistanceKm": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+    },
+    "detourKm": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+    },
+    "originalDurationSeconds": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{6}$"
+    },
+    "legDurationsSeconds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{6}$"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "originalGeometry": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "newGeometry": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "etas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pickupStartAt",
+        "pickupCompleteAt",
+        "dropoffArrivalAt",
+        "deliveryCompleteAt",
+        "tripArrivalAt"
+      ],
+      "properties": {
+        "pickupStartAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "pickupCompleteAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "dropoffArrivalAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "deliveryCompleteAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "tripArrivalAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "kind": {
+                "const": "FIXTURE"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fixture": {
+            "const": true
+          },
+          "source": {
+            "properties": {
+              "fixtureId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "fixture": {
+            "const": false
+          },
+          "source": {
+            "properties": {
+              "fixtureId": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+@startuml
+node "User device" as Client {
+  artifact "Browser / React SPA" as Browser
+}
+node "Web host (proposed)" as Web {
+  artifact "TLS reverse proxy + static assets" as Proxy
+  node "Java runtime / Spring Boot" as Server {
+    artifact "Backhaul Connect API" as API
+  }
+}
+node "Private DB network" as Data {
+  database "MySQL / persistent volume" as DB
+}
+cloud "External routing provider" as Routing
+cloud "Map tile provider" as Tiles
+Browser --> Proxy : HTTPS
+Proxy --> API : internal HTTP /api/v1
+API --> DB : JDBC, private network
+API --> Routing : HTTPS / coordinates only
+Browser --> Tiles : HTTPS / attribution
+note bottom of Server
+Local: Vite proxy + backend + MySQL Compose.
+Single API instance, server-side session.
+No hosting provider selected; not deployed.
+end note
+@enduml

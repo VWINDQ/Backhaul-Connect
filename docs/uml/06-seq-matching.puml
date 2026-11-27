@@ -1,0 +1,47 @@
+@startuml
+actor Shipper as S
+boundary "Matching UI" as UI
+control MatchingService as MS
+entity "Request / Trip / Vehicle repositories" as Repo
+control MatchingEngine as E
+control EligibilityPolicy as P
+participant RoutingService as R
+control CostCalculator as C
+participant MatchingStrategy as ST
+S -> UI : select request and strategy
+UI -> MS : findMatches(requestId, strategy, actor)
+MS -> Repo : load owned open request and candidate trips
+alt unauthorized or unavailable request
+  MS --> UI : reject
+else authorized and open
+  MS -> E : findMatches(request, trips, selected strategy)
+  loop each candidate
+    E -> P : basic(trip, request, vehicle, carrier, shipper, now, false)
+    alt basic check fails
+      P --> E : ineligible
+    else basic check passes
+      E -> R : compare(origin, pickup, dropoff, destination)
+      alt route unavailable
+        R --> E : unavailable
+        E -> E : record candidate unavailable
+      else route metrics available
+        R --> E : route metrics
+        E -> C : estimate(trip.price, metrics)
+        C --> E : estimated quote
+        E -> P : evaluate(trip, request, metrics, now)
+        alt eligible
+          E -> ST : calculateScore(normalized metrics)
+          ST --> E : score
+          E -> E : append result and score breakdown
+        else fails constraints
+          P --> E : ineligible
+        end
+      end
+    end
+  end
+  E -> E : rank score DESC, detour ASC, trip ID ASC
+  E --> MS : results + route availability warning
+  MS --> UI : ranked results or empty/error state
+end
+UI --> S : show results and explain scores
+@enduml

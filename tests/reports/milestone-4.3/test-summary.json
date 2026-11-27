@@ -1,0 +1,67 @@
+{
+  "suites": [
+    {
+      "suite": "com.backhaulconnect.AccountHttpIT",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.PersistenceFoundationIT",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.account.infrastructure.AuthRateLimitTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.ArchitectureTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.AdminBootstrapTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.AccountDomainTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.TransactionRetryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.BCryptCostTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unitTests": 31,
+  "realInfrastructureIntegrationTests": 20,
+  "coverage": {
+    "scope": "Current account/shared domain only; 9 compiled domain classes; future domain/matching not covered",
+    "coveredLines": 89,
+    "missedLines": 0
+  }
+}

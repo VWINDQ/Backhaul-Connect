@@ -1,0 +1,15 @@
+Affected file scope, current paths; later milestones may have refined shared files. See REPORT.md for introduction/change details. Not a historical Git diff.
+
+backend/src/main/java/com/backhaulconnect/account/application/AccountService.java
+backend/src/main/java/com/backhaulconnect/booking/application/BookingExpiry.java
+backend/src/main/java/com/backhaulconnect/booking/application/BookingService.java
+backend/src/main/java/com/backhaulconnect/booking/application/ExpiryWorker.java
+backend/src/main/java/com/backhaulconnect/booking/application/TrackingService.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/ExpiryScheduler.java
+backend/src/main/java/com/backhaulconnect/booking/web/BookingController.java
+backend/src/main/java/com/backhaulconnect/shared/application/ResourceExpiry.java
+backend/src/main/java/com/backhaulconnect/shipment/application/RequestService.java
+backend/src/main/java/com/backhaulconnect/trip/application/TripService.java
+backend/src/main/java/com/backhaulconnect/vehicle/application/VehicleService.java
+backend/src/test/java/com/backhaulconnect/ExpirySchedulerTest.java
+backend/src/test/java/com/backhaulconnect/TrackingExpiryHttpIT.java

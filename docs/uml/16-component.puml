@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+actor Carrier
+actor Shipper
+actor Administrator as Admin
+component "React SPA" as UI
+package "Spring Boot modular monolith" {
+  component "REST Controllers / Security" as API
+  component "Account / Vehicle / Trip / Request Services" as Core
+  component "Booking / Tracking / Expiry Services" as Booking
+  component "MatchingService / MatchingEngine" as Matching
+  component "Eligibility / Time / Cost / Strategies" as Domain
+  component "Impact / Admin Services" as Impact
+  interface "Repository ports" as RP
+  interface "RoutingService" as Routing
+  component "JPA adapters" as JPA
+  component "OSRM adapter" as OSRMAdapter
+}
+database "MySQL" as DB
+cloud "OSRM provider" as OSRM
+cloud "Map tile provider" as Tiles
+Carrier --> UI
+Shipper --> UI
+Admin --> UI
+UI --> API : HTTPS JSON
+UI --> Tiles : tiles + attribution
+API --> Core
+API --> Booking
+API --> Matching
+API --> Impact
+Booking --> Domain : revalidate
+Matching --> Domain
+Core --> RP
+Booking --> RP
+Matching --> RP
+Impact --> RP
+Matching --> Routing
+Booking --> Routing : outside transaction
+JPA ..|> RP
+OSRMAdapter ..|> Routing
+JPA --> DB
+OSRMAdapter --> OSRM : route request
+@enduml

@@ -1,0 +1,14 @@
+.DS_Store
+.local-tools/
+.env
+.env.*
+!.env.example
+**/target/
+**/node_modules/
+**/dist/
+**/coverage/
+**/playwright-report/
+**/test-results/
+*.log
+.idea/
+*.iml

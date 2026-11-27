@@ -1,0 +1,51 @@
+@startuml
+title Submit booking - approved TC-01/05/11
+actor Shipper as S
+boundary "Booking API" as API
+control BookingService as BS
+control "BookingValidation / QuoteSigner" as QS
+entity "Repository ports" as Repo
+participant RoutingService as R
+control "Eligibility / Time / Cost" as V
+S -> API : submit(requestId, tripId, quoteToken)
+API -> BS : submit(command, authenticated actor)
+BS -> QS : verify signature, purpose, scope and token expiry
+BS -> Repo : load owned request, trip, vehicle and current actor
+BS -> BS : authorize and validate input before disclosure
+alt invalid token / owner / input
+  BS --> API : failure; no writes
+else authorized
+  group Guarded preparation (separate short transaction)
+    BS -> Repo : re-read owner/state/Clock; commit any due expiry
+    BS -> BS : stop with committed conflict if expired, otherwise snapshot
+  end
+  BS -> R : obtain current comparison outside write lock
+  R --> BS : route evidence or unavailable
+  BS -> V : canonical metrics; eligibility/ETA checked under final guard
+  group Short guarded transaction - no external calls
+    BS -> Repo : lock business_write_guard; re-read rows, revisions and Clock
+    alt request/trip expired
+      BS -> Repo : apply expiry; reject due pending; append SYSTEM events
+      BS -> Repo : commit expiry
+      BS --> API : typed committed-expiry outcome
+    else route unavailable while still valid
+      BS -> Repo : no mutations; end transaction
+      BS --> API : typed retryable route-unavailable outcome
+    else material quote changed / duplicate / invalid / revision conflict
+      BS -> Repo : no new booking; no capacity changes
+      BS --> API : typed conflict outcome; rematch
+    else eligible and exclusive
+      BS -> Repo : insert PENDING + immutable quote + initial event
+      BS -> Repo : request.markPending(); trip/capacity unchanged
+      alt unexpected persistence failure
+        BS -> Repo : rollback all writes
+        BS --> API : unexpected error
+      else success
+        BS -> Repo : commit booking/request/event
+        BS --> API : created PENDING
+      end
+    end
+  end
+end
+API --> S : 201 / 409 after commit / 503 retry / safe error
+@enduml

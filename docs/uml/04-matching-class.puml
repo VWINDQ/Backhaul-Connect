@@ -1,0 +1,110 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+class MatchingEngine {
+  -eligibility: EligibilityPolicy
+  -routing: RoutingService
+  -costCalculator: CostCalculator
+  +findMatches(request: ShipmentRequest, trips: List<BackhaulTrip>, strategy: MatchingStrategy): List<MatchResult>
+}
+interface MatchingStrategy {
+  +calculateScore(metrics: MatchMetrics): BigDecimal
+}
+class DistanceMatchingStrategy
+class CostMatchingStrategy
+class BalancedMatchingStrategy {
+  -distanceWeight: BigDecimal = 0.45
+  -costWeight: BigDecimal = 0.35
+  -capacityWeight: BigDecimal = 0.20
+}
+class EligibilityPolicy {
+  +basic(trip: BackhaulTrip, request: ShipmentRequest, vehicle: Vehicle, carrier: User, shipper: User, now: Instant, pending: boolean): void
+  +evaluate(trip: BackhaulTrip, request: ShipmentRequest, metrics: RouteMetrics, now: Instant): RouteEvidence
+}
+class EligibilityResult <<value object>> {
+  -eligible: boolean
+  -reasons: List<String>
+}
+interface RoutingService {
+  +compare(origin: Location, pickup: Location, dropoff: Location, destination: Location): RouteMetrics
+}
+class RouteMetrics <<value object>> {
+  -originalDistanceKm: BigDecimal
+  -newDistanceKm: BigDecimal
+  -originalDurationSeconds: BigDecimal
+  -legDurationsSeconds: List<BigDecimal>
+  -originalGeometry: Optional<RouteGeometry>
+  -newGeometry: Optional<RouteGeometry>
+  -source: RouteSource
+  -computedAt: Instant
+  +detourKm(): BigDecimal
+}
+class RouteEvidence <<value object>> {
+  -metrics: RouteMetrics
+  -etas: RouteEtas
+  -evaluatedAt: Instant
+}
+class TimeWindowEvaluator {
+  +evaluate(trip: BackhaulTrip, request: ShipmentRequest, metrics: RouteMetrics): RouteEtas
+}
+class CostCalculator {
+  +estimate(price: PricePolicy, metrics: RouteMetrics): BigDecimal
+}
+class MatchMetrics <<value object>> {
+  -detourKm: BigDecimal
+  -sharedMaxDetourKm: BigDecimal
+  -requestMaxDetourKm: BigDecimal
+  -estimatedCost: BigDecimal
+  -budget: BigDecimal
+  -cargoCapacity: Capacity
+  -remainingCapacity: Capacity
+  +distanceScore(denominatorKm: BigDecimal): BigDecimal
+  +costScore(): BigDecimal
+  +capacityScore(): BigDecimal
+}
+class MatchResult <<transient>> {
+  -tripId: Long
+  -score: BigDecimal
+  -strategy: StrategyType
+  -metrics: MatchMetrics
+  -quote: FreightQuote
+}
+class BackhaulTrip
+class ShipmentRequest
+class Vehicle
+class FreightQuote
+MatchingEngine --> EligibilityPolicy
+MatchingEngine --> RoutingService
+MatchingEngine --> CostCalculator
+MatchingEngine ..> MatchingStrategy : uses per invocation
+MatchingEngine ..> MatchResult : creates
+MatchingStrategy <|.. DistanceMatchingStrategy
+MatchingStrategy <|.. CostMatchingStrategy
+MatchingStrategy <|.. BalancedMatchingStrategy
+MatchingStrategy ..> MatchMetrics
+EligibilityPolicy --> TimeWindowEvaluator
+EligibilityPolicy ..> RouteEvidence
+RouteEvidence *-- RouteMetrics
+EligibilityPolicy ..> Vehicle
+EligibilityPolicy ..> BackhaulTrip
+EligibilityPolicy ..> ShipmentRequest
+RoutingService ..> RouteMetrics
+CostCalculator ..> FreightQuote
+MatchResult *-- MatchMetrics
+MatchResult *-- FreightQuote
+note right of DistanceMatchingStrategy
+DR-07: use common request max
+as denominator for distance-only ranking.
+Balanced retains shared-limit score.
+Approved DR-07; see decision log.
+end note
+note bottom of MatchingEngine
+Stateless with respect to strategy selection.
+Do not mutate a singleton's current strategy.
+end note
+note bottom of MatchMetrics
+TC-02: DECIMAL128 calculation precision; no display rounding in sort.
+Score DESC, canonical detour ASC, numeric Trip ID ASC.
+Strategies/search are Phase 5; Phase 4 reuses validation only.
+end note
+@enduml

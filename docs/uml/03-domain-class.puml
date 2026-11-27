@@ -1,0 +1,236 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+abstract class User {
+  -id: Long
+  -name: String
+  -email: String
+  -phone: String
+  -passwordHash: String
+  -status: AccountStatus
+  -rowVersion: long
+  +requirePermission(permission: Permission): void
+  {abstract} +allows(permission: Permission): boolean
+  +updateProfile(name: String, phone: String): void
+  +isActive(): boolean
+  +suspend(): void
+  +reactivate(): void
+}
+class Carrier {
+  +allows(permission: Permission): boolean
+}
+class Shipper {
+  +allows(permission: Permission): boolean
+}
+class Administrator {
+  +allows(permission: Permission): boolean
+}
+class Vehicle {
+  -id: Long
+  -ownerId: Long
+  -licensePlate: String
+  -type: VehicleType
+  -maximumCapacity: Capacity
+  -supportedCargo: Set<CargoCategory>
+  -active: boolean
+  -rowVersion: long
+  -contentRevision: long
+  +supports(category: CargoCategory): boolean
+  +requireOwner(actorId: long): void
+  +deactivate(): void
+}
+class Capacity <<value object>> {
+  -weightKg: BigDecimal
+  -volumeM3: BigDecimal
+  +contains(other: Capacity): boolean
+  +minus(other: Capacity): Capacity
+  +plus(other: Capacity): Capacity
+}
+class BackhaulTrip {
+  -id: Long
+  -vehicleId: Long
+  -route: Route
+  -departure: Instant
+  -latestArrival: Instant
+  -advertisedCapacity: Capacity
+  -remainingCapacity: Capacity
+  -maxDetourKm: BigDecimal
+  -pricePolicy: PricePolicy
+  -status: TripStatus
+  -rowVersion: long
+  -contentRevision: long
+  +isOpenAt(now: Instant): boolean
+  +reserve(cargo: Capacity, now: Instant): void
+  +release(cargo: Capacity, now: Instant, ready: boolean): void
+  +start(): void
+  +complete(): void
+  +cancel(): void
+  +expire(now: Instant): void
+}
+class Route <<value object>> {
+  -origin: Location
+  -destination: Location
+}
+class Location <<value object>> {
+  -latitude: BigDecimal
+  -longitude: BigDecimal
+  -label: String
+}
+class PricePolicy <<value object>> {
+  -basePrice: BigDecimal
+  -detourRate: BigDecimal
+  +estimate(detourKm: BigDecimal): BigDecimal
+}
+class ShipmentRequest {
+  -id: Long
+  -shipperId: Long
+  -cargo: Cargo
+  -pickup: Location
+  -dropoff: Location
+  -earliestPickup: Instant
+  -latestPickup: Instant
+  -deliveryDeadline: Instant
+  -budget: BigDecimal
+  -maxDetourKm: BigDecimal
+  -status: RequestStatus
+  -rowVersion: long
+  -contentRevision: long
+  +isOpenAt(now: Instant): boolean
+  +markPending(now: Instant): void
+  +markBooked(now: Instant): void
+  +markInTransit(): void
+  +complete(): void
+  +reopenOrExpire(now: Instant): void
+  +cancel(): void
+  +expire(now: Instant): void
+}
+class Cargo <<value object>> {
+  -name: String
+  -category: CargoCategory
+  -capacity: Capacity
+}
+class Booking {
+  -id: Long
+  -tripId: Long
+  -requestId: Long
+  -quote: FreightQuote
+  -input: BookingInputSnapshot
+  -status: BookingStatus
+  -rowVersion: long
+  -history: List<BookingStatusEvent>
+  +accept(evidence: RouteEvidence, actor: ActorRef, now: Instant): void
+  +reject(actor: ActorRef, reason: BookingReason, now: Instant): void
+  +cancel(actor: ActorRef, reason: BookingReason, now: Instant): void
+  +pickup(actor: ActorRef, now: Instant): void
+  +startDelivery(actor: ActorRef, now: Instant): void
+  +deliver(actor: ActorRef, now: Instant): void
+  -transition(target: BookingStatus, actor: ActorRef, now: Instant): void
+}
+class BookingInputSnapshot <<value object>> {
+  -carrierId: Long
+  -shipperId: Long
+  -vehicleType: VehicleType
+  -trip: TripPlan
+  -request: ShipmentPlan
+}
+class FreightQuote <<value object>> {
+  -amountTHB: BigDecimal
+  -quotedAt: Instant
+  -tripContentRevision: long
+  -requestContentRevision: long
+  -vehicleContentRevision: long
+  -basePriceTHB: BigDecimal
+  -detourRateTHBPerKm: BigDecimal
+  -detourKm: BigDecimal
+  -routeMetrics: RouteMetrics
+  +matches(current: FreightQuote): boolean
+}
+class BookingStatusEvent <<value object>> {
+  -previous: BookingStatus
+  -next: BookingStatus
+  -actor: ActorRef
+  -occurredAt: Instant
+  -reason: BookingReason
+}
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+enum VehicleType {
+  PICKUP_TRUCK
+  TRUCK
+}
+enum CargoCategory {
+  GENERAL
+  AGRICULTURAL
+}
+enum TripStatus {
+  OPEN
+  RESERVED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+enum RequestStatus {
+  OPEN
+  PENDING_BOOKING
+  BOOKED
+  IN_TRANSIT
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+enum BookingStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+class ActorRef <<value object>> {
+  -kind: ActorKind
+  -userId: Optional<Long>
+}
+enum ActorKind {
+  USER
+  SYSTEM
+}
+enum Permission
+enum BookingReason
+class RouteMetrics <<value object>>
+User <|-- Carrier
+User <|-- Shipper
+User <|-- Administrator
+Carrier "1" o-- "0..*" Vehicle
+Vehicle "1" -- "0..*" BackhaulTrip
+BackhaulTrip "1" *-- "1" Route
+Route --> Location : origin / destination
+BackhaulTrip *-- PricePolicy
+BackhaulTrip *-- Capacity : advertised / remaining
+Vehicle *-- Capacity : maximum
+Shipper "1" -- "0..*" ShipmentRequest
+ShipmentRequest "1" *-- "1" Cargo
+ShipmentRequest --> Location : pickup / dropoff
+Cargo *-- Capacity
+Booking "0..*" --> "1" BackhaulTrip
+Booking "0..*" --> "1" ShipmentRequest
+Booking "1" *-- "1" FreightQuote
+Booking "1" *-- "1..*" BookingStatusEvent
+Booking *-- BookingInputSnapshot
+FreightQuote *-- RouteMetrics
+Booking ..> ActorRef : audit identity
+User ..> Permission : polymorphic capability policy
+BookingStatusEvent *-- ActorRef
+note bottom of Booking
+No public status setter.
+TripPlan/ShipmentPlan group immutable input values in Java.
+Cross-aggregate ownership, capacity and
+atomicity are enforced by application service.
+System rejection records SYSTEM actor.
+TC-07: role subtypes implement the existing permission matrix,
+not empty marker inheritance. Ownership remains a separate check.
+end note
+@enduml

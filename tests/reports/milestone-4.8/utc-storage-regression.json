@@ -1,0 +1,17 @@
+{
+  "beforeFix": {
+    "command": "python3 scripts/backend.py -Dit.test=BookingHttpIT#AC44_45_53_pendingSnapshotCapacityPrivacyAndOwnerListing verify",
+    "expectedRawUtc": "2026-12-01 00:00:00.000000",
+    "actualRawBeforeFix": "2026-12-01 07:00:00.000000",
+    "result": "FAIL observed; API round trip had masked it"
+  },
+  "fix": "UTC LocalDateTime for JDBC DATETIME(6) read/write; Hibernate UTC mapping retained",
+  "afterFix": {
+    "command": "python3 scripts/backend.py clean verify",
+    "result": "PASS",
+    "tests": [
+      "BookingHttpIT raw UTC DATETIME assertion",
+      "TrackingExpiryHttpIT raw 2026-12-10 05:00:00.123456 and exact API history UTC microseconds"
+    ]
+  }
+}

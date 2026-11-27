@@ -1,0 +1,11 @@
+# Milestone 4.2 actual verification
+
+Status: persistence foundation complete; 2026-11-27 Asia/Bangkok. Created V1__core_and_write_guard.sql, V2__bookings_events_and_active_keys.sql, shared.application.DomainWrites, shared.infrastructure.TransactionalDomainWrites, PersistenceFoundationIT and TransactionRetryTest; configured READ COMMITTED in application.yaml. Feature-specific JPA mappings/adapters accompany their owning account/vehicle/trip/shipment/booking milestones; no unimplemented mapping is claimed validated here.
+
+Actual command: `python3 scripts/backend.py clean verify` -> BUILD SUCCESS. JUnit/Mockito unit tests: 2 passed. Real MySQL Testcontainers integration tests: 11 passed, 0 failed/errors/skipped. Database was an isolated test container using the pinned MySQL image, not the development volume. Flyway target V1 clean install then V2 upgrade, validate and repeated migrate passed. Eight business/foundation tables plus Flyway history created. Unique generated active request/trip keys, multiple Pending, terminal key release, FK restrictions, CHECKs (including price/detour consistency and audit actor), rollback, microseconds/scales and independent-connection write-guard serialization verified. Transaction adapter uses READ COMMITTED and rolls back callback failure; bounded retry only for lock failure, not arbitrary application failure.
+
+Trace: DD-02/03/08; TC-02/09/10/11; BR-04/11/31–40/47; DT-15; NFR-10/13/14/17 foundation. These are database/transaction mechanism tests, not completed service-level AC-44–64 or concurrent acceptance. Schema-only JSON fixtures are explicitly not validated route evidence for a real booking command. Application serializers/domain policies must enforce the full route schema before persistence in later milestones.
+
+JaCoCo generated an empty domain bundle (0 domain classes yet); its empty check is **not** >=80% verified coverage. API contracts, JPA feature mappings, service authorization, booking races and all target AC remain pending owning milestones. Reports: verify.log (local raw build output), test-summary.json; original Surefire/Failsafe output under backend/target is replaceable build output.
+
+No blocker to 4.3. No React, public matching, strategies, live OSRM, impact/admin feature expansion or deployment.

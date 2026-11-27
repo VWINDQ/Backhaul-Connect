@@ -1,0 +1,38 @@
+@startuml
+start
+:Select owned open shipment request;
+:Select strategy (default Balanced);
+if (Request valid and authorized?) then (yes)
+  :Load candidate trips;
+  while (More candidates?) is (yes)
+    :Check trip availability, vehicle, cargo weight,
+    volume and type;
+    if (Basic constraints passed?) then (yes)
+      :Obtain route distances and leg durations;
+      if (Route metrics available?) then (yes)
+        :Calculate ETA, detour and quote;
+        if (Time, detour and budget passed?) then (yes)
+          :Normalize metrics;
+          :Calculate score using selected strategy;
+          :Add match result;
+        else (no)
+          :Exclude candidate;
+        endif
+      else (no)
+        :Exclude candidate as route unavailable;
+        :Record warning;
+      endif
+    else (no)
+      :Exclude candidate;
+    endif
+  endwhile (no)
+  if (Any eligible matches?) then (yes)
+    :Sort and display score breakdown;
+  else (no)
+    :Show empty result or routing error;
+  endif
+else (no)
+  :Reject request;
+endif
+stop
+@enduml

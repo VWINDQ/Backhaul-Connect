@@ -1,0 +1,21 @@
+{
+  "suites": [
+    {
+      "suite": "com.backhaulconnect.PersistenceFoundationIT",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.backhaulconnect.TransactionRetryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unitTests": 2,
+  "realMySqlIntegrationTests": 11,
+  "domainCoverage": "not applicable yet: domain contains no classes; do not interpret empty JaCoCo success as coverage attainment"
+}

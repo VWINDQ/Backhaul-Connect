@@ -1,0 +1,52 @@
+{
+  "schema": "1.0.0",
+  "validator": "jsonschema 4.25.1 + explicit datetime format checker",
+  "scope": "structural examples only, not routed/ETA evidence",
+  "cases": [
+    {
+      "case": "explicit fixture with missing geometry",
+      "expectedValid": true,
+      "passed": true
+    },
+    {
+      "case": "live with unknown dataset",
+      "expectedValid": true,
+      "passed": true
+    },
+    {
+      "case": "fixture missing identity",
+      "expectedValid": false,
+      "passed": true
+    },
+    {
+      "case": "mixed fixture flag",
+      "expectedValid": false,
+      "passed": true
+    },
+    {
+      "case": "missing metrics",
+      "expectedValid": false,
+      "passed": true
+    },
+    {
+      "case": "number distance",
+      "expectedValid": false,
+      "passed": true
+    },
+    {
+      "case": "wrong leg count",
+      "expectedValid": false,
+      "passed": true
+    },
+    {
+      "case": "unknown field",
+      "expectedValid": false,
+      "passed": true
+    },
+    {
+      "case": "bad timestamp",
+      "expectedValid": false,
+      "passed": true
+    }
+  ]
+}

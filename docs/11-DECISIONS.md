@@ -1,0 +1,66 @@
+# Decision Log — Backhaul Connect
+
+## Phase 2 approval interpretation
+User: “อนุมัติ Phase 2 เริ่ม Phase 3 ได้”. Interpret as approval of Phase 2 including DR-07–12. Explicitly disclose this interpretation; user can correct it before implementation. This overlay supersedes historical “pending approval” markers in frozen Phase 0–2 documents for those decisions only. Original baseline IDs remain unchanged; no silent rewrite of requirements. DR-01–06 are inherited clarifications from SDS. RD-01–10 approved with Phase 1.
+
+| ID | Effective Phase 2 decision |
+|---|---|
+| DR-07 | Distance-only uses request maximum detour denominator; hard filter and Balanced still use shared minimum. AC-32 preserved. |
+| DR-08 | Pending booking rejected by system when request latest pickup passed; request EXPIRED. |
+| DR-09 | Material changed quote -> reject STALE_QUOTE and reopen/expire request; transient routing failure retry while valid. |
+| DR-10 | Cancel accepted -> reopen only if ready before departure, else CANCELLED before departure or EXPIRED after; cancel pending leaves trip unchanged. |
+| DR-11 | Suspend blocked if any pending/active booking OR open trip; suspended shipper requests excluded from matching until reactivated. |
+| DR-12 | VehicleType enum; immutable value objects, BigDecimal money/quantity, canonical precision specified in Phase 3. |
+
+## Phase 3 approved decisions
+
+ผู้ใช้อนุมัติ Phase 3, DD-01–09 และ Phase 4 milestones 4.0–4.8 อย่างชัดเจนเมื่อ 2026-11-27 (Asia/Bangkok) ผ่านข้อความ “Phase 3 Approval & Phase 4 Authorization”. Phase 0–3 เป็น approved baseline; ต้องปิด blocking gaps ของ 4.0 ก่อน application source code และดำเนิน milestone ต่อเมื่อไม่ blocked. การอนุมัติไม่ครอบคลุม Phase 5, React frontend, public matching/ranking/strategies, live OSRM หรือ deployment. FR/NFR/BR/US/UC/AC เดิมคง identifiers และ expected business behavior.
+| ID | Decision | Rationale / trade-off |
+|---|---|---|
+| DD-01 | Modular monolith + feature modules, Java 21, MySQL 8.4 LTS, Flyway, React/Vite, same origin; pin compatible dependencies later | small team; no microservices |
+| DD-02 | Decimal/time/ID/field-length contracts in 07/08; decimal strings, UTC, HALF_UP canonical money/distance, score full precision | reproducible values, JS ID safety; validation targets |
+| DD-03 | Single-row business write guard for short domain transactions, generated unique active booking keys, READ COMMITTED, optimistic edit versions | correctness first; serialization may limit throughput, benchmark before tuning |
+| DD-04 | Server-side session + CSRF; same-origin, HTTPS; explicit resource privacy and no stale suspended sessions | fewer token complexities; single backend restart logs users out |
+| DD-05 | Signed 10-minute submit quote, material equality includes content revisions, amount, detour; fresh route validation outside transaction, recheck under guard | no trusted client price or stale accept; route changes can trigger rematch |
+| DD-06 | Fixture provider explicit separate mode; partial route errors reported, no synthetic silent fallback; route data redacted for unrelated parties | truthful results and privacy; route visualization may be incomplete before acceptance |
+| DD-07 | Current snapshot match cohort by latest pickup deadline, utilization from known original load; use modeled new distance for CO2 if route shorter than baseline; baselines optional, reviewed fixture/reference inputs | clear denominators, no invented savings; not historical as-of analytics |
+| DD-08 | No GET writes, lazy effective expiry + guarded periodic/command cleanup; no active booking expiry automatically; prevent overlapping vehicle schedules including planned interval of completed trips | safe HTTP and no untracked active work; no-show recovery not supported |
+| DD-09 | API contracts, typed commands, immutable role, no vehicle reassign on trip edit, no hard deletion, stable error codes, ownership 404 | predictable frontend and safe history; reduced scope |
+
+### Open limitations / gates
+Design approval does not imply executed DDL/API/application/tests or successful diagram rendering. Actual verification is recorded in PROGRESS.md and milestone reports. Provider restrictions, hosting cost, version compatibility, truck routing profile, baseline provenance, actual workload and usability require verification. No real user data or fabricated metrics. No-show and post-pickup incidents remain outside MVP. DD-01–09 are approved. Any later material change requires a recorded decision, affected FR/BR/AC, diagram/API/schema updates and approval.
+
+## Milestone 4.0 authorized technical clarifications
+
+ผู้ใช้อนุมัติการปิด contract gaps ตาม repository review แล้ว รายละเอียด normative อยู่ใน [12-PHASE4-CONTRACTS.md](12-PHASE4-CONTRACTS.md). TC เป็น technical clarification identifiers ไม่ใช่การเปลี่ยนหรือเพิ่ม approved acceptance criteria.
+
+| ID | Effective clarification | Trace / affected artifacts |
+|---|---|---|
+| TC-01 | Phase 4 owns reusable eligibility/time/cost, routing port/evidence and signed quote foundation; public search/scoring/strategies/live OSRM remain Phase 5 | FR-30–40; PLAN; 06; UML 04–08/16 |
+| TC-02 | BigDecimal; canonical original/new km first, then detour, then HALF_UP money; fixed scales/overflow; score DECIMAL128 calculation vs independent 2-place display and numeric-ID tie-break | DD-02; BR-17–29/35; AC-34/35/40/41/54; 07/08; UML 03/04 |
+| TC-03 | Versioned JSON Schema 2020-12 for internal route evidence; required canonical metrics/ETAs; optional genuine geometry; LIVE/FIXTURE source consistency; immutable submitted vs accepted evidence | DD-05/06; AC-42/54; docs/contracts; 07; UML 04 |
+| TC-04 | Full BookingView cargo/windows/price projections; exact/generalized location union and state/actor privacy matrix; no raw JSON/token/contact leakage | DD-04/06/09; FR-31/38; AC-22/53/63; NFR-11; 08 |
+| TC-05 | Pure failures rollback/no-write; expiry and stale rejection commit typed outcomes before HTTP 409; route failure retries only while pending valid; guarded expiry precedence | DR-08/09; DD-03/08; AC-21/49/52/54; DT-02/03/04/08; UML 07/08/12 |
+| TC-06 | DD-08 planned half-open interval overlap includes COMPLETED; overdue reserved/in-progress vehicle blocked; adjacent intervals allowed | BR-07; AC-15; DT-06; 07; UML 14/18 |
+| TC-07 | Retain approved role hierarchy with polymorphic authorization capability behavior implementing existing permission matrix; no marker subclasses; domain/persistence separated | RD-01/10; NFR-08/22–24; 05/06; UML 03/05; material redesign still needs approval |
+| TC-08 | E.164/Thai domestic phone normalization; canonical email/plate; strict decimal/version/timestamp/unknown-field validation; immutable ownership/role | BR-01–16; AC-01–23; 07/08 |
+| TC-09 | IDs positive Long strings; rowVersion/contentRevision nonnegative Long strings; optimistic edit contract and separate content vs state revisions | DD-02/05/09; AC-19/20/23/54; 07/08; UML 03 |
+| TC-10 | UTC microseconds; pickup ETA=start; delivery ETA=unloading complete; waiting plus 15min handling each; inclusive pickup/deadline checks and explicit expiry equality | RD-06; BR-09/10/12/20; AC-14/21/28/43; 03/07/08 |
+| TC-11 | HMAC-SHA256 scoped 10-minute tokens; strict bounded payload; environment-only secret; immutable price-policy snapshot; controlled user/system reason codes and consistent audit actor | DD-05; BR-30–40/47; AC-44–56/62; DT-07/14; 07/08; UML 03/05/07/08 |
+| TC-12 | Stable error envelope, permission-before-disclosure, ownership 404, current account status, no-store operational responses; actual test evidence distinguishes real infra/double/unverified/failed | DD-04/09; AC-06/09/22/52/60/64; NFR-07–17/26; 08/10; PROGRESS |
+
+Dependency versions remain provisional until actual artifact resolution/build/compatibility checks pass. Local tools must be isolated where possible; unrelated installations are not upgraded. Six restored project skills are present and read. No user hierarchy/material requirement change has been applied.
+
+### Phase 4 implementation detail: immutable booking history
+
+2026-11-27: TC-04/TC-11 require a private immutable booking input snapshot as well as quote/route evidence. After terminal cancellation/rejection, original Trip/Request may be edited under existing rules. Projecting historical bookings from those live values would misrepresent cargo/windows and disclose a later job location. Store a versioned JSON snapshot through an additive Flyway migration; all new application bookings require it, no raw JSON in DTOs. Legacy missing snapshots fail explicitly instead of inventing historical data. Contacts remain current only when the existing active-state privacy matrix allows them. No change to FR/BR/AC, roles, lifecycle, architecture or Phase boundary. Details in 12 section 6; executable evidence will be reported in 4.6/4.8.
+
+PATCH nested value replacement and optional originalLoad clearing are specified in 12 section 7; all merged commands validate full domain invariants.
+
+### Phase 4 exit contract alignment
+
+Implemented-only OpenAPI 3.1 artifact is bound to `/v3/api-docs`; mapping/HTTP/schema tests prevent generic Map bodies hiding field contracts or publishing future Phase 5 endpoints. History uses the approved common page envelope. Standard unsupported HTTP method/content type failures receive stable safe envelopes (405 METHOD_NOT_ALLOWED with Allow, 415 UNSUPPORTED_MEDIA_TYPE) instead of unexpected 500. No existing business error code/AC changed. UML reflects guarded preparation, outside-transaction routing and final guarded policy re-evaluation, plus shared ResourceExpiry port/worker/scheduler. Existing approval and baseline identifiers remain authoritative.
+
+### Phase 4 exit result
+
+2026-11-27: Phase 4 exit checks passed; see milestone-4.8/REPORT.md for executed evidence and limits. Exit review exposed raw JDBC audit DATETIME timezone conversion masked by API round-trip; fixed with explicit UTC LocalDateTime read/write and verified raw MySQL/microsecond assertions. This corrects implementation to TC-10; no approved business rule changed. Phase 5 remains unauthorized.

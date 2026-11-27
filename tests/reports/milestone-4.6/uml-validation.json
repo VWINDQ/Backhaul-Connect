@@ -1,0 +1,40 @@
+[
+  {
+    "file": "docs/uml/03-domain-class.puml",
+    "options": [
+      "-checkonly",
+      "-failfast2"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/03-domain-class.puml",
+    "options": [
+      "-tsvg",
+      "-o",
+      "rendered"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/18-erd.puml",
+    "options": [
+      "-checkonly",
+      "-failfast2"
+    ],
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "docs/uml/18-erd.puml",
+    "options": [
+      "-tsvg",
+      "-o",
+      "rendered"
+    ],
+    "exitCode": 0,
+    "output": ""
+  }
+]

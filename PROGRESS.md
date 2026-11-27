@@ -1,0 +1,21 @@
+# Project Progress
+
+Phase 0–3, DR-07–12, DD-01–09 and sequential Phase 4 milestones were explicitly approved on 2026-11-27 Asia/Bangkok. Phase 4 is COMPLETE within its approved backend/test-double scope after milestone 4.8 exit validation; Phase 5–10, React, public matching/ranking/full strategies, live OSRM and deployment remain unauthorized.
+
+| Milestone | Actual status | Evidence |
+|---|---|---|
+| 4.0 | COMPLETE: TC-01–12, privacy/DTO/arithmetic/time/version/quote/route schema contracts; unchanged original FR/NFR/BR/US/UC/AC rows and IDs; six custom skills restored/read; 18/18 UML syntax/render/visual checks | tests/reports/milestone-4.0/REPORT.md |
+| 4.1 | COMPLETE: checksummed Wrapper/Maven 3.10.2, enforced Java 21, executable Boot 4.1.3 foundation, Compose/env/launcher/CI; build passed; initially no tests | tests/reports/milestone-4.1/REPORT.md |
+| 4.2 | COMPLETE persistence foundation: V1 guard/core, V2 booking/events/active keys, transaction adapter; 2 unit + 11 real MySQL tests passed; feature JPA mappings validated with owning milestones | tests/reports/milestone-4.2/REPORT.md |
+| 4.3 | COMPLETE: FR-01–04, AC-01–06/11; account/JPA/BCrypt/session/CSRF/RBAC/current-status/privacy/error/opt-in admin bootstrap; final run 31 unit + 20 real MySQL integration tests passed, no skips; current 9-class domain 89/89 lines | tests/reports/milestone-4.3/REPORT.md |
+| 4.4 | COMPLETE core resource foundation: owner APIs/JPA/domain/revisions/DD-08 schedule; 40 unit + 27 real MySQL tests passed; current domain 100.0% lines; cross-booking guards and persisted expiry completed with 4.6/4.7 | tests/reports/milestone-4.4/REPORT.md |
+| 4.5 | COMPLETE validation/ETA/cost/route contracts+codec/HMAC; 47 unit + 27 MySQL regression tests passed; current domain 100.0% lines; route metrics explicit doubles only | tests/reports/milestone-4.5/REPORT.md |
+| 4.6 | COMPLETE Booking submit/review/cancel, immutable snapshots/privacy, guard/atomic events; 51 unit + 38 MySQL tests passed; concurrency/rollback/release-once; current domain 99.69% | tests/reports/milestone-4.6/REPORT.md |
+| 4.7 | COMPLETE tracking/history/command+worker expiry; 53 unit + 46 MySQL tests passed; scheduled trigger retry/pickup-cancel/expiry-accept verified | tests/reports/milestone-4.7/REPORT.md |
+| 4.8 | COMPLETE: final clean build, 53 unit/architecture + 49 real MySQL integration tests; 0 failures/errors/skips; domain 321/322 lines (99.69%); 32 API operations, 51 contract/privacy checks, 18 UML syntax/SVG checks; packaged JAR smoke passed; raw UTC audit regression fixed | tests/reports/milestone-4.8/REPORT.md |
+
+Project-local ARM64 Temurin 21.0.13.1+2, Maven 3.10.2, PlantUML 1.2026.10 and static Graphviz 16.1.2 verified; existing system installations unchanged. Docker Desktop 29.7.2 linux/aarch64 and Compose 5.4.0 available. Pinned MySQL image tag 8.4.13.1 has ARM64 manifest and reports native server banner 8.4.13. Development MySQL Healthy, localhost:13306; tests use isolated containers. Initial download timeout/transitive-repository authentication warning resolved by successful retry/Central-only mirror.
+
+Current verification distinguishes real MySQL/HTTP, mocks for transaction-retry/isolated unit cases, structural schema examples and not-yet-verified features. Matching, live routing/truck suitability, production HTTPS/load, UI/usability and analytics baselines remain unverified. No application code was generated before 4.0 contract gate completion. RTM: docs/13-PHASE4-TRACEABILITY.md.
+
+Phase 4 exit: 102 tests passed, domain >=80% gate passed, RTM updated for all 44 Phase 4 AC targets. Real infrastructure, explicit routing doubles and unverified external/production/UI work are distinguished in milestone-4.8/REPORT.md. Exit review found a raw JDBC audit DATETIME timezone defect masked by API round-trip; explicit UTC LocalDateTime persistence and raw MySQL/microsecond history assertions now pass. Original 250 requirement rows and all identifier sets are preserved. Current implementation guide: docs/14-PHASE4-IMPLEMENTATION.md. No Phase 5 implementation, public quote endpoint, live OSRM, React, commit/push or deployment. Await separate user instruction/approval for the next phase.

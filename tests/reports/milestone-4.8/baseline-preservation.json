@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "file": "docs/01-PROJECT-PROPOSAL.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/02-REQUIREMENTS.md",
+      "originalRequirementRows": 98,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/03-BUSINESS-RULES.md",
+      "originalRequirementRows": 54,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/04-ACCEPTANCE-CRITERIA.md",
+      "originalRequirementRows": 78,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/05-OOAD-DESIGN.md",
+      "originalRequirementRows": 20,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/06-ARCHITECTURE.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/07-DATABASE-DESIGN.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/08-API-SPECIFICATION.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/09-UI-UX-GUIDELINES.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/10-TEST-PLAN.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    },
+    {
+      "file": "docs/11-DECISIONS.md",
+      "originalRequirementRows": 0,
+      "identicalPreserved": true,
+      "missingRowCount": 0
+    }
+  ],
+  "allOriginalRequirementRowsPreserved": true,
+  "identifierChecks": [
+    {
+      "file": "docs/01-PROJECT-PROPOSAL.md",
+      "originalDistinctIdentifiers": 1,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/02-REQUIREMENTS.md",
+      "originalDistinctIdentifiers": 120,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/03-BUSINESS-RULES.md",
+      "originalDistinctIdentifiers": 65,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/04-ACCEPTANCE-CRITERIA.md",
+      "originalDistinctIdentifiers": 114,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/05-OOAD-DESIGN.md",
+      "originalDistinctIdentifiers": 123,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/06-ARCHITECTURE.md",
+      "originalDistinctIdentifiers": 9,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/07-DATABASE-DESIGN.md",
+      "originalDistinctIdentifiers": 4,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/08-API-SPECIFICATION.md",
+      "originalDistinctIdentifiers": 2,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/09-UI-UX-GUIDELINES.md",
+      "originalDistinctIdentifiers": 14,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/10-TEST-PLAN.md",
+      "originalDistinctIdentifiers": 12,
+      "identifiersPreserved": true
+    },
+    {
+      "file": "docs/11-DECISIONS.md",
+      "originalDistinctIdentifiers": 18,
+      "identifiersPreserved": true
+    }
+  ]
+}

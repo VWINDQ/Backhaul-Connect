@@ -1,0 +1,96 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity users {
+  * id : BIGINT <<PK>>
+  --
+  * email : VARCHAR <<UQ>>
+  * role : VARCHAR
+  * status : VARCHAR
+}
+entity vehicles {
+  * id : BIGINT <<PK>>
+  --
+  * owner_id : BIGINT <<FK>>
+  * vehicle_type : VARCHAR
+  * max_weight_kg : DECIMAL
+  * max_volume_m3 : DECIMAL
+  * active : BOOLEAN
+}
+entity "vehicle_cargo_categories" as categories {
+  * vehicle_id : BIGINT <<PK,FK>>
+  * category : VARCHAR <<PK>>
+}
+entity "backhaul_trips" as trips {
+  * id : BIGINT <<PK>>
+  --
+  * vehicle_id : BIGINT <<FK>>
+  * departure_at : DATETIME
+  * latest_arrival_at : DATETIME
+  * advertised_weight_kg : DECIMAL
+  * remaining_weight_kg : DECIMAL
+  * status : VARCHAR
+}
+entity "shipment_requests" as requests {
+  * id : BIGINT <<PK>>
+  --
+  * shipper_id : BIGINT <<FK>>
+  * cargo_weight_kg : DECIMAL
+  * cargo_volume_m3 : DECIMAL
+  * latest_pickup_at : DATETIME
+  * budget_thb : DECIMAL
+  * status : VARCHAR
+}
+entity bookings {
+  * id : BIGINT <<PK>>
+  --
+  * trip_id : BIGINT <<FK>>
+  * request_id : BIGINT <<FK>>
+  * status : VARCHAR
+  * quoted_amount_thb : DECIMAL
+  * base_price_snapshot_thb : DECIMAL
+  * detour_rate_snapshot_thb_per_km : DECIMAL
+  * vehicle_content_revision : BIGINT
+  booking_input_snapshot_json : JSON <<private immutable>>
+  active_request_key : BIGINT <<UQ generated>>
+  active_trip_key : BIGINT <<UQ generated>>
+}
+entity "booking_status_events" as events {
+  * id : BIGINT <<PK>>
+  --
+  * booking_id : BIGINT <<FK>>
+  actor_user_id : BIGINT <<FK nullable>>
+  * next_status : VARCHAR
+  * occurred_at : DATETIME
+}
+entity "impact_baselines" as baseline {
+  * id : BIGINT <<PK>>
+  --
+  * booking_id : BIGINT <<FK,UQ>>
+  reference_cost_thb : DECIMAL
+  emission_source : VARCHAR
+}
+entity "business_write_guard" as guard {
+  * id : INT <<PK>>
+}
+users ||--o{ vehicles : owns
+users ||--o{ requests : creates
+vehicles ||--|{ categories : supports
+vehicles ||--o{ trips : schedules
+trips ||--o{ bookings : historical
+requests ||--o{ bookings : historical
+bookings ||--|{ events : records
+users |o--o{ events : actor (system nullable)
+bookings ||--o| baseline : optional
+note right of bookings
+Active request/trip uniqueness via nullable
+unique generated columns. Historical 0..*.
+Full columns in 07-DATABASE-DESIGN.md.
+Private route evidence schema in docs/contracts.
+Completed planned intervals still block overlaps (DD-08).
+end note
+note bottom of guard
+Singleton transaction coordination row;
+not a business entity.
+end note
+@enduml

@@ -1,0 +1,1 @@
+{"samplesNanos":[68960250,69053875,69482667,69358042,69153667,68991834],"cost":10,"architecture":"aarch64","availableProcessors":10,"scope":"Six local component samples after one warmup; not API p95 or a load benchmark","jdk":"21.0.13.1"}

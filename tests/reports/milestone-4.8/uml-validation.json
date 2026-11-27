@@ -1,0 +1,184 @@
+{
+  "diagrams": [
+    {
+      "source": "docs/uml/01-use-case.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "645d6fed47c065b66c27560511c273bcdc1522c37e9baccf2a3091f558d52d03",
+      "svg": "docs/uml/rendered/01-use-case.svg",
+      "svgSha256": "e4985ab0a0bcb72f55c24716c30ea5fa2ef2623694151c0e18dfd88791e62986",
+      "width": "1327px",
+      "height": "2092px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/02-domain-model.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "3f4143273a8524b5b0c3c5365e10d86648d114ee788d44894170b67ce4be1fd6",
+      "svg": "docs/uml/rendered/02-domain-model.svg",
+      "svgSha256": "1a45dd1aef818f6192fb1408b0545f4dfca3eac9a6a2cf2624f59a3e5fc78359",
+      "width": "1372px",
+      "height": "1012px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/03-domain-class.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "c363353c956c4aeb5bf6dabf5f5279ddbf2a85ccd8a8c296b75e55fc852e1644",
+      "svg": "docs/uml/rendered/03-domain-class.svg",
+      "svgSha256": "d49e2372864fcdeff181f4db1feaff6828f76bd1694e0bf889928d7b417786d7",
+      "width": "2606px",
+      "height": "1925px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    },
+    {
+      "source": "docs/uml/04-matching-class.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "ce585f7176bb8e65615a7b859ecd77c370035ed67af138fe59b66d97bd87e664",
+      "svg": "docs/uml/rendered/04-matching-class.svg",
+      "svgSha256": "21411a80a7598a7bba6b2a03f86a84d50fccc60e0a901e0ea9d0f95b119be106",
+      "width": "3719px",
+      "height": "1303px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    },
+    {
+      "source": "docs/uml/05-application-class.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "2d54c9bdd288abdc1a84d8a207b7f626de21f054f008257e73ebf1c504cad1d0",
+      "svg": "docs/uml/rendered/05-application-class.svg",
+      "svgSha256": "9ffd419bce2b177792ec374a55b06fb549f4aefee600a13b196642f2f69c27c6",
+      "width": "1904px",
+      "height": "1723px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    },
+    {
+      "source": "docs/uml/06-seq-matching.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "4bba227e5c2927cad02350cccb66e5fc9c349772aa63d2678ea5424384637190",
+      "svg": "docs/uml/rendered/06-seq-matching.svg",
+      "svgSha256": "98c25d601fbce0aef4d061b34b886ddfddbfe8960d3cdf5616c937fa7c5c88ca",
+      "width": "1912px",
+      "height": "1178px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    },
+    {
+      "source": "docs/uml/07-seq-submit-booking.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "e30ba6e1a2fac963845436fba1e31a9026010671f8bf3112625d908d6ec34497",
+      "svg": "docs/uml/rendered/07-seq-submit-booking.svg",
+      "svgSha256": "dd949e5c8fed9ba1e93aee493c727dc74c7807c353ff84987f58358baf77e4ac",
+      "width": "1599px",
+      "height": "1338px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    },
+    {
+      "source": "docs/uml/08-seq-accept-booking.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "1f1b952e49a86c87252b94e5a101391e20be270d09102689be38faf202ac9f60",
+      "svg": "docs/uml/rendered/08-seq-accept-booking.svg",
+      "svgSha256": "d66916001f431684bf4f5269dd7ffe1bd291e7d0d5fc4b57da4f6b1a97563773",
+      "width": "1463px",
+      "height": "1619px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    },
+    {
+      "source": "docs/uml/09-seq-cancel-booking.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "c741a31a5b3e09d88e96b6e615b4365425f92767f6bbce69664d60d5f0cb8617",
+      "svg": "docs/uml/rendered/09-seq-cancel-booking.svg",
+      "svgSha256": "c89f78b876d09e79a44fc51e0465c6d2765e1533d47aa2c6c5b3562e501c8e27",
+      "width": "1104px",
+      "height": "733px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/10-seq-tracking.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "06890d6500c737c08462c6262809d1e7809e8d8f51072ffc35c49cbc60471d29",
+      "svg": "docs/uml/rendered/10-seq-tracking.svg",
+      "svgSha256": "ea94fecbd6f89aa13c6b17f2b221c5a017af034e9d8d38db6b7dabaa9c1c1359",
+      "width": "1113px",
+      "height": "847px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/11-activity-matching.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "4ff9337bbdb8ce598424afd172fdc46cf5a251cbdef3c380e8cedf0d4a25277a",
+      "svg": "docs/uml/rendered/11-activity-matching.svg",
+      "svgSha256": "e9c0e2e8f298a31c6fd4bf278d87fafa41202e2386361dedd3fa80e3c8d52180",
+      "width": "1048px",
+      "height": "1059px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/12-activity-booking.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "22db84ca1233d219d80d62f125459c6edefeb07f3854f28722bf2f56e6ec9222",
+      "svg": "docs/uml/rendered/12-activity-booking.svg",
+      "svgSha256": "3932f1feb2840ed8d22aee3a986858ea9a28bc7d8476eecd44cea9aefcc71837",
+      "width": "687px",
+      "height": "3591px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/13-state-booking.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "a2573990bc2d8cb984be40ebcd3c6430e2f45e9c890e4f0def66be71317dd64f",
+      "svg": "docs/uml/rendered/13-state-booking.svg",
+      "svgSha256": "434dd70480e6fb212f6e9cc8b8711ca0617af27ec234e9abe14b52bc1cc44d57",
+      "width": "1171px",
+      "height": "709px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/14-state-trip.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "0dd0b3cfaac5fe5aeb611f5d45053bfa2e16b064012d11563506357da478c9b4",
+      "svg": "docs/uml/rendered/14-state-trip.svg",
+      "svgSha256": "b5a0c9fa43c3297fb88c8e88312957ac3b7368441f038a05fa3fd58579ce5694",
+      "width": "1678px",
+      "height": "409px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/15-state-request.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "4cf58d873fffa08d62dbcb9e37966db60907b6ff45241494122f72f63750e40b",
+      "svg": "docs/uml/rendered/15-state-request.svg",
+      "svgSha256": "3b29579294b6096900487e40f20fd58e0517a01c117e348d8a7a1d8c5b61009b",
+      "width": "1201px",
+      "height": "731px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/16-component.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "e08f5b9b459ee425dff189891a2dd8036ee08f0aaba11da48c5c8d90a292e225",
+      "svg": "docs/uml/rendered/16-component.svg",
+      "svgSha256": "44a41337e0311847bfc78453cbc2e022c7c3f90e71befaa4a2f599409feb8ea0",
+      "width": "1474px",
+      "height": "721px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/17-deployment.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "e794ee852d64fad8202ee7508c95194f70a82ea31ef8c93ad6162a80fbddac4b",
+      "svg": "docs/uml/rendered/17-deployment.svg",
+      "svgSha256": "2a1c4687721c7e785da8a84b6ca0f94d010741b5d2d2a7b6e858405088889c1d",
+      "width": "846px",
+      "height": "623px",
+      "visualReview": "Source unchanged from 4.0 visual review; syntax and SVG render repeated in 4.8"
+    },
+    {
+      "source": "docs/uml/18-erd.puml",
+      "syntaxExitCode": 0,
+      "sourceSha256": "a00af6aabeaf14fa2b63590163c42264b0882998d5624ae30e4c8494d48bd50d",
+      "svg": "docs/uml/rendered/18-erd.svg",
+      "svgSha256": "a22366d330c1d4552823fa7445e12758338138149fbb828e186e5ced61a1bdac",
+      "width": "1167px",
+      "height": "1035px",
+      "visualReview": "Updated PNG contact-sheet review performed in 4.8; sources reviewed for semantic alignment"
+    }
+  ]
+}

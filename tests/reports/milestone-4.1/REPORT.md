@@ -1,0 +1,9 @@
+# Milestone 4.1 actual verification
+
+Status: complete foundation; 2026-11-27 Asia/Bangkok. Files: backend/pom.xml, backend/mvnw/mvnw.cmd, backend/.mvn/jvm.config/settings.xml/wrapper/maven-wrapper.properties, backend/src/main/java/com/backhaulconnect/BackhaulConnectApplication.java, backend/src/main/resources/application.yaml, compose.yaml, .env.example, scripts/backend.py, scripts/init-local-env.py, .github/workflows/backend.yml, README.md and PROGRESS.md. Local .env generated once with mode 0600; values not printed or committed. .local-tools/.env/target are ignored.
+
+Commands: pinned Maven Wrapper generation with plugin 3.3.4/type only-script; Maven ZIP SHA512 verification and distributionSha256Sum pin; `python3 scripts/backend.py clean verify`; `docker compose config --quiet`; `docker compose up -d --wait mysql`. Actual backend build: BUILD SUCCESS, Java 21 enforced, Spring Boot 4.1.3 executable JAR packaged. Surefire/Failsafe had no tests yet; JaCoCo skipped because no execution data. No AC/unit/MySQL/concurrency/coverage result is claimed. Compose container reached Healthy. Database port localhost:13306; named project volume retained.
+
+Wrapper Maven 3.10.2 ZIP SHA256: 7d69999d218e025cf1c14691ba748a09706e47999bd505009403cef9d757c2df. Project-local cache/JDK and English/UTC JVM diagnostics; existing system installations unchanged. The approved Central-only mirror avoids authenticated transitive repositories. CI workflow created with current official releases actions/checkout v7.0.1 and actions/setup-java v6.3.0; workflow not run remotely. Sources: https://github.com/actions/checkout/releases/tag/v7.0.1 and https://github.com/actions/setup-java/releases/tag/v6.3.0. No push/deployment performed.
+
+Trace: DD-01/02/03/04; NFR-06–17/22–26 foundation. FR-01–17/30–40 remain unimplemented at this milestone; initial RTM unchanged. Next: 4.2 Flyway/persistence tests on real MySQL. No known blocker to 4.2.

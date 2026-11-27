@@ -1,0 +1,23 @@
+Affected file scope, current paths; later milestones may have refined shared files. See REPORT.md for introduction/change details. Not a historical Git diff.
+
+backend/src/main/java/com/backhaulconnect/booking/application/BookingValidation.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/CostCalculator.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/EligibilityPolicy.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/Geometry.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/QuoteClaims.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/QuoteSigner.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteEtas.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteEvidence.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteMetrics.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteSource.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/RoutingService.java
+backend/src/main/java/com/backhaulconnect/booking/domain/validation/TimeWindowEvaluator.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/HmacQuoteSigner.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/RouteEvidenceJson.java
+backend/src/main/java/com/backhaulconnect/booking/infrastructure/UnavailableRoutingService.java
+backend/src/test/java/com/backhaulconnect/BookingValidationTest.java
+backend/src/test/java/com/backhaulconnect/CoreDomainFixtures.java
+backend/src/test/java/com/backhaulconnect/CoreHttpSupport.java
+backend/src/test/java/com/backhaulconnect/HttpIntegrationSupport.java
+backend/src/test/java/com/backhaulconnect/RoutingDouble.java
+backend/src/test/java/com/backhaulconnect/SharedMySqlIT.java

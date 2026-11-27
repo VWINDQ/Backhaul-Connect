@@ -1,0 +1,82 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor Guest as G
+actor "Authenticated User" as U
+actor Carrier as C
+actor Shipper as S
+actor Administrator as A
+actor "External Routing Service" as R
+actor "Map Tile Provider" as M
+C --|> U
+S --|> U
+A --|> U
+rectangle "Backhaul Connect" {
+  package "Account" {
+    usecase "UC-01 Browse landing / register" as UC01
+    usecase "UC-02 Login / logout" as UC02
+    usecase "UC-03 Manage own profile" as UC03
+  }
+  package "Supply and demand" {
+    usecase "UC-04 Manage vehicles" as UC04
+    usecase "UC-05 Manage backhaul trips" as UC05
+    usecase "UC-06 Manage shipment requests" as UC06
+  }
+  package "Matching" {
+    usecase "UC-07 Find / rank matches" as UC07
+    usecase "UC-08 Select strategy" as UC08
+    usecase "UC-09 Compare routes and price" as UC09
+    usecase "Validate hard constraints" as V
+    usecase "Obtain route metrics" as RM
+  }
+  package "Booking and tracking" {
+    usecase "UC-10 Submit booking" as UC10
+    usecase "UC-11 View booking requests" as UC11
+    usecase "UC-12 Accept booking" as UC12
+    usecase "UC-13 Reject booking" as UC13
+    usecase "UC-14 Cancel booking" as UC14
+    usecase "UC-15 Update shipment status" as UC15
+    usecase "UC-16 Track shipment / history" as UC16
+    usecase "Revalidate booking eligibility" as RV
+  }
+  package "Analytics and administration" {
+    usecase "UC-17 View own impact" as UC17
+    usecase "UC-18 Manage user accounts" as UC18
+    usecase "UC-19 Monitor operations" as UC19
+    usecase "UC-20 View system impact" as UC20
+  }
+}
+G -- UC01
+G -- UC02
+U -- UC02
+U -- UC03
+C -- UC04
+C -- UC05
+S -- UC06
+S -- UC07
+S -- UC08
+S -- UC09
+S -- UC10
+C -- UC11
+C -- UC12
+C -- UC13
+C -- UC14
+S -- UC14
+C -- UC15
+C -- UC16
+S -- UC16
+C -- UC17
+S -- UC17
+A -- UC18
+A -- UC19
+A -- UC20
+UC08 ..> UC07 : <<extend>>\n[change strategy]
+UC07 ..> V : <<include>>
+RM ..> UC07 : <<extend>>\n[basic constraints passed]
+UC10 ..> RV : <<include>>
+UC12 ..> RV : <<include>>
+RV ..> V : <<include>>
+RM ..> RV : <<extend>>\n[basic validation passed]
+R -- RM
+M -- UC09
+@enduml

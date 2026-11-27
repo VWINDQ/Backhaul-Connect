@@ -1,0 +1,23 @@
+@startuml
+hide empty description
+[*] --> OPEN : create [valid]
+OPEN --> OPEN : edit or match [valid]
+OPEN --> PENDING_BOOKING : submitBooking
+OPEN --> CANCELLED : cancel [no outstanding booking]
+OPEN --> EXPIRED : latest pickup passed
+PENDING_BOOKING --> BOOKED : acceptBooking
+PENDING_BOOKING --> OPEN : reject/cancel [pickup window remains]
+PENDING_BOOKING --> EXPIRED : reject/cancel [pickup window passed]
+PENDING_BOOKING --> EXPIRED : pickup window passed / reject pending (DR-08)
+BOOKED --> OPEN : cancelBooking [pickup window remains]
+BOOKED --> EXPIRED : cancelBooking [pickup window passed]
+BOOKED --> IN_TRANSIT : confirmPickup
+IN_TRANSIT --> COMPLETED : confirmDelivery
+CANCELLED --> [*]
+EXPIRED --> [*]
+COMPLETED --> [*]
+note right of OPEN
+MATCHED is a transient search result,
+not a stored state.
+end note
+@enduml

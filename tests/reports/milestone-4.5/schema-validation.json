@@ -1,0 +1,12 @@
+[
+  {
+    "file": "fixture.json",
+    "structuralValidation": "PASS",
+    "liveProviderVerified": false
+  },
+  {
+    "file": "live-structural-example.json",
+    "structuralValidation": "PASS",
+    "liveProviderVerified": false
+  }
+]

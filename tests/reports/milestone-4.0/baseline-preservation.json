@@ -1,0 +1,60 @@
+{
+  "identifierChecks": [
+    {
+      "file": "docs/10-TEST-PLAN.md",
+      "identifiersPreserved": true,
+      "count": 0
+    },
+    {
+      "file": "docs/02-REQUIREMENTS.md",
+      "identifiersPreserved": true,
+      "count": 108
+    },
+    {
+      "file": "docs/11-DECISIONS.md",
+      "identifiersPreserved": true,
+      "count": 6
+    },
+    {
+      "file": "docs/05-OOAD-DESIGN.md",
+      "identifiersPreserved": true,
+      "count": 32
+    },
+    {
+      "file": "docs/03-BUSINESS-RULES.md",
+      "identifiersPreserved": true,
+      "count": 60
+    },
+    {
+      "file": "docs/07-DATABASE-DESIGN.md",
+      "identifiersPreserved": true,
+      "count": 0
+    },
+    {
+      "file": "docs/09-UI-UX-GUIDELINES.md",
+      "identifiersPreserved": true,
+      "count": 0
+    },
+    {
+      "file": "docs/06-ARCHITECTURE.md",
+      "identifiersPreserved": true,
+      "count": 0
+    },
+    {
+      "file": "docs/08-API-SPECIFICATION.md",
+      "identifiersPreserved": true,
+      "count": 0
+    },
+    {
+      "file": "docs/04-ACCEPTANCE-CRITERIA.md",
+      "identifiersPreserved": true,
+      "count": 78
+    },
+    {
+      "file": "docs/01-PROJECT-PROPOSAL.md",
+      "identifiersPreserved": true,
+      "count": 0
+    }
+  ],
+  "FR_NFR_BR_US_UC_AC_rowsByteIdentical": true
+}

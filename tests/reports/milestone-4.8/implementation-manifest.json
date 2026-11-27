@@ -1,0 +1,738 @@
+[
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/BackhaulConnectApplication.java",
+    "sha256": "c046f2aabe1a691159f1c650487f44736b3bf3ad0e113da66f6598bf08de44a1"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/application/AccountAccess.java",
+    "sha256": "a69d27213199581d0c735bedd12e954e61379250c212c1c4a9ce0a608ec328a6"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/application/AccountService.java",
+    "sha256": "94f2556ff01466cad9e6d46e34ac3adf2c97aaff4fae2215d75e38ddb13b0ff2"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/application/AccountValidation.java",
+    "sha256": "52128954717d39bc2da8f7ca433044cb8175ac3092f00993359e332e0f73ea7f"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/application/AuthenticationContext.java",
+    "sha256": "5d07339b46d1312d62fa78a698769ac037b8a3b56e55eacdb42cc83ed7c6b80e"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/application/PasswordHasher.java",
+    "sha256": "c12ea5c007d5b8dc2b61e497a0c5f50d0eaf930da5335fc13744fb2dc37544c6"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/AccountRepository.java",
+    "sha256": "83bc872980676c8a36dd3316e5a8c6b0c483f65625340a1ff37e9899b36e4bdc"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/AccountStatus.java",
+    "sha256": "13cc41bca8a70ebcfad5a050de8d584e96f9647d4eb9a7fba56b18210ef4f093"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/Administrator.java",
+    "sha256": "42f12080057b6f2fdc4eb0778058a75916cf917b34d89b132dd532df0ad1aae3"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/Carrier.java",
+    "sha256": "4b7d7cf48c23aea842c65e5a4edda1dcc9182257be7c8d6520c2ce1fab65d34b"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/Permission.java",
+    "sha256": "9ff544a3503f0757d99a0971e8abe4b606e74bf0ed6d4971f184235b3b8e5b70"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/Role.java",
+    "sha256": "926999c42c29b3c75654f0d8f3a0a6366c6fdc27495f4f9635b75a8658de1f56"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/Shipper.java",
+    "sha256": "10b771dd2b57fd54b5939424d8f1158ddd3fbfa8cdae205a7c508fba3bd64dda"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/domain/User.java",
+    "sha256": "cc63708139ddb88a8ae4d7436c6bea1631095c5ee27a246f9e769d77f57e98a0"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/ActiveAccountFilter.java",
+    "sha256": "461ff376f97ce8c89c0dd2f3432a74b2d6b2e9054dd107d697141c052ca45b37"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/AdminBootstrap.java",
+    "sha256": "61751db13efc740d9300a02bde2f2106511ef9bc8898dee097b7ac36ae361c0c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/AuthRateLimitFilter.java",
+    "sha256": "48a751223e5881f284359f4a9b8c5f5a6aea1b58a44ff1e6ae700489014b8ea7"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/BCryptHasher.java",
+    "sha256": "fa0ff5ce38659b48cf4bf3775d8377321cd1774a5d5b9f43e6d0107be36c2a57"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/SecurityConfiguration.java",
+    "sha256": "89f7a17a306ecd194308a6b69456cdc323e09580127ee66cb7692b59a06394bf"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/SpringAuthenticationContext.java",
+    "sha256": "e78908373538f61d2ff9f61278830ba92d2033301ac4f8eb2591df3e17a8f765"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/persistence/JpaAccountRepository.java",
+    "sha256": "480dc56daf5f8f834c37b18a94d746590b893051d219b12428fc8665234c774d"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/persistence/UserJpaEntity.java",
+    "sha256": "db45feea4ef56ea5343023770a475398672bb759d0ce899c18ac69a3d7b6affa"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/infrastructure/persistence/UserJpaRepository.java",
+    "sha256": "ecc06ffad94e5d0b7da2ad9df2def4ad7b14028de6a91f13f6408cf1e1ac7f8f"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/account/web/AccountController.java",
+    "sha256": "911add7d869a77eb97081d0831c50aeaccb03c5caee9943c651dc547fb377cbd"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/application/BookingExpiry.java",
+    "sha256": "cf44454fee9472403db6bc5a4843f7070e63169801db3609cd9a94d267448b62"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/application/BookingService.java",
+    "sha256": "0fd77b910a85597b2637186bd648c993bf4608aa8e3e5245418a0a970a00a92b"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/application/BookingValidation.java",
+    "sha256": "4a41de9dd8c87289cb1439bb2fd79a563b3441475f8847df44eb69e51862120b"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/application/ExpiryWorker.java",
+    "sha256": "aa7ff55d25406380e60b3c5a083d2498f31d73c9d4b871ee6cec792e713ea6de"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/application/TrackingService.java",
+    "sha256": "10438d214acfed01fa0d2dc83abb255bebd1e35aac1b42e73a1ef348127d36fa"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/ActorRef.java",
+    "sha256": "7f389ee9b92c568cd305c9a798b9cd8f54c5e017246e9dd644acd35e97cc0ecb"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/Booking.java",
+    "sha256": "702cf639e90650af7097e52dc6fb1b90b20a9aaa49fe51e2b27e46e5d7fa3ad2"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/BookingInputSnapshot.java",
+    "sha256": "91625994906a0bb8091e4b9fb79d5333dfec4b5eedf516ad3243ea967a87f26f"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/BookingReason.java",
+    "sha256": "78106601968a3f49bd67c117227d167891d40dfa3578809a64f4f351a2413f75"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/BookingRepository.java",
+    "sha256": "a62027d0065743a870e72dbe1a8542e9933193999b354281c9c208f02b080961"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/BookingStatus.java",
+    "sha256": "d796554136a4a2e3687bba491ac417e747bc1f462734e989975601d0837286e5"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/BookingStatusEvent.java",
+    "sha256": "6486ee84df9e46084f83b31354ee1b854d3a52d9581d0cc2b38437dfa7a6a343"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/FreightQuote.java",
+    "sha256": "48effa1948c3b81b0cd55cffd1d8bdf3e82d9d6f4a7f376565966473e8f41d86"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/CostCalculator.java",
+    "sha256": "4c314e84910ea79beb5f926c13bc62157eae501c7adab0caaf8e08ed8fa2cc5b"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/EligibilityPolicy.java",
+    "sha256": "9d631223a6cfead0994c4927665f47f9cda2e12db2037865bcfa729d96d3ec6a"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/Geometry.java",
+    "sha256": "60a0759fc1761e36622ccc919bc67218e575f0cc8fb589f05183a2df07390d7f"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/QuoteClaims.java",
+    "sha256": "0382b5d96610eff20d60852254455ea25da8412aced034c798828a8a364407fa"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/QuoteSigner.java",
+    "sha256": "3cee5df1b52fb7cd99298d8f369e2610d891e5799d8646b45022f8ab127fd1d1"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteEtas.java",
+    "sha256": "9c571679fcdb3941c5644d23ec5eb7db44da47abf72263b76f8566e1bb5e389c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteEvidence.java",
+    "sha256": "0ba2091403bb7e530b9677949cd58352ac12bfcc9aa1def1189ccababe2f4c25"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteMetrics.java",
+    "sha256": "b46dfadd5b436cc7568cabeba909c234e6f72008bddde9afc1954efdf91ce79c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/RouteSource.java",
+    "sha256": "1d78f69f85ede2eef051175b5a246ffe26991d8ecc5c76f42eaaa6071aa04cba"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/RoutingService.java",
+    "sha256": "d8f0569f343d5af0e98d0538712fae618d06d7f799dd5decc0f52f67fbfc9ad5"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/domain/validation/TimeWindowEvaluator.java",
+    "sha256": "016f5a68c6f48b940e10cf8c7169d9fed61c60f91f3605a92d09917cd0f309e1"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/BookingInputJson.java",
+    "sha256": "256f908c7fe0596a235828d0a32a907cc857eb59fbb742366f588a6293ed8b45"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/ExpiryScheduler.java",
+    "sha256": "415d0bfb6a3e9b4f71a7f546698204bbd15bcf31355fb33452af737a50f947fb"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/HmacQuoteSigner.java",
+    "sha256": "56b5af44e6ac6cf573f3ee9f3411954523ad9cb31330f4a6f6a54364d75ba025"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/RouteEvidenceJson.java",
+    "sha256": "42a5df22c41696c7006a30075a0fcbd4a532f5589ea2d2e1544fbf3a7e5d4516"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/UnavailableRoutingService.java",
+    "sha256": "4f40457381df6fbcad98ef4ae24459dc14dbca7985181947ceec21ddcdcf863a"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/persistence/BookingJpaEntity.java",
+    "sha256": "64a9a4a86bc39ff97a50c43afa12565351432ef7264192e1e0ad4b3f01f7933c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/persistence/BookingJpaRepository.java",
+    "sha256": "a63c4fa9235f4f353225baa3736cb70fe1adf7515f99c65480cad053d13e2fea"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/infrastructure/persistence/JpaBookingRepository.java",
+    "sha256": "6b49e268d4cd504c83bd6b11cee6186632125f4289feeac2f00c6689103a2b5a"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/web/BookingController.java",
+    "sha256": "c6e3a2581a0d25d938596f80a517646f2bab4204cd6e7d66a7dda2638f9dca0e"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/booking/web/BookingProjection.java",
+    "sha256": "b8f18e37e35347239b4cab170ef287f89ab899a2bd366124d747c9c92381825a"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/application/DomainWrites.java",
+    "sha256": "a3eceb8d4d6b6e8cdd30429856c6d40157a621b1126dfa9ab0ad08209bdd19aa"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/application/ResourceExpiry.java",
+    "sha256": "2057180fed430796deb509b04cc5707126abbc099b65997e14180490f0ff3e7e"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/application/StatusAudit.java",
+    "sha256": "b88ae5d4974bbdd5feb5788800a9ed5d8fb36e4a6918a6ff8e507fbdf64cd74c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/Capacity.java",
+    "sha256": "8ec6969d0cbc26bd2fc079b17e2d48d11e66123f827f92eedf3b993577fda6d6"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/CargoCategory.java",
+    "sha256": "bc89a8a42fbd3e6cde318ad95d2ac04dc56ad7f220023ea4356d33211eba25d6"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/Checks.java",
+    "sha256": "f87053f1d74b9849a8a90abc3989f9cbfbbf36dd815db87f1869d6d300f49896"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/DomainFailure.java",
+    "sha256": "512f147c859c8401c305fa97cc2f91e1aa8ff6949e848f47b92540425884da38"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/Location.java",
+    "sha256": "b1ae3d8e43b65e0b000d7d8845b70a63b3e00d9e66474044507e08dd38e7af32"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/PageSlice.java",
+    "sha256": "9dfaa171ed1af8e1610ae103a3b202a0362c0607c36a0fef25f333b45410d154"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/TimeRange.java",
+    "sha256": "a5fdf613bbb021e9fb3f5e17f0c1a2e531d16cc3b5bd639075c023036a2049ae"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/domain/WriteOutcome.java",
+    "sha256": "b432af41e056b4d5582186d7b704a2c6e26c293104e5c08099cb95892de667fd"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/infrastructure/ClockConfiguration.java",
+    "sha256": "6e7269031fdd5ddf4df4d28eb20f1c1fba1a6331c016e35e145e8da31e2b54c0"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/infrastructure/CommittedStatusAudit.java",
+    "sha256": "ce4b6adc5daafab41896fa9d0346cdd68f7e8cf299addf53d57235c905ecb3a0"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/infrastructure/TransactionalDomainWrites.java",
+    "sha256": "4c11337c110fe7323015bcbfbc130a88cf07d3a75ec6d4b11ecab8042745bd44"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/ApiErrors.java",
+    "sha256": "f5792992323ceea6bbd40cb9a58454245397ba67ee93d9ee0523be3ceb2c3c15"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/ApiExceptionHandler.java",
+    "sha256": "faff12faf65a40feed2819f754152e7711547608f6b0fe76185be94b19c403b1"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/Input.java",
+    "sha256": "19ecb038ab920e544d39d4e507051efeebd3c57917798f9c10d85834b77b0a75"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/InputValues.java",
+    "sha256": "ba8f08943cc97cc7d2f557c5f508afbe4ddf8a14fe6ad07b962544f9259ee3bd"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/Phase4OpenApi.java",
+    "sha256": "90dcb2768ce56ef9aa8a4849f0ab78c0af834a4f7052993f95bc5e13f170c6f6"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/TraceFilter.java",
+    "sha256": "f79b56d5a3b498c4948662a913e09d12c134dc0bb22c0fb4e95a224b3991c1f8"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shared/web/Views.java",
+    "sha256": "543437e83c89cc21b190a86ff5a02147e4e3365a8bd7e4004bf5da0897878531"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/application/RequestService.java",
+    "sha256": "731995388886aa0d3544364fc084c501611e1abbcd6d948771d726db68ff501d"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/domain/Cargo.java",
+    "sha256": "fc11e294d4545afffaf7361ad0e7e9037ac64a31304d6f63e5d5b40f8ec25c63"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/domain/PickupWindow.java",
+    "sha256": "c146886c8c1b4d3806561c12d7b4704579a549e7ed8c9f15ff87323a89181cac"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/domain/RequestRepository.java",
+    "sha256": "e0012ff2a167d9251d23d7c30ecc342882a5ea907d0a8ba5e5b2c9f02efa0a05"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/domain/RequestStatus.java",
+    "sha256": "5d4a475e4f304b7e16eb8f9313f7c88a1dc1559b146088e6aaa56bac1b989de4"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/domain/ShipmentPlan.java",
+    "sha256": "14b82c44aa835aa8f98c77b2b9ea36020f515d2bbc6fc8e808c06b0cef801ee9"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/domain/ShipmentRequest.java",
+    "sha256": "92c25989c2c2ccec157f0a18279d3cb837264c0c7a4edb2985fd67d3317e9e5a"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/infrastructure/persistence/JpaRequestRepository.java",
+    "sha256": "b86250de5d5ef2c9caffca9b4285fa110f4ea27f06811853ca1cdd0cff915c0a"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/infrastructure/persistence/RequestJpaEntity.java",
+    "sha256": "f68a9ace448fdf94671b5cd2fe22817b2b137d96801d8e3aee43463a8e5d3274"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/infrastructure/persistence/RequestJpaRepository.java",
+    "sha256": "f48af92890c34e2aa897da3db3c16c353649acf90d74c757b4d8e2fa63d17fda"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/shipment/web/RequestController.java",
+    "sha256": "74a22b46f39ad53848224507edd8ef48c5e923e2dd497fa4e4b1288a40f5c37b"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/application/TripService.java",
+    "sha256": "48851a1d1770bd46287164205db201f94781681bb2d13c926b78efca2975f085"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/BackhaulTrip.java",
+    "sha256": "f9eedc2e279cf24157e7a36aa9208f31e50a5d627882013efb0581ab81ec0a17"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/OriginalLoad.java",
+    "sha256": "737a8958535561d18b05f9d845745a0edcd228c4028533066d20d7ad9c8c8065"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/PricePolicy.java",
+    "sha256": "69e1594437ad77efb4af3b602a0a939f1ac809a6009271be3ed9e814893c6fd5"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/Route.java",
+    "sha256": "db5c9a1e8d46ecdab247341de8fb01d2abcc171987cccba61e5576e402242572"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/TripPlan.java",
+    "sha256": "b23ddedd5c8b577d025159036da4975c15656545a02b1fbe9136c8f61a1b7d61"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/TripRepository.java",
+    "sha256": "b1c6d41e0927a6b42c6866cff3c93cccbf698e388eb196f93497f3188f0b2bb1"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/domain/TripStatus.java",
+    "sha256": "9c75dc429b2e10ea4ec5b801062c19125542e537dc15dd20f0d5235fb09ad6b6"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/infrastructure/persistence/JpaTripRepository.java",
+    "sha256": "3caf35b3d96886205a4bd2cb221d7e74509bbe66c2107c16619389a9b0c6fa74"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/infrastructure/persistence/TripJpaEntity.java",
+    "sha256": "78fc7296cf909e86a0be044381cdc15e334698310cf813fcc4f8ab2ab35bae24"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/infrastructure/persistence/TripJpaRepository.java",
+    "sha256": "44b2bbba9310ef7b6635d81309169803127c1754f11f17969b2c9edd606d2034"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/trip/web/TripController.java",
+    "sha256": "229a916eb6c814a3e2bfb234123f8e8753575da9a7c67890ce5396483fb42a89"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/application/VehicleService.java",
+    "sha256": "25df836932df67aa2c838d024a51b15b2ea2279d15e4b50ce32a353ce47f1ae4"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/domain/Vehicle.java",
+    "sha256": "527fc536e4f343d355e3411b02d82fa9958a816f1093b7e36704257d3e82ee3c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/domain/VehicleRepository.java",
+    "sha256": "8ea05ca80046246ca233f04bed05bafe6615e476f46335dfab4c3e52bfa13bb7"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/domain/VehicleType.java",
+    "sha256": "a24a7fefd5f21bf0723dda2ada4e625753d1796fb010899b34250a20f329d42c"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/infrastructure/persistence/JpaVehicleRepository.java",
+    "sha256": "6903ac337cb7f544a9d0e0cf502874e0962f2f83c0979abc4640d5c7de934e5f"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/infrastructure/persistence/VehicleJpaEntity.java",
+    "sha256": "6be6826807ae6d91dc15c7b514940e45806080db463686c67a69c919f9fe2950"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/infrastructure/persistence/VehicleJpaRepository.java",
+    "sha256": "37f47ca6b8a2e4ba1fecd3e6e02663840138533b96b49bb82382c9cfd0430dcb"
+  },
+  {
+    "path": "backend/src/main/java/com/backhaulconnect/vehicle/web/VehicleController.java",
+    "sha256": "eda529a261fa2074bbabb3f58f2d2395a073a4708a67e767000caae708bcdc10"
+  },
+  {
+    "path": "backend/src/main/resources/application.yaml",
+    "sha256": "9182fa1b4393338c2d4463ad017101dc2d0c69492eb70f265731cb9912a9470b"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V1__core_and_write_guard.sql",
+    "sha256": "671d3e5b7a6a095313e7859ee9c9277cd3bed2cc0b596b79c1974c6c4683a840"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V2__bookings_events_and_active_keys.sql",
+    "sha256": "6cb75bdade48b8737caea24d08bd1f5ec51a502634e7763c6cb6e14cc8d2252f"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V3__immutable_booking_input_snapshot.sql",
+    "sha256": "298a8552b886ac28a1b259b465505355530bbde9de20dd7cd009bf23afc8025d"
+  },
+  {
+    "path": "backend/src/main/resources/openapi/phase4.json",
+    "sha256": "cd28245be745aa6e5f66a028c34bc5c7c06dbbda03cc16ede6f0fb99809ed0e1"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/AccountDomainTest.java",
+    "sha256": "f6111a43ebf4db9bb3dff5739ad99efbba977bbbbcb5d05c856fb6297b4dc52f"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/AccountHttpIT.java",
+    "sha256": "94c9e4ac6eafa4419a54b388ec29cc068ee0f1a1b902bcba0fc407e6c9e7fdb2"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/AdminBootstrapTest.java",
+    "sha256": "2fa0eaa539e39d33ec4df70c2e0a2949e1cca07c9dfa9f654b24350909750e4e"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/ApiContractHttpIT.java",
+    "sha256": "883cde15f79df092d2a4c0d8f0e7518a2170069002c25b07861f8cf232966811"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/ArchitectureTest.java",
+    "sha256": "3678331bd8963b40ae8c6ad2175f0e4c0aa23be52fd78d7b5ca0cffeb55ec65f"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/BCryptCostTest.java",
+    "sha256": "7bb9dd9e157b1cec57ed574dca7e48d3b0e7146761e85d21dc99844f1752c8b3"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/BookingDomainTest.java",
+    "sha256": "78e08ccddbc9c4d7d47653ed7262cdec2adffdc1aa6e2d548609d88d4ff9be58"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/BookingHttpIT.java",
+    "sha256": "332f6c05391c6e81f59d2cbbfc24968e62d8f559b34967eda9890f16b1d7d343"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/BookingHttpSupport.java",
+    "sha256": "13d5a378528c8847c64f16114af3d48e3bd910963703165fca75f65281f07f4c"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/BookingValidationTest.java",
+    "sha256": "2868cd9f24eab0ce5b01682ad720237f2f4a11d037046884279de7c690e17c89"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/CoreDomainFixtures.java",
+    "sha256": "fa36ace4b772c467fdf6c2dc241da0ab98816a8f471f31bb8f55da3540495afc"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/CoreDomainTest.java",
+    "sha256": "5cc607bfdbbda66517c43e0bca3cd7f46a955ed247bf9d9e48448d2524725d16"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/CoreHttpIT.java",
+    "sha256": "39ceb8e43199db0f6881fe346d97ee020c3724c199f9bea61473e873197cd7f7"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/CoreHttpSupport.java",
+    "sha256": "44a85c384d7556e820bde32e33acb3546d9da91a790db3eb29c655582690650d"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/ExpirySchedulerTest.java",
+    "sha256": "5b83f3130e52d6c8f4989cb0ce97f289f1d3cbac36ec96639af3b687975a9bb8"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/FaultingBookingRepository.java",
+    "sha256": "6a643b013b3c4c19ad4ba94fe9992ed5bc7fa06675f54a0fd4f6b8cedf5940f6"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/HttpIntegrationSupport.java",
+    "sha256": "bc3d6ed56095f989cf474503bc3f841f5e880b855c44f488a640046d2745fc96"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/PersistenceFoundationIT.java",
+    "sha256": "e98f7884008f12a41c04ac72965ecbe9cd332099b0c0864d4b4c46be5ff71b3b"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/RoutingDouble.java",
+    "sha256": "cfd1a2fa56cafd8883d911e30f0ccda9f6d1488e75663022f567af530f329a89"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/SharedMySqlIT.java",
+    "sha256": "d4c216b11ff66e49799f7061c9cf61eda2f8a419885aca37435b5440a369fe8a"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/TrackingExpiryHttpIT.java",
+    "sha256": "8044f7004f41d4cf6153b856fa97552c1c29b79234808cd5556d3ee7512ccad9"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/TransactionRetryTest.java",
+    "sha256": "a511f521ad4a37942e2b8bfcc7e6c4cc6f48407ecc758ad3d2298355973adc0c"
+  },
+  {
+    "path": "backend/src/test/java/com/backhaulconnect/account/infrastructure/AuthRateLimitTest.java",
+    "sha256": "c80fd00e538a8da8344575d294a4365592478d1f7d09a73c682e8155aaaa0b12"
+  },
+  {
+    "path": "backend/.mvn/jvm.config",
+    "sha256": "0c9791a51a647ff68d4b654a802f4eb5b7ba1063ed69403e43d036a86e7936f0"
+  },
+  {
+    "path": "backend/.mvn/settings.xml",
+    "sha256": "0c0463000bf96e4e0d2d6e1ebaa04ca28bcbc5b3cc8224cae6a427d4fa9af930"
+  },
+  {
+    "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+    "sha256": "012e54d79fc46b0234eed217c930eddb2467e910045af6ef33a0ee6140510fe2"
+  },
+  {
+    "path": "docs/uml/01-use-case.puml",
+    "sha256": "645d6fed47c065b66c27560511c273bcdc1522c37e9baccf2a3091f558d52d03"
+  },
+  {
+    "path": "docs/uml/02-domain-model.puml",
+    "sha256": "3f4143273a8524b5b0c3c5365e10d86648d114ee788d44894170b67ce4be1fd6"
+  },
+  {
+    "path": "docs/uml/03-domain-class.puml",
+    "sha256": "c363353c956c4aeb5bf6dabf5f5279ddbf2a85ccd8a8c296b75e55fc852e1644"
+  },
+  {
+    "path": "docs/uml/04-matching-class.puml",
+    "sha256": "ce585f7176bb8e65615a7b859ecd77c370035ed67af138fe59b66d97bd87e664"
+  },
+  {
+    "path": "docs/uml/05-application-class.puml",
+    "sha256": "2d54c9bdd288abdc1a84d8a207b7f626de21f054f008257e73ebf1c504cad1d0"
+  },
+  {
+    "path": "docs/uml/06-seq-matching.puml",
+    "sha256": "4bba227e5c2927cad02350cccb66e5fc9c349772aa63d2678ea5424384637190"
+  },
+  {
+    "path": "docs/uml/07-seq-submit-booking.puml",
+    "sha256": "e30ba6e1a2fac963845436fba1e31a9026010671f8bf3112625d908d6ec34497"
+  },
+  {
+    "path": "docs/uml/08-seq-accept-booking.puml",
+    "sha256": "1f1b952e49a86c87252b94e5a101391e20be270d09102689be38faf202ac9f60"
+  },
+  {
+    "path": "docs/uml/09-seq-cancel-booking.puml",
+    "sha256": "c741a31a5b3e09d88e96b6e615b4365425f92767f6bbce69664d60d5f0cb8617"
+  },
+  {
+    "path": "docs/uml/10-seq-tracking.puml",
+    "sha256": "06890d6500c737c08462c6262809d1e7809e8d8f51072ffc35c49cbc60471d29"
+  },
+  {
+    "path": "docs/uml/11-activity-matching.puml",
+    "sha256": "4ff9337bbdb8ce598424afd172fdc46cf5a251cbdef3c380e8cedf0d4a25277a"
+  },
+  {
+    "path": "docs/uml/12-activity-booking.puml",
+    "sha256": "22db84ca1233d219d80d62f125459c6edefeb07f3854f28722bf2f56e6ec9222"
+  },
+  {
+    "path": "docs/uml/13-state-booking.puml",
+    "sha256": "a2573990bc2d8cb984be40ebcd3c6430e2f45e9c890e4f0def66be71317dd64f"
+  },
+  {
+    "path": "docs/uml/14-state-trip.puml",
+    "sha256": "0dd0b3cfaac5fe5aeb611f5d45053bfa2e16b064012d11563506357da478c9b4"
+  },
+  {
+    "path": "docs/uml/15-state-request.puml",
+    "sha256": "4cf58d873fffa08d62dbcb9e37966db60907b6ff45241494122f72f63750e40b"
+  },
+  {
+    "path": "docs/uml/16-component.puml",
+    "sha256": "e08f5b9b459ee425dff189891a2dd8036ee08f0aaba11da48c5c8d90a292e225"
+  },
+  {
+    "path": "docs/uml/17-deployment.puml",
+    "sha256": "e794ee852d64fad8202ee7508c95194f70a82ea31ef8c93ad6162a80fbddac4b"
+  },
+  {
+    "path": "docs/uml/18-erd.puml",
+    "sha256": "a00af6aabeaf14fa2b63590163c42264b0882998d5624ae30e4c8494d48bd50d"
+  },
+  {
+    "path": "docs/uml/rendered/01-use-case.svg",
+    "sha256": "e4985ab0a0bcb72f55c24716c30ea5fa2ef2623694151c0e18dfd88791e62986"
+  },
+  {
+    "path": "docs/uml/rendered/02-domain-model.svg",
+    "sha256": "1a45dd1aef818f6192fb1408b0545f4dfca3eac9a6a2cf2624f59a3e5fc78359"
+  },
+  {
+    "path": "docs/uml/rendered/03-domain-class.svg",
+    "sha256": "d49e2372864fcdeff181f4db1feaff6828f76bd1694e0bf889928d7b417786d7"
+  },
+  {
+    "path": "docs/uml/rendered/04-matching-class.svg",
+    "sha256": "21411a80a7598a7bba6b2a03f86a84d50fccc60e0a901e0ea9d0f95b119be106"
+  },
+  {
+    "path": "docs/uml/rendered/05-application-class.svg",
+    "sha256": "9ffd419bce2b177792ec374a55b06fb549f4aefee600a13b196642f2f69c27c6"
+  },
+  {
+    "path": "docs/uml/rendered/06-seq-matching.svg",
+    "sha256": "98c25d601fbce0aef4d061b34b886ddfddbfe8960d3cdf5616c937fa7c5c88ca"
+  },
+  {
+    "path": "docs/uml/rendered/07-seq-submit-booking.svg",
+    "sha256": "dd949e5c8fed9ba1e93aee493c727dc74c7807c353ff84987f58358baf77e4ac"
+  },
+  {
+    "path": "docs/uml/rendered/08-seq-accept-booking.svg",
+    "sha256": "d66916001f431684bf4f5269dd7ffe1bd291e7d0d5fc4b57da4f6b1a97563773"
+  },
+  {
+    "path": "docs/uml/rendered/09-seq-cancel-booking.svg",
+    "sha256": "c89f78b876d09e79a44fc51e0465c6d2765e1533d47aa2c6c5b3562e501c8e27"
+  },
+  {
+    "path": "docs/uml/rendered/10-seq-tracking.svg",
+    "sha256": "ea94fecbd6f89aa13c6b17f2b221c5a017af034e9d8d38db6b7dabaa9c1c1359"
+  },
+  {
+    "path": "docs/uml/rendered/11-activity-matching.svg",
+    "sha256": "e9c0e2e8f298a31c6fd4bf278d87fafa41202e2386361dedd3fa80e3c8d52180"
+  },
+  {
+    "path": "docs/uml/rendered/12-activity-booking.svg",
+    "sha256": "3932f1feb2840ed8d22aee3a986858ea9a28bc7d8476eecd44cea9aefcc71837"
+  },
+  {
+    "path": "docs/uml/rendered/13-state-booking.svg",
+    "sha256": "434dd70480e6fb212f6e9cc8b8711ca0617af27ec234e9abe14b52bc1cc44d57"
+  },
+  {
+    "path": "docs/uml/rendered/14-state-trip.svg",
+    "sha256": "b5a0c9fa43c3297fb88c8e88312957ac3b7368441f038a05fa3fd58579ce5694"
+  },
+  {
+    "path": "docs/uml/rendered/15-state-request.svg",
+    "sha256": "3b29579294b6096900487e40f20fd58e0517a01c117e348d8a7a1d8c5b61009b"
+  },
+  {
+    "path": "docs/uml/rendered/16-component.svg",
+    "sha256": "44a41337e0311847bfc78453cbc2e022c7c3f90e71befaa4a2f599409feb8ea0"
+  },
+  {
+    "path": "docs/uml/rendered/17-deployment.svg",
+    "sha256": "2a1c4687721c7e785da8a84b6ca0f94d010741b5d2d2a7b6e858405088889c1d"
+  },
+  {
+    "path": "docs/uml/rendered/18-erd.svg",
+    "sha256": "a22366d330c1d4552823fa7445e12758338138149fbb828e186e5ced61a1bdac"
+  },
+  {
+    "path": "backend/pom.xml",
+    "sha256": "290116cfaeaf807178129b10e0a4a2e47263b6f014b4faafc539bf1f12c0fce8"
+  },
+  {
+    "path": "backend/mvnw",
+    "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+  },
+  {
+    "path": "backend/mvnw.cmd",
+    "sha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c"
+  },
+  {
+    "path": "compose.yaml",
+    "sha256": "38cfeab026b6ad33ab4bc2f07f4366d1e22f7bb49fd4f6be2995a01fad632748"
+  },
+  {
+    "path": ".env.example",
+    "sha256": "28a5d028c61116b6369e4523d5b8772740c3941795639648a062689e171b61f6"
+  },
+  {
+    "path": "scripts/backend.py",
+    "sha256": "ba595697548a642d361612590d31356e84016bd3c0f91380800e7c0713545baf"
+  },
+  {
+    "path": "scripts/validate-contract-artifacts.py",
+    "sha256": "591f2005dc1bb402b5659f578b058843e050670edaa834439d89c80cacf58fb8"
+  }
+]

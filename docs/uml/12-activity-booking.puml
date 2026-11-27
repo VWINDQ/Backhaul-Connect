@@ -1,0 +1,93 @@
+@startuml
+title Booking lifecycle - approved transaction outcomes
+start
+partition Shipper {
+  :Select match and confirm signed quote;
+}
+partition System {
+  :Authorize owner and validate input/token;
+  if (Pure validation or permission failure?) then (yes)
+    :No writes; return safe error;
+    stop
+  endif
+  :Obtain route outside write lock;
+  :Guard and re-read state, revisions and Clock;
+  if (Trip/request expired?) then (yes)
+    :Commit expiry and due Pending rejections;
+    :Return 409 after commit;
+    stop
+  endif
+  if (Route unavailable while still valid?) then (yes)
+    :No state mutation; return retryable 503;
+    stop
+  endif
+  if (Quote/eligibility/exclusivity valid?) then (yes)
+    :Create PENDING + quote + event atomically;
+    :Request PENDING_BOOKING; capacity unchanged;
+  else (no)
+    :No new booking; return conflict;
+    stop
+  endif
+}
+if (Shipper cancels Pending?) then (yes)
+  :Guarded CANCELLED + event;
+  :Reopen/expire request; trip/capacity unchanged;
+  stop
+endif
+partition Carrier {
+  :Review owned Pending booking;
+}
+partition System {
+  if (Carrier rejects?) then (yes)
+    :Guarded REJECTED + event;
+    :Reopen/expire request; capacity unchanged;
+    stop
+  endif
+  :Obtain fresh route outside transaction;
+  :Guard and re-read actor/state/revisions/Clock;
+  if (Expiry reached?) then (yes)
+    :Commit expiry/rejections/events;
+    :Return 409 after commit;
+    stop
+  endif
+  if (Temporary route failure while valid?) then (yes)
+    :Leave Pending unchanged; return retryable 503;
+    stop
+  endif
+  if (Material quote changed?) then (yes)
+    :Reject STALE_QUOTE; reopen/expire request;
+    :Commit event/rejection then return 409;
+    stop
+  endif
+  if (Current constraints/revisions/state valid?) then (no)
+    :No partial mutation; return conflict;
+    stop
+  endif
+  :Accept + reserve + book request;
+  :Reject all competing Pending and reset requests;
+  :Append events and accepted evidence;
+  if (Persistence succeeds?) then (yes)
+    :Commit ACCEPTED / RESERVED / BOOKED atomically;
+  else (no)
+    :Rollback every mutation and event; safe 500;
+    stop
+  endif
+}
+if (Authorized cancel before pickup?) then (yes)
+  :Guard and cancel Accepted;
+  :Release snapshot once; reopen/cancel/expire Trip per DR-10;
+  :Reopen/expire request; append event; commit;
+  stop
+endif
+partition Carrier {
+  :Confirm pickup;
+  :Start delivery;
+  :Confirm delivery;
+}
+partition System {
+  :Guard and validate each transition;
+  :Persist synchronized states/events atomically;
+  :Complete booking/request/trip on delivery;
+}
+stop
+@enduml

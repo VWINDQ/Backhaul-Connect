@@ -1,0 +1,8 @@
+docker.io/library/mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00: Pulling from library/mysql
+06e0bba01872: Pulling fs layer
+c28a2ecb5b29: Pulling fs layer
+82683b815ff1: Pulling fs layer
+29764e778bbb: Pulling fs layer
+Digest: sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+Status: Downloaded newer image for mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+docker.io/library/mysql:8.4.13.1@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00

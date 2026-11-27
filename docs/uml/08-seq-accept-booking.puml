@@ -1,0 +1,63 @@
+@startuml
+title Accept booking - atomic outcomes and expiry precedence
+actor Carrier as C
+boundary "Booking API" as API
+control BookingService as BS
+entity "Repository ports" as Repo
+participant RoutingService as R
+control "Eligibility / Time / Cost" as V
+C -> API : accept(bookingId, optional version)
+API -> BS : accept(command, authenticated actor)
+BS -> Repo : load booking/request/trip/vehicle/current actor
+BS -> BS : authorize owner and PENDING before external work
+alt unauthorized or wrong state
+  BS --> API : no writes; safe error
+else authorized PENDING
+  group Guarded preparation (separate short transaction)
+    BS -> Repo : re-read state/Clock/content revisions
+    BS -> Repo : commit due expiry or known stale rejection; stop on conflict
+  end
+  BS -> R : fresh route comparison outside transaction
+  R --> BS : route evidence or temporary failure
+  BS -> V : canonical quote; re-evaluate eligibility/ETA under final guard
+  group Short atomic transaction - no external calls
+    BS -> Repo : lock business_write_guard; re-read all rows and Clock
+    BS -> BS : recheck current actor, ownership, versions and state
+    alt another command won / no longer PENDING
+      BS --> API : conflict; do not overwrite winner
+    else trip departure reached / request pickup window passed
+      BS -> Repo : apply expiry; reject due PENDING with SYSTEM EXPIRED
+      BS -> Repo : synchronize requests and events; commit
+      BS --> API : committed-expiry outcome
+    else temporary route failure and still valid
+      BS -> Repo : no booking/capacity/event mutations
+      BS --> API : retryable route-unavailable outcome
+    else material quote changed
+      BS -> Repo : reject PENDING with SYSTEM STALE_QUOTE
+      BS -> Repo : request.reopenOrExpire(); append event; commit
+      BS --> API : committed-stale outcome
+    else invalid constraints (unchanged material quote)
+      BS -> Repo : no acceptance; no partial writes
+      BS --> API : conflict; refresh/revalidate outside lock
+    else still eligible and exclusive
+      BS -> Repo : booking.accept(); trip.reserve(snapshot); request.markBooked()
+      loop all other PENDING bookings on trip
+        BS -> Repo : reject SYSTEM TRIP_RESERVED; reopen/expire request; event
+      end
+      BS -> Repo : append accepted event and accepted route evidence
+      alt unexpected failure
+        BS -> Repo : rollback entire transaction including events
+        BS --> API : unexpected error
+      else success
+        BS -> Repo : commit all changes
+        BS --> API : accepted outcome
+      end
+    end
+  end
+end
+API --> C : 200 / 409 after committed cleanup / 503 / safe error
+note over API,BS
+Committed expiry/stale outcomes become HTTP 409 after transaction returns.
+Do not throw an exception that rolls back intentional rejection.
+end note
+@enduml

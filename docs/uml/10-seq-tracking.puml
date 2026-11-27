@@ -1,0 +1,30 @@
+@startuml
+actor Carrier as C
+actor Shipper as S
+boundary "Tracking UI" as UI
+control TrackingService as TS
+entity "Repositories" as R
+C -> UI : update status
+UI -> TS : confirmPickup / startDelivery / confirmDelivery
+group Atomic status update
+  TS -> R : lock business_write_guard; re-read actor, booking, trip and request
+  TS -> TS : verify carrier ownership and valid transition
+  alt ACCEPTED -> PICKED_UP
+    TS -> R : booking.confirmPickup(); trip.start(); request.markInTransit()
+  else PICKED_UP -> IN_TRANSIT
+    TS -> R : booking.startDelivery()
+  else IN_TRANSIT -> DELIVERED
+    TS -> R : booking.deliver(); trip.complete(); request.complete()
+  else unauthorized or invalid transition
+    TS -> TS : reject without changes
+  end
+  TS -> R : persist state and event atomically if valid
+end
+TS --> UI : updated status / error
+S -> UI : view shipment history
+UI -> TS : viewHistory(bookingId, actor)
+TS -> R : load booking and history
+TS -> TS : enforce ownership
+TS --> UI : authorized status and history or reject
+UI --> S : display timeline or error
+@enduml

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Bangkok",
+  "java": {
+    "version": "21.0.13.1+2",
+    "architecture": "aarch64",
+    "scope": "project-local; system Java unchanged",
+    "sha256": "48067f2b7c958ed104a9d8a5749be7d25220b0a356b4d2d1bcfaab3e16ad0b14"
+  },
+  "maven": {
+    "version": "3.10.2",
+    "sha512": "57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119",
+    "dependencyResolution": "PASS; dependency-probe-central.log; not an application build"
+  },
+  "plantuml": {
+    "version": "1.2026.10",
+    "sha256": "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686"
+  },
+  "graphviz": {
+    "version": "16.1.2",
+    "native": "ARM64",
+    "scope": "project-local static build",
+    "sourceSha256": "9780938f03659e2effbbfbbaec94940108e794199b73196fa339ca911890e8c9"
+  },
+  "docker": {
+    "server": "29.7.2",
+    "os": "linux",
+    "architecture": "aarch64",
+    "compose": "5.4.0",
+    "daemon": "started installed Docker Desktop"
+  },
+  "mysql": {
+    "version": "8.4.13.1",
+    "indexDigest": "sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00",
+    "arm64Manifest": "sha256:ca75bd73d5bdbd296b5a2136f5b9cc24ef59e79231dfd7cd86b05a075bb0f2b5",
+    "download": "completed; client first attempt timed out, retry succeeded",
+    "databaseIntegration": "NOT YET VERIFIED",
+    "imageTag": "8.4.13.1",
+    "serverBanner": "mysqld Ver 8.4.13 for Linux on aarch64",
+    "binaryVersionCheck": "PASS native aarch64; image tag and server banner recorded separately"
+  },
+  "applicationBuild": "NOT YET RUN",
+  "unitIntegrationConcurrencyCoverage": "NOT YET RUN",
+  "skills": "all six restored project SKILL.md files read"
+}

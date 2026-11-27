@@ -1,0 +1,137 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+class AccountService {
+  +register(): User
+  +me(): User
+  +updateProfile(...): User
+}
+class VehicleService {
+  +create(): Vehicle
+  +list(page: int, size: int): PageSlice<Vehicle>
+  +edit(...): Vehicle
+  +deactivate(...): Vehicle
+}
+class TripService {
+  +create(): BackhaulTrip
+  +list(page: int, size: int, status: TripStatus): PageSlice<BackhaulTrip>
+  +edit(...): BackhaulTrip
+  +cancel(...): resource
+}
+class RequestService {
+  +create(): ShipmentRequest
+  +list(page: int, size: int, status: RequestStatus): PageSlice<ShipmentRequest>
+  +edit(...): ShipmentRequest
+  +cancel(...): resource
+}
+class MatchingService {
+  +findMatches(requestId: Long, strategy: StrategyType, actor: Shipper): List<MatchResult>
+}
+class BookingValidation {
+  +acquire(trip: BackhaulTrip, request: ShipmentRequest): RouteMetrics
+  +evaluate(trip: BackhaulTrip, request: ShipmentRequest, metrics: RouteMetrics): Validated
+  +issue(...): String
+  +verify(token: String, actorId: long, requestId: long, tripId: long): QuoteClaims
+}
+class BookingService {
+  +submit(requestId: long, tripId: long, quoteToken: String): Booking
+  +accept(bookingId: long, version: Long): Booking
+  +reject(bookingId: long, version: Long): Booking
+  +cancel(bookingId: long, version: Long, reasonCode: String): Booking
+  +list(page: int, size: int, status: BookingStatus): PageSlice<Booking>
+  +history(bookingId: long): List<BookingStatusEvent>
+}
+class TrackingService {
+  +update(bookingId: long, version: Long, action: Action): Booking
+}
+class BookingExpiry {
+  +expireTrip(id: long, now: Instant): boolean
+  +expireRequest(id: long, now: Instant): boolean
+  +expireVehicleWork(id: long, now: Instant): boolean
+}
+class ImpactService {
+  +summarizeOwn(): ImpactSummary
+  +summarizeSystem(): ImpactSummary
+}
+class ImpactCalculator {
+  +calculateSavings(): Optional<BigDecimal>
+  +calculateEmissionsAvoided(): Optional<BigDecimal>
+  +calculateUtilization(): Optional<BigDecimal>
+  +calculateMatchingRate(): Optional<BigDecimal>
+}
+class AdminService {
+  +listAccounts(): List<User>
+  +suspendAccount(): void
+  +reactivateAccount(): void
+  +monitorOperations(): void
+}
+interface ResourceExpiry
+interface QuoteSigner
+class ExpiryWorker
+class ExpiryScheduler
+interface AccountRepository
+interface VehicleRepository
+interface TripRepository
+interface RequestRepository
+interface BookingRepository
+interface RoutingService
+interface PasswordHasher
+interface AuthenticationContext
+class MatchingEngine
+class EligibilityPolicy
+class CostCalculator
+AccountService --> AccountRepository
+AccountService --> PasswordHasher
+AccountService --> AuthenticationContext
+VehicleService --> VehicleRepository
+VehicleService ..> TripRepository
+VehicleService ..> ResourceExpiry
+TripService --> TripRepository
+TripService ..> VehicleRepository
+TripService ..> ResourceExpiry
+RequestService --> RequestRepository
+RequestService ..> ResourceExpiry
+MatchingService --> MatchingEngine
+MatchingService ..> RequestRepository
+MatchingService ..> TripRepository
+MatchingService ..> VehicleRepository
+BookingService --> BookingRepository
+BookingService --> TripRepository
+BookingService --> RequestRepository
+BookingService ..> VehicleRepository
+BookingService --> EligibilityPolicy
+BookingService --> BookingValidation
+BookingValidation --> RoutingService
+BookingValidation --> QuoteSigner
+BookingExpiry ..|> ResourceExpiry
+ExpiryWorker --> BookingExpiry
+ExpiryScheduler --> ExpiryWorker
+BookingService --> CostCalculator
+TrackingService --> BookingRepository
+TrackingService --> TripRepository
+TrackingService --> RequestRepository
+BookingExpiry --> BookingRepository
+BookingExpiry --> TripRepository
+BookingExpiry --> RequestRepository
+ImpactService --> ImpactCalculator
+ImpactService ..> BookingRepository
+ImpactService ..> TripRepository
+ImpactService ..> RequestRepository
+AdminService --> AccountRepository
+AdminService ..> BookingRepository
+AdminService ..> TripRepository
+AdminService ..> RequestRepository
+note bottom of BookingService
+Atomic cross-entity transition boundary.
+Authorize, revalidate, persist all or none.
+DD-03: short business_write_guard transaction.
+TC-05: return committed rejection outcome before HTTP 409.
+Routing outside transaction; recheck current Clock/revisions.
+end note
+note bottom of BookingExpiry
+ResourceExpiry is a shared application port, avoiding feature cycles.
+ExpiryWorker uses bounded batches; ExpiryScheduler triggers every 30s.
+GET derives effective expiry without writes.
+Worker/commands persist guarded cleanup; confirmed work never auto-expires.
+end note
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+hide empty description
+[*] --> OPEN : create [valid]
+OPEN --> OPEN : edit [no outstanding booking]
+OPEN --> RESERVED : acceptBooking / reserve capacity
+OPEN --> CANCELLED : cancel [no outstanding booking]
+OPEN --> EXPIRED : departure reached / reject pending bookings
+RESERVED --> OPEN : cancelBooking [still available && before departure] / release
+RESERVED --> CANCELLED : cancelBooking [unavailable before departure] / release
+RESERVED --> EXPIRED : cancelBooking [departure reached] / release
+RESERVED --> IN_PROGRESS : confirmPickup
+IN_PROGRESS --> COMPLETED : confirmDelivery
+CANCELLED --> [*]
+EXPIRED --> [*]
+COMPLETED --> [*]
+note right of RESERVED
+Not discoverable by matching.
+Does not expire simply because departure passes.
+end note
+note right of OPEN
+DR-10: reopen only if still available;
+otherwise cancel or expire.
+DD-08: COMPLETED retains its original planned interval
+for later vehicle overlap checks.
+end note
+@enduml

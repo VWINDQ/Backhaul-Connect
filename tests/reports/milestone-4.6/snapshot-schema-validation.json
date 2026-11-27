@@ -1,0 +1,5 @@
+{
+  "result": "PASS",
+  "source": "actual MySQL persisted synthetic booking input snapshot",
+  "liveRouteVerified": false
+}

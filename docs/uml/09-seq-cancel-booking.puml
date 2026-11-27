@@ -1,0 +1,25 @@
+@startuml
+actor "Carrier / Shipper" as U
+boundary "Booking UI" as UI
+control BookingService as BS
+entity "Repositories" as Repo
+U -> UI : cancel booking
+UI -> BS : cancel(bookingId, actor)
+group Atomic transition
+  BS -> Repo : lock business_write_guard; re-read actor/booking/trip/request/Clock
+  BS -> BS : verify ownership and permitted actor
+  alt PENDING and actor is Shipper
+    BS -> Repo : booking.cancel() + event
+    BS -> Repo : request.reopenOrExpire(now)
+    note right of Repo: Capacity and trip unchanged
+  else ACCEPTED and before pickup
+    BS -> Repo : booking.cancel() + event
+    BS -> Repo : trip.release(immutable reservation snapshot, now)
+    BS -> Repo : request.reopenOrExpire(now)
+  else terminal or invalid action
+    BS -> BS : reject; no capacity adjustment
+  end
+  BS -> Repo : commit changes if valid; rollback on failure
+end
+BS --> UI : current state / error
+@enduml

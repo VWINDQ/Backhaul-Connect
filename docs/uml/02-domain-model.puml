@@ -1,0 +1,47 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+abstract class User
+class Carrier
+class Shipper
+class Administrator
+class Vehicle
+class BackhaulTrip
+class Route
+class Location
+class ShipmentRequest
+class Cargo
+class Booking
+class BookingStatusEvent
+class FreightQuote
+class MatchResult <<transient>>
+class ImpactBaseline
+User <|-- Carrier
+User <|-- Shipper
+User <|-- Administrator
+Carrier "1" -- "0..*" Vehicle : owns
+Vehicle "1" -- "0..*" BackhaulTrip : assigned to
+BackhaulTrip "1" *-- "1" Route : original
+Route --> "1" Location : origin
+Route --> "1" Location : destination
+Shipper "1" -- "0..*" ShipmentRequest : creates
+ShipmentRequest "1" *-- "1" Cargo
+ShipmentRequest --> "1" Location : pickup
+ShipmentRequest --> "1" Location : dropoff
+Booking "0..*" --> "1" BackhaulTrip
+Booking "0..*" --> "1" ShipmentRequest
+Booking "1" *-- "1" FreightQuote : agreed snapshot
+Booking "1" *-- "1..*" BookingStatusEvent
+BookingStatusEvent --> "0..1" User : performed by
+ShipmentRequest "1" -- "0..*" MatchResult : derived
+MatchResult "0..*" --> "1" BackhaulTrip
+Booking "1" -- "0..1" ImpactBaseline : optional
+note right of Booking
+At most one active confirmed booking per trip.
+At most one pending or active booking per request.
+Multiplicity includes historical bookings.
+end note
+note right of MatchResult
+Not a reservation or persistent request state.
+end note
+@enduml

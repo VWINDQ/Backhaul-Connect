@@ -1,0 +1,23 @@
+@startuml
+hide empty description
+[*] --> PENDING : submit [valid]
+PENDING --> ACCEPTED : accept [owner && valid && exclusive]
+PENDING --> REJECTED : reject / record reason
+PENDING --> REJECTED : systemReject [trip reserved or expired or request expired or stale quote]
+PENDING --> CANCELLED : cancel [shipper owns request]
+ACCEPTED --> CANCELLED : cancel [authorized && before pickup]
+ACCEPTED --> PICKED_UP : confirmPickup [carrier owns trip]
+PICKED_UP --> IN_TRANSIT : startDelivery [owner]
+IN_TRANSIT --> DELIVERED : confirmDelivery [owner]
+DELIVERED --> [*]
+REJECTED --> [*]
+CANCELLED --> [*]
+note right of ACCEPTED
+Trip RESERVED; request BOOKED.
+Reserve exactly once in same transaction.
+end note
+note right of CANCELLED
+Release only if previously ACCEPTED.
+Repeated cancel must not release again.
+end note
+@enduml
