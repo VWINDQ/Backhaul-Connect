@@ -1,0 +1,30 @@
+{
+  "name": "com.backhaulconnect.MatchingStrategyTest",
+  "tests": "5",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.015",
+  "cases": [
+    {
+      "name": "DT12_concurrentRequestsSelectIndependentStrategiesWithoutMutableSelector",
+      "status": "PASS"
+    },
+    {
+      "name": "DR07_distanceUsesCommonRequestDenominatorWhileBalancedUsesSharedMinimum",
+      "status": "PASS"
+    },
+    {
+      "name": "TC02_precisionRemainsDecimal128AndHardConstraintsPrecedeScoring",
+      "status": "PASS"
+    },
+    {
+      "name": "AC35_equalScoresUseDetourThenNumericTripIdAndNeverDisplayRounding",
+      "status": "PASS"
+    },
+    {
+      "name": "AC31_34_approvedDistanceCostBalancedFixtureUsesPolymorphicCalculations",
+      "status": "PASS"
+    }
+  ]
+}

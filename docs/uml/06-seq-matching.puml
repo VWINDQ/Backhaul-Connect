@@ -1,47 +1,63 @@
 @startuml
 actor Shipper as S
-boundary "Matching UI" as UI
+boundary "Matching API / safe projection" as API
 control MatchingService as MS
-entity "Request / Trip / Vehicle repositories" as Repo
+control MatchingRateLimit as Limit
 control MatchingEngine as E
-control EligibilityPolicy as P
+control CandidateRetrieval as Candidates
+entity "Request / complete batched candidate repositories" as Repo
+control BookingValidation as V
 participant RoutingService as R
-control CostCalculator as C
-participant MatchingStrategy as ST
-S -> UI : select request and strategy
-UI -> MS : findMatches(requestId, strategy, actor)
-MS -> Repo : load owned open request and candidate trips
-alt unauthorized or unavailable request
-  MS --> UI : reject
-else authorized and open
-  MS -> E : findMatches(request, trips, selected strategy)
-  loop each candidate
-    E -> P : basic(trip, request, vehicle, carrier, shipper, now, false)
-    alt basic check fails
-      P --> E : ineligible
-    else basic check passes
-      E -> R : compare(origin, pickup, dropoff, destination)
-      alt route unavailable
-        R --> E : unavailable
-        E -> E : record candidate unavailable
-      else route metrics available
-        R --> E : route metrics
-        E -> C : estimate(trip.price, metrics)
-        C --> E : estimated quote
-        E -> P : evaluate(trip, request, metrics, now)
-        alt eligible
-          E -> ST : calculateScore(normalized metrics)
-          ST --> E : score
-          E -> E : append result and score breakdown
-        else fails constraints
-          P --> E : ineligible
-        end
-      end
+participant "Per-call MatchingStrategy" as ST
+S -> API : GET owned request matches?strategy=BALANCED
+API -> MS : search(requestId, strategy)
+MS -> MS : current Shipper permission
+MS -> Limit : shared actor admission
+MS -> E : search(requestId, strategy)
+E -> Candidates : load owned OPEN request + candidates
+Candidates -> Repo : authorize ownership, complete availability/cargo set
+note over Candidates,Repo
+Short consistent batched read; no candidate LIMIT before scoring.
+No transaction remains active on return.
+end note
+Candidates --> E : request / parties / complete candidates
+E -> E : resolve immutable strategy registry per call
+loop each candidate passing basic checks
+  E -> V : basic(trip, request, vehicle, carrier, shipper)
+  E -> V : acquire(trip, request)
+  V -> R : origin->destination and origin->pickup->dropoff->destination
+  note right of R : Bounded provider HTTP outside DB transaction/write guard
+  alt route unavailable
+    R --> E : ROUTING_UNAVAILABLE
+    E -> E : count unavailable, continue other candidates
+  else genuine route metrics
+    R --> V : source + canonical distance/duration/geometry
+    E -> V : evaluate(time, detour, budget)
+    alt all hard constraints passed
+      E -> ST : calculateScore + breakdown (DECIMAL128)
+      ST --> E : full precision score
+      E -> E : collect transient result
+    else candidate ineligible
+      V --> E : exclude without booking writes
     end
   end
-  E -> E : rank score DESC, detour ASC, trip ID ASC
-  E --> MS : results + route availability warning
-  MS --> UI : ranked results or empty/error state
 end
-UI --> S : show results and explain scores
+E -> Candidates : one fresh batched availability/material revision check
+Candidates -> Repo : current snapshot
+Candidates --> E : current request/candidates
+E -> E : discard stale; sort raw score DESC, detour ASC, numeric ID ASC
+alt all attempted routes unavailable
+  E --> API : 503 ROUTING_UNAVAILABLE
+else empty / complete / partial
+  E --> MS : envelope + counts + warnings + sourceKinds
+  MS -> V : sign ten-minute actor/request/trip/revision scoped quotes
+  MS --> API : signed results
+  API --> S : 200 ranked/empty; generalized endpoints, no contacts/plate
+end
+note over API,MS
+Exact route endpoint uses the same pipeline for one trip, then signs.
+No longer eligible =>409. Both geometries null before acceptance
+when private Carrier segments cannot be safely trimmed.
+No public test issuer and no booking/capacity mutation.
+end note
 @enduml

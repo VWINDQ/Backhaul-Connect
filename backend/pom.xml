@@ -143,6 +143,7 @@
             <configuration>
               <includes>
                 <include>com/backhaulconnect/**/domain/**</include>
+                <include>com/backhaulconnect/matching/**</include>
               </includes>
               <rules>
                 <rule>

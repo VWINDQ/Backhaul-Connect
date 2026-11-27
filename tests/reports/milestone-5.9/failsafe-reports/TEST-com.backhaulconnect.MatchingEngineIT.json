@@ -1,0 +1,30 @@
+{
+  "name": "com.backhaulconnect.MatchingEngineIT",
+  "tests": "5",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "1.785",
+  "cases": [
+    {
+      "name": "candidatesChangedWhileRoutingAreDiscardedAndExactComparisonConflicts",
+      "status": "PASS"
+    },
+    {
+      "name": "DT12_concurrentDatabaseBackedSearchesDoNotShareStrategySelection",
+      "status": "PASS"
+    },
+    {
+      "name": "AC36_42_partialUnavailableAllUnavailableAndHardFailureAreDistinct",
+      "status": "PASS"
+    },
+    {
+      "name": "AC24_38_fullEngineReusesConstraintsScoresCompleteCohortAndNeverWrites",
+      "status": "PASS"
+    },
+    {
+      "name": "AC28_30_timeAndBudgetFailuresNeverReachScoring",
+      "status": "PASS"
+    }
+  ]
+}

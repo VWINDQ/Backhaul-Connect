@@ -120,6 +120,7 @@ class Booking {
   -history: List<BookingStatusEvent>
   +accept(evidence: RouteEvidence, actor: ActorRef, now: Instant): void
   +reject(actor: ActorRef, reason: BookingReason, now: Instant): void
+  +requireCancellationBy(actorId: long): void
   +cancel(actor: ActorRef, reason: BookingReason, now: Instant): void
   +pickup(actor: ActorRef, now: Instant): void
   +startDelivery(actor: ActorRef, now: Instant): void
@@ -232,5 +233,10 @@ atomicity are enforced by application service.
 System rejection records SYSTEM actor.
 TC-07: role subtypes implement the existing permission matrix,
 not empty marker inheritance. Ownership remains a separate check.
+end note
+note bottom of Booking
+PENDING: only owning Shipper may CANCEL; Carrier ACCEPT/REJECT.
+ACCEPTED: either party may CANCEL before PICKED_UP.
+Authorization before lazy expiry; denied action changes nothing.
 end note
 @enduml

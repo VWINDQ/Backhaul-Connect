@@ -1,5 +1,22 @@
 # Project Progress
 
+Phase 5 milestones 5.0–5.9 are authorized by the user's Phase 4 Review Approval & Phase 5 Authorization. Reviewed baseline: 6217dfc29c87543faaa6045806553a90eda11f24; clean working tree confirmed, branch feature/matching-engine created from that exact commit. Phase 4 approval is conditional on ISSUE-01 correction. Frontend belongs to a teammate; no frontend implementation changes, no independent shared contract changes. Phase 6, full Phase 8 experiments and deployment remain unauthorized.
+
+| Phase 5 milestone | Current status | Evidence |
+|---|---|---|
+| 5.0 | COMPLETE: ISSUE-01, replay semantics, readable touched methods, native Compose selection, CI artifacts;53 unit +56 MySQL integration;51 contract checks passed | tests/reports/milestone-5.0/REPORT.md |
+| 5.1 | COMPLETE: owned OPEN request, complete SQL-filtered/batched candidates, shared DD-08 schedule predicate;53 unit +61 MySQL tests;25-candidate bounded-query regression passed | tests/reports/milestone-5.1/REPORT.md |
+| 5.2 | COMPLETE: bounded OSRM HTTP adapter + finite FIXTURE mode;61 unit +61 MySQL tests;51 contract checks; permitted LIVE Berlin smoke passed, generic car only | tests/reports/milestone-5.2/REPORT.md |
+| 5.3 | COMPLETE: stateless polymorphic strategies, DECIMAL128/DR-07/unrounded ranking;66 unit +61 MySQL tests; domain+matching coverage98.7% | tests/reports/milestone-5.3/REPORT.md |
+| 5.4 | COMPLETE — MatchingEngine orchestration, stale refresh and failure isolation | [report](tests/reports/milestone-5.4/REPORT.md) |
+| 5.5 | COMPLETE — approved matching/route APIs, signed quotes, privacy/rate limits;53 contract checks | tests/reports/milestone-5.5/REPORT.md |
+| 5.6 | COMPLETE — public quote→delivery with MySQL/FIXTURE/controlled HTTP and permitted LIVE journey passed | tests/reports/milestone-5.6/REPORT.md |
+| 5.7 | COMPLETE — scoped Impact, V4 baselines, null/negative/source coverage; raw UTC calendar defect fixed;55 contract checks | tests/reports/milestone-5.7/REPORT.md |
+| 5.8 | COMPLETE — dedicated Admin APIs/privacy; atomic suspend/reactivate and real MySQL races;60 contract checks | tests/reports/milestone-5.8/REPORT.md |
+| 5.9 | COMPLETE —157 tests,60 contracts,97.86% domain/matching,18 UML syntax/7 renders, corrected LIVE raw UTC journey; frontend notified via authorized private channel | tests/reports/milestone-5.9/REPORT.md |
+
+## Phase 4 historical verification
+
 Phase 0–3, DR-07–12, DD-01–09 and sequential Phase 4 milestones were explicitly approved on 2026-11-27 Asia/Bangkok. Phase 4 is COMPLETE within its approved backend/test-double scope after milestone 4.8 exit validation; Phase 5–10, React, public matching/ranking/full strategies, live OSRM and deployment remain unauthorized.
 
 | Milestone | Actual status | Evidence |
@@ -19,3 +36,5 @@ Project-local ARM64 Temurin 21.0.13.1+2, Maven 3.10.2, PlantUML 1.2026.10 and st
 Current verification distinguishes real MySQL/HTTP, mocks for transaction-retry/isolated unit cases, structural schema examples and not-yet-verified features. Matching, live routing/truck suitability, production HTTPS/load, UI/usability and analytics baselines remain unverified. No application code was generated before 4.0 contract gate completion. RTM: docs/13-PHASE4-TRACEABILITY.md.
 
 Phase 4 exit: 102 tests passed, domain >=80% gate passed, RTM updated for all 44 Phase 4 AC targets. Real infrastructure, explicit routing doubles and unverified external/production/UI work are distinguished in milestone-4.8/REPORT.md. Exit review found a raw JDBC audit DATETIME timezone defect masked by API round-trip; explicit UTC LocalDateTime persistence and raw MySQL/microsecond history assertions now pass. Original 250 requirement rows and all identifier sets are preserved. Current implementation guide: docs/14-PHASE4-IMPLEMENTATION.md. No Phase 5 implementation, public quote endpoint, live OSRM, React, commit/push or deployment. Await separate user instruction/approval for the next phase.
+
+Phase5 exit: complete and ready for independent review; frontend handoff sent through the authorized private channel with sending status cleared (read acknowledgment not claimed). Agent has not stage/commit/pushed changes or merged main. Per-file owner Git commands: tests/reports/milestone-5.9/GIT-COMMANDS.md. Stop before Phase6/Phase8/deployment.

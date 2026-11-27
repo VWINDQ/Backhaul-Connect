@@ -1,0 +1,34 @@
+{
+  "name": "com.backhaulconnect.CoreHttpIT",
+  "tests": "6",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "2.195",
+  "cases": [
+    {
+      "name": "DT_concurrentOverlappingTripCreationHasExactlyOneWinner",
+      "status": "PASS"
+    },
+    {
+      "name": "AC10_12_13_14_15_20_tripConstraintsOwnerEditsAndCancellation",
+      "status": "PASS"
+    },
+    {
+      "name": "DD08_completedPlannedIntervalsStillBlockButAdjacentIsPermitted",
+      "status": "PASS"
+    },
+    {
+      "name": "AC16_17_18_19_23_requestValidationOwnershipEditsAndCancellation",
+      "status": "PASS"
+    },
+    {
+      "name": "AC07_08_09_vehicleValidationOwnershipVersionAndNoMassAssignment",
+      "status": "PASS"
+    },
+    {
+      "name": "AC21_22_effectiveExpiryReadsDoNotWriteAndPaginationIsOwned",
+      "status": "PASS"
+    }
+  ]
+}

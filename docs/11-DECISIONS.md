@@ -64,3 +64,18 @@ Implemented-only OpenAPI 3.1 artifact is bound to `/v3/api-docs`; mapping/HTTP/s
 ### Phase 4 exit result
 
 2026-11-27: Phase 4 exit checks passed; see milestone-4.8/REPORT.md for executed evidence and limits. Exit review exposed raw JDBC audit DATETIME timezone conversion masked by API round-trip; fixed with explicit UTC LocalDateTime read/write and verified raw MySQL/microsecond assertions. This corrects implementation to TC-10; no approved business rule changed. Phase 5 remains unauthorized.
+
+## Phase 5 explicit authorization and ISSUE-01
+
+User conditionally approves Phase 4 reviewed commit 6217dfc29c87543faaa6045806553a90eda11f24 and authorizes sequential milestones 5.0–5.9 on feature/matching-engine. Original FR/NFR/BR/US/UC/AC/DR/DD/TC identifiers remain unchanged. Phase 6/8 experiments/deployment are outside this authorization. Frontend teammate owns frontend work; notify them of finalized approved API contracts and coordinate shared contract changes.
+
+ISSUE-01 is a confirmed implementation inconsistency, not a new business rule: PENDING cancellation belongs only to owning Shipper (03 lifecycle / UML13); owning Carrier can accept/reject. ACCEPTED cancellation remains available to both parties before pickup. Denial must precede expiry cleanup and write nothing. Server and allowedActions must agree. Full Phase 4 regression gates further implementation.
+
+Quote replay clarification (existing TC-11/DD-05 behavior): nonce is signature entropy, not a single-use consumption record. Replaying while the request has a Pending/active booking conflicts. After REJECTED/CANCELLED, the same still-valid token may create a new historical booking if actor/IDs/material revisions/current canonical metrics match, resources reopened and all fresh constraints pass. After token expiry/material change it fails; completed/otherwise unavailable resources remain ineligible. Repeating a terminal booking command is still409 without event/capacity changes. No nonce table or new single-use requirement is introduced.
+
+
+### Phase 5 implementation findings (preserves approved decisions)
+
+Milestones5.1–5.8 implement approved complete matching, immutable per-call strategies, bounded OSRM/explicit FIXTURE, public scoped HMAC quotes, DD07 current-snapshot analytics and BR54/DR11 administration. Source kinds/negative/null estimates and privacy remain explicit. Existing Phase4 fields/paths preserved; no new FR/BR/AC/DR/DD/TC identifiers or changed requirement rows. Dedicated Admin operational DTOs never grant party commands. Global write guard unchanged. Frontend integration handoff is docs/17-PHASE5-API-HANDOFF.md; user commits/pushes feature work for review.
+
+Impact raw-date integration exposed a pre-existing Hibernate/JDBC Thai Buddhist Calendar bug (2026 Instant roundtrip but2569 stored year). Narrow pinned SPI adapter now binds/extracts ISO UTC LocalDateTime for all Instant persistence/native parameters; approved UTC DATETIME(6) contract unchanged. Explicit th_TH/Asia_Bangkok raw MySQL assertions and full regressions pass. Read-only development audit found zero users/trips/bookings, so no data repair. Do not infer or automatically repair other legacy databases. Final exit re-verifies V3->V4 upgrade preservation and a bounded LIVE journey with raw ISO UTC assertion. Future dependency upgrades must preserve these tests. No new infrastructure, architectural permission model, emission assumptions or experimental result introduced.

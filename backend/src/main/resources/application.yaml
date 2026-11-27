@@ -30,3 +30,9 @@ server:
 management:
   endpoints:
     enabled-by-default: false
+
+backhaul:
+  routing:
+    mode: ${BACKHAUL_ROUTING_MODE:DISABLED}
+    base-url: ${BACKHAUL_ROUTING_BASE_URL:}
+    profile: ${BACKHAUL_ROUTING_PROFILE:driving}

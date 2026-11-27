@@ -76,12 +76,48 @@ public final class BookingService {
         var t=c.trip().plan();if(!c.vehicle().active() || !c.carrier().isActive() || trips.scheduleBlocked(c.vehicle().id(),t.schedule(),c.trip().id(),Checks.now(clock)))return false;
         try{new TripPlan(t.route(),t.schedule(),t.advertised(),t.maxDetourKm(),t.price(),t.originalLoad(),c.vehicle().maximum());return true;}catch(DomainFailure failure){return false;}
     }
-    public Booking cancel(long id,Long version,String reasonCode){return writes.<WriteOutcome<Booking>>execute(()->{
-        var actor=access.require(Permission.CANCEL_BOOKING);var b=owned(id,actor);version(b,version);var defaultReason=actor.role()==Role.CARRIER?BookingReason.CARRIER_CANCELLED:BookingReason.SHIPPER_CANCELLED;
-        var reason=reasonCode==null?defaultReason:BookingReason.valueOf(reasonCode);if(reason!=defaultReason && reason!=BookingReason.PLAN_CHANGED)throw DomainFailure.invalid("reasonCode","Reason not allowed for this actor");
-        if(b.status()==BookingStatus.PENDING && expiry.expire(b.tripId(),b.requestId(),Checks.now(clock)))return expired();var c=context(actor,b.tripId(),b.requestId());var now=Checks.now(clock);var accepted=b.status()==BookingStatus.ACCEPTED;
-        b.cancel(ActorRef.user(actor.id()),reason,now);if(accepted){c.trip().release(b.input().request().cargo().capacity(),now,ready(c));trips.save(c.trip());}c.request().reopenOrExpire(now);requests.save(c.request());return WriteOutcome.success(bookings.save(b));
-    }).orThrow();}
+    private BookingReason cancellationReason(User actor, String reasonCode) {
+        BookingReason actorDefault = actor.role() == Role.CARRIER
+                ? BookingReason.CARRIER_CANCELLED : BookingReason.SHIPPER_CANCELLED;
+        BookingReason reason;
+        try {
+            reason = reasonCode == null ? actorDefault : BookingReason.valueOf(reasonCode);
+        } catch (IllegalArgumentException invalid) {
+            throw DomainFailure.invalid("reasonCode", "Reason not allowed for this actor");
+        }
+        if (reason != actorDefault && reason != BookingReason.PLAN_CHANGED) {
+            throw DomainFailure.invalid("reasonCode", "Reason not allowed for this actor");
+        }
+        return reason;
+    }
+
+    public Booking cancel(long id, Long version, String reasonCode) {
+        return writes.<WriteOutcome<Booking>>execute(() -> {
+            User actor = access.require(Permission.CANCEL_BOOKING);
+            Booking booking = owned(id, actor);
+            version(booking, version);
+            // Authorization must precede expiry cleanup: a denied command writes nothing.
+            booking.requireCancellationBy(actor.id());
+            BookingReason reason = cancellationReason(actor, reasonCode);
+            Instant now = Checks.now(clock);
+            if (booking.status() == BookingStatus.PENDING
+                    && expiry.expire(booking.tripId(), booking.requestId(), now)) {
+                return expired();
+            }
+
+            Context current = context(actor, booking.tripId(), booking.requestId());
+            boolean releaseReservation = booking.status() == BookingStatus.ACCEPTED;
+            booking.cancel(ActorRef.user(actor.id()), reason, now);
+            if (releaseReservation) {
+                current.trip().release(booking.input().request().cargo().capacity(), now, ready(current));
+                trips.save(current.trip());
+            }
+            current.request().reopenOrExpire(now);
+            requests.save(current.request());
+            return WriteOutcome.success(bookings.save(booking));
+        }).orThrow();
+    }
+
     public Booking get(long id){return owned(id,access.require(Permission.TRACK_SHIPMENT));}
     public PageSlice<Booking> list(int page,int size,BookingStatus status){return bookings.findOwned(access.require(Permission.TRACK_SHIPMENT).id(),page,size,status);}
     public User viewer(){return access.require(Permission.TRACK_SHIPMENT);}

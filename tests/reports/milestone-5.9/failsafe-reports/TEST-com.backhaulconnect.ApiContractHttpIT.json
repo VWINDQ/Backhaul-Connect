@@ -1,0 +1,22 @@
+{
+  "name": "com.backhaulconnect.ApiContractHttpIT",
+  "tests": "3",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "1.35",
+  "cases": [
+    {
+      "name": "administratorCannotBypassPhase4PartyPrivacyOrCommands",
+      "status": "PASS"
+    },
+    {
+      "name": "protocolErrorsUseSafeEnvelopeAndNoStore",
+      "status": "PASS"
+    },
+    {
+      "name": "publishedOpenApiMatchesEveryImplementedMappingAndActualResponses",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "com.backhaulconnect.BCryptCostTest",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.821",
+  "cases": [
+    {
+      "name": "NFR06_cost10MeasuredWithoutRecordingCredentials",
+      "status": "PASS"
+    }
+  ]
+}

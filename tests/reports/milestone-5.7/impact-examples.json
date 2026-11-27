@@ -1,0 +1,145 @@
+[ {
+  "name" : "impact-known-and-missing",
+  "response" : {
+    "from" : "2026-11-30T00:00:00.000000Z",
+    "to" : "2026-12-11T00:00:00.000000Z",
+    "asOf" : "2026-12-11T00:00:00.000000Z",
+    "completedShipments" : 1,
+    "successfulMatches" : 1,
+    "matchingCohortSize" : 1,
+    "matchingSuccessRate" : "100.00",
+    "weightUtilization" : "70.00",
+    "volumeUtilization" : null,
+    "reservedWeightShare" : "50.00",
+    "reservedVolumeShare" : "50.00",
+    "estimatedCostSavingsThb" : "1700.00",
+    "estimatedCo2AvoidedKg" : "-304.000000",
+    "benefitedShippers" : 1,
+    "metricCoverage" : {
+      "scope" : "SHIPPER",
+      "aggregation" : "Utilization/share: mean per completed trip; savings/emissions: sum over covered completed bookings only",
+      "units" : {
+        "ratesAndShares" : "percent",
+        "distance" : "km",
+        "emissions" : "kg CO2 estimate",
+        "factors" : "kg CO2/km",
+        "cost" : "THB estimate"
+      },
+      "covered" : {
+        "estimatedCo2AvoidedKg" : 1,
+        "estimatedCostSavingsThb" : 1,
+        "reservedVolumeShare" : 1,
+        "volumeUtilization" : 0,
+        "weightUtilization" : 1,
+        "reservedWeightShare" : 1
+      },
+      "missing" : {
+        "estimatedCo2AvoidedKg" : 0,
+        "estimatedCostSavingsThb" : 0,
+        "reservedVolumeShare" : 0,
+        "volumeUtilization" : 1,
+        "weightUtilization" : 0,
+        "reservedWeightShare" : 0
+      },
+      "cohortSuccessesBySource" : {
+        "FIXTURE" : 1
+      },
+      "bySource" : [ {
+        "sourceKind" : "FIXTURE",
+        "completedShipments" : 1,
+        "benefitedShippers" : 1,
+        "metrics" : {
+          "weightUtilization" : "70.00",
+          "volumeUtilization" : null,
+          "reservedWeightShare" : "50.00",
+          "reservedVolumeShare" : "50.00",
+          "estimatedCostSavingsThb" : "1700.00",
+          "estimatedCo2AvoidedKg" : "-304.000000"
+        },
+        "covered" : {
+          "estimatedCo2AvoidedKg" : 1,
+          "estimatedCostSavingsThb" : 1,
+          "reservedVolumeShare" : 1,
+          "volumeUtilization" : 0,
+          "weightUtilization" : 1,
+          "reservedWeightShare" : 1
+        },
+        "missing" : {
+          "estimatedCo2AvoidedKg" : 0,
+          "estimatedCostSavingsThb" : 0,
+          "reservedVolumeShare" : 0,
+          "volumeUtilization" : 1,
+          "weightUtilization" : 0,
+          "reservedWeightShare" : 0
+        }
+      } ],
+      "provenance" : [ {
+        "sourceKind" : "SYNTHETIC",
+        "referenceCostThb" : "3500.00",
+        "avoidedSeparateDistanceKm" : "10.000",
+        "originalFactor" : "0.500000",
+        "separateFactor" : "0.100000",
+        "loadedFactor" : "1.000000",
+        "costSource" : "Synthetic unit cost, not observed",
+        "emissionSource" : "Synthetic unit factors, not observed",
+        "assumptions" : "Explicit synthetic correctness fixture only; not a measured benefit"
+      } ],
+      "reasons" : [ "ORIGINAL_LOAD_UNKNOWN_FOR_SOME_COMPLETED_TRIPS" ]
+    },
+    "assumptions" : [ "ESTIMATES, not measured savings or experimental results. No default reference costs or emissions factors.", "Completed deliveredAt in [from,to); current-snapshot request cohort by latestPickupAt in [from,to) and <=asOf. No historical reconstruction.", "Full utilization=(known original load+cargo)/snapshotted vehicle maximum; reserved share=cargo/advertised capacity. Missing components stay null.", "CO2 avoided=originalDistance*originalFactor+avoidedSeparateDistance*separateFactor-acceptedActualNewDistance*loadedFactor; negatives preserved.", "LIVE and FIXTURE route evidence separated; mixed source top-level estimates/rate unavailable. SYNTHETIC baseline provenance remains explicit." ],
+    "sourceKinds" : [ "FIXTURE" ]
+  },
+  "responseSchema" : "ImpactView"
+}, {
+  "name" : "impact-empty",
+  "response" : {
+    "from" : "2026-11-30T00:00:00.000000Z",
+    "to" : "2026-12-11T00:00:00.000000Z",
+    "asOf" : "2026-12-11T00:00:00.000000Z",
+    "completedShipments" : 0,
+    "successfulMatches" : 0,
+    "matchingCohortSize" : 0,
+    "matchingSuccessRate" : null,
+    "weightUtilization" : null,
+    "volumeUtilization" : null,
+    "reservedWeightShare" : null,
+    "reservedVolumeShare" : null,
+    "estimatedCostSavingsThb" : null,
+    "estimatedCo2AvoidedKg" : null,
+    "benefitedShippers" : 0,
+    "metricCoverage" : {
+      "scope" : "SHIPPER",
+      "aggregation" : "Utilization/share: mean per completed trip; savings/emissions: sum over covered completed bookings only",
+      "units" : {
+        "ratesAndShares" : "percent",
+        "distance" : "km",
+        "emissions" : "kg CO2 estimate",
+        "factors" : "kg CO2/km",
+        "cost" : "THB estimate"
+      },
+      "covered" : {
+        "estimatedCo2AvoidedKg" : 0,
+        "estimatedCostSavingsThb" : 0,
+        "reservedVolumeShare" : 0,
+        "volumeUtilization" : 0,
+        "weightUtilization" : 0,
+        "reservedWeightShare" : 0
+      },
+      "missing" : {
+        "estimatedCo2AvoidedKg" : 0,
+        "estimatedCostSavingsThb" : 0,
+        "reservedVolumeShare" : 0,
+        "volumeUtilization" : 0,
+        "weightUtilization" : 0,
+        "reservedWeightShare" : 0
+      },
+      "cohortSuccessesBySource" : { },
+      "bySource" : [ ],
+      "provenance" : [ ],
+      "reasons" : [ "EMPTY_MATCHING_COHORT" ]
+    },
+    "assumptions" : [ "ESTIMATES, not measured savings or experimental results. No default reference costs or emissions factors.", "Completed deliveredAt in [from,to); current-snapshot request cohort by latestPickupAt in [from,to) and <=asOf. No historical reconstruction.", "Full utilization=(known original load+cargo)/snapshotted vehicle maximum; reserved share=cargo/advertised capacity. Missing components stay null.", "CO2 avoided=originalDistance*originalFactor+avoidedSeparateDistance*separateFactor-acceptedActualNewDistance*loadedFactor; negatives preserved.", "LIVE and FIXTURE route evidence separated; mixed source top-level estimates/rate unavailable. SYNTHETIC baseline provenance remains explicit." ],
+    "sourceKinds" : [ ]
+  },
+  "responseSchema" : "ImpactView"
+} ]

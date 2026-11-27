@@ -1,0 +1,14 @@
+{
+  "name": "com.backhaulconnect.account.infrastructure.AuthRateLimitTest",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.027",
+  "cases": [
+    {
+      "name": "rateLimitRejectsOverflowAndResetsAfterMinute",
+      "status": "PASS"
+    }
+  ]
+}

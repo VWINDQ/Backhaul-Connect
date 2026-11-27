@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE_PASS_PHASE5_BACKEND",
+  "branch": "feature/matching-engine",
+  "reviewedBaseline": "6217dfc29c87543faaa6045806553a90eda11f24",
+  "unitAndArchitecture": 70,
+  "mysqlIntegration": 87,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "contractChecks": 60,
+  "operations": 42,
+  "paths": 34,
+  "coverage": {
+    "scope": "all domain plus entire matching package",
+    "coveredLines": 687,
+    "totalLines": 702,
+    "percent": 97.86
+  },
+  "uml": {
+    "syntaxChecked": 18,
+    "affectedRenderedAndVisuallyInspected": 7
+  },
+  "liveBackendJourney": "PASS_AFTER_ISO_UTC_CORRECTION",
+  "frontendFilesChanged": false,
+  "committedOrPushedByAgent": false,
+  "frontendNotification": "SENT_VERIFIED_IN_AUTHORIZED_PRIVATE_CHANNEL_2026-11-27_21:54_ASIA_BANGKOK"
+}

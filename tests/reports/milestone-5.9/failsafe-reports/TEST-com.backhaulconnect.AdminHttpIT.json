@@ -1,0 +1,30 @@
+{
+  "name": "com.backhaulconnect.AdminHttpIT",
+  "tests": "5",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "2.331",
+  "cases": [
+    {
+      "name": "AC69_72_adminDedicatedListsPrivacyAndNoPartyCommandBypass",
+      "status": "PASS"
+    },
+    {
+      "name": "DR11_openShipperRequestCanSuspendExistingSessionDeniedAndReactivateRestoresLogin",
+      "status": "PASS"
+    },
+    {
+      "name": "BR54_realConcurrentBookingSubmissionAndSuspensionCannotOrphanPendingWork",
+      "status": "PASS"
+    },
+    {
+      "name": "BR54_realConcurrentTripCreationAndSuspensionCannotLeaveSuspendedOpenWork",
+      "status": "PASS"
+    },
+    {
+      "name": "AC70_71_76_openTripAndPendingOrActiveBookingsIndependentlyBlockSuspension",
+      "status": "PASS"
+    }
+  ]
+}

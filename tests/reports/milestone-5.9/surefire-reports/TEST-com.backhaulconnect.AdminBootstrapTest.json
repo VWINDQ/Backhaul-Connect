@@ -1,0 +1,22 @@
+{
+  "name": "com.backhaulconnect.AdminBootstrapTest",
+  "tests": "3",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.866",
+  "cases": [
+    {
+      "name": "existingAdminIsNeverReactivatedOrPasswordReset",
+      "status": "PASS"
+    },
+    {
+      "name": "noCredentialsMeansNoProvisioningAndPartialCredentialsFail",
+      "status": "PASS"
+    },
+    {
+      "name": "provisionOnlyEnvironmentAdminAndNeverPromoteExistingCarrier",
+      "status": "PASS"
+    }
+  ]
+}

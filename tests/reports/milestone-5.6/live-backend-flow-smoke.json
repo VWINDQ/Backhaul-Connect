@@ -1,0 +1,29 @@
+{
+  "scope" : "One non-commercial public API journey on isolated real MySQL; eight sequential OSRM requests paced >=1.1s; public Berlin coordinates, no truck suitability or benchmark claim",
+  "policyReviewed" : "https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server and https://routing.openstreetmap.de/about.html",
+  "applicationClockFixedAtInvocation" : "2026-11-27T14:26:34.458386Z",
+  "status" : "PASS",
+  "sourceKind" : "LIVE",
+  "acceptedEvidence" : {
+    "source" : {
+      "kind" : "LIVE",
+      "profile" : "driving",
+      "provider" : "router.project-osrm.org",
+      "fixtureId" : null,
+      "datasetVersion" : null
+    },
+    "computedAt" : "2026-11-27T14:26:34.458386Z",
+    "originalDistanceKm" : "3.451",
+    "newDistanceKm" : "8.611",
+    "detourKm" : "5.160",
+    "originalDurationSeconds" : "419.300000",
+    "legDurationsSeconds" : [ "260.400000", "370.900000", "484.200000" ],
+    "etas" : {
+      "pickupStartAt" : "2026-12-10T01:04:20.400000Z",
+      "tripArrivalAt" : "2026-12-10T01:48:35.500000Z",
+      "dropoffArrivalAt" : "2026-12-10T01:25:31.300000Z",
+      "pickupCompleteAt" : "2026-12-10T01:19:20.400000Z",
+      "deliveryCompleteAt" : "2026-12-10T01:40:31.300000Z"
+    }
+  }
+}

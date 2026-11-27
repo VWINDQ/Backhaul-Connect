@@ -56,7 +56,15 @@ class PersistenceFoundationIT {
         try (var c = connection()) {
             assertEquals(1, scalar(c, "SELECT COUNT(*) FROM business_write_guard WHERE id=1"));
         }
-        assertEquals(2, flyway().migrate().migrationsExecuted);
+        var v3 = Flyway.configure().dataSource(MYSQL.getJdbcUrl(), MYSQL.getUsername(), MYSQL.getPassword())
+                .locations("classpath:db/migration").target("3").load();
+        assertEquals(2, v3.migrate().migrationsExecuted);
+        try(var c=connection();var s=c.createStatement()) {
+            s.executeUpdate("INSERT INTO users(id,name,email,phone,password_hash,role,status) VALUES(99,'Synthetic upgrade preservation','upgrade@example.invalid','+66812345678','explicit synthetic noncredential','SHIPPER','ACTIVE')");
+        }
+        assertEquals(1, flyway().migrate().migrationsExecuted);
+        try(var c=connection()) { assertEquals(1,scalar(c,"SELECT COUNT(*) FROM users WHERE id=99 AND email='upgrade@example.invalid'")); }
+
         flyway().validate();
         assertEquals(0, flyway().migrate().migrationsExecuted);
         fixtureHash = new BCryptPasswordEncoder().encode(UUID.randomUUID().toString());
@@ -65,7 +73,7 @@ class PersistenceFoundationIT {
     @BeforeEach
     void resetExplicitFixtures() throws Exception {
         try (var c = connection(); var statement = c.createStatement()) {
-            for (var table : new String[]{"booking_status_events", "bookings", "shipment_requests",
+            for (var table : new String[]{"impact_baselines", "booking_status_events", "bookings", "shipment_requests",
                     "backhaul_trips", "vehicle_cargo_categories", "vehicles", "users"}) {
                 statement.executeUpdate("DELETE FROM " + table);
             }
@@ -116,11 +124,30 @@ class PersistenceFoundationIT {
     }
 
     @Test void DD03_guardExistsAndFlywayIsRepeatable() throws Exception {
-        assertEquals(3, flyway().info().applied().length);
+        assertEquals(4, flyway().info().applied().length);
         flyway().validate(); assertEquals(0, flyway().migrate().migrationsExecuted);
         try (var c = connection()) {
             assertEquals(1, scalar(c, "SELECT COUNT(*) FROM business_write_guard"));
-            assertEquals(8, scalar(c, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name<>'flyway_schema_history'"));
+            assertEquals(9, scalar(c, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name<>'flyway_schema_history'"));
+        }
+    }
+
+    @Test void BR50_51_impactBaselineConstraintsRequireProvenanceAndPreserveHistory() throws Exception {
+        try(var c=connection();var statement=c.createStatement()) {
+            booking(c,1,1,"PENDING");booking(c,2,2,"PENDING");
+            statement.executeUpdate("INSERT INTO impact_baselines(booking_id,reference_cost_thb,cost_source,assumptions,source_kind,created_at) VALUES(1,3500,'Synthetic test cost','Correctness fixture only','SYNTHETIC','2040-01-01 00:00:00')");
+            for(String values:java.util.List.of(
+                    "2,-1,'synthetic',NULL,NULL,'fixture','SYNTHETIC'",
+                    "2,3500,NULL,NULL,NULL,'fixture','SYNTHETIC'",
+                    "2,NULL,NULL,0,'synthetic factor','fixture','SYNTHETIC'",
+                    "2,NULL,NULL,1,NULL,'fixture','SYNTHETIC'",
+                    "2,NULL,NULL,NULL,NULL,'','SYNTHETIC'",
+                    "2,NULL,NULL,NULL,NULL,'fixture','synthetic'")) {
+                assertEquals(3819,assertThrows(SQLException.class,()->statement.executeUpdate("INSERT INTO impact_baselines(booking_id,reference_cost_thb,cost_source,original_factor,emission_source,assumptions,source_kind,created_at) VALUES("+values+",'2040-01-01 00:00:00')")).getErrorCode());
+            }
+            assertEquals(1062,assertThrows(SQLException.class,()->statement.executeUpdate("INSERT INTO impact_baselines(booking_id,assumptions,source_kind,created_at) VALUES(1,'fixture','SYNTHETIC','2040-01-01 00:00:00')")).getErrorCode());
+            assertEquals(1452,assertThrows(SQLException.class,()->statement.executeUpdate("INSERT INTO impact_baselines(booking_id,assumptions,source_kind,created_at) VALUES(999,'fixture','SYNTHETIC','2040-01-01 00:00:00')")).getErrorCode());
+            assertEquals(1451,assertThrows(SQLException.class,()->statement.executeUpdate("DELETE FROM bookings WHERE id=1")).getErrorCode());
         }
     }
 

@@ -16,3 +16,16 @@ jobs:
           java-version: '21.0.13.1+2'
       - name: Build, unit, MySQL integration and architecture checks
         run: python3 scripts/backend.py clean verify
+
+      - name: Upload backend test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: backend-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            backend/target/surefire-reports/
+            backend/target/failsafe-reports/
+            backend/target/site/jacoco/
+            backend/target/api-contract/
+          if-no-files-found: warn
+          retention-days: 14

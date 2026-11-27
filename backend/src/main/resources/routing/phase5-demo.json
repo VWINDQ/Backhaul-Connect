@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetVersion": "phase5-demo-v1",
+  "description": "Explicit synthetic metrics, not road or truck-suitable evidence. No geometry is available. Unknown waypoint tuples are unavailable.",
+  "fixtures": [
+    {
+      "id": "synthetic-truck-A",
+      "waypoints": [
+        {
+          "latitude": "18.700000",
+          "longitude": "99.000000"
+        },
+        {
+          "latitude": "18.500000",
+          "longitude": "99.100000"
+        },
+        {
+          "latitude": "13.800000",
+          "longitude": "100.600000"
+        },
+        {
+          "latitude": "13.700000",
+          "longitude": "100.500000"
+        }
+      ],
+      "originalDistanceKm": "600.000",
+      "newDistanceKm": "605.000",
+      "originalDurationSeconds": "3600.000000",
+      "legDurationsSeconds": [
+        "900.000000",
+        "1800.000000",
+        "900.000000"
+      ]
+    },
+    {
+      "id": "synthetic-truck-B",
+      "waypoints": [
+        {
+          "latitude": "18.800000",
+          "longitude": "99.000000"
+        },
+        {
+          "latitude": "18.500000",
+          "longitude": "99.100000"
+        },
+        {
+          "latitude": "13.800000",
+          "longitude": "100.600000"
+        },
+        {
+          "latitude": "13.700000",
+          "longitude": "100.500000"
+        }
+      ],
+      "originalDistanceKm": "600.000",
+      "newDistanceKm": "620.000",
+      "originalDurationSeconds": "3600.000000",
+      "legDurationsSeconds": [
+        "900.000000",
+        "1800.000000",
+        "900.000000"
+      ]
+    },
+    {
+      "id": "synthetic-truck-C",
+      "waypoints": [
+        {
+          "latitude": "18.900000",
+          "longitude": "99.000000"
+        },
+        {
+          "latitude": "18.500000",
+          "longitude": "99.100000"
+        },
+        {
+          "latitude": "13.800000",
+          "longitude": "100.600000"
+        },
+        {
+          "latitude": "13.700000",
+          "longitude": "100.500000"
+        }
+      ],
+      "originalDistanceKm": "600.000",
+      "newDistanceKm": "608.000",
+      "originalDurationSeconds": "3600.000000",
+      "legDurationsSeconds": [
+        "900.000000",
+        "1800.000000",
+        "900.000000"
+      ]
+    },
+    {
+      "id": "synthetic-truck-D",
+      "waypoints": [
+        {
+          "latitude": "19.000000",
+          "longitude": "99.000000"
+        },
+        {
+          "latitude": "18.500000",
+          "longitude": "99.100000"
+        },
+        {
+          "latitude": "13.800000",
+          "longitude": "100.600000"
+        },
+        {
+          "latitude": "13.700000",
+          "longitude": "100.500000"
+        }
+      ],
+      "originalDistanceKm": "600.000",
+      "newDistanceKm": "640.000",
+      "originalDurationSeconds": "3600.000000",
+      "legDurationsSeconds": [
+        "900.000000",
+        "1800.000000",
+        "900.000000"
+      ]
+    }
+  ]
+}

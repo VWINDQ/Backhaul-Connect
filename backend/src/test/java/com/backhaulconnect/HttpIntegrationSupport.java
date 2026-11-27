@@ -36,7 +36,7 @@ abstract class HttpIntegrationSupport extends SharedMySqlIT {
     String password;
     @BeforeEach void reset() {
         clock.set(Instant.parse("2026-12-01T00:00:00Z"));routing.reset();bookingFaults.failAccept.set(false);
-        for(String table:new String[]{"booking_status_events","bookings","shipment_requests","backhaul_trips","vehicle_cargo_categories","vehicles","users"}) jdbc.update("DELETE FROM "+table);
+        for(String table:new String[]{"impact_baselines","booking_status_events","bookings","shipment_requests","backhaul_trips","vehicle_cargo_categories","vehicles","users"}) jdbc.update("DELETE FROM "+table);
         mvc=MockMvcBuilders.webAppContextSetup(context).addFilters(trace).apply(springSecurity()).build();
         password=UUID.randomUUID().toString();
     }

@@ -14,8 +14,10 @@ package "Spring Boot modular monolith" {
   component "Impact / Admin Services" as Impact
   interface "Repository ports" as RP
   interface "RoutingService" as Routing
-  component "JPA adapters" as JPA
+  component "JPA / JDBC adapters\nISO UTC Instant binding" as JPA
   component "OSRM adapter" as OSRMAdapter
+  component "Explicit finite FIXTURE adapter" as Fixture
+  component "BookingValidation" as Validation
 }
 database "MySQL" as DB
 cloud "OSRM provider" as OSRM
@@ -35,10 +37,17 @@ Core --> RP
 Booking --> RP
 Matching --> RP
 Impact --> RP
-Matching --> Routing
-Booking --> Routing : outside transaction
+Matching --> Validation
+Booking --> Validation
+Validation --> Routing : outside transaction
 JPA ..|> RP
+Fixture ..|> Routing
 OSRMAdapter ..|> Routing
 JPA --> DB
 OSRMAdapter --> OSRM : route request
+note bottom of OSRMAdapter
+Server-configured DISABLED / LIVE / FIXTURE modes.
+No LIVE to FIXTURE fallback. Bounded/paced HTTP.
+Generic driving is not certified truck routing.
+end note
 @enduml

@@ -1,0 +1,50 @@
+{
+  "name": "com.backhaulconnect.AccountHttpIT",
+  "tests": "10",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "1.077",
+  "cases": [
+    {
+      "name": "NFR06_07_realHttpCsrfSessionCookieIsHttpOnlyAndSameSite",
+      "status": "PASS"
+    },
+    {
+      "name": "currentRoleMismatchInvalidatesStaleSession",
+      "status": "PASS"
+    },
+    {
+      "name": "AC11_profileVersionAndStrictFieldsEnforced",
+      "status": "PASS"
+    },
+    {
+      "name": "DT18_suspensionInvalidatesExistingSessionAndRejectsLogin",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_publicAdminRegistrationForbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "NFR11_15_errorShapeContainsTraceWithoutSecrets",
+      "status": "PASS"
+    },
+    {
+      "name": "AC06_wrongRoleAndMissingCsrfDeniedBeforeMutation",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_invalidEmailRejectedByBackend",
+      "status": "PASS"
+    },
+    {
+      "name": "AC03_04_05_loginRotatesSessionClearsCsrfAndLogoutInvalidates",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_02_registerNormalizesAndRejectsCanonicalDuplicate",
+      "status": "PASS"
+    }
+  ]
+}

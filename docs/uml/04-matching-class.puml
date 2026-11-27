@@ -2,11 +2,28 @@
 left to right direction
 skinparam classAttributeIconSize 0
 class MatchingEngine {
-  -eligibility: EligibilityPolicy
-  -routing: RoutingService
-  -costCalculator: CostCalculator
-  +findMatches(request: ShipmentRequest, trips: List<BackhaulTrip>, strategy: MatchingStrategy): List<MatchResult>
+  -retrieval: CandidateRetrieval
+  -validation: BookingValidation
+  -strategies: StrategyCatalog
+  +search(requestId: long, strategy: StrategyType): SearchResult
+  +compare(requestId: long, tripId: long, strategy: StrategyType): MatchResult
 }
+class CandidateRetrieval {
+  +load(requestId: long): SearchContext
+  +load(requestId: long, tripId: Long): SearchContext
+}
+interface MatchingCandidateRepository
+class JpaMatchingCandidates <<short read snapshot>>
+class StrategyCatalog <<immutable registry>> {
+  +resolve(type: StrategyType): MatchingStrategy
+}
+class BookingValidation {
+  +basic(...): void
+  +acquire(...): RouteMetrics
+  +evaluate(...): Validated
+  +issue(...): String
+}
+class ScoreBreakdown <<value object>>
 interface MatchingStrategy {
   +calculateScore(metrics: MatchMetrics): BigDecimal
 }
@@ -20,10 +37,6 @@ class BalancedMatchingStrategy {
 class EligibilityPolicy {
   +basic(trip: BackhaulTrip, request: ShipmentRequest, vehicle: Vehicle, carrier: User, shipper: User, now: Instant, pending: boolean): void
   +evaluate(trip: BackhaulTrip, request: ShipmentRequest, metrics: RouteMetrics, now: Instant): RouteEvidence
-}
-class EligibilityResult <<value object>> {
-  -eligible: boolean
-  -reasons: List<String>
 }
 interface RoutingService {
   +compare(origin: Location, pickup: Location, dropoff: Location, destination: Location): RouteMetrics
@@ -64,7 +77,9 @@ class MatchMetrics <<value object>> {
 }
 class MatchResult <<transient>> {
   -tripId: Long
-  -score: BigDecimal
+  -calculationScore: BigDecimal
+  +displayScore(): BigDecimal
+  +explanations(): List<String>
   -strategy: StrategyType
   -metrics: MatchMetrics
   -quote: FreightQuote
@@ -73,9 +88,17 @@ class BackhaulTrip
 class ShipmentRequest
 class Vehicle
 class FreightQuote
-MatchingEngine --> EligibilityPolicy
-MatchingEngine --> RoutingService
-MatchingEngine --> CostCalculator
+MatchingEngine --> CandidateRetrieval
+MatchingEngine --> BookingValidation
+MatchingEngine --> StrategyCatalog
+StrategyCatalog o-- MatchingStrategy
+CandidateRetrieval --> MatchingCandidateRepository
+CandidateRetrieval --> EligibilityPolicy
+JpaMatchingCandidates ..|> MatchingCandidateRepository
+BookingValidation --> EligibilityPolicy
+BookingValidation --> RoutingService
+EligibilityPolicy --> CostCalculator
+MatchResult *-- ScoreBreakdown
 MatchingEngine ..> MatchingStrategy : uses per invocation
 MatchingEngine ..> MatchResult : creates
 MatchingStrategy <|.. DistanceMatchingStrategy
@@ -89,7 +112,6 @@ EligibilityPolicy ..> Vehicle
 EligibilityPolicy ..> BackhaulTrip
 EligibilityPolicy ..> ShipmentRequest
 RoutingService ..> RouteMetrics
-CostCalculator ..> FreightQuote
 MatchResult *-- MatchMetrics
 MatchResult *-- FreightQuote
 note right of DistanceMatchingStrategy
@@ -101,10 +123,12 @@ end note
 note bottom of MatchingEngine
 Stateless with respect to strategy selection.
 Do not mutate a singleton's current strategy.
+Refresh current candidate revisions/availability in one batch after routing.
+No write lock or database transaction spans external HTTP.
 end note
 note bottom of MatchMetrics
 TC-02: DECIMAL128 calculation precision; no display rounding in sort.
 Score DESC, canonical detour ASC, numeric Trip ID ASC.
-Strategies/search are Phase 5; Phase 4 reuses validation only.
+Implemented Phase 5; Phase 4 booking reuses the same validation policies.
 end note
 @enduml

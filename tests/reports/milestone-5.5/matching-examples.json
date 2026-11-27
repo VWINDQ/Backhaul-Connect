@@ -1,0 +1,90 @@
+[ {
+  "responseSchema" : "MatchingSearch",
+  "name" : "matching-search",
+  "response" : {
+    "requestId" : "34",
+    "strategy" : "BALANCED",
+    "items" : [ {
+      "tripId" : "76",
+      "vehicleType" : "TRUCK",
+      "routeSummary" : {
+        "origin" : {
+          "precision" : "APPROXIMATE",
+          "label" : "Approximate area",
+          "gridCell" : {
+            "south" : "18.7",
+            "west" : "99.0",
+            "north" : "18.8",
+            "east" : "99.1"
+          }
+        },
+        "destination" : {
+          "precision" : "APPROXIMATE",
+          "label" : "Approximate area",
+          "gridCell" : {
+            "south" : "13.7",
+            "west" : "100.5",
+            "north" : "13.8",
+            "east" : "100.6"
+          }
+        }
+      },
+      "availableCapacity" : {
+        "weightKg" : "600.000",
+        "volumeM3" : "2.400"
+      },
+      "score" : "60.30",
+      "strategy" : "BALANCED",
+      "scoreBreakdown" : {
+        "distanceScore" : "0.9",
+        "costScore" : "0.28",
+        "capacityScore" : "0.50",
+        "weights" : {
+          "distance" : "0.45",
+          "cost" : "0.35",
+          "capacity" : "0.20"
+        },
+        "distanceDenominatorKm" : "50.000"
+      },
+      "estimatedCostThb" : "1800.00",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "quoteToken" : "<redacted-signed-fixture-token>",
+      "quoteExpiresAt" : "2026-12-01T00:10:00.000000Z"
+    } ],
+    "evaluatedCount" : 1,
+    "eligibleCount" : 1,
+    "routingUnavailableCount" : 0,
+    "partial" : false,
+    "warnings" : [ ],
+    "evaluatedAt" : "2026-12-01T00:00:00.000000Z",
+    "sourceKinds" : [ "FIXTURE" ]
+  }
+}, {
+  "responseSchema" : "RouteView",
+  "name" : "compare-route",
+  "response" : {
+    "tripId" : "76",
+    "originalDistanceKm" : "600.000",
+    "newDistanceKm" : "605.000",
+    "detourKm" : "5.000",
+    "originalGeometry" : null,
+    "newGeometry" : null,
+    "legDurationsSeconds" : [ "900.000000", "1800.000000", "900.000000" ],
+    "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+    "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+    "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+    "estimatedCostThb" : "1800.00",
+    "source" : {
+      "kind" : "FIXTURE",
+      "provider" : "test-double",
+      "profile" : "synthetic-driving",
+      "datasetVersion" : null,
+      "fixtureId" : "phase4-routing-double"
+    },
+    "computedAt" : "2026-12-01T00:00:00.000000Z",
+    "quoteToken" : "<redacted-signed-fixture-token>",
+    "quoteExpiresAt" : "2026-12-01T00:10:00.000000Z"
+  }
+} ]

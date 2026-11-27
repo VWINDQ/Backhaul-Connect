@@ -1,5 +1,5 @@
 # Milestone Plan — Backhaul Connect
-Phase 0–3 and DD-01–09 approved; Phase 4 milestones 4.0–4.8 authorized by the user on 2026-11-27. Finish all blocking contracts in 4.0 before application code. Continue sequentially while unblocked. Phase 5–10 require separate approval.
+Phase 0–3 and DD-01–09 approved; Phase 4 milestones 4.0–4.8 authorized by the user on 2026-11-27. Finish all blocking contracts in 4.0 before application code. Continue sequentially while unblocked. Phase 5 milestones 5.0–5.9 are explicitly authorized after conditional review of Phase 4 commit 6217dfc29c87543faaa6045806553a90eda11f24. Phase 6–10 still require separate approval.
 
 | Phase | Scope / deliverable | Exit gate / validation |
 |---|---|---|
@@ -31,3 +31,20 @@ Baseline clarification is authorized; a material requirement/architecture change
 ## Executed Phase 4 exit
 
 Milestones 4.0–4.8 completed on 2026-11-27 within approved backend/explicit routing-double scope. Actual results: tests/reports/milestone-4.8/REPORT.md; current implementation/commands: docs/14-PHASE4-IMPLEMENTATION.md. This records completion, not authorization for Phase 5.
+
+## Authorized Phase 5 milestones
+
+Work only on `feature/matching-engine`. Frontend belongs to another team member; preserve existing shared API fields, coordinate any finalized contract additions.
+
+| Milestone | Deliverables | Required validation |
+|---|---|---|
+| 5.0 | ISSUE-01 Pending cancellation/allowedActions; readability; portable pinned MySQL Compose; CI reports; quote replay semantics | full Phase 4 regression + schema artifacts; do not continue on failure |
+| 5.1 | owned OPEN request, complete candidate retrieval, efficient joined/batched hard-constraint filtering and schedules | MySQL ownership/filter/no N+1/no truncation/read-only |
+| 5.2 | bounded real OSRM adapter + explicit deterministic fixture mode | controlled provider failures/units/geometry; verify provider policy before permitted LIVE smoke |
+| 5.3 | stateless per-call Distance/Cost/Balanced strategies and metrics | DECIMAL128, DR-07, unrounded ranking, numeric ID ties, concurrent selection |
+| 5.4 | MatchingEngine orchestration through existing policies/ports | hard constraints first, candidate-specific failures, deterministic full ranking |
+| 5.5 | approved matching/route endpoints, rate limits, safe views | empty/partial/all-unavailable, privacy, OpenAPI alignment |
+| 5.6 | public signed quote->booking->delivery integration | actual MySQL, controlled provider + fixture; preserve concurrency/replay/stale contracts |
+| 5.7 | impact backend and additive baseline migration | approved cohort/known load/negative and null metrics/provenance; no invented factors |
+| 5.8 | Administrator lists/suspend/reactivate/impact | real MySQL atomic BR-54 guards and existing-session invalidation; private projections |
+| 5.9 | Phase 5 exit report/RTM/UML/OpenAPI | FR-18–29/41–50, AC-24–43/65–76 + all44 Phase4 targets; domain/matching>=80%; stop before Phase6 |

@@ -1,0 +1,17 @@
+{
+  "provider" : "https://router.project-osrm.org",
+  "policyReviewed" : "https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server and https://routing.openstreetmap.de/about.html",
+  "scope" : "One non-commercial comparison, two sequential requests <=1 request/second; public Berlin coordinates; not a performance or truck-suitability test",
+  "status" : "PASS",
+  "sourceKind" : "LIVE",
+  "profile" : "driving",
+  "datasetVersion" : null,
+  "computedAt" : "2026-11-27T14:03:11.279996Z",
+  "originalDistanceKm" : "3.451",
+  "newDistanceKm" : "8.611",
+  "detourKm" : "5.160",
+  "originalDurationSeconds" : "419.300000",
+  "newLegDurationsSeconds" : [ "260.400000", "370.900000", "484.200000" ],
+  "originalGeometryPoints" : 295,
+  "newGeometryPoints" : 611
+}

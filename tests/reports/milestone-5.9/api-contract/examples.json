@@ -1,0 +1,1258 @@
+[ {
+  "name" : "profile",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "UserView",
+  "response" : {
+    "id" : "137",
+    "name" : "Synthetic user",
+    "email" : "360f03e8-f13f-4d30-bc5a-cf3f45800606@example.test",
+    "phone" : "+66812345678",
+    "role" : "CARRIER",
+    "status" : "ACTIVE",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "vehicle",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "VehicleView",
+  "response" : {
+    "id" : "105",
+    "vehicleType" : "TRUCK",
+    "licensePlate" : "SYNTHETIC-823DED28",
+    "maximumCapacity" : {
+      "weightKg" : "1000.000",
+      "volumeM3" : "5.000"
+    },
+    "supportedCargo" : [ "AGRICULTURAL", "GENERAL" ],
+    "active" : true,
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "trip",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "TripView",
+  "response" : {
+    "id" : "106",
+    "vehicleId" : "105",
+    "origin" : {
+      "label" : "Synthetic origin",
+      "latitude" : "18.700000",
+      "longitude" : "99.000000"
+    },
+    "destination" : {
+      "label" : "Synthetic destination",
+      "latitude" : "13.700000",
+      "longitude" : "100.500000"
+    },
+    "departureAt" : "2026-12-10T01:00:00.000000Z",
+    "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+    "advertisedCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "remainingCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "maxDetourKm" : "50.000",
+    "basePriceThb" : "1700.00",
+    "detourRateThbPerKm" : "20.00",
+    "originalLoad" : {
+      "weightKg" : null,
+      "volumeM3" : null
+    },
+    "status" : "OPEN",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "request",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "RequestView",
+  "response" : {
+    "id" : "63",
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      },
+      "requiresTemperatureControl" : false,
+      "isHazardous" : false
+    },
+    "pickup" : {
+      "label" : "Synthetic pickup",
+      "latitude" : "18.500000",
+      "longitude" : "99.100000"
+    },
+    "dropoff" : {
+      "label" : "Synthetic dropoff",
+      "latitude" : "13.800000",
+      "longitude" : "100.600000"
+    },
+    "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+    "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+    "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z",
+    "budgetThb" : "2500.00",
+    "maxDetourKm" : "50.000",
+    "status" : "OPEN",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "create-vehicle",
+  "requestSchema" : "VehicleInput",
+  "request" : {
+    "licensePlate" : "SYNTHETIC-72b442a1",
+    "maximumCapacity" : {
+      "weightKg" : "1000",
+      "volumeM3" : "5"
+    },
+    "supportedCargo" : [ "GENERAL", "AGRICULTURAL" ],
+    "vehicleType" : "TRUCK"
+  },
+  "responseSchema" : "VehicleView",
+  "response" : {
+    "id" : "106",
+    "vehicleType" : "TRUCK",
+    "licensePlate" : "SYNTHETIC-72B442A1",
+    "maximumCapacity" : {
+      "weightKg" : "1000.000",
+      "volumeM3" : "5.000"
+    },
+    "supportedCargo" : [ "AGRICULTURAL", "GENERAL" ],
+    "active" : true,
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "create-trip",
+  "requestSchema" : "TripInput",
+  "request" : {
+    "departureAt" : "2026-12-10T01:00:00Z",
+    "origin" : {
+      "longitude" : "99",
+      "latitude" : "18.7",
+      "label" : "Synthetic origin"
+    },
+    "destination" : {
+      "longitude" : "100.5",
+      "latitude" : "13.7",
+      "label" : "Synthetic destination"
+    },
+    "advertisedCapacity" : {
+      "weightKg" : "600",
+      "volumeM3" : "2.4"
+    },
+    "vehicleId" : "106",
+    "basePriceThb" : "1700",
+    "maxDetourKm" : "50",
+    "latestArrivalAt" : "2026-12-10T15:00:00Z",
+    "detourRateThbPerKm" : "20"
+  },
+  "responseSchema" : "TripView",
+  "response" : {
+    "id" : "107",
+    "vehicleId" : "106",
+    "origin" : {
+      "label" : "Synthetic origin",
+      "latitude" : "18.700000",
+      "longitude" : "99.000000"
+    },
+    "destination" : {
+      "label" : "Synthetic destination",
+      "latitude" : "13.700000",
+      "longitude" : "100.500000"
+    },
+    "departureAt" : "2026-12-10T01:00:00.000000Z",
+    "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+    "advertisedCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "remainingCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "maxDetourKm" : "50.000",
+    "basePriceThb" : "1700.00",
+    "detourRateThbPerKm" : "20.00",
+    "originalLoad" : {
+      "weightKg" : null,
+      "volumeM3" : null
+    },
+    "status" : "OPEN",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "known-load",
+  "requestSchema" : "TripPatch",
+  "request" : {
+    "rowVersion" : "0",
+    "originalLoad" : {
+      "weightKg" : "100"
+    }
+  },
+  "responseSchema" : "TripView",
+  "response" : {
+    "id" : "107",
+    "vehicleId" : "106",
+    "origin" : {
+      "label" : "Synthetic origin",
+      "latitude" : "18.700000",
+      "longitude" : "99.000000"
+    },
+    "destination" : {
+      "label" : "Synthetic destination",
+      "latitude" : "13.700000",
+      "longitude" : "100.500000"
+    },
+    "departureAt" : "2026-12-10T01:00:00.000000Z",
+    "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+    "advertisedCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "remainingCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "maxDetourKm" : "50.000",
+    "basePriceThb" : "1700.00",
+    "detourRateThbPerKm" : "20.00",
+    "originalLoad" : {
+      "weightKg" : "100.000",
+      "volumeM3" : null
+    },
+    "status" : "OPEN",
+    "rowVersion" : "1"
+  }
+}, {
+  "name" : "clear-load",
+  "requestSchema" : "TripPatch",
+  "request" : {
+    "rowVersion" : "1",
+    "originalLoad" : null
+  },
+  "responseSchema" : "TripView",
+  "response" : {
+    "id" : "107",
+    "vehicleId" : "106",
+    "origin" : {
+      "label" : "Synthetic origin",
+      "latitude" : "18.700000",
+      "longitude" : "99.000000"
+    },
+    "destination" : {
+      "label" : "Synthetic destination",
+      "latitude" : "13.700000",
+      "longitude" : "100.500000"
+    },
+    "departureAt" : "2026-12-10T01:00:00.000000Z",
+    "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+    "advertisedCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "remainingCapacity" : {
+      "weightKg" : "600.000",
+      "volumeM3" : "2.400"
+    },
+    "maxDetourKm" : "50.000",
+    "basePriceThb" : "1700.00",
+    "detourRateThbPerKm" : "20.00",
+    "originalLoad" : {
+      "weightKg" : null,
+      "volumeM3" : null
+    },
+    "status" : "OPEN",
+    "rowVersion" : "2"
+  }
+}, {
+  "name" : "create-request",
+  "requestSchema" : "RequestInput",
+  "request" : {
+    "latestPickupAt" : "2026-12-10T04:00:00Z",
+    "dropoff" : {
+      "longitude" : "100.6",
+      "latitude" : "13.8",
+      "label" : "Synthetic dropoff"
+    },
+    "pickup" : {
+      "longitude" : "99.1",
+      "latitude" : "18.5",
+      "label" : "Synthetic pickup"
+    },
+    "budgetThb" : "2500",
+    "earliestPickupAt" : "2026-12-10T01:00:00Z",
+    "cargo" : {
+      "capacity" : {
+        "weightKg" : "300",
+        "volumeM3" : "1.2"
+      },
+      "name" : "Synthetic cargo",
+      "isHazardous" : false,
+      "category" : "GENERAL",
+      "requiresTemperatureControl" : false
+    },
+    "deliveryDeadlineAt" : "2026-12-10T14:00:00Z",
+    "maxDetourKm" : "50"
+  },
+  "responseSchema" : "RequestView",
+  "response" : {
+    "id" : "64",
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      },
+      "requiresTemperatureControl" : false,
+      "isHazardous" : false
+    },
+    "pickup" : {
+      "label" : "Synthetic pickup",
+      "latitude" : "18.500000",
+      "longitude" : "99.100000"
+    },
+    "dropoff" : {
+      "label" : "Synthetic dropoff",
+      "latitude" : "13.800000",
+      "longitude" : "100.600000"
+    },
+    "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+    "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+    "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z",
+    "budgetThb" : "2500.00",
+    "maxDetourKm" : "50.000",
+    "status" : "OPEN",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "register",
+  "requestSchema" : "RegisterInput",
+  "request" : {
+    "password" : "<redacted-fixture-password>",
+    "name" : "Synthetic contract",
+    "phone" : "081-234-5678",
+    "email" : "contract@example.invalid",
+    "role" : "SHIPPER"
+  },
+  "responseSchema" : "UserView",
+  "response" : {
+    "id" : "139",
+    "name" : "Synthetic contract",
+    "email" : "contract@example.invalid",
+    "phone" : "+66812345678",
+    "role" : "SHIPPER",
+    "status" : "ACTIVE",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "login",
+  "requestSchema" : "LoginInput",
+  "request" : {
+    "password" : "<redacted-fixture-password>",
+    "email" : "contract@example.invalid"
+  },
+  "responseSchema" : "UserView",
+  "response" : {
+    "id" : "139",
+    "name" : "Synthetic contract",
+    "email" : "contract@example.invalid",
+    "phone" : "+66812345678",
+    "role" : "SHIPPER",
+    "status" : "ACTIVE",
+    "rowVersion" : "0"
+  }
+}, {
+  "name" : "safe-error",
+  "responseSchema" : "ErrorBody",
+  "response" : {
+    "code" : "VALIDATION_ERROR",
+    "message" : "Use a canonical decimal string",
+    "fieldErrors" : [ {
+      "field" : "id",
+      "message" : "Use a canonical decimal string"
+    } ],
+    "traceId" : "272ce7e3-43a7-48a6-88be-909f9d93808e"
+  }
+}, {
+  "name" : "pending-shipper",
+  "requestSchema" : "BookingSubmit",
+  "request" : {
+    "quoteToken" : "<redacted-signed-fixture-token>",
+    "tripId" : "106",
+    "requestId" : "63"
+  },
+  "responseSchema" : "BookingView",
+  "response" : {
+    "id" : "43",
+    "tripId" : "106",
+    "requestId" : "63",
+    "status" : "PENDING",
+    "quotedAmountThb" : "1800.00",
+    "quotedAt" : "2026-12-01T00:00:00.000000Z",
+    "cargoCapacity" : {
+      "weightKg" : "300.000",
+      "volumeM3" : "1.200"
+    },
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      }
+    },
+    "shipment" : {
+      "pickup" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+    },
+    "priceInformation" : {
+      "currency" : "THB",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "detourKm" : "5.000",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z"
+    },
+    "contacts" : null,
+    "visibility" : {
+      "locationPrecision" : "MIXED",
+      "geometryRedacted" : true,
+      "contactsVisible" : false
+    },
+    "estimatedRouteSummary" : {
+      "origin" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "18.7",
+          "west" : "99.0",
+          "north" : "18.8",
+          "east" : "99.1"
+        }
+      },
+      "destination" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "13.7",
+          "west" : "100.5",
+          "north" : "13.8",
+          "east" : "100.6"
+        }
+      },
+      "originalDistanceKm" : "600.000",
+      "newDistanceKm" : "605.000",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+      "sourceKind" : "FIXTURE",
+      "originalGeometry" : null,
+      "newGeometry" : null
+    },
+    "createdAt" : "2026-12-01T00:00:00.000000Z",
+    "updatedAt" : "2026-12-01T00:00:00.000000Z",
+    "acceptedAt" : null,
+    "deliveredAt" : null,
+    "rowVersion" : "0",
+    "allowedActions" : [ "CANCEL" ]
+  }
+}, {
+  "name" : "pending-carrier",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "BookingView",
+  "response" : {
+    "id" : "43",
+    "tripId" : "106",
+    "requestId" : "63",
+    "status" : "PENDING",
+    "quotedAmountThb" : "1800.00",
+    "quotedAt" : "2026-12-01T00:00:00.000000Z",
+    "cargoCapacity" : {
+      "weightKg" : "300.000",
+      "volumeM3" : "1.200"
+    },
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      }
+    },
+    "shipment" : {
+      "pickup" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "18.5",
+          "west" : "99.1",
+          "north" : "18.6",
+          "east" : "99.2"
+        }
+      },
+      "dropoff" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "13.8",
+          "west" : "100.6",
+          "north" : "13.9",
+          "east" : "100.7"
+        }
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+    },
+    "priceInformation" : {
+      "currency" : "THB",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "detourKm" : "5.000",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z"
+    },
+    "contacts" : null,
+    "visibility" : {
+      "locationPrecision" : "MIXED",
+      "geometryRedacted" : true,
+      "contactsVisible" : false
+    },
+    "estimatedRouteSummary" : {
+      "origin" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "originalDistanceKm" : "600.000",
+      "newDistanceKm" : "605.000",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+      "sourceKind" : "FIXTURE",
+      "originalGeometry" : null,
+      "newGeometry" : null
+    },
+    "createdAt" : "2026-12-01T00:00:00.000000Z",
+    "updatedAt" : "2026-12-01T00:00:00.000000Z",
+    "acceptedAt" : null,
+    "deliveredAt" : null,
+    "rowVersion" : "0",
+    "allowedActions" : [ "ACCEPT", "REJECT" ]
+  }
+}, {
+  "name" : "accept",
+  "requestSchema" : "VersionCommand",
+  "request" : { },
+  "responseSchema" : "BookingView",
+  "response" : {
+    "id" : "43",
+    "tripId" : "106",
+    "requestId" : "63",
+    "status" : "ACCEPTED",
+    "quotedAmountThb" : "1800.00",
+    "quotedAt" : "2026-12-01T00:00:00.000000Z",
+    "cargoCapacity" : {
+      "weightKg" : "300.000",
+      "volumeM3" : "1.200"
+    },
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      }
+    },
+    "shipment" : {
+      "pickup" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+    },
+    "priceInformation" : {
+      "currency" : "THB",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "detourKm" : "5.000",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z"
+    },
+    "contacts" : {
+      "carrier" : {
+        "name" : "Synthetic user",
+        "phone" : "+66812345678"
+      },
+      "shipper" : {
+        "name" : "Synthetic user",
+        "phone" : "+66812345678"
+      }
+    },
+    "visibility" : {
+      "locationPrecision" : "EXACT",
+      "geometryRedacted" : false,
+      "contactsVisible" : true
+    },
+    "estimatedRouteSummary" : {
+      "origin" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "originalDistanceKm" : "600.000",
+      "newDistanceKm" : "605.000",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+      "sourceKind" : "FIXTURE",
+      "originalGeometry" : null,
+      "newGeometry" : null
+    },
+    "createdAt" : "2026-12-01T00:00:00.000000Z",
+    "updatedAt" : "2026-12-01T00:00:00.000000Z",
+    "acceptedAt" : "2026-12-01T00:00:00.000000Z",
+    "deliveredAt" : null,
+    "rowVersion" : "1",
+    "allowedActions" : [ "CANCEL", "PICKUP" ]
+  }
+}, {
+  "name" : "pickup",
+  "requestSchema" : "VersionCommand",
+  "request" : { },
+  "responseSchema" : "BookingView",
+  "response" : {
+    "id" : "43",
+    "tripId" : "106",
+    "requestId" : "63",
+    "status" : "PICKED_UP",
+    "quotedAmountThb" : "1800.00",
+    "quotedAt" : "2026-12-01T00:00:00.000000Z",
+    "cargoCapacity" : {
+      "weightKg" : "300.000",
+      "volumeM3" : "1.200"
+    },
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      }
+    },
+    "shipment" : {
+      "pickup" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+    },
+    "priceInformation" : {
+      "currency" : "THB",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "detourKm" : "5.000",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z"
+    },
+    "contacts" : {
+      "carrier" : {
+        "name" : "Synthetic user",
+        "phone" : "+66812345678"
+      },
+      "shipper" : {
+        "name" : "Synthetic user",
+        "phone" : "+66812345678"
+      }
+    },
+    "visibility" : {
+      "locationPrecision" : "EXACT",
+      "geometryRedacted" : false,
+      "contactsVisible" : true
+    },
+    "estimatedRouteSummary" : {
+      "origin" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "originalDistanceKm" : "600.000",
+      "newDistanceKm" : "605.000",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+      "sourceKind" : "FIXTURE",
+      "originalGeometry" : null,
+      "newGeometry" : null
+    },
+    "createdAt" : "2026-12-01T00:00:00.000000Z",
+    "updatedAt" : "2026-12-01T00:00:00.000000Z",
+    "acceptedAt" : "2026-12-01T00:00:00.000000Z",
+    "deliveredAt" : null,
+    "rowVersion" : "2",
+    "allowedActions" : [ "START_DELIVERY" ]
+  }
+}, {
+  "name" : "start-delivery",
+  "requestSchema" : "VersionCommand",
+  "request" : { },
+  "responseSchema" : "BookingView",
+  "response" : {
+    "id" : "43",
+    "tripId" : "106",
+    "requestId" : "63",
+    "status" : "IN_TRANSIT",
+    "quotedAmountThb" : "1800.00",
+    "quotedAt" : "2026-12-01T00:00:00.000000Z",
+    "cargoCapacity" : {
+      "weightKg" : "300.000",
+      "volumeM3" : "1.200"
+    },
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      }
+    },
+    "shipment" : {
+      "pickup" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+    },
+    "priceInformation" : {
+      "currency" : "THB",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "detourKm" : "5.000",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z"
+    },
+    "contacts" : {
+      "carrier" : {
+        "name" : "Synthetic user",
+        "phone" : "+66812345678"
+      },
+      "shipper" : {
+        "name" : "Synthetic user",
+        "phone" : "+66812345678"
+      }
+    },
+    "visibility" : {
+      "locationPrecision" : "EXACT",
+      "geometryRedacted" : false,
+      "contactsVisible" : true
+    },
+    "estimatedRouteSummary" : {
+      "origin" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "originalDistanceKm" : "600.000",
+      "newDistanceKm" : "605.000",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+      "sourceKind" : "FIXTURE",
+      "originalGeometry" : null,
+      "newGeometry" : null
+    },
+    "createdAt" : "2026-12-01T00:00:00.000000Z",
+    "updatedAt" : "2026-12-01T00:00:00.000000Z",
+    "acceptedAt" : "2026-12-01T00:00:00.000000Z",
+    "deliveredAt" : null,
+    "rowVersion" : "3",
+    "allowedActions" : [ "DELIVER" ]
+  }
+}, {
+  "name" : "deliver",
+  "requestSchema" : "VersionCommand",
+  "request" : { },
+  "responseSchema" : "BookingView",
+  "response" : {
+    "id" : "43",
+    "tripId" : "106",
+    "requestId" : "63",
+    "status" : "DELIVERED",
+    "quotedAmountThb" : "1800.00",
+    "quotedAt" : "2026-12-01T00:00:00.000000Z",
+    "cargoCapacity" : {
+      "weightKg" : "300.000",
+      "volumeM3" : "1.200"
+    },
+    "cargo" : {
+      "name" : "Synthetic cargo",
+      "category" : "GENERAL",
+      "capacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      }
+    },
+    "shipment" : {
+      "pickup" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+    },
+    "priceInformation" : {
+      "currency" : "THB",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "detourKm" : "5.000",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z"
+    },
+    "contacts" : null,
+    "visibility" : {
+      "locationPrecision" : "EXACT",
+      "geometryRedacted" : false,
+      "contactsVisible" : false
+    },
+    "estimatedRouteSummary" : {
+      "origin" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "precision" : "EXACT",
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "originalDistanceKm" : "600.000",
+      "newDistanceKm" : "605.000",
+      "detourKm" : "5.000",
+      "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+      "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+      "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+      "sourceKind" : "FIXTURE",
+      "originalGeometry" : null,
+      "newGeometry" : null
+    },
+    "createdAt" : "2026-12-01T00:00:00.000000Z",
+    "updatedAt" : "2026-12-01T00:00:00.000000Z",
+    "acceptedAt" : "2026-12-01T00:00:00.000000Z",
+    "deliveredAt" : "2026-12-01T00:00:00.000000Z",
+    "rowVersion" : "4",
+    "allowedActions" : [ ]
+  }
+}, {
+  "name" : "history",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "StatusEventPage",
+  "response" : {
+    "items" : [ {
+      "id" : "125",
+      "previousStatus" : null,
+      "nextStatus" : "PENDING",
+      "actorKind" : "USER",
+      "actorUserId" : "138",
+      "occurredAt" : "2026-12-01T00:00:00.000000Z",
+      "reasonCode" : null
+    }, {
+      "id" : "126",
+      "previousStatus" : "PENDING",
+      "nextStatus" : "ACCEPTED",
+      "actorKind" : "USER",
+      "actorUserId" : "137",
+      "occurredAt" : "2026-12-01T00:00:00.000000Z",
+      "reasonCode" : null
+    }, {
+      "id" : "127",
+      "previousStatus" : "ACCEPTED",
+      "nextStatus" : "PICKED_UP",
+      "actorKind" : "USER",
+      "actorUserId" : "137",
+      "occurredAt" : "2026-12-01T00:00:00.000000Z",
+      "reasonCode" : null
+    }, {
+      "id" : "128",
+      "previousStatus" : "PICKED_UP",
+      "nextStatus" : "IN_TRANSIT",
+      "actorKind" : "USER",
+      "actorUserId" : "137",
+      "occurredAt" : "2026-12-01T00:00:00.000000Z",
+      "reasonCode" : null
+    }, {
+      "id" : "129",
+      "previousStatus" : "IN_TRANSIT",
+      "nextStatus" : "DELIVERED",
+      "actorKind" : "USER",
+      "actorUserId" : "137",
+      "occurredAt" : "2026-12-01T00:00:00.000000Z",
+      "reasonCode" : null
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 5
+  }
+}, {
+  "name" : "vehicles-page",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "VehiclePage",
+  "response" : {
+    "items" : [ {
+      "id" : "106",
+      "vehicleType" : "TRUCK",
+      "licensePlate" : "SYNTHETIC-72B442A1",
+      "maximumCapacity" : {
+        "weightKg" : "1000.000",
+        "volumeM3" : "5.000"
+      },
+      "supportedCargo" : [ "AGRICULTURAL", "GENERAL" ],
+      "active" : true,
+      "rowVersion" : "0"
+    }, {
+      "id" : "105",
+      "vehicleType" : "TRUCK",
+      "licensePlate" : "SYNTHETIC-823DED28",
+      "maximumCapacity" : {
+        "weightKg" : "1000.000",
+        "volumeM3" : "5.000"
+      },
+      "supportedCargo" : [ "AGRICULTURAL", "GENERAL" ],
+      "active" : true,
+      "rowVersion" : "0"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 2
+  }
+}, {
+  "name" : "trips-page",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "TripPage",
+  "response" : {
+    "items" : [ {
+      "id" : "107",
+      "vehicleId" : "106",
+      "origin" : {
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "departureAt" : "2026-12-10T01:00:00.000000Z",
+      "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+      "advertisedCapacity" : {
+        "weightKg" : "600.000",
+        "volumeM3" : "2.400"
+      },
+      "remainingCapacity" : {
+        "weightKg" : "600.000",
+        "volumeM3" : "2.400"
+      },
+      "maxDetourKm" : "50.000",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "originalLoad" : {
+        "weightKg" : null,
+        "volumeM3" : null
+      },
+      "status" : "OPEN",
+      "rowVersion" : "2"
+    }, {
+      "id" : "106",
+      "vehicleId" : "105",
+      "origin" : {
+        "label" : "Synthetic origin",
+        "latitude" : "18.700000",
+        "longitude" : "99.000000"
+      },
+      "destination" : {
+        "label" : "Synthetic destination",
+        "latitude" : "13.700000",
+        "longitude" : "100.500000"
+      },
+      "departureAt" : "2026-12-10T01:00:00.000000Z",
+      "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+      "advertisedCapacity" : {
+        "weightKg" : "600.000",
+        "volumeM3" : "2.400"
+      },
+      "remainingCapacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      },
+      "maxDetourKm" : "50.000",
+      "basePriceThb" : "1700.00",
+      "detourRateThbPerKm" : "20.00",
+      "originalLoad" : {
+        "weightKg" : null,
+        "volumeM3" : null
+      },
+      "status" : "COMPLETED",
+      "rowVersion" : "3"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 2
+  }
+}, {
+  "name" : "requests-page",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "RequestPage",
+  "response" : {
+    "items" : [ {
+      "id" : "64",
+      "cargo" : {
+        "name" : "Synthetic cargo",
+        "category" : "GENERAL",
+        "capacity" : {
+          "weightKg" : "300.000",
+          "volumeM3" : "1.200"
+        },
+        "requiresTemperatureControl" : false,
+        "isHazardous" : false
+      },
+      "pickup" : {
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z",
+      "budgetThb" : "2500.00",
+      "maxDetourKm" : "50.000",
+      "status" : "OPEN",
+      "rowVersion" : "0"
+    }, {
+      "id" : "63",
+      "cargo" : {
+        "name" : "Synthetic cargo",
+        "category" : "GENERAL",
+        "capacity" : {
+          "weightKg" : "300.000",
+          "volumeM3" : "1.200"
+        },
+        "requiresTemperatureControl" : false,
+        "isHazardous" : false
+      },
+      "pickup" : {
+        "label" : "Synthetic pickup",
+        "latitude" : "18.500000",
+        "longitude" : "99.100000"
+      },
+      "dropoff" : {
+        "label" : "Synthetic dropoff",
+        "latitude" : "13.800000",
+        "longitude" : "100.600000"
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z",
+      "budgetThb" : "2500.00",
+      "maxDetourKm" : "50.000",
+      "status" : "COMPLETED",
+      "rowVersion" : "4"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 2
+  }
+}, {
+  "name" : "bookings-page",
+  "requestSchema" : null,
+  "request" : null,
+  "responseSchema" : "BookingPage",
+  "response" : {
+    "items" : [ {
+      "id" : "43",
+      "tripId" : "106",
+      "requestId" : "63",
+      "status" : "DELIVERED",
+      "quotedAmountThb" : "1800.00",
+      "quotedAt" : "2026-12-01T00:00:00.000000Z",
+      "cargoCapacity" : {
+        "weightKg" : "300.000",
+        "volumeM3" : "1.200"
+      },
+      "cargo" : {
+        "name" : "Synthetic cargo",
+        "category" : "GENERAL",
+        "capacity" : {
+          "weightKg" : "300.000",
+          "volumeM3" : "1.200"
+        }
+      },
+      "shipment" : {
+        "pickup" : {
+          "precision" : "EXACT",
+          "label" : "Synthetic pickup",
+          "latitude" : "18.500000",
+          "longitude" : "99.100000"
+        },
+        "dropoff" : {
+          "precision" : "EXACT",
+          "label" : "Synthetic dropoff",
+          "latitude" : "13.800000",
+          "longitude" : "100.600000"
+        },
+        "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+        "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+        "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+      },
+      "priceInformation" : {
+        "currency" : "THB",
+        "basePriceThb" : "1700.00",
+        "detourRateThbPerKm" : "20.00",
+        "detourKm" : "5.000",
+        "quotedAmountThb" : "1800.00",
+        "quotedAt" : "2026-12-01T00:00:00.000000Z"
+      },
+      "contacts" : null,
+      "visibility" : {
+        "locationPrecision" : "EXACT",
+        "geometryRedacted" : false,
+        "contactsVisible" : false
+      },
+      "estimatedRouteSummary" : {
+        "origin" : {
+          "precision" : "EXACT",
+          "label" : "Synthetic origin",
+          "latitude" : "18.700000",
+          "longitude" : "99.000000"
+        },
+        "destination" : {
+          "precision" : "EXACT",
+          "label" : "Synthetic destination",
+          "latitude" : "13.700000",
+          "longitude" : "100.500000"
+        },
+        "originalDistanceKm" : "600.000",
+        "newDistanceKm" : "605.000",
+        "detourKm" : "5.000",
+        "estimatedPickupAt" : "2026-12-10T01:15:00.000000Z",
+        "estimatedDeliveryAt" : "2026-12-10T02:15:00.000000Z",
+        "estimatedTripArrivalAt" : "2026-12-10T02:30:00.000000Z",
+        "sourceKind" : "FIXTURE",
+        "originalGeometry" : null,
+        "newGeometry" : null
+      },
+      "createdAt" : "2026-12-01T00:00:00.000000Z",
+      "updatedAt" : "2026-12-01T00:00:00.000000Z",
+      "acceptedAt" : "2026-12-01T00:00:00.000000Z",
+      "deliveredAt" : "2026-12-01T00:00:00.000000Z",
+      "rowVersion" : "4",
+      "allowedActions" : [ ]
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 1
+  }
+} ]

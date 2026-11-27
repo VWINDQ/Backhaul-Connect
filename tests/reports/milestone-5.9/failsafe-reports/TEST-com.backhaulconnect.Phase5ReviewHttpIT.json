@@ -1,0 +1,38 @@
+{
+  "name": "com.backhaulconnect.Phase5ReviewHttpIT",
+  "tests": "7",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "2.392",
+  "cases": [
+    {
+      "name": "ISSUE01_carrierCannotCancelPendingEvenWhenExpiryIsDue",
+      "status": "PASS"
+    },
+    {
+      "name": "AC50_51_bothAcceptedPartiesCanCancelExactlyOnce(String)[1]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC50_51_bothAcceptedPartiesCanCancelExactlyOnce(String)[2]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[1]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[2]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[3]",
+      "status": "PASS"
+    },
+    {
+      "name": "ISSUE01_shipperPendingCancelAndCarrierRejectRemainAuthorized",
+      "status": "PASS"
+    }
+  ]
+}

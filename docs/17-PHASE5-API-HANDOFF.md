@@ -1,0 +1,55 @@
+# Phase 5 API handoff สำหรับ frontend developer
+
+Contract ตาม approved docs08/12 และ Phase5 authorization อยู่ `backend/src/main/resources/openapi/phase5.json` และ authenticated `/v3/api-docs`; Phase4 fields/paths เดิมคงเดิมทั้งหมด มี42 operations ใน backend. งานอยู่ local `feature/matching-engine`; เจ้าของ repository จะ commit/push เอง ให้ใช้ commit hash ที่ผ่าน review เมื่อเผยแพร่แล้ว ไม่ถือว่า main หรือ remote feature branch มีไฟล์นี้ก่อน push. ไม่มีการแก้ frontend implementation ในงานนี้
+
+## เริ่มเชื่อมต่อ
+
+Same-origin session + CSRF เดิม: GET `/api/v1/auth/csrf` แล้วส่ง headerName/token กับ register/login/write commands; หลัง login ขอ CSRF ใหม่. Session cookie HttpOnly. ทุก operational/session/quote response เป็น no-store. IDs, rowVersion และ decimals เป็น JSON strings; counts/page/size เป็น numbers. UTC timestamp มี6 fractional digits. ห้าม re-rank ด้วย displayed score สองทศนิยม
+
+| Endpoint | ผู้มีสิทธิ์ | ข้อมูล/พฤติกรรม |
+|---|---|---|
+| GET `/api/v1/requests/{id}/matches?strategy=BALANCED` | เจ้าของ Shipper request ที่ OPEN/ไม่หมดอายุ | full ranked cohort, counts/warnings, breakdown, signed quote |
+| GET `/api/v1/requests/{id}/matches/{tripId}/route?strategy=BALANCED` | เจ้าของ request | fresh exact comparison, distance/ETA/source, signed quote; no longer eligible409 |
+| GET `/api/v1/impact/me?from=...&to=...` | Carrier/Shipper | scoped current snapshot estimates + coverage/provenance |
+| GET `/api/v1/admin/users` | Administrator | paginated UserView, authorized email/phone, no credentials |
+| POST `/api/v1/admin/users/{id}/suspend` / `reactivate` | Administrator | `{}` หรือ optional rowVersion string; BR54 guards |
+| GET `/api/v1/admin/trips`, `/requests`, `/bookings` | Administrator | dedicated safe monitoring DTOs; paginated/status-filtered |
+| GET `/api/v1/admin/impact?from=...&to=...` | Administrator | system current snapshot |
+
+General lists default page0,size20,max100, stable createdAt DESC,id DESC; optional status enum. Matching ทำครบก่อน ranking ไม่มี candidate pagination/truncation. Strategies `DISTANCE`, `COST`, `BALANCED` default. Rate limit matching+route รวม12/actor/minute ต่อ API instance;429 ใช้ safe error envelope เดิม
+
+## Matching/route fields และ UI states
+
+Envelope: `requestId,strategy,items,evaluatedCount,eligibleCount,routingUnavailableCount,partial,warnings,evaluatedAt,sourceKinds`. evaluatedCount คือ available cohort ก่อน cargo filtering; eligibleCount คือผลที่ผ่านและยัง current หลัง route evaluation. ผลลัพธ์เก็บ server order เดิม
+
+Item: `tripId,vehicleType,routeSummary,availableCapacity,score,strategy,scoreBreakdown,estimatedCostThb,detourKm,estimatedPickupAt,estimatedDeliveryAt,quoteToken,quoteExpiresAt`. routeSummary มี origin/destination แบบ GeneralizedLocation เดิม; availableCapacity มี weightKg/volumeM3. scoreBreakdown: distanceScore/costScore/capacityScore เป็น DECIMAL128 decimal strings; weights มี distance/cost/capacity; distanceDenominatorKm ระบุตัวหารจริง. สูตร `100*(wd*Sd+wc*Sc+wu*Su)` โดย `Sd=1-detour/denominator`, `Sc=1-cost/budget`, `Su=mean(cargoWeight/remainingWeight,cargoVolume/remainingVolume)`. Distance ใช้ request max; Balanced ใช้ shared minimum และ weights0.45/0.35/0.20. ใช้ breakdown อธิบาย ไม่เพิ่ม/เปลี่ยน field เอง
+
+RouteView: `tripId,originalDistanceKm,newDistanceKm,detourKm,originalGeometry,newGeometry,legDurationsSeconds,estimatedPickupAt,estimatedDeliveryAt,estimatedTripArrivalAt,estimatedCostThb,source,computedAt,quoteToken,quoteExpiresAt`. legs มี3ค่า seconds เป็น string. source มี kind LIVE/FIXTURE,provider,profile,datasetVersion nullable,fixtureId (FIXTURE required/LIVE null). ไม่มี raw provider URL/evidence
+
+- 200 items=[] และ partial=false: ไม่มีรถผ่าน constraint แสดง empty state
+- 200 partial=true: แสดงคำเตือน routingUnavailableCount/warnings; อาจได้ items=[] หากรถที่เหลือไม่ผ่าน constraint
+- 503 ROUTING_UNAVAILABLE: attempted routes ทั้งหมดไม่พร้อม ให้ retry อย่างมีขอบเขต; อย่าสรุปว่าไม่มีรถ
+- 409 INVALID_STATE/STALE_QUOTE/BOOKING_CONFLICT: refresh/rematch ตามบริบท; ไม่ blind retry mutation
+- 401/403/404/400/429: ใช้ safe `{code,message,fieldErrors,traceId}` และ X-Trace-Id;404 ไม่เปิดเผย unrelated request
+
+ก่อน accepted ทั้ง geometry เป็น null ตาม privacy contract เพราะตัด private Carrier endpoints อย่างปลอดภัยไม่ได้. แสดงคำว่า route geometry ถูก redact; ใช้ generalized gridCell/label “Approximate area” เท่านั้น ห้ามสร้างเส้นทางถนนสมมติหรือเปิด Carrier precise label/contact/plate. หลัง acceptance ใช้ existing authorized BookingView สำหรับ geometry/contact ที่อนุญาต. Admin operational DTO ไม่เปิด exact locations/contact/geometry แม้งาน accepted/delivered. Admin UserView email/phone เป็นสิทธิ์จัดการบัญชีเฉพาะ ไม่ใช่ contact field ใน operational DTO
+
+## Booking flow เดิม + public quote
+
+Create Request → matches → exact route → POST `/api/v1/bookings` ด้วย requestId/tripId/quoteToken → Carrier accept → pickup → start-delivery → deliver/history. quote เป็น opaque HMAC อายุ10นาทีผูก actor/request/trip/revisions; ห้าม log/persist ใน analytics/URL หรือส่ง client price. Server revalidate ตอน submit/accept; quote replay ไม่ใช่ single-use แต่ active-request uniqueness/current state/signature/expiry/revisions ยังบังคับ. หลัง terminal booking อาจใช้ token เดิมได้เฉพาะยัง unexpired/current/reopened; UI ควร rematch ตามข้อมูลล่าสุด
+
+PENDING: Carrier allowedActions ACCEPT/REJECT, Shipper CANCEL; ACCEPTED ทั้งสองฝ่าย CANCEL ได้ก่อน pickup. allowedActions เป็นข้อมูลแนะนำ ทุก command ตรวจสิทธิ์ใหม่. Admin ไม่ได้รับ booking actions
+
+## Impact/Admin
+
+Require from<to<=current asOf; [from,to) half-open. asOf เป็น current snapshot เท่านั้น ไม่มี historical reconstruction. completedShipments มาจาก deliveredAt; matching cohort มาจาก latestPickupAt และ current confirmed noncancelled status, Pending ไม่ใช่ success. Carrier matchingCohortSize/successfulMatches/rate เป็น null. Rates/utilization/shares หน่วย percent สองทศนิยม; savings THB สองทศนิยม, CO2 kg หกทศนิยม เป็น strings และติดลบได้. null=N/A ไม่ใช่0
+
+metricCoverage ระบุ scope/aggregation/units/covered/missing/cohortSuccessesBySource/bySource/provenance/reasons. Full utilization ต้องมี known original load component+immutable maximum; reserved shares ใช้ cargo/advertised แยกกัน. ใช้ accepted actual new distance ใน emissions model. Mixed LIVE/FIXTURE: top-level estimates/rate null ให้แสดง bySource แยก; population counts ไม่ใช่ measured benefits. Baseline provenance อาจ SYNTHETIC แม้ route เป็น LIVE; ต้องแสดง assumptions/coverage ไม่อ้างผลลด CO2 ที่พิสูจน์แล้ว. ไม่มี baseline editing API
+
+Suspend จะ409 หากมี Pending/Active Booking หรือ persisted OPEN Trip อย่างใดอย่างหนึ่ง. OPEN Shipper Request อย่างเดียวไม่ block ตาม DR11 แต่ผู้ใช้ suspended ทำ protected actions/login ไม่ได้ และ session เดิมถูก invalidated. Reactivate ไม่เปลี่ยน/ข้าม lifecycle งาน; re-login ใหม่
+
+## Routing/demo และหลักฐาน
+
+Default DISABLED ให้503; เลือก FIXTURE หรือ LIVE ผ่าน server env ชัดเจน ไม่มี fallback. Fixture เป็น finite tuples ใน `routing/phase5-demo.json`; ใช้ future-valid synthetic date windows. LIVE ต้องมี reviewed provider URL/policy; generic driving/car ไม่รับรอง truck height/weight/hazmat suitability. UI attribution: OSRM, OpenStreetMap contributors, ODbL และ fix-map link ตาม provider policy. Reference: https://routing.openstreetmap.de/about.html และ https://www.openstreetmap.org/copyright
+
+Actual synthetic HTTP examples อยู่ tests/reports/milestone-5.5/matching-examples.json, milestone-5.7/impact-examples.json และ milestone-5.8/admin-examples.json; signed tokens ในไฟล์เป็น redacted placeholder ใช้ submit ไม่ได้. ขอโทเคนใหม่จาก API จริง. Final evidence ใน milestone-5.9 แยก MySQL, controlled HTTP, finite FIXTURE และ permitted LIVE. ยังไม่ทดสอบ browser/frontend/production HTTPS/performance study และไม่มีการ deploy

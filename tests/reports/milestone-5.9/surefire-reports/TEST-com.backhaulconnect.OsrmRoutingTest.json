@@ -1,0 +1,42 @@
+{
+  "name": "com.backhaulconnect.OsrmRoutingTest",
+  "tests": "8",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.393",
+  "cases": [
+    {
+      "name": "malformedProviderResponsesAndDatasetChangesAreUnavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "transientServerErrorHasAtMostOneConfiguredRetryAndNoTransactionRouting",
+      "status": "PASS"
+    },
+    {
+      "name": "explicitFixtureModeNeverDerivesUnknownRoutesAndPublicDemoPolicyIsEnforced",
+      "status": "PASS"
+    },
+    {
+      "name": "timeoutOversizedChunkedBodyWrongContentTypeAndRedirectsAreBounded",
+      "status": "PASS"
+    },
+    {
+      "name": "comparisonConcurrencyAndQueueWaitAreBounded",
+      "status": "PASS"
+    },
+    {
+      "name": "exactLegCountCoordinateRangesNumericUnitsAndMissingGeometryAreValidated",
+      "status": "PASS"
+    },
+    {
+      "name": "AC39_43_actualHttpAdapterUsesWaypointOrderCanonicalMetersAndProvenance",
+      "status": "PASS"
+    },
+    {
+      "name": "TC02_decimalLexemesAreNotConvertedThroughBinaryDoubleAndShorterRoutesRemainActual",
+      "status": "PASS"
+    }
+  ]
+}

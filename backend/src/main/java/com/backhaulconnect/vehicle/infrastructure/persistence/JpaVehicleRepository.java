@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 public class JpaVehicleRepository implements VehicleRepository {
     private final VehicleJpaRepository repository;private final Clock clock;
     public JpaVehicleRepository(VehicleJpaRepository repository,Clock clock){this.repository=repository;this.clock=clock;}
+    public List<Vehicle> findByIds(Collection<Long> ids){return repository.withCategories(ids).stream().map(this::domain).toList();}
     public Optional<Vehicle> findById(long id){return repository.findById(id).map(this::domain);}
     public PageSlice<Vehicle> findOwned(long owner,int page,int size){var result=repository.findByOwnerId(owner,PageRequest.of(page,size,Sort.by(Sort.Direction.DESC,"createdAt","id")));return new PageSlice<>(result.getContent().stream().map(this::domain).toList(),page,size,result.getTotalElements());}
     public boolean ownerHasPlate(long owner,String plate,Long excluded){return repository.ownerHasPlate(owner,plate,excluded)>0;}

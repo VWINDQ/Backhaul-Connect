@@ -1,0 +1,9 @@
+# Milestone 5.3 — Strategy pattern
+
+COMPLETE / PASS. MatchingStrategy with meaningful DistanceMatchingStrategy/CostMatchingStrategy/BalancedMatchingStrategy polymorphism; MatchMetrics, MatchResult, ScoreBreakdown, immutable weights/type registry and bean configuration. Strategy resolved per invocation; no mutable current selector or new/AI strategies.
+
+Approved DR-07 distance denominator=request max; Balanced=shared minimum; weights0.45/0.35/0.20, normalized cost and remaining-capacity utilization. All computations use BigDecimal/DECIMAL128; eligible-only metrics reject violated capacity/detour/budget boundaries. Result comparator uses calculation score DESC, canonical detour ASC, primitive numeric trip ID ASC; HALF_UP2 display is separate. Internal results hold private snapshots and are not API DTOs.
+
+Actual `python3 scripts/backend.py clean verify`:66 unit/architecture +61 real MySQL integration tests passed,0 failures/errors/skips. `python3 scripts/validate-contract-artifacts.py`:51/51 passed. Expanded JaCoCo scope includes all existing domain plus entire matching package: 455/461 lines (98.7%), >=80% passed. Tests cover approved A/B/D rankings, B61.20/A60.30/D29.33, varying per-trip limits DR-07, zero/equal boundaries, weights, full-precision tie vs rounded display, detour/numeric IDs2vs10, and30 concurrent independent strategy selections. These are correctness tests, not performance benchmarks.
+
+Files: matching/domain StrategyType/StrategyWeights/ScoreBreakdown/MatchMetrics/MatchingStrategy/DistanceMatchingStrategy/CostMatchingStrategy/BalancedMatchingStrategy/MatchResult/StrategyCatalog; matching/infrastructure MatchingStrategyConfiguration; MatchingStrategyTest; pom.xml broader coverage scope; PROGRESS and evidence. No frontend/shared DTO field changes. Approved design diagrams already describe these strategies; implementation-level registry/engine alignment will be finalized with affected UML/exit rendering. No blocker to5.4.
