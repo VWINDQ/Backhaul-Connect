@@ -1,0 +1,35 @@
+name: Frontend checks
+on:
+  pull_request:
+    paths: ['frontend/**', '.github/workflows/frontend.yml', 'backend/src/main/resources/openapi/phase5.json']
+  push:
+    branches: ['feature/frontend']
+    paths: ['frontend/**', '.github/workflows/frontend.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- e2e/public.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-public-browser-screenshots
+          path: frontend/test-results/**/*.png
+          if-no-files-found: ignore

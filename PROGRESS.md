@@ -58,3 +58,9 @@ Phase5 exit: complete and ready for independent review; frontend handoff sent th
 Independent-review patch exit (2026-11-28): PASS local. Exact original157 identities/source files and historical reports preserved. Existing write guard/migrations/frontend unchanged. New self/last-active admin policy is an explicitly authorized extension, not an unnoticed old requirement. Actual final commands/results/limits/files: tests/reports/phase5-independent-review/REPORT.md; concrete owner staging/commit/push and main-target draft PR plan are prepared. New remote workflow (including Python/script/schema checks) must be verified against the published new head; no automatic merge/Phase6/deployment.
 
 Publication authorization2026-11-28: owner explicitly requested agent commit and push on feature/matching-engine using the existing Git identity (VWINDQ). This supersedes earlier owner-self-commit instructions for this patch only. No PR creation, main merge or deployment is authorized by that request. Commit/CI identifiers are observable in Git/Actions after publication; prior verification reports remain evidence of their recorded runs.
+
+## Phase 6 frontend authorization — 2026-11-28
+
+ผู้ใช้อนุมัติ Phase 6 บน `feature/frontend` จาก baseline `2f42bf7def6490a4c8a113ccffccf4f511956878` ข้อนี้มีผลเหนือสถานะ Phase 6 ในบันทึกเดิม ให้ทำตาม milestone และ gate ที่ระบุใน [Phase 6 readiness](docs/ui/00-PHASE6-READINESS.md) Phase 7–10 รออนุมัติแยก
+
+Milestone 6.0 readiness เสร็จและ 6.1 foundation พร้อมทดสอบ. Milestone 6.2 มี account UI, generated API types และ isolated CSRF tests ผลจริงและ blocker อยู่ใน [frontend checkpoint report](frontend/reports/phase6/REPORT.md).
