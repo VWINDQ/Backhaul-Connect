@@ -22,4 +22,5 @@ public interface AdminRepository {
     PageSlice<RequestSummary> requests(int page,int size,RequestStatus status,Instant now);
     PageSlice<BookingSummary> bookings(int page,int size,BookingStatus status);
     OutstandingWork outstanding(long userId);
+    long activeAdministratorCount();
 }

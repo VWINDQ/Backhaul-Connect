@@ -1,0 +1,7 @@
+{
+  "baseline": "87b8f29ea8b33cff97b3ca562161dcfbdc66f09e",
+  "allComponentSchemasUnchanged": true,
+  "allPathsMethodsAndOperationContractsUnchangedExceptAuthorizedSuspendDescription": true,
+  "paths": 34,
+  "operations": 42
+}

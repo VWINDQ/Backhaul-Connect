@@ -1,0 +1,9 @@
+users	3	0
+vehicles	7	0
+trips	7	4
+requests	4	7
+bookings	3	5
+ACCEPTED	1
+DELIVERED	1
+PENDING	1
+SYNTHETIC	1

@@ -19,6 +19,7 @@ package "Spring Boot modular monolith" {
   component "Explicit finite FIXTURE adapter" as Fixture
   component "BookingValidation" as Validation
 }
+component "Explicit synthetic demo CLI\n(no automatic startup / no public endpoint)" as Demo
 database "MySQL" as DB
 cloud "OSRM provider" as OSRM
 cloud "Map tile provider" as Tiles
@@ -43,11 +44,21 @@ Validation --> Routing : outside transaction
 JPA ..|> RP
 Fixture ..|> Routing
 OSRMAdapter ..|> Routing
+Demo --> Core : trusted local seed services
+Demo --> Booking
+Demo --> Matching : FIXTURE only
+Demo --> Impact
 JPA --> DB
 OSRMAdapter --> OSRM : route request
 note bottom of OSRMAdapter
 Server-configured DISABLED / LIVE / FIXTURE modes.
 No LIVE to FIXTURE fallback. Bounded/paced HTTP.
 Generic driving is not certified truck routing.
+end note
+note bottom of Demo
+Fresh empty loopback backhaul_demo_* schema only.
+Environment-supplied synthetic credentials, future-relative dates.
+Refuse existing schema before Flyway; never overwrite/reset data.
+No LIVE routing or performance measurement.
 end note
 @enduml

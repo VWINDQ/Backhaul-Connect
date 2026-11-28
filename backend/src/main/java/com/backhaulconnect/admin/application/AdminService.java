@@ -30,7 +30,12 @@ public final class AdminService {
             if(version!=null)Checks.version(version,target.rowVersion());
             var next=suspend?AccountStatus.SUSPENDED:AccountStatus.ACTIVE;
             if(target.status()==next)throw new DomainFailure("INVALID_STATE","Account is already in requested state");
-            if(suspend)policy.requireNoOutstandingWork(repository.outstanding(id));
+            if (suspend) {
+                long activeAdministrators = target.role() == Role.ADMINISTRATOR
+                        ? repository.activeAdministratorCount() : 0;
+                policy.requireAdministratorSafety(actor, target, activeAdministrators);
+                policy.requireNoOutstandingWork(repository.outstanding(id));
+            }
             var before=target.status();if(suspend)target.suspend();else target.reactivate();
             var saved=accounts.save(target);
             audit.changed("USER",id,before.name(),next.name(),actor.id(),null,Checks.now(clock));

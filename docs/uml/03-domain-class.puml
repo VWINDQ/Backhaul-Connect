@@ -239,4 +239,11 @@ PENDING: only owning Shipper may CANCEL; Carrier ACCEPT/REJECT.
 ACCEPTED: either party may CANCEL before PICKED_UP.
 Authorization before lazy expiry; denied action changes nothing.
 end note
+note bottom of User
+User-approved Phase5 review extension (2026-11-28):
+AdminService/SuspensionPolicy reject own-account suspension
+and last ACTIVE Administrator suspension.
+Current actor/target/count re-read under the same DomainWrites guard.
+User status mutation alone is not an authorization bypass.
+end note
 @enduml

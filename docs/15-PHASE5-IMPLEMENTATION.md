@@ -67,3 +67,8 @@ python3 scripts/live-backend-smoke.py --provider https://router.project-osrm.org
 CLI uses isolated Testcontainers MySQL, public Berlin coordinates and synthetic future Dec10 shipment scheduling; application Clock fixed to invocation UTC, not a real shipment. Requires Docker, network and Java21; target classpath must be rebuilt after dependency changes. Report target/live-backend-flow-smoke.json omits tokens/contact/geometry. Public demo must never be used for the full candidate dataset/performance study; use a permitted provisioned provider. Final exit evidence supersedes the earlier public-flow smoke for corrected raw UTC storage.
 
 Frontend handoff: docs/17-PHASE5-API-HANDOFF.md. RTM: docs/16-PHASE5-TRACEABILITY.md. Independent review evidence: tests/reports/milestone-5.9. No Phase6 implementation/Phase8 experiments/deployment/merge authorized by this work.
+
+
+## Independent-review follow-up (2026-11-28)
+
+Published reviewed baseline87b8f29ea8b33cff97b3ca562161dcfbdc66f09e passed remote Actions46020869218 including report upload. Historical milestone reports describe their original runs and remain unchanged. New authorized Administrator rule rejects own account and last ACTIVE Administrator suspension under the existing guard/current actor/target/count; existing DR11 work blockers/reactivation/DTO fields unchanged. Actual additional concurrency tests and local gates are in tests/reports/phase5-independent-review. Operator-only reproducible FIXTURE seeding: docs/18-SYNTHETIC-DEMO.md. New patch remains owner-committed/pushed for fresh CI and independent main-target PR review; no auto merge. Full-search latency/provider capacity verification is explicitly pending Phase7–8, with no public OSRM load test.

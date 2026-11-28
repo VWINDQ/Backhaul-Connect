@@ -72,4 +72,8 @@ public class JdbcAdminRepository implements AdminRepository {
                 """,Long.class,userId,userId);
         return new OutstandingWork(trips,requests,bookings);
     }
+
+    @Override public long activeAdministratorCount() {
+        return jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE role='ADMINISTRATOR' AND status='ACTIVE'",Long.class);
+    }
 }

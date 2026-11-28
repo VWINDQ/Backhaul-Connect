@@ -65,7 +65,10 @@ class AdminService {
 }
 interface ImpactRepository
 interface AdminRepository
-class SuspensionPolicy
+class SuspensionPolicy {
+  +requireAdministratorSafety(actor: User, target: User, activeAdministrators: long): void
+  +requireNoOutstandingWork(work: OutstandingWork): void
+}
 class MatchingRateLimit
 interface ResourceExpiry
 interface QuoteSigner
@@ -122,8 +125,9 @@ AdminService --> AdminRepository
 AdminService --> SuspensionPolicy
 note bottom of AdminService
 BR-54/DR-11: re-read actor, target and outstanding work
-inside the existing business write guard.
+and count ACTIVE Administrators inside the existing business write guard.
 Pending/active booking OR persisted OPEN trip blocks suspend.
+Self-suspension and last ACTIVE Administrator suspension denied (user-approved review extension).
 OPEN Shipper request alone permitted; suspended sessions denied.
 Dedicated approximate operational projections; no booking overrides.
 end note

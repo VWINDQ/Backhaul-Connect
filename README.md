@@ -1,6 +1,6 @@
 # Backhaul Connect
 
-Backend ของโครงการ University OOP ตาม Phase 0–3 approved baseline; Phase 4 milestones 4.0–4.8 ได้รับอนุมัติแล้ว สถานะและผลทดสอบจริงดู [PROGRESS.md](PROGRESS.md) และ [Phase 4 implementation](docs/14-PHASE4-IMPLEMENTATION.md) Phase 5 ได้รับอนุมัติแล้วบน feature/matching-engine โดยเริ่มจาก 5.0 review fixes; React frontend เป็นงานของ teammate ส่วน deployment ต้องได้รับอนุมัติแยก
+Backend ตาม Phase0–3 approved baseline; Phase4/5 implemented แล้วบน `feature/matching-engine` และ Phase5 ได้ conditional pass จาก independent review ของ commit [`87b8f29ea8b33cff97b3ca562161dcfbdc66f09e`](https://github.com/VWINDQ/Backhaul-Connect/commit/87b8f29ea8b33cff97b3ca562161dcfbdc66f09e). [GitHub Actions46020869218](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46020869218) ผ่านจริง รวม artifact upload. review fixes ที่อนุมัติเมื่อ2026-11-28 ผ่าน local gatesแล้ว:166 backend tests (157เดิม+9ใหม่), Python tests3/3, contract60/60, domain/matching97.88%; เจ้าของอนุญาตให้ agent commit/push patch นี้แล้ว และต้องตรวจ CI ของ new head แยกจาก remote baseline ดู [PROGRESS.md](PROGRESS.md). Frontend เป็นงาน teammate; ยังไม่เริ่ม Phase6/deployment/merge
 
 เริ่มอ่าน AGENTS.md, PLAN.md, PROGRESS.md และ docs/11-DECISIONS.md ก่อนแก้ไขโครงการ Original FR/NFR/BR/US/UC/AC ยังคงเป็น baseline; docs/12-PHASE4-CONTRACTS.md อธิบาย technical clarifications, privacy matrix และ transaction outcomes
 
@@ -46,12 +46,23 @@ Admin bootstrap เป็น opt-in ผ่าน BACKHAUL_ADMIN_EMAIL/PASSWORD/P
 - .agents/skills: หก project-specific skills
 - tests/reports: milestone reports และหลักฐานจากการรันจริง
 
-ไม่มี credentials ใน source control; ไม่ commit `.env`, `.local-tools` หรือ backend/target reviewed Phase4 baseline ถูก push และ CI ผ่านแล้ว ส่วน Phase5 feature changes ยังไม่ได้ commit/push และ workflow ที่แก้ใหม่ยังไม่รันบน remote ไม่มี deployment ผล local tests ไม่ใช่หลักฐาน production load/HTTPS; permitted LIVE routing มีหลักฐานแยกตาม milestone
+ไม่มี credentials ใน source control; ไม่ commit `.env`, `.local-tools` หรือ backend/target Phase5 reviewed commit87b8f29 ถูก push และ CI46020869218 ผ่านแล้ว ส่วน independent-review fixes ใหม่ให้ตรวจ publication/new-head CI จาก Git history และ Actions แยกจาก baseline ไม่มี deployment ผล local tests ไม่ใช่หลักฐาน production load/HTTPS; permitted LIVE routing มีหลักฐานแยกตาม milestone
 
 ## Backend collaboration / Phase 5
 
-Reviewed baseline: 6217dfc29c87543faaa6045806553a90eda11f24. Use feature/matching-engine for backend work; preserve frontend teammate files and existing shared DTO fields. Compose uses the same pinned multi-architecture MySQL OCI index without forcing ARM64; Docker selects native ARM64/AMD64. Registry manifest compatibility is checked separately from actually running a teammate's machine.
+Current reviewed Phase5 baseline: 87b8f29ea8b33cff97b3ca562161dcfbdc66f09e. Phase4 baseline6217dfc retained in historical reports. Use feature/matching-engine for backend work; preserve frontend teammate files and existing shared DTO fields. Compose uses the same pinned multi-architecture MySQL OCI index without forcing ARM64; Docker selects native ARM64/AMD64. Registry manifest compatibility is checked separately from actually running a teammate's machine.
 
 Touched Java methods use explicit steps/four-space indentation. A project-wide formatter remains deferred to a focused formatting-only change; do not combine broad reformatting with functional review fixes. Existing global business write guard remains unchanged. CI is configured to upload Surefire/Failsafe/JaCoCo/API artifacts even on failure; execution evidence belongs to the specific remote commit/run, not inferred from YAML.
 
 Phase5 พบและแก้ Thai calendar JDBC bug ด้วย ISO UTC Instant adapter; raw MySQL regression อยู่ UtcPersistenceIT Local development DB ไม่มีข้อมูลเดิมที่ได้รับผล ไม่ auto-repair ข้อมูลระบบอื่น ดู docs/15-PHASE5-IMPLEMENTATION.md ก่อน upgrade dependencies หรือย้ายข้อมูล
+
+
+## Synthetic demo และ independent-review fixes
+
+Admin suspend ปฏิเสธ409 หากเป็นบัญชีตนเองหรือ last ACTIVE Administrator โดยอ่าน actor/target/count ใน global write guard เดิม พร้อม BR54 work blockers. ดู Decision Log/API handoff สำหรับ authorized extension; ไม่มีการเปลี่ยน DTO fields.
+
+Explicit local demo เท่านั้น: `python3 scripts/init-demo-env.py` สร้าง ignored `.env.demo` ด้วย random credentials/0600 จากนั้นใช้ `compose.demo.yaml` และ `scripts/seed-synthetic-demo.py` ตาม [demo guide](docs/18-SYNTHETIC-DEMO.md). Seed ปฏิเสธ remote/production/nonempty schema ก่อน Flyway; ไม่ reset ข้อมูลและไม่รันอัตโนมัติ ใช้ finite FIXTURE และ future-relative dates ไม่มี public OSRM calls.
+
+Full-search latency/provider capacity เป็น verification งาน Phase7–8 ที่ยังไม่ทำ: ต้องแยก complete search time/routing queue/network/computation และใช้ permitted provisioned provider ห้าม load-test public OSRM. ไม่มีผล performance ใหม่ที่อ้างขึ้นเอง
+
+รายงาน review fixes: [actual verification](tests/reports/phase5-independent-review/REPORT.md); [commit/PR plan targeting main](docs/19-PHASE5-REVIEW-PR-PLAN.md). Historical milestone reports คงเดิมทั้งหมด และทั้ง157 testsเดิมยังอยู่ครบ

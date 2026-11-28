@@ -1,0 +1,48 @@
+{
+  "status": "PASS_LOCAL_REVIEW_FIXES",
+  "reviewedCommit": "87b8f29ea8b33cff97b3ca562161dcfbdc66f09e",
+  "remoteReviewedRun": 46020869218,
+  "branch": "feature/matching-engine",
+  "backend": {
+    "surefire-reports": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failsafe-reports": {
+      "tests": 93,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "originalTestsPreserved": 157,
+  "additionalBackendTests": 9,
+  "pythonScriptTests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "contracts": {
+    "passed": 60,
+    "total": 60
+  },
+  "coverage": {
+    "scope": "all domain plus entire matching",
+    "coveredLines": 692,
+    "totalLines": 707,
+    "percent": 97.88
+  },
+  "uml": {
+    "syntaxChecked": 18,
+    "affectedRenderedAndVisuallyInspected": 3
+  },
+  "newPublicOperations": 0,
+  "publicOperationsTotal": 42,
+  "actualCLISeed": "PASS_FRESH_ISOLATED_MYSQL_FIXTURE_ONLY",
+  "actualCLIRerun": "REFUSED_NO_OVERWRITE",
+  "originalTestSourcesHistoricalReportsFrontendMigrationsWriteGuard": "UNCHANGED",
+  "newPatchRemoteCI": "VERIFY_PUBLISHED_HEAD_SEPARATELY",
+  "phase6DeploymentMerge": "NOT_PERFORMED",
+  "publicationAuthorization": "OWNER_AUTHORIZED_AGENT_COMMIT_PUSH_2026-11-28_EXISTING_GIT_IDENTITY"
+}

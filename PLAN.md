@@ -1,5 +1,5 @@
 # Milestone Plan — Backhaul Connect
-Phase 0–3 and DD-01–09 approved; Phase 4 milestones 4.0–4.8 authorized by the user on 2026-11-27. Finish all blocking contracts in 4.0 before application code. Continue sequentially while unblocked. Phase 5 milestones 5.0–5.9 are explicitly authorized after conditional review of Phase 4 commit 6217dfc29c87543faaa6045806553a90eda11f24. Phase 6–10 still require separate approval.
+Phase0–3/DD01–09 approved; Phase4/5 implemented. Current independent-review baseline87b8f29ea8b33cff97b3ca562161dcfbdc66f09e on feature/matching-engine has successful remote Actions46020869218. User authorizes targeted Phase5 review fixes on2026-11-28: atomic self/last-active Administrator suspension safety, repository status/handoff updates and a reproducible isolated synthetic demo seed. Existing157 tests and historical reports must be preserved. New patch passed local gates; owner now authorizes agent commit/push, followed by exact-head remote CI verification. Phase6–10 implementation still requires separate approval.
 
 | Phase | Scope / deliverable | Exit gate / validation |
 |---|---|---|
@@ -48,3 +48,20 @@ Work only on `feature/matching-engine`. Frontend belongs to another team member;
 | 5.7 | impact backend and additive baseline migration | approved cohort/known load/negative and null metrics/provenance; no invented factors |
 | 5.8 | Administrator lists/suspend/reactivate/impact | real MySQL atomic BR-54 guards and existing-session invalidation; private projections |
 | 5.9 | Phase 5 exit report/RTM/UML/OpenAPI | FR-18–29/41–50, AC-24–43/65–76 + all44 Phase4 targets; domain/matching>=80%; stop before Phase6 |
+
+
+## Authorized Phase5 independent-review patch
+
+| Work | Deliverable / gate |
+|---|---|
+| Administrator safety |409 for own account/last ACTIVE Administrator; count/current actor/target under existing write guard; actual MySQL mutual/concurrent suspension tests; preserve BR54 blockers |
+| Synthetic demo | Explicit fresh loopback backhaul_demo_* DB, private environment credentials, future relative dates, Carrier/Shipper/Admin, vehicles/trips/requests, real FIXTURE matching, booking/impact examples; refuse overwrite/rerun/production |
+| Repository/handoff | README/PLAN/PROGRESS reflect published87b8f29 + successful46020869218; preserve frozen reports; six frontend contract points explicit; no frontend edits |
+| Exit | Full157 original tests plus additional regressions, schema/coverage/affected UML; actual seed safety/CLI verification; clean commit/PR plan targeting main, no automatic merge |
+
+## Phase7–8 pending verification (not performance results)
+
+Measure complete full-search latency at agreed dataset sizes without truncating candidates. Record retrieval/refresh/scoring/routing/queue components, p50/p95/distribution and attempted/eligible/unavailable counts; distinguish computation-only precomputed/fixture measurements from actual provider E2E. Verify configured provider rate/concurrency, queue/deadline/capacity and acceptable complete-search latency against approved NFRs using controlled or appropriately provisioned/permitted infrastructure. Public OSRM demo servers must never be load-tested. No benchmark, provider capacity or performance claim is made by current correctness/seed tests. Actual experiments remain separately authorized Phase7–8 work.
+
+
+Review-fix local exit2026-11-28 PASS:166 backend tests (157 original preserved +9 additional),3 Python tests,60/60 contracts,97.88% domain/matching line coverage,18 UML syntax/3 affected renders and actual fresh local FIXTURE seed/reseed refusal. Concrete file/commit/draft PR plan prepared for owner, targeting main without auto-merge. New remote CI must be checked for the published head after authorized agent commit/push; historical87b8f29/run46020869218 remain the reviewed remote evidence. No next-phase implementation starts.

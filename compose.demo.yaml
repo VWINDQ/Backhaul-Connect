@@ -1,0 +1,23 @@
+name: backhaul-demo-${BACKHAUL_DEMO_INSTANCE:?Create a private .env.demo first}
+services:
+  mysql:
+    image: mysql:8.4.13.1@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+    environment:
+      MYSQL_DATABASE: ${BACKHAUL_DEMO_DB_NAME:?Set the isolated backhaul_demo_* name}
+      MYSQL_USER: ${BACKHAUL_DEMO_DB_USER:?Set demo DB user}
+      MYSQL_PASSWORD: ${BACKHAUL_DEMO_DB_PASSWORD:?Set demo DB password}
+      MYSQL_ROOT_PASSWORD: ${BACKHAUL_DEMO_ROOT_PASSWORD:?Set independent demo root password}
+      TZ: UTC
+    command: ["--default-time-zone=+00:00", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    ports:
+      - "127.0.0.1:${BACKHAUL_DEMO_DB_PORT:?Set unused local demo port}:3306"
+    volumes:
+      - demo-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql --protocol=socket -uroot -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+volumes:
+  demo-mysql-data:
