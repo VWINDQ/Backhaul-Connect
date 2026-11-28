@@ -1,0 +1,570 @@
+body {
+  font-family: "Leelawadee UI", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { font-weight: 600; line-height: 1.45; }
+h1 { font-size: clamp(26px, 3vw, 36px); }
+h2 { font-size: 21px; }
+small, .readonly, .eyebrow { font-size: 14px; color: #514e43; }
+header { border-bottom: 2px solid #e6dfc6; }
+.flow { margin-bottom: 20px; }
+.flow a, nav a { font-size: 14px; }
+.card { padding: 24px; border-color: #d0cbbb; }
+.sectionhead { align-items: center; }
+.sectionhead, .stephead { padding-bottom: 12px; border-bottom: 1px solid #ded9ca; }
+.stats .stat { align-items: baseline; }
+.stat small { display: block; margin-top: 4px; }
+.request .meta, .facts { background: #f5f3eb; padding: 10px 12px; border-radius: 6px; }
+.meta, .metricrow, label, .track b { font-size: 15px; }
+.metricrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
+.metricrow b, .facts b { font-weight: 600; }
+.metricrow span { color: #514e43; }
+.track { gap: 16px; }
+.track small { margin-top: 2px; }
+.privacy .area p { margin: 0 0 8px; }
+.price { line-height: 1.3; margin-bottom: 10px; }
+details[open] > summary { margin-bottom: 8px; }
+.btn[href], .flow a, nav a { transition: background-color 150ms ease, border-color 150ms ease; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid #725100;
+  box-shadow: 0 0 0 2px #fff;
+}
+@media (max-width: 599px) {
+  .card { padding: 16px; }
+  .flow a { font-size: 13px; }
+  .stat small { display: none; }
+  .metricrow { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn[href], .flow a, nav a { transition: none; }
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sidebar-logo {
+  display: grid;
+}
+.sidebar-logo .brand-logo {
+  grid-area: 1 / 1;
+}
+.sidebar-logo .brand-logo:first-child {
+  clip-path: inset(0 80% 0 0);
+}
+.sidebar-logo .brand-logo:last-child {
+  clip-path: inset(0 0 0 20%);
+  filter: brightness(0) invert(1);
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-brand .brand-logo {
+  width: clamp(112px, 18vw, 156px);
+}
+
+/* The horizontal navigation replaces the sidebar on smaller screens. */
+@media (min-width: 1024px) {
+  .flow { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .flow {
+    display: flex;
+    gap: 4px 8px;
+    padding: 8px;
+    background: #171714;
+    border: 1px solid #333128;
+    border-radius: 8px;
+  }
+
+  .flow a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: transparent;
+    border: 0;
+    border-inline-start: 3px solid transparent;
+    border-radius: 6px;
+    color: #e8e5db;
+  }
+
+  .flow a:hover,
+  .flow a:focus-visible {
+    background: #29271f;
+  }
+
+  .flow a.current {
+    background: #343127;
+    border-inline-start-color: #ffcf24;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+
+@media (max-width: 1023px) {
+  .flow {
+    margin: 0;
+    padding: 4px 16px 8px;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 2px solid #ffcf24;
+  }
+}
+
+@media (max-width: 599px) {
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+    padding-inline: 12px;
+  }
+
+  .flow a {
+    min-height: 44px;
+    padding: 6px 8px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
+
+aside nav a.active,
+.flow a.current {
+  background: #ffcf24;
+  border-inline-start-color: #ffcf24;
+  color: #171714;
+  font-weight: 600;
+}
+
+aside nav, .flow { position: relative; }
+aside nav a, .flow a { position: relative; z-index: 1; }
+aside nav a.active.nav-sliding,
+.flow a.current.nav-sliding {
+  background: transparent;
+  border-color: transparent;
+  color: #e8e5db;
+  transition: none;
+}
+
+aside nav a.nav-destination,
+.flow a.nav-destination {
+  animation: nav-label-arrival 380ms step-end forwards;
+  background: transparent;
+}
+
+@keyframes nav-label-arrival {
+  to { color: #171714; }
+}
+
+.nav-indicator {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 8px;
+  background: #ffcf24;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  aside nav a:not(.active):not(.nav-sliding),
+  .flow a:not(.current):not(.nav-sliding) {
+    transition: background-color 180ms ease, color 180ms ease, padding-inline-start 180ms ease;
+  }
+
+  aside nav a:not(.active):not(.nav-sliding):hover,
+  .flow a:not(.current):not(.nav-sliding):hover {
+    background: #323026;
+    color: #ffdf62;
+    padding-inline-start: 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    aside nav a:not(.active):not(.nav-sliding),
+    .flow a:not(.current):not(.nav-sliding) {
+      transition: none;
+    }
+  }
+}
+
+/* Use neutral edges on content blocks and navigation surfaces. */
+.stats, .card.match, .card.match.best {
+  border: 1px solid var(--border);
+}
+.notice, .notice.warning {
+  border: 0;
+}
+aside { border-inline-end: 0; }
+aside nav a.active, .flow a, .flow a.current { border-inline-start: 0; }
+@media (max-width: 1023px) {
+  .flow { border-bottom: 0; }
+}
+
+/* Shared dispatch workspace rhythm. */
+:root { --bg: #f5f4ef; --border: #dedbd1; }
+.pagehead { margin-bottom: 24px; }
+.card { border-color: var(--border); margin-bottom: 16px; }
+.sectionhead, .stephead { padding-bottom: 0; border-bottom: 0; }
+.request .meta { background: transparent; padding: 0; }
+.request .btn { background: #fff; color: var(--ink); border-color: #817a65; }
+.request .btn:hover { background: #f5f2e6; }
+.stats .stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.stat .number, .price, .score { font-variant-numeric: tabular-nums; }
+.facts { margin-block: 8px; padding: 12px; }
+.notice { background: #eeece4; }
+.notice.warning { background: #fff4cd; }
+aside nav a:not(.active):not(.nav-sliding),
+.flow a:not(.current):not(.nav-sliding) {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  aside nav a:not(.active):not(.nav-sliding):hover { padding-inline-start: 16px; }
+  .flow a:not(.current):not(.nav-sliding):hover { padding-inline-start: 12px; }
+}
+@media (max-width: 599px) {
+  main { padding-top: 20px; }
+  .pagehead { margin-bottom: 16px; }
+  .stat .number { font-size: 24px; }
+  .flow a { font-size: 14px; }
+  .flow a:not(.current):not(.nav-sliding):hover { padding-inline-start: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  aside nav a:not(.active):not(.nav-sliding),
+  .flow a:not(.current):not(.nav-sliding) { transition: none; }
+}
+
+.flow-icon { display: none; }
+
+@media (max-width: 599px) {
+  .flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 0;
+  }
+
+  .flow a,
+  .flow a:not(.current):not(.nav-sliding):hover {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 4px 0;
+    text-align: center;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .flow-icon {
+    display: block;
+    font: 20px / 20px "Segoe UI Symbol", sans-serif;
+  }
+
+  .flow a.current,
+  .flow a.current.nav-sliding {
+    background: transparent;
+    color: #ffcf24;
+  }
+}
+
+/* One outline icon family for both navigation layouts. */
+.menu-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+.menu-icon::before, .menu-icon::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+.menu-icon--dashboard::before {
+  inset: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+.menu-icon--dashboard::after {
+  inset: 6px 3px 3px 7px;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+}
+.menu-icon--request::before {
+  inset: 1px 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.menu-icon--request::after {
+  inset: 5px 6px;
+  border-block: 1.5px solid currentColor;
+}
+.menu-icon--matches::before {
+  inset: 4px 1px 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px 5px 2px 2px;
+}
+.menu-icon--matches::after {
+  left: 3px;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 8px 0 currentColor;
+}
+.menu-icon--route::before {
+  inset: 2px 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 8px 4px 8px 4px;
+  transform: rotate(-25deg);
+}
+.menu-icon--route::after {
+  inset: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.menu-icon--tracking::before {
+  inset: 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.menu-icon--tracking::after {
+  left: 8px;
+  top: 4px;
+  width: 4px;
+  height: 6px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+aside nav a,
+.flow a { display: flex; align-items: center; gap: 10px; }
+aside nav a.active,
+.flow a.current {
+  background: #343127;
+  color: #ffcf24;
+}
+.nav-indicator { background: #343127; }
+@media (max-width: 599px) {
+  .flow a { gap: 4px; }
+  .flow a.current { background: transparent; }
+}
+
+/* Navigation outline marks, scaled equally in both layouts. */
+.menu-icon { width: 20px; height: 20px; }
+.menu-icon--dashboard::before {
+  inset: 2px auto auto 2px;
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 9px 0 currentColor, 0 9px currentColor, 9px 9px currentColor;
+}
+.menu-icon--dashboard::after {
+  inset: 4px auto auto 4px;
+  width: 3px;
+  height: 3px;
+  border: 0;
+  background: #171714;
+  box-shadow: 9px 0 #171714, 0 9px #171714, 9px 9px #171714;
+}
+.menu-icon--request::after {
+  inset: 6px 6px 5px;
+  border: 0;
+  background: linear-gradient(currentColor,currentColor) center / 8px 1.5px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 1.5px 8px no-repeat;
+}
+.menu-icon--matches::before {
+  inset: 4px 1px 5px;
+  border-radius: 2px 7px 2px 2px;
+  background: linear-gradient(currentColor,currentColor) 65% center / 1.5px 100% no-repeat;
+}
+.menu-icon--matches::after { left: 4px; box-shadow: 8px 0 currentColor; }
+.menu-icon--route::before {
+  inset: 5px 3px;
+  border: 0;
+  border-bottom: 1.5px solid currentColor;
+  border-radius: 55%;
+  transform: rotate(-35deg);
+}
+.menu-icon--route::after {
+  inset: 11px auto auto 1px;
+  width: 6px;
+  height: 6px;
+  border: 0;
+  background: currentColor;
+  box-shadow: 12px -9px currentColor;
+}
+aside nav a.active, .flow a.current { background: transparent; color: #ffcf24; }
+aside nav a.active:hover, .flow a.current:hover { background: #29271f; }
+
+/* Outline endpoints and clock hand use the same weight as the other marks. */
+.menu-icon--route::after {
+  border: 1.5px solid currentColor;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 50%;
+}
+.menu-icon--route {
+  background: radial-gradient(circle at 16px 5px, transparent 1.4px,
+    currentColor 1.6px 2.8px, transparent 3px);
+}
+.menu-icon--tracking::before {
+  inset: 2px;
+  border-right-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.menu-icon--tracking::after {
+  top: 5px;
+  left: 9px;
+  width: 4px;
+  height: 5px;
+  border-radius: 0 0 0 1px;
+}
+h1[tabindex="-1"]:focus { outline: none; }
+
+/* Reference navigation artwork uses one shared 24-unit outline grid. */
+svg.menu-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Stable menu geometry when the active label changes weight. */
+html { scrollbar-gutter: stable; }
+@media (min-width: 1024px) {
+  aside nav {
+    grid-auto-rows: 48px;
+    gap: 4px;
+  }
+  aside nav a,
+  aside nav a:not(.active):not(.nav-sliding):hover {
+    min-width: 0;
+    padding: 0 12px;
+    gap: 12px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+}
+
+/* Inline navigation actions inside cards. */
+.card .textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #e5d18a;
+  border-radius: 8px;
+  background: #fff4cc;
+  color: #332600;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.card .textlink:hover {
+  border-color: #d2a921;
+  background: #ffe796;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card .textlink { transition: none; }
+}
+
+/* Keep every connector on the centerline of its endpoint markers. */
+.route i {
+  flex: 0 0 40px;
+  height: 10px;
+  background: linear-gradient(#b2a789, #b2a789) center / 100% 2px no-repeat;
+}
+.route i::before,
+.route i::after {
+  top: 0;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid #8b690e;
+  border-radius: 50%;
+}
+.route i::before { left: 0; background: #ffcf24; }
+.route i::after { right: 0; background: #fff; }
+
+.track {
+  --step-gap: 16px;
+  --marker-center: 12px;
+  position: relative;
+  gap: var(--step-gap);
+  padding-left: 24px;
+  border-left: 0;
+}
+.track > div::before {
+  z-index: 1;
+  top: calc(var(--marker-center) - 5px);
+  left: -24px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid #998c69;
+  background: #fff;
+}
+.track > div.done::before {
+  background: #ffcf24;
+  border-color: #8b690e;
+}
+.track > div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: var(--marker-center);
+  bottom: calc(-1 * (var(--step-gap) + var(--marker-center)));
+  left: -20px;
+  width: 2px;
+  background: #c1b79d;
+}
+
+.route {
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.route span { min-width: 0; }
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("NotoSansThai.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body {
+  font-family: "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+}
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.location-fields {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 12px 0;
+  margin: 0;
+  border: 0;
+}
+.location-fields legend { font-weight: 600; }
+.location-fields label input,
+.location-fields label select { margin-top: 6px; }
+.location-fields .map-trigger { margin-top: 12px; cursor: pointer; }
+.location-dialog {
+  width: min(680px, calc(100% - 24px));
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.location-dialog::backdrop { background: rgb(0 0 0 / 50%); }
+.location-map { height: clamp(200px, 45vh, 360px); background: #efeee6; }
+.location-dialog [data-map-status] { min-height: 24px; margin: 8px 0; }
