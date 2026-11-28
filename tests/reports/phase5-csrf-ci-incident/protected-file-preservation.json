@@ -1,0 +1,11 @@
+{
+  "baseline": "3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f",
+  "byteIdenticalProtectedFiles": 356,
+  "changed": [],
+  "scope": [
+    "production Java/resources/migrations/contracts",
+    "frontend",
+    "UML sources/renders",
+    "all historical reports"
+  ]
+}

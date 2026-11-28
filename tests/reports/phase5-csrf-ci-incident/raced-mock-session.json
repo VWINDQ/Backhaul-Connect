@@ -1,0 +1,36 @@
+{
+  "outcomes" : [ {
+    "httpStatus" : 200,
+    "traceId" : "c5fa354c-d8e2-461f-8d5e-5c7104e5092b",
+    "mvcExceptionType" : null,
+    "responseBodyAllowlist" : {
+      "status" : "SUSPENDED",
+      "role" : "ADMINISTRATOR",
+      "rowVersion" : "1"
+    },
+    "securityDenial" : null
+  }, {
+    "httpStatus" : 403,
+    "traceId" : "9ee7bf78-ab42-46d7-8bb6-60eb741c9e7b",
+    "mvcExceptionType" : null,
+    "responseBodyAllowlist" : {
+      "code" : "FORBIDDEN",
+      "message" : "Operation not allowed or CSRF token invalid",
+      "fieldErrors" : [ ],
+      "traceId" : "9ee7bf78-ab42-46d7-8bb6-60eb741c9e7b"
+    },
+    "securityDenial" : {
+      "exceptionType" : "InvalidCsrfTokenException",
+      "authenticated" : true,
+      "authorities" : [ "ROLE_ADMINISTRATOR" ]
+    }
+  } ],
+  "repository" : {
+    "distinctRawTokensGenerated" : true,
+    "absentLoads" : 2,
+    "generatedRawTokens" : 2
+  },
+  "forcedMissingLoadInterleaving" : true,
+  "suspendedCount" : 1,
+  "scope" : "Actual MySQL and unchanged real Spring Security; test-only repository load rendezvous/denial observer; no token/session/password values"
+}

@@ -1,0 +1,1016 @@
+[
+  {
+    "name": "com.backhaulconnect.AccountDomainTest",
+    "phase": "surefire-reports",
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "RD01_roleHierarchyImplementsExistingCapabilityMatrix",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[1]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[2]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[3]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[4]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[5]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[6]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneInvalid(String)[7]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC09_versionsAndIdsStrictAndBounded",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[1]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[2]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[3]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[4]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[5]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[6]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[7]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_emailInputValidation(String)[8]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC10_offsetConversionMicrosecondsAndClock",
+        "status": "PASS"
+      },
+      {
+        "name": "invalidPersistenceIdentityCannotConstructAccount",
+        "status": "PASS"
+      },
+      {
+        "name": "TC02_inputDecimalsRejectScaleOverflowAndNoncanonicalSyntax",
+        "status": "PASS"
+      },
+      {
+        "name": "AC11_profileAndAccountInvariantsAreEncapsulated",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_passwordCodePointsAndBcryptByteLimit",
+        "status": "PASS"
+      },
+      {
+        "name": "TC08_phoneAndTextNormalization",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.AdminBootstrapTest",
+    "phase": "surefire-reports",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "existingAdminIsNeverReactivatedOrPasswordReset",
+        "status": "PASS"
+      },
+      {
+        "name": "noCredentialsMeansNoProvisioningAndPartialCredentialsFail",
+        "status": "PASS"
+      },
+      {
+        "name": "provisionOnlyEnvironmentAdminAndNeverPromoteExistingCarrier",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.ArchitectureTest",
+    "phase": "surefire-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "NFR22_24_domainHasNoFrameworkWebOrPersistenceDependency",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.BCryptCostTest",
+    "phase": "surefire-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "NFR06_cost10MeasuredWithoutRecordingCredentials",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.BookingDomainTest",
+    "phase": "surefire-reports",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "committedOutcomeThrowsOnlyWhenCallerUnwraps",
+        "status": "PASS"
+      },
+      {
+        "name": "TC04_11_snapshotRoundTripCanonicalAndLegacyMissingExplicit",
+        "status": "PASS"
+      },
+      {
+        "name": "AC47_51_terminalRejectionAndCancellationCannotRepeat",
+        "status": "PASS"
+      },
+      {
+        "name": "AC57_64_guardedTransitionsAndImmutableOrderedEvents",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.BookingValidationTest",
+    "phase": "surefire-reports",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "TC11_signedWrongPurposeUnknownFieldsAndWrongTypesRejected",
+        "status": "PASS"
+      },
+      {
+        "name": "TC03_routeEvidenceRoundTripStrictnessAndActualSchemaArtifact",
+        "status": "PASS"
+      },
+      {
+        "name": "TC02_originalAndNewAreRoundedBeforeDetourAndCost",
+        "status": "PASS"
+      },
+      {
+        "name": "routeUnavailableIsExplicitAndBookingValidationHasNoExternalWorkUnderGuard",
+        "status": "PASS"
+      },
+      {
+        "name": "TC10_waitingHandlingAndInclusiveWindowBoundaries",
+        "status": "PASS"
+      },
+      {
+        "name": "TC11_signedQuoteActorExpiryMaterialRevisionsAndTamper",
+        "status": "PASS"
+      },
+      {
+        "name": "AC44_45_allHardConstraintsApplyBeforeRoutes",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.CoreDomainTest",
+    "phase": "surefire-reports",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "DR10_releaseUnreadyAndAfterDepartureHasDifferentTerminalOutcomes",
+        "status": "PASS"
+      },
+      {
+        "name": "AC07_09_vehicleOwnershipCapabilitiesAndRevisions",
+        "status": "PASS"
+      },
+      {
+        "name": "AC16_17_19_requestLifecycleAndTerminalGuards",
+        "status": "PASS"
+      },
+      {
+        "name": "AC08_13_17_capacityImmutableAndExactBounds",
+        "status": "PASS"
+      },
+      {
+        "name": "AC13_knownLoadAndPriceCanonicalPolicy",
+        "status": "PASS"
+      },
+      {
+        "name": "BR13_locationsAndHalfOpenSchedules",
+        "status": "PASS"
+      },
+      {
+        "name": "BR36_40_tripReservationReleaseOnlyOnceAndNoCompletedReopen",
+        "status": "PASS"
+      },
+      {
+        "name": "DR08_42_requestWindowInclusiveThenExpiryAndReopen",
+        "status": "PASS"
+      },
+      {
+        "name": "AC20_21_tripEditingCancellationAndExpiryBoundaries",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.DemoSeedConfigTest",
+    "phase": "surefire-reports",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "incompleteOrNonSyntheticAccountsAndWeakQuoteKeysAreRejected",
+        "status": "PASS"
+      },
+      {
+        "name": "remoteProductionUnexpectedJdbcOptionsAndDeploymentProfilesAreRejectedBeforeConnection",
+        "status": "PASS"
+      },
+      {
+        "name": "explicitOptInLocalDatabaseAndIndependentEnvironmentCredentialsAreRequired",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.ExpirySchedulerTest",
+    "phase": "surefire-reports",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "actualSpringScheduledTriggerRetriesAfterFailedTick",
+        "status": "PASS"
+      },
+      {
+        "name": "schedulerCanBeDisabledForDeterministicIntegrationClock",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.ImpactCalculatorTest",
+    "phase": "surefire-reports",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "AC65_66_68_73_74_completedAveragesAndDefinedCohortAreExact",
+        "status": "PASS"
+      },
+      {
+        "name": "AC67_mixedSourcesMissingInputsAndPartialCoverageRemainExplicit",
+        "status": "PASS"
+      },
+      {
+        "name": "BR50_51_baselineProvenanceAndOptionalFactorsAreValidated",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.MatchingStrategyTest",
+    "phase": "surefire-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "DT12_concurrentRequestsSelectIndependentStrategiesWithoutMutableSelector",
+        "status": "PASS"
+      },
+      {
+        "name": "DR07_distanceUsesCommonRequestDenominatorWhileBalancedUsesSharedMinimum",
+        "status": "PASS"
+      },
+      {
+        "name": "TC02_precisionRemainsDecimal128AndHardConstraintsPrecedeScoring",
+        "status": "PASS"
+      },
+      {
+        "name": "AC35_equalScoresUseDetourThenNumericTripIdAndNeverDisplayRounding",
+        "status": "PASS"
+      },
+      {
+        "name": "AC31_34_approvedDistanceCostBalancedFixtureUsesPolymorphicCalculations",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.OsrmRoutingTest",
+    "phase": "surefire-reports",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "malformedProviderResponsesAndDatasetChangesAreUnavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "transientServerErrorHasAtMostOneConfiguredRetryAndNoTransactionRouting",
+        "status": "PASS"
+      },
+      {
+        "name": "explicitFixtureModeNeverDerivesUnknownRoutesAndPublicDemoPolicyIsEnforced",
+        "status": "PASS"
+      },
+      {
+        "name": "timeoutOversizedChunkedBodyWrongContentTypeAndRedirectsAreBounded",
+        "status": "PASS"
+      },
+      {
+        "name": "comparisonConcurrencyAndQueueWaitAreBounded",
+        "status": "PASS"
+      },
+      {
+        "name": "exactLegCountCoordinateRangesNumericUnitsAndMissingGeometryAreValidated",
+        "status": "PASS"
+      },
+      {
+        "name": "AC39_43_actualHttpAdapterUsesWaypointOrderCanonicalMetersAndProvenance",
+        "status": "PASS"
+      },
+      {
+        "name": "TC02_decimalLexemesAreNotConvertedThroughBinaryDoubleAndShorterRoutesRemainActual",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.SuspensionPolicyTest",
+    "phase": "surefire-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "BR54_DR11_anyOpenTripOrOutstandingBookingBlocksButOpenShipperRequestAloneDoesNot",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.TransactionRetryTest",
+    "phase": "surefire-reports",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "DD03_retriesRolledBackLockFailureOnceAndDoesNotDuplicateMutation",
+        "status": "PASS"
+      },
+      {
+        "name": "DD03_doesNotRetryArbitraryApplicationFailure",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.account.infrastructure.AuthRateLimitTest",
+    "phase": "surefire-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "rateLimitRejectsOverflowAndResetsAfterMinute",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.AccountHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "NFR06_07_realHttpCsrfSessionCookieIsHttpOnlyAndSameSite",
+        "status": "PASS"
+      },
+      {
+        "name": "currentRoleMismatchInvalidatesStaleSession",
+        "status": "PASS"
+      },
+      {
+        "name": "AC11_profileVersionAndStrictFieldsEnforced",
+        "status": "PASS"
+      },
+      {
+        "name": "DT18_suspensionInvalidatesExistingSessionAndRejectsLogin",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_publicAdminRegistrationForbidden",
+        "status": "PASS"
+      },
+      {
+        "name": "NFR11_15_errorShapeContainsTraceWithoutSecrets",
+        "status": "PASS"
+      },
+      {
+        "name": "AC06_wrongRoleAndMissingCsrfDeniedBeforeMutation",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_invalidEmailRejectedByBackend",
+        "status": "PASS"
+      },
+      {
+        "name": "AC03_04_05_loginRotatesSessionClearsCsrfAndLogoutInvalidates",
+        "status": "PASS"
+      },
+      {
+        "name": "AC01_02_registerNormalizesAndRejectsCanonicalDuplicate",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.AdminHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "AC69_72_adminDedicatedListsPrivacyAndNoPartyCommandBypass",
+        "status": "PASS"
+      },
+      {
+        "name": "DR11_openShipperRequestCanSuspendExistingSessionDeniedAndReactivateRestoresLogin",
+        "status": "PASS"
+      },
+      {
+        "name": "BR54_realConcurrentBookingSubmissionAndSuspensionCannotOrphanPendingWork",
+        "status": "PASS"
+      },
+      {
+        "name": "BR54_realConcurrentTripCreationAndSuspensionCannotLeaveSuspendedOpenWork",
+        "status": "PASS"
+      },
+      {
+        "name": "AC70_71_76_openTripAndPendingOrActiveBookingsIndependentlyBlockSuspension",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.AdminSafetyHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "anotherAdministratorCanBeSuspendedAndReactivatedWithoutRemovingTheActor",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentCrossSuspensionsLeaveExactlyOneActiveAdministrator",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor",
+        "status": "PASS"
+      },
+      {
+        "name": "lastActiveAdministratorCannotSuspendAndDeniedCommandChangesNothing",
+        "status": "PASS"
+      },
+      {
+        "name": "selfSuspensionIsDeniedEvenWithAnotherActiveAdministrator",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.ApiContractHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "administratorCannotBypassPhase4PartyPrivacyOrCommands",
+        "status": "PASS"
+      },
+      {
+        "name": "protocolErrorsUseSafeEnvelopeAndNoStore",
+        "status": "PASS"
+      },
+      {
+        "name": "publishedOpenApiMatchesEveryImplementedMappingAndActualResponses",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.BookingHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "AC44_45_53_pendingSnapshotCapacityPrivacyAndOwnerListing",
+        "status": "PASS"
+      },
+      {
+        "name": "AC47_rejectReopensRequestAndTerminalHistoryDoesNotFollowLaterEdits",
+        "status": "PASS"
+      },
+      {
+        "name": "DR10_cancelAcceptedAfterDepartureExpiresButConfirmedNeverAutoExpires",
+        "status": "PASS"
+      },
+      {
+        "name": "AC49_55_quoteReplayAndConcurrentSubmitCannotDuplicateRequest",
+        "status": "PASS"
+      },
+      {
+        "name": "AC52_midAcceptFailureRollsBackEveryEntityAndEvent",
+        "status": "PASS"
+      },
+      {
+        "name": "AC54_contentChangesWhileRoutingRejectStaleUnderGuard",
+        "status": "PASS"
+      },
+      {
+        "name": "AC46_50_51_acceptThenCancelRestoresExactlyOnceAndHidesContactsAgain",
+        "status": "PASS"
+      },
+      {
+        "name": "TC05_routingFailureRetriesWhileValidButExpiryCommitsWithConflict",
+        "status": "PASS"
+      },
+      {
+        "name": "AC48_56_concurrentAcceptOneWinnerAndCompetingPendingRejectedAtomically",
+        "status": "PASS"
+      },
+      {
+        "name": "invalidSubmitOwnershipTokenPriceAndVersionWriteNothing",
+        "status": "PASS"
+      },
+      {
+        "name": "AC54_changedRouteQuoteRejectsAndCommitsBefore409",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.CandidateRetrievalIT",
+    "phase": "failsafe-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "authorizationAndRequestStateAreCheckedBeforeAnySearch",
+        "status": "PASS"
+      },
+      {
+        "name": "expiredInactiveSuspendedAndUnavailableSchedulesAreExcluded",
+        "status": "PASS"
+      },
+      {
+        "name": "DD08_completedPlannedOverlapUsesSamePredicateAsBookingValidation",
+        "status": "PASS"
+      },
+      {
+        "name": "AC24_27_basicConstraintsFilterBeforeRoutingWithExactCapacityBounds",
+        "status": "PASS"
+      },
+      {
+        "name": "FR18_19_completeCandidateSetHasConstantQueryCountAndNoWritesOrRouting",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.CoreHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "DT_concurrentOverlappingTripCreationHasExactlyOneWinner",
+        "status": "PASS"
+      },
+      {
+        "name": "AC10_12_13_14_15_20_tripConstraintsOwnerEditsAndCancellation",
+        "status": "PASS"
+      },
+      {
+        "name": "DD08_completedPlannedIntervalsStillBlockButAdjacentIsPermitted",
+        "status": "PASS"
+      },
+      {
+        "name": "AC16_17_18_19_23_requestValidationOwnershipEditsAndCancellation",
+        "status": "PASS"
+      },
+      {
+        "name": "AC07_08_09_vehicleValidationOwnershipVersionAndNoMassAssignment",
+        "status": "PASS"
+      },
+      {
+        "name": "AC21_22_effectiveExpiryReadsDoNotWriteAndPaginationIsOwned",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.CsrfInitializationRaceIT",
+    "phase": "failsafe-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "initializedMockSessionSupportsConcurrentTokenReadsAndSuspensions",
+        "status": "PASS"
+      },
+      {
+        "name": "initializedRealTomcatSessionSupportsConcurrentTokenReadsAndSuspensions",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentFirstCsrfReadsReproduceInvalidToken403WithSharedMockSession",
+        "status": "PASS"
+      },
+      {
+        "name": "missingAndInvalidCsrfRemain403AndNeverReachAdministratorMutation",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentFirstCsrfReadsAlsoReproduce403WithRealTomcatSession",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.ImpactHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "AC65_67_74_75_snapshotUtilizationCoverageSavingsAndScope",
+        "status": "PASS"
+      },
+      {
+        "name": "DD07_acceptedActualShorterRouteAndImmutableMaximumAreUsed",
+        "status": "PASS"
+      },
+      {
+        "name": "snapshotRangeIsHalfOpenCurrentOnlyAndInvalidRangeIs400",
+        "status": "PASS"
+      },
+      {
+        "name": "AC67_68_missingBaselinesStayNullAndNegativeEstimatesRemainValid",
+        "status": "PASS"
+      },
+      {
+        "name": "AC65_currentMySqlSnapshotCountsSixDeliveredOfTenAndExcludesPendingSuccesses",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.MatchingBookingHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "FR18_40_publicFlowUsesActualHttpOsrmAdapterOutsideTransactions",
+        "status": "PASS"
+      },
+      {
+        "name": "AC45_48_publicQuotesKeepAtomicCompetingPendingRejection",
+        "status": "PASS"
+      },
+      {
+        "name": "AC41_54_publicQuotesStillRejectTamperWrongActorRevisionAndExactExpiry",
+        "status": "PASS"
+      },
+      {
+        "name": "FR18_40_publicQuoteToDeliveryWithExplicitFixtureProvider",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.MatchingBoundaryHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "AC24_31_exactWeightVolumeDetourAndBudgetPassAndOneUnitExcessIsExcluded",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.MatchingEngineIT",
+    "phase": "failsafe-reports",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "candidatesChangedWhileRoutingAreDiscardedAndExactComparisonConflicts",
+        "status": "PASS"
+      },
+      {
+        "name": "DT12_concurrentDatabaseBackedSearchesDoNotShareStrategySelection",
+        "status": "PASS"
+      },
+      {
+        "name": "AC36_42_partialUnavailableAllUnavailableAndHardFailureAreDistinct",
+        "status": "PASS"
+      },
+      {
+        "name": "AC24_38_fullEngineReusesConstraintsScoresCompleteCohortAndNeverWrites",
+        "status": "PASS"
+      },
+      {
+        "name": "AC28_30_timeAndBudgetFailuresNeverReachScoring",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.MatchingHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "AC36_42_emptyPartialAndAllUnavailableHaveDistinctHttpResponses",
+        "status": "PASS"
+      },
+      {
+        "name": "expensiveEndpointsShareBoundedActorRateLimitWithSafe429",
+        "status": "PASS"
+      },
+      {
+        "name": "ownershipRolesMalformedInputAndInactiveStateAreCheckedBeforeRouting",
+        "status": "PASS"
+      },
+      {
+        "name": "AC24_43_publicResultsAndRouteFollowApprovedFieldsQuotesAndPrivacy",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.PersistenceFoundationIT",
+    "phase": "failsafe-reports",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "DT15_activeRequestUniqueAndTerminalRelease",
+        "status": "PASS"
+      },
+      {
+        "name": "NFR13_rollbackRestoresAllAffectedRows",
+        "status": "PASS"
+      },
+      {
+        "name": "DT15_multiplePendingDoNotOccupyActiveTripKey",
+        "status": "PASS"
+      },
+      {
+        "name": "TC02_TC10_microsecondsAndDecimalScalesRoundTrip",
+        "status": "PASS"
+      },
+      {
+        "name": "DBChecks_negativeCapacityAndInvalidEnumsRejected",
+        "status": "PASS"
+      },
+      {
+        "name": "DT15_onlyOneConfirmedActiveBookingEvenWithRemainingCapacity",
+        "status": "PASS"
+      },
+      {
+        "name": "DD03_guardSerializesIndependentConnections",
+        "status": "PASS"
+      },
+      {
+        "name": "DBChecks_detourPriceAndAuditIdentityCannotContradict",
+        "status": "PASS"
+      },
+      {
+        "name": "DBChecks_foreignKeysRestrictHistoryDeletion",
+        "status": "PASS"
+      },
+      {
+        "name": "DD03_transactionAdapterUsesReadCommittedAndRollsBackCallbackFailure",
+        "status": "PASS"
+      },
+      {
+        "name": "BR50_51_impactBaselineConstraintsRequireProvenanceAndPreserveHistory",
+        "status": "PASS"
+      },
+      {
+        "name": "DD03_guardExistsAndFlywayIsRepeatable",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.Phase5ReviewHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "ISSUE01_carrierCannotCancelPendingEvenWhenExpiryIsDue",
+        "status": "PASS"
+      },
+      {
+        "name": "AC50_51_bothAcceptedPartiesCanCancelExactlyOnce(String)[1]",
+        "status": "PASS"
+      },
+      {
+        "name": "AC50_51_bothAcceptedPartiesCanCancelExactlyOnce(String)[2]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[1]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[2]",
+        "status": "PASS"
+      },
+      {
+        "name": "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[3]",
+        "status": "PASS"
+      },
+      {
+        "name": "ISSUE01_shipperPendingCancelAndCarrierRejectRemainAuthorized",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.SyntheticDemoSeedIT",
+    "phase": "failsafe-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "freshRealMySqlSeedUsesActualFixtureServicesAndRefusesEveryRerunWithoutDataChanges",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.TrackingExpiryHttpIT",
+    "phase": "failsafe-reports",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "DR08_requestWindowEqualityAndPendingExpiryCommitsBeforeConflict",
+        "status": "PASS"
+      },
+      {
+        "name": "periodicEntryRunsRealMySqlBatchAndVehicleCommandCleanupIsRetriable",
+        "status": "PASS"
+      },
+      {
+        "name": "AC60_61_wrongRoleOwnershipSequenceVersionAndCancellationGuard",
+        "status": "PASS"
+      },
+      {
+        "name": "DT_pickupVersusCancelHasOneAtomicWinner",
+        "status": "PASS"
+      },
+      {
+        "name": "DT_expiryDuringRoutingWinsAcceptAndDoesNotDuplicateEvents",
+        "status": "PASS"
+      },
+      {
+        "name": "AC57_58_59_62_63_64_trackingHistoryAndDeliveredPrivacy",
+        "status": "PASS"
+      },
+      {
+        "name": "pureValidationFailuresDoNotCommitExpiryAsSideEffect",
+        "status": "PASS"
+      },
+      {
+        "name": "AC21_tripCommandCommitsExpiryWithoutDependingOnWorkerAndUnauthorizedDoesNot",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "com.backhaulconnect.UtcPersistenceIT",
+    "phase": "failsafe-reports",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "TC08_isoUtcDatesPersistUnderThaiBuddhistLocaleAndNonUtcTimezone",
+        "status": "PASS"
+      }
+    ]
+  }
+]

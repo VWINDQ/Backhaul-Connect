@@ -1,0 +1,67 @@
+{
+  "status": "PASS_LOCAL_CSRF_CI_FIX",
+  "verifiedOn": "2026-11-28 Asia/Bangkok",
+  "branch": "feature/matching-engine",
+  "baseline": "3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f",
+  "rootCause": "Concurrent post-login first CSRF reads generate competing session tokens; reproduced with unchanged actual repository/security decisions under a test-only interleaving observer, both MockMvc and real Tomcat",
+  "originalCIInnerException": "NOT_CAPTURED",
+  "backend": {
+    "surefire-reports": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failsafe-reports": {
+      "tests": 98,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "originalTestsPreserved": 166,
+  "newTests": 5,
+  "backendTotal": 171,
+  "targetRepetitions": {
+    "iterations": 20,
+    "passed": 20,
+    "failed": 0,
+    "testRetries": 0,
+    "realMySql": true
+  },
+  "pythonTests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "contracts": {
+    "passed": 60,
+    "total": 60
+  },
+  "lineCoverage": {
+    "all domain plus entire matching": {
+      "coveredLines": 692,
+      "totalLines": 707,
+      "percent": 97.88
+    },
+    "domain": {
+      "coveredLines": 482,
+      "totalLines": 488,
+      "percent": 98.77
+    },
+    "matching": {
+      "coveredLines": 280,
+      "totalLines": 291,
+      "percent": 96.22
+    }
+  },
+  "naturalUnchangedTargetBaseline": {
+    "runs": 1,
+    "passed": 1,
+    "note": "Natural scheduling did not reproduce; forced valid interleaving confirmed the mechanism."
+  },
+  "productionFrontendMigrationsBusinessRulesWriteGuardHistoricalReports": "BYTE_IDENTICAL_TO_BASELINE",
+  "newHeadRemoteCI": "NOT_RUN_NOT_PUSHED",
+  "mergePhase6Deployment": "NOT_PERFORMED"
+}

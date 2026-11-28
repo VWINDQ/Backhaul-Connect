@@ -1,0 +1,13 @@
+{
+  "baseline": "3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f",
+  "originalCases": 166,
+  "preserved": 166,
+  "removedOrRenamed": [],
+  "additionalCases": [
+    "com.backhaulconnect.CsrfInitializationRaceIT#concurrentFirstCsrfReadsAlsoReproduce403WithRealTomcatSession",
+    "com.backhaulconnect.CsrfInitializationRaceIT#concurrentFirstCsrfReadsReproduceInvalidToken403WithSharedMockSession",
+    "com.backhaulconnect.CsrfInitializationRaceIT#initializedMockSessionSupportsConcurrentTokenReadsAndSuspensions",
+    "com.backhaulconnect.CsrfInitializationRaceIT#initializedRealTomcatSessionSupportsConcurrentTokenReadsAndSuspensions",
+    "com.backhaulconnect.CsrfInitializationRaceIT#missingAndInvalidCsrfRemain403AndNeverReachAdministratorMutation"
+  ]
+}

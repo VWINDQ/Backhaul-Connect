@@ -2,9 +2,19 @@
 
 Contract ตาม approved docs08/12 และ Phase5 authorization อยู่ `backend/src/main/resources/openapi/phase5.json` และ authenticated `/v3/api-docs`; Phase4 fields/paths เดิมคงเดิมทั้งหมด มี42 operations ใน backend. Published reviewed baseline คือ `87b8f29ea8b33cff97b3ca562161dcfbdc66f09e` บน `feature/matching-engine` พร้อม remote CI46020869218 success. Independent-review fixes ใหม่ต้องยึด commit/CI หลัง owner push แยกกัน; ยังไม่ merge main. ไม่มีการแก้ frontend implementation ในงานนี้
 
+Current independent-review head คือ3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f/PR#1: Push46158313903ผ่าน แต่ PR46158688938พบ CSRF initialization race ใน concurrent test; ดู incident report และ initialization requirements ด้านล่าง. รอ exact-new-head remote checks ของ fix ก่อน merge; historical successful run ไม่ได้ยืนยัน PR head นี้
+
 ## เริ่มเชื่อมต่อ
 
 Same-origin session + CSRF เดิม: GET `/api/v1/auth/csrf` แล้วส่ง headerName/token กับ register/login/write commands; หลัง login ขอ CSRF ใหม่; logout ยกเลิก session/token ให้ขอ CSRF ของ session ใหม่ก่อน login/register รอบถัดไป. Session cookie HttpOnly. ทุก operational/session/quote response เป็น no-store. IDs, rowVersion และ decimals เป็น JSON strings; counts/page/size เป็น numbers. UTC timestamp มี6 fractional digits. ห้าม re-rank ด้วย displayed score สองทศนิยม
+
+### CSRF initialization และ concurrent writes (CI incident 2026-11-28)
+
+ให้ API client มี single-flight CSRF initialization: รอ login สำเร็จ → ล้าง token เก่าใน memory → await GET `/api/v1/auth/csrf` เพียงหนึ่ง request ของ authenticated session → จึงปล่อย write commands ที่รออยู่ โดยใช้ returned headerName/token เดียวกัน. Shared promise ต้องสร้างก่อน dispatch GET เพื่อให้หลาย component รอ initialization เดียวกัน; อย่าให้แต่ละ worker ขอ first token พร้อมกัน. เก็บ token ใน memory ของ session ปัจจุบัน ไม่ log หรือ persist ลง URL/analytics. หลัง logout/session expiry ให้ทิ้ง token และ pending initialization; อย่าให้ late response ของ session เก่ามาทับ token ของ session ใหม่ หรือทำ login/logout ซ้อนกับ pending writes
+
+Login ล้าง repository token เดิมตาม security design. พบและ reproduce ด้วย real Tomcat ว่า first-time GET สองรายการอาจต่างอ่าน token ว่างแล้วสร้างคนละ raw token; POST ที่ใช้ token ถูกทับจะ403 `InvalidCsrfTokenException` ก่อน mutation. เมื่อ initialize เสร็จแล้ว concurrent writes ทำได้ตามปกติ; masked token ที่ GET ส่งกลับอาจต่างกันเพราะ BREACH protection แม้ underlying session token เดียวกัน จึงห้ามใช้ string inequality เป็นหลักฐานว่า token stale. 403 ยังคงเป็น failure: generic FORBIDDEN envelope ไม่แยก CSRF กับ authorization ให้ client เชื่อถือได้ ห้าม blind retry mutation; แสดง traceId และให้ตรวจ session/สิทธิ์หรือเริ่ม initialization ตาม flow ที่ควบคุมไว้
+
+ยังไม่เพิ่ม production repository synchronization: approved same-origin session flow รองรับ awaited initialization นี้ และ regression ยืนยัน real filters/session/write guard โดยไม่เปลี่ยน architecture. ถ้าภายหลังต้องรองรับ arbitrary clients ที่ bootstrap session เดียวกันพร้อมกัน ให้ทบทวน atomic repository initialization พร้อม tests และ deployment/session-store topology แยกต่างหาก; ไม่อ้างว่าปัญหานี้จำกัดอยู่แค่ MockHttpSession. หลักฐานและข้อจำกัด: `tests/reports/phase5-csrf-ci-incident/REPORT.md`. ไม่มี frontend source change ใน patch นี้
 
 | Endpoint | ผู้มีสิทธิ์ | ข้อมูล/พฤติกรรม |
 |---|---|---|

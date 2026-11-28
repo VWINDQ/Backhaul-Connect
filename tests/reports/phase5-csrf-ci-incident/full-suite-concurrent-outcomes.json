@@ -1,0 +1,19 @@
+[ {
+  "httpStatus" : 200,
+  "traceId" : "c4d667b9-6ca3-4f67-806e-f0465b60580d",
+  "mvcExceptionType" : null,
+  "responseBodyAllowlist" : {
+    "status" : "SUSPENDED",
+    "role" : "ADMINISTRATOR",
+    "rowVersion" : "1"
+  }
+}, {
+  "httpStatus" : 200,
+  "traceId" : "4987c616-e45e-4c5a-bd85-6b9f850316fe",
+  "mvcExceptionType" : null,
+  "responseBodyAllowlist" : {
+    "status" : "SUSPENDED",
+    "role" : "ADMINISTRATOR",
+    "rowVersion" : "1"
+  }
+} ]

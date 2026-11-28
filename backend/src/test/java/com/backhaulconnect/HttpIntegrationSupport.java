@@ -40,7 +40,9 @@ abstract class HttpIntegrationSupport extends SharedMySqlIT {
         mvc=MockMvcBuilders.webAppContextSetup(context).addFilters(trace).apply(springSecurity()).build();
         password=UUID.randomUUID().toString();
     }
-    record Csrf(String header,String token) {}
+    record Csrf(String header,String token) {
+        @Override public String toString() { return "Csrf[redacted]"; }
+    }
     Csrf csrf(MockHttpSession session) throws Exception {
         var response=mvc.perform(get("/api/v1/auth/csrf").session(session)).andExpect(status().isOk()).andReturn();
         var body=json.readTree(response.getResponse().getContentAsString());return new Csrf(body.get("headerName").asString(),body.get("token").asString());
