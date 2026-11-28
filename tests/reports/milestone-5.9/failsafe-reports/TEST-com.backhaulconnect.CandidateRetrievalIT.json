@@ -1,0 +1,30 @@
+{
+  "name": "com.backhaulconnect.CandidateRetrievalIT",
+  "tests": "5",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "2.063",
+  "cases": [
+    {
+      "name": "authorizationAndRequestStateAreCheckedBeforeAnySearch",
+      "status": "PASS"
+    },
+    {
+      "name": "expiredInactiveSuspendedAndUnavailableSchedulesAreExcluded",
+      "status": "PASS"
+    },
+    {
+      "name": "DD08_completedPlannedOverlapUsesSamePredicateAsBookingValidation",
+      "status": "PASS"
+    },
+    {
+      "name": "AC24_27_basicConstraintsFilterBeforeRoutingWithExactCapacityBounds",
+      "status": "PASS"
+    },
+    {
+      "name": "FR18_19_completeCandidateSetHasConstantQueryCountAndNoWritesOrRouting",
+      "status": "PASS"
+    }
+  ]
+}

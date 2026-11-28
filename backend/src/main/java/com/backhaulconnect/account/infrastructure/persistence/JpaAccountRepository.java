@@ -13,6 +13,7 @@ public class JpaAccountRepository implements AccountRepository {
     private final Clock clock;
     public JpaAccountRepository(UserJpaRepository repository, Clock clock) { this.repository=repository; this.clock=clock; }
     @Override public Optional<User> findByEmail(String email) { return repository.findByEmail(email).map(this::domain); }
+    @Override public java.util.List<User> findByIds(java.util.Collection<Long> ids) {return repository.findAllById(ids).stream().map(this::domain).toList();}
     @Override public Optional<User> findById(long id) { return repository.findById(id).map(this::domain); }
     @Override public User save(User user) {
         UserJpaEntity entity = user.id() == null ? new UserJpaEntity() : repository.findById(user.id())

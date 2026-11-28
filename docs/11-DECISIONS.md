@@ -64,3 +64,33 @@ Implemented-only OpenAPI 3.1 artifact is bound to `/v3/api-docs`; mapping/HTTP/s
 ### Phase 4 exit result
 
 2026-11-27: Phase 4 exit checks passed; see milestone-4.8/REPORT.md for executed evidence and limits. Exit review exposed raw JDBC audit DATETIME timezone conversion masked by API round-trip; fixed with explicit UTC LocalDateTime read/write and verified raw MySQL/microsecond assertions. This corrects implementation to TC-10; no approved business rule changed. Phase 5 remains unauthorized.
+
+## Phase 5 explicit authorization and ISSUE-01
+
+User conditionally approves Phase 4 reviewed commit 6217dfc29c87543faaa6045806553a90eda11f24 and authorizes sequential milestones 5.0–5.9 on feature/matching-engine. Original FR/NFR/BR/US/UC/AC/DR/DD/TC identifiers remain unchanged. Phase 6/8 experiments/deployment are outside this authorization. Frontend teammate owns frontend work; notify them of finalized approved API contracts and coordinate shared contract changes.
+
+ISSUE-01 is a confirmed implementation inconsistency, not a new business rule: PENDING cancellation belongs only to owning Shipper (03 lifecycle / UML13); owning Carrier can accept/reject. ACCEPTED cancellation remains available to both parties before pickup. Denial must precede expiry cleanup and write nothing. Server and allowedActions must agree. Full Phase 4 regression gates further implementation.
+
+Quote replay clarification (existing TC-11/DD-05 behavior): nonce is signature entropy, not a single-use consumption record. Replaying while the request has a Pending/active booking conflicts. After REJECTED/CANCELLED, the same still-valid token may create a new historical booking if actor/IDs/material revisions/current canonical metrics match, resources reopened and all fresh constraints pass. After token expiry/material change it fails; completed/otherwise unavailable resources remain ineligible. Repeating a terminal booking command is still409 without event/capacity changes. No nonce table or new single-use requirement is introduced.
+
+
+### Phase 5 implementation findings (preserves approved decisions)
+
+Milestones5.1–5.8 implement approved complete matching, immutable per-call strategies, bounded OSRM/explicit FIXTURE, public scoped HMAC quotes, DD07 current-snapshot analytics and BR54/DR11 administration. Source kinds/negative/null estimates and privacy remain explicit. Existing Phase4 fields/paths preserved; no new FR/BR/AC/DR/DD/TC identifiers or changed requirement rows. Dedicated Admin operational DTOs never grant party commands. Global write guard unchanged. Frontend integration handoff is docs/17-PHASE5-API-HANDOFF.md; user commits/pushes feature work for review.
+
+Impact raw-date integration exposed a pre-existing Hibernate/JDBC Thai Buddhist Calendar bug (2026 Instant roundtrip but2569 stored year). Narrow pinned SPI adapter now binds/extracts ISO UTC LocalDateTime for all Instant persistence/native parameters; approved UTC DATETIME(6) contract unchanged. Explicit th_TH/Asia_Bangkok raw MySQL assertions and full regressions pass. Read-only development audit found zero users/trips/bookings, so no data repair. Do not infer or automatically repair other legacy databases. Final exit re-verifies V3->V4 upgrade preservation and a bounded LIVE journey with raw ISO UTC assertion. Future dependency upgrades must preserve these tests. No new infrastructure, architectural permission model, emission assumptions or experimental result introduced.
+
+
+## Phase 5 independent review — authorized Administrator safety extension
+
+2026-11-28 (Asia/Bangkok): user conditionally accepts reviewed Phase5 commit `87b8f29ea8b33cff97b3ca562161dcfbdc66f09e` and explicitly authorizes the additional rule: Administrators cannot suspend their own accounts or the last ACTIVE Administrator. This is a user-approved extension to FR-48/BR-54/DR-11 administration behavior, not a reinterpretation of an earlier approval. Existing identifiers and baseline requirement rows are not renumbered or silently rewritten.
+
+`AdminService.changeStatus` must re-read current actor/target and count ACTIVE role=ADMINISTRATOR in the existing singleton write guard, then enforce both new restrictions before any save/audit. Return existing409 INVALID_STATE; optional rowVersion and all existing OPEN-trip/Pending/Active-booking OR blockers remain. Reactivation semantics unchanged. Two active administrators trying to suspend each other serialize: one may succeed, the other is then unauthorized; at least one remains active. With self-suspension forbidden and current actor reauthorization, the last-active guard is intentionally a separate defensive invariant, even where implied by the actor rule. Tests exercise each independently (sole Administrator and multiple Administrators) and concurrent calls.
+
+Lockout review: these controls prevent normal API suspension from removing administrative access. They do not recover forgotten credentials, external SQL changes or existing legacy databases with no active Administrator. Existing trusted opt-in AdminBootstrap may provision a new Administrator with a new unused email and environment-supplied credentials; it never resets/reactivates/promotes an existing account automatically. No new public recovery endpoint or password reset is introduced.
+
+Remote evidence independently checked through GitHub connector: Actions run46020869218 has completed/success verify job140579888708 including report upload. Artifact15208396687 `backend-reports-46020869218-1` associates head SHA87b8f29ea8b33cff97b3ca562161dcfbdc66f09e with feature/matching-engine. Run URL: https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46020869218 . This proves the reviewed commit's remote result; new review fixes need their own run after owner commit/push. Historical milestone reports remain frozen.
+
+Synthetic demo seeding is explicit operator-only, uses a fresh loopback `backhaul_demo_*` schema, independently supplied demo credentials, future-relative schedules, finite FIXTURE metrics and clearly SYNTHETIC booking/impact examples through the existing services. It refuses a nonempty schema before Flyway; no automatic seed/reset on normal startup, production target or LIVE fallback. A lifecycle simulation is not a real completed shipment or experiment.
+
+Full-search latency and provider capacity are deferred verification in Phases7–8: complete candidate retrieval/ranking, routing time, queued/unavailable counts, provider pacing/concurrency and realistic permitted capacity must be recorded separately from computation-only timing. No public OSRM load tests or fabricated performance figures are authorized.

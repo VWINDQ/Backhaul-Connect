@@ -9,6 +9,15 @@ import java.util.*;
 public class JpaTripRepository implements TripRepository {
     private final TripJpaRepository repository;private final Clock clock;
     public JpaTripRepository(TripJpaRepository repository,Clock clock){this.repository=repository;this.clock=clock;}
+    public TripCandidateSet findAvailableCandidate(long id,Capacity cargo,CargoCategory category,Instant now){
+        var rows=repository.availableOne(id,now,cargo.weightKg(),cargo.volumeM3(),category.name());
+        return new TripCandidateSet(rows.size(),rows.stream().map(this::domain).toList());
+    }
+    public TripCandidateSet findAvailableCandidates(Capacity cargo,CargoCategory category,Instant now){
+        long count=repository.availableCount(now);
+        var rows=repository.available(now,cargo.weightKg(),cargo.volumeM3(),category.name());
+        return new TripCandidateSet(count,rows.stream().map(this::domain).toList());
+    }
     public Optional<BackhaulTrip> findById(long id){return repository.findById(id).map(this::domain);}
     public PageSlice<BackhaulTrip> findOwned(long owner,int page,int size,TripStatus status,Instant now){var result=repository.owned(owner,status==null?null:status.name(),now,PageRequest.of(page,size));return new PageSlice<>(result.getContent().stream().map(this::domain).toList(),page,size,result.getTotalElements());}
     public boolean hasOutstandingBooking(long id){return repository.outstanding(id)>0;}

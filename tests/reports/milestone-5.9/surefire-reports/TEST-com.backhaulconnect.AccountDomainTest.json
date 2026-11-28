@@ -1,0 +1,102 @@
+{
+  "name": "com.backhaulconnect.AccountDomainTest",
+  "tests": "23",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.039",
+  "cases": [
+    {
+      "name": "RD01_roleHierarchyImplementsExistingCapabilityMatrix",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[1]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[2]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[3]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[4]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[5]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[6]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneInvalid(String)[7]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC09_versionsAndIdsStrictAndBounded",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[1]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[2]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[3]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[4]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[5]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[6]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[7]",
+      "status": "PASS"
+    },
+    {
+      "name": "AC01_emailInputValidation(String)[8]",
+      "status": "PASS"
+    },
+    {
+      "name": "TC10_offsetConversionMicrosecondsAndClock",
+      "status": "PASS"
+    },
+    {
+      "name": "invalidPersistenceIdentityCannotConstructAccount",
+      "status": "PASS"
+    },
+    {
+      "name": "TC02_inputDecimalsRejectScaleOverflowAndNoncanonicalSyntax",
+      "status": "PASS"
+    },
+    {
+      "name": "AC11_profileAndAccountInvariantsAreEncapsulated",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_passwordCodePointsAndBcryptByteLimit",
+      "status": "PASS"
+    },
+    {
+      "name": "TC08_phoneAndTextNormalization",
+      "status": "PASS"
+    }
+  ]
+}

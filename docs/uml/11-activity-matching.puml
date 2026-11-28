@@ -3,12 +3,13 @@ start
 :Select owned open shipment request;
 :Select strategy (default Balanced);
 if (Request valid and authorized?) then (yes)
-  :Load candidate trips;
+  :Load complete SQL-filtered / batched candidates;
+  :Resolve immutable strategy per invocation;
   while (More candidates?) is (yes)
     :Check trip availability, vehicle, cargo weight,
     volume and type;
     if (Basic constraints passed?) then (yes)
-      :Obtain route distances and leg durations;
+      :Obtain bounded/paced route metrics outside transactions;
       if (Route metrics available?) then (yes)
         :Calculate ETA, detour and quote;
         if (Time, detour and budget passed?) then (yes)
@@ -26,11 +27,18 @@ if (Request valid and authorized?) then (yes)
       :Exclude candidate;
     endif
   endwhile (no)
-  if (Any eligible matches?) then (yes)
-    :Sort and display score breakdown;
-  else (no)
-    :Show empty result or routing error;
+  :One fresh batch to discard stale candidate revisions/availability;
+  if (Attempted > 0 AND all routes unavailable?) then (yes)
+    :503 ROUTING_UNAVAILABLE;
+    stop
   endif
+  if (Any eligible matches?) then (yes)
+    :Sort calculation score DESC, detour ASC, numeric Trip ID ASC;
+    :Issue scoped signed quotes; project safe breakdown/cost/ETA;
+  else (no)
+    :200 empty list (partial warnings if some routes unavailable);
+  endif
+:Return200 with counts, partial warnings, LIVE/FIXTURE kinds;
 else (no)
   :Reject request;
 endif

@@ -1,0 +1,22 @@
+{
+  "name": "com.backhaulconnect.ImpactCalculatorTest",
+  "tests": "3",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.009",
+  "cases": [
+    {
+      "name": "AC65_66_68_73_74_completedAveragesAndDefinedCohortAreExact",
+      "status": "PASS"
+    },
+    {
+      "name": "AC67_mixedSourcesMissingInputsAndPartialCoverageRemainExplicit",
+      "status": "PASS"
+    },
+    {
+      "name": "BR50_51_baselineProvenanceAndOptionalFactorsAreValidated",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,6 +1,31 @@
 # Project Progress
 
-Phase 0–3, DR-07–12, DD-01–09 and sequential Phase 4 milestones were explicitly approved on 2026-11-27 Asia/Bangkok. Phase 4 is COMPLETE within its approved backend/test-double scope after milestone 4.8 exit validation; Phase 5–10, React, public matching/ranking/full strategies, live OSRM and deployment remain unauthorized.
+## Current status — Phase5 independent review (2026-11-28)
+
+Phase5 reviewed commit `87b8f29ea8b33cff97b3ca562161dcfbdc66f09e` is committed/pushed on feature/matching-engine. [Remote Actions46020869218](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46020869218) completed successfully, including build/unit/MySQL/architecture and report upload; connector verified job140579888708 and artifact15208396687 associated with this exact head SHA. Independent-review fixes are COMPLETE with local gates PASS:166 backend tests (all157 originals +9 additions),3 Python tests,60 contract checks,692/707 domain+matching lines97.88%, all18 UML syntax checks and3 affected rendered/visual checks. Owner explicitly authorized agent commit/push on2026-11-28; publication/new-head CI is tracked in Git/Actions separately from this verification snapshot. User-approved extension prevents own/last ACTIVE Administrator suspension atomically. Actual isolated CLI/Compose seed passed and reseed was refused without overwrite; test containers stopped with own demo volume retained. Demo seed/handoff/exit evidence is recorded under tests/reports/phase5-independent-review; original milestone reports remain historical and unchanged.
+
+Full-search latency/provider capacity: PENDING Phase7–8 with controlled/provisioned/permitted provider; no public OSRM load test or fabricated timings. No frontend edits/Phase6/deployment/merge.
+
+## Phase5 historical milestone evidence (2026-11-27)
+
+Phase 5 milestones 5.0–5.9 are authorized by the user's Phase 4 Review Approval & Phase 5 Authorization. Reviewed baseline: 6217dfc29c87543faaa6045806553a90eda11f24; clean working tree confirmed, branch feature/matching-engine created from that exact commit. Phase 4 approval is conditional on ISSUE-01 correction. Frontend belongs to a teammate; no frontend implementation changes, no independent shared contract changes. Phase 6, full Phase 8 experiments and deployment remain unauthorized.
+
+| Phase 5 milestone | Current status | Evidence |
+|---|---|---|
+| 5.0 | COMPLETE: ISSUE-01, replay semantics, readable touched methods, native Compose selection, CI artifacts;53 unit +56 MySQL integration;51 contract checks passed | tests/reports/milestone-5.0/REPORT.md |
+| 5.1 | COMPLETE: owned OPEN request, complete SQL-filtered/batched candidates, shared DD-08 schedule predicate;53 unit +61 MySQL tests;25-candidate bounded-query regression passed | tests/reports/milestone-5.1/REPORT.md |
+| 5.2 | COMPLETE: bounded OSRM HTTP adapter + finite FIXTURE mode;61 unit +61 MySQL tests;51 contract checks; permitted LIVE Berlin smoke passed, generic car only | tests/reports/milestone-5.2/REPORT.md |
+| 5.3 | COMPLETE: stateless polymorphic strategies, DECIMAL128/DR-07/unrounded ranking;66 unit +61 MySQL tests; domain+matching coverage98.7% | tests/reports/milestone-5.3/REPORT.md |
+| 5.4 | COMPLETE — MatchingEngine orchestration, stale refresh and failure isolation | [report](tests/reports/milestone-5.4/REPORT.md) |
+| 5.5 | COMPLETE — approved matching/route APIs, signed quotes, privacy/rate limits;53 contract checks | tests/reports/milestone-5.5/REPORT.md |
+| 5.6 | COMPLETE — public quote→delivery with MySQL/FIXTURE/controlled HTTP and permitted LIVE journey passed | tests/reports/milestone-5.6/REPORT.md |
+| 5.7 | COMPLETE — scoped Impact, V4 baselines, null/negative/source coverage; raw UTC calendar defect fixed;55 contract checks | tests/reports/milestone-5.7/REPORT.md |
+| 5.8 | COMPLETE — dedicated Admin APIs/privacy; atomic suspend/reactivate and real MySQL races;60 contract checks | tests/reports/milestone-5.8/REPORT.md |
+| 5.9 | COMPLETE —157 tests,60 contracts,97.86% domain/matching,18 UML syntax/7 renders, corrected LIVE raw UTC journey; frontend notified via authorized private channel | tests/reports/milestone-5.9/REPORT.md |
+
+## Phase 4 historical verification
+
+Phase 0–3, DR-07–12, DD-01–09 and sequential Phase 4 milestones were explicitly approved on 2026-11-27 Asia/Bangkok. Phase 4 is COMPLETE within its approved backend/test-double scope after milestone 4.8 exit validation; At the Phase4 exit, later phases were not yet authorized; Phase5 authorization/completion is recorded above. Phase6/deployment remain unauthorized.
 
 | Milestone | Actual status | Evidence |
 |---|---|---|
@@ -16,6 +41,12 @@ Phase 0–3, DR-07–12, DD-01–09 and sequential Phase 4 milestones were expli
 
 Project-local ARM64 Temurin 21.0.13.1+2, Maven 3.10.2, PlantUML 1.2026.10 and static Graphviz 16.1.2 verified; existing system installations unchanged. Docker Desktop 29.7.2 linux/aarch64 and Compose 5.4.0 available. Pinned MySQL image tag 8.4.13.1 has ARM64 manifest and reports native server banner 8.4.13. Development MySQL Healthy, localhost:13306; tests use isolated containers. Initial download timeout/transitive-repository authentication warning resolved by successful retry/Central-only mirror.
 
-Current verification distinguishes real MySQL/HTTP, mocks for transaction-retry/isolated unit cases, structural schema examples and not-yet-verified features. Matching, live routing/truck suitability, production HTTPS/load, UI/usability and analytics baselines remain unverified. No application code was generated before 4.0 contract gate completion. RTM: docs/13-PHASE4-TRACEABILITY.md.
+Historical Phase4 verification distinguishes real MySQL/HTTP, mocks for transaction-retry/isolated unit cases, structural schema examples and not-yet-verified features. Matching, live routing/truck suitability, production HTTPS/load, UI/usability and analytics baselines remain unverified. No application code was generated before 4.0 contract gate completion. RTM: docs/13-PHASE4-TRACEABILITY.md.
 
 Phase 4 exit: 102 tests passed, domain >=80% gate passed, RTM updated for all 44 Phase 4 AC targets. Real infrastructure, explicit routing doubles and unverified external/production/UI work are distinguished in milestone-4.8/REPORT.md. Exit review found a raw JDBC audit DATETIME timezone defect masked by API round-trip; explicit UTC LocalDateTime persistence and raw MySQL/microsecond history assertions now pass. Original 250 requirement rows and all identifier sets are preserved. Current implementation guide: docs/14-PHASE4-IMPLEMENTATION.md. No Phase 5 implementation, public quote endpoint, live OSRM, React, commit/push or deployment. Await separate user instruction/approval for the next phase.
+
+Phase5 exit: complete and ready for independent review; frontend handoff sent through the authorized private channel with sending status cleared (read acknowledgment not claimed). The owner subsequently committed/pushed Phase5 as87b8f29 with passing remote run46020869218; main has not been merged by the agent. Per-file owner Git commands: tests/reports/milestone-5.9/GIT-COMMANDS.md. Stop before Phase6/Phase8/deployment.
+
+Independent-review patch exit (2026-11-28): PASS local. Exact original157 identities/source files and historical reports preserved. Existing write guard/migrations/frontend unchanged. New self/last-active admin policy is an explicitly authorized extension, not an unnoticed old requirement. Actual final commands/results/limits/files: tests/reports/phase5-independent-review/REPORT.md; concrete owner staging/commit/push and main-target draft PR plan are prepared. New remote workflow (including Python/script/schema checks) must be verified against the published new head; no automatic merge/Phase6/deployment.
+
+Publication authorization2026-11-28: owner explicitly requested agent commit and push on feature/matching-engine using the existing Git identity (VWINDQ). This supersedes earlier owner-self-commit instructions for this patch only. No PR creation, main merge or deployment is authorized by that request. Commit/CI identifiers are observable in Git/Actions after publication; prior verification reports remain evidence of their recorded runs.

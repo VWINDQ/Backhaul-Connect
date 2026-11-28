@@ -4,6 +4,9 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.data.domain.*;
 import java.time.Instant;
 interface VehicleJpaRepository extends JpaRepository<VehicleJpaEntity,Long> {
+    @EntityGraph(attributePaths="categories")
+    @Query("select distinct vehicle from VehicleJpaEntity vehicle where vehicle.id in :ids")
+    java.util.List<VehicleJpaEntity> withCategories(@Param("ids") java.util.Collection<Long> ids);
     Page<VehicleJpaEntity> findByOwnerId(long ownerId,Pageable page);
     @Query(value="SELECT COUNT(*) FROM vehicles WHERE owner_id=:owner AND license_plate=:plate AND (:excluded IS NULL OR id<>:excluded)",nativeQuery=true)
     long ownerHasPlate(@Param("owner") long owner,@Param("plate") String plate,@Param("excluded") Long excluded);

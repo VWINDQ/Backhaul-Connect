@@ -1,0 +1,14 @@
+{
+  "name": "com.backhaulconnect.SuspensionPolicyTest",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.005",
+  "cases": [
+    {
+      "name": "BR54_DR11_anyOpenTripOrOutstandingBookingBlocksButOpenShipperRequestAloneDoesNot",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+[ {
+  "name" : "admin-users",
+  "responseSchema" : "AdminUserPage",
+  "response" : {
+    "items" : [ {
+      "id" : "102",
+      "name" : "Synthetic administrator",
+      "email" : "2f129b5a-96e9-4fc1-848b-dc297f9f4b7d@example.invalid",
+      "phone" : "+66812345678",
+      "role" : "ADMINISTRATOR",
+      "status" : "ACTIVE",
+      "rowVersion" : "0"
+    }, {
+      "id" : "101",
+      "name" : "Synthetic user",
+      "email" : "82034829-1dab-413c-ad61-934ffe0e5142@example.test",
+      "phone" : "+66812345678",
+      "role" : "SHIPPER",
+      "status" : "ACTIVE",
+      "rowVersion" : "0"
+    }, {
+      "id" : "100",
+      "name" : "Synthetic user",
+      "email" : "f2139463-74cb-4351-8e0d-638a30a1eb6c@example.test",
+      "phone" : "+66812345678",
+      "role" : "CARRIER",
+      "status" : "ACTIVE",
+      "rowVersion" : "0"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 3
+  }
+}, {
+  "name" : "admin-trips",
+  "responseSchema" : "AdminTripPage",
+  "response" : {
+    "items" : [ {
+      "id" : "92",
+      "vehicleId" : "91",
+      "origin" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "18.7",
+          "west" : "99.0",
+          "north" : "18.8",
+          "east" : "99.1"
+        }
+      },
+      "destination" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "13.7",
+          "west" : "100.5",
+          "north" : "13.8",
+          "east" : "100.6"
+        }
+      },
+      "departureAt" : "2026-12-10T01:00:00.000000Z",
+      "latestArrivalAt" : "2026-12-10T15:00:00.000000Z",
+      "remainingCapacity" : {
+        "weightKg" : "600.000",
+        "volumeM3" : "2.400"
+      },
+      "status" : "OPEN",
+      "rowVersion" : "0"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 1
+  }
+}, {
+  "name" : "admin-requests",
+  "responseSchema" : "AdminRequestPage",
+  "response" : {
+    "items" : [ {
+      "id" : "50",
+      "cargo" : {
+        "name" : "Synthetic cargo",
+        "category" : "GENERAL",
+        "capacity" : {
+          "weightKg" : "300.000",
+          "volumeM3" : "1.200"
+        },
+        "requiresTemperatureControl" : false,
+        "isHazardous" : false
+      },
+      "pickup" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "18.5",
+          "west" : "99.1",
+          "north" : "18.6",
+          "east" : "99.2"
+        }
+      },
+      "dropoff" : {
+        "precision" : "APPROXIMATE",
+        "label" : "Approximate area",
+        "gridCell" : {
+          "south" : "13.8",
+          "west" : "100.6",
+          "north" : "13.9",
+          "east" : "100.7"
+        }
+      },
+      "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+      "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+      "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z",
+      "budgetThb" : "2500.00",
+      "status" : "PENDING_BOOKING",
+      "rowVersion" : "1"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 1
+  }
+}, {
+  "name" : "admin-bookings",
+  "responseSchema" : "AdminBookingPage",
+  "response" : {
+    "items" : [ {
+      "id" : "32",
+      "tripId" : "92",
+      "requestId" : "50",
+      "status" : "PENDING",
+      "quotedAmountThb" : "1800.00",
+      "cargo" : {
+        "name" : "Synthetic cargo",
+        "category" : "GENERAL",
+        "capacity" : {
+          "weightKg" : "300.000",
+          "volumeM3" : "1.200"
+        },
+        "requiresTemperatureControl" : false,
+        "isHazardous" : false
+      },
+      "shipment" : {
+        "pickup" : {
+          "precision" : "APPROXIMATE",
+          "label" : "Approximate area",
+          "gridCell" : {
+            "south" : "18.5",
+            "west" : "99.1",
+            "north" : "18.6",
+            "east" : "99.2"
+          }
+        },
+        "dropoff" : {
+          "precision" : "APPROXIMATE",
+          "label" : "Approximate area",
+          "gridCell" : {
+            "south" : "13.8",
+            "west" : "100.6",
+            "north" : "13.9",
+            "east" : "100.7"
+          }
+        },
+        "earliestPickupAt" : "2026-12-10T01:00:00.000000Z",
+        "latestPickupAt" : "2026-12-10T04:00:00.000000Z",
+        "deliveryDeadlineAt" : "2026-12-10T14:00:00.000000Z"
+      },
+      "estimatedRouteSummary" : {
+        "origin" : {
+          "precision" : "APPROXIMATE",
+          "label" : "Approximate area",
+          "gridCell" : {
+            "south" : "18.7",
+            "west" : "99.0",
+            "north" : "18.8",
+            "east" : "99.1"
+          }
+        },
+        "destination" : {
+          "precision" : "APPROXIMATE",
+          "label" : "Approximate area",
+          "gridCell" : {
+            "south" : "13.7",
+            "west" : "100.5",
+            "north" : "13.8",
+            "east" : "100.6"
+          }
+        },
+        "originalGeometry" : null,
+        "newGeometry" : null
+      },
+      "contacts" : null,
+      "visibility" : {
+        "locationPrecision" : "APPROXIMATE",
+        "geometryRedacted" : true,
+        "contactsVisible" : false
+      },
+      "createdAt" : "2026-12-01T00:00:00.000000Z",
+      "acceptedAt" : null,
+      "deliveredAt" : null,
+      "rowVersion" : "0",
+      "allowedActions" : [ ]
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "total" : 1
+  }
+}, {
+  "name" : "admin-impact",
+  "responseSchema" : "ImpactView",
+  "response" : {
+    "from" : "2026-11-30T00:00:00.000000Z",
+    "to" : "2026-12-01T00:00:00.000000Z",
+    "asOf" : "2026-12-01T00:00:00.000000Z",
+    "completedShipments" : 0,
+    "successfulMatches" : 0,
+    "matchingCohortSize" : 0,
+    "matchingSuccessRate" : null,
+    "weightUtilization" : null,
+    "volumeUtilization" : null,
+    "reservedWeightShare" : null,
+    "reservedVolumeShare" : null,
+    "estimatedCostSavingsThb" : null,
+    "estimatedCo2AvoidedKg" : null,
+    "benefitedShippers" : 0,
+    "metricCoverage" : {
+      "scope" : "SYSTEM",
+      "aggregation" : "Utilization/share: mean per completed trip; savings/emissions: sum over covered completed bookings only",
+      "units" : {
+        "emissions" : "kg CO2 estimate",
+        "distance" : "km",
+        "ratesAndShares" : "percent",
+        "cost" : "THB estimate",
+        "factors" : "kg CO2/km"
+      },
+      "covered" : {
+        "volumeUtilization" : 0,
+        "reservedVolumeShare" : 0,
+        "estimatedCostSavingsThb" : 0,
+        "estimatedCo2AvoidedKg" : 0,
+        "reservedWeightShare" : 0,
+        "weightUtilization" : 0
+      },
+      "missing" : {
+        "volumeUtilization" : 0,
+        "reservedVolumeShare" : 0,
+        "estimatedCostSavingsThb" : 0,
+        "estimatedCo2AvoidedKg" : 0,
+        "reservedWeightShare" : 0,
+        "weightUtilization" : 0
+      },
+      "cohortSuccessesBySource" : { },
+      "bySource" : [ ],
+      "provenance" : [ ],
+      "reasons" : [ "EMPTY_MATCHING_COHORT" ]
+    },
+    "assumptions" : [ "ESTIMATES, not measured savings or experimental results. No default reference costs or emissions factors.", "Completed deliveredAt in [from,to); current-snapshot request cohort by latestPickupAt in [from,to) and <=asOf. No historical reconstruction.", "Full utilization=(known original load+cargo)/snapshotted vehicle maximum; reserved share=cargo/advertised capacity. Missing components stay null.", "CO2 avoided=originalDistance*originalFactor+avoidedSeparateDistance*separateFactor-acceptedActualNewDistance*loadedFactor; negatives preserved.", "LIVE and FIXTURE route evidence separated; mixed source top-level estimates/rate unavailable. SYNTHETIC baseline provenance remains explicit." ],
+    "sourceKinds" : [ ]
+  }
+} ]

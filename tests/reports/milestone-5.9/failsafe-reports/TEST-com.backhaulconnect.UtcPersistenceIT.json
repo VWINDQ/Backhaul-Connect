@@ -1,0 +1,14 @@
+{
+  "name": "com.backhaulconnect.UtcPersistenceIT",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.431",
+  "cases": [
+    {
+      "name": "TC08_isoUtcDatesPersistUnderThaiBuddhistLocaleAndNonUtcTimezone",
+      "status": "PASS"
+    }
+  ]
+}

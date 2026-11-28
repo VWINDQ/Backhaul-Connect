@@ -1,0 +1,26 @@
+{
+  "name": "com.backhaulconnect.MatchingHttpIT",
+  "tests": "4",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "1.356",
+  "cases": [
+    {
+      "name": "AC36_42_emptyPartialAndAllUnavailableHaveDistinctHttpResponses",
+      "status": "PASS"
+    },
+    {
+      "name": "expensiveEndpointsShareBoundedActorRateLimitWithSafe429",
+      "status": "PASS"
+    },
+    {
+      "name": "ownershipRolesMalformedInputAndInactiveStateAreCheckedBeforeRouting",
+      "status": "PASS"
+    },
+    {
+      "name": "AC24_43_publicResultsAndRouteFollowApprovedFieldsQuotesAndPrivacy",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "verifiedOn": "2026-11-28 Asia/Bangkok",
+  "source": "GitHub connector fetch_workflow_run_jobs and fetch_workflow_run_artifacts",
+  "reviewedCommit": "87b8f29ea8b33cff97b3ca562161dcfbdc66f09e",
+  "runId": 46020869218,
+  "runUrl": "https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46020869218",
+  "job": {
+    "id": 140579888708,
+    "name": "verify",
+    "status": "completed",
+    "conclusion": "success",
+    "buildAndTests": "success",
+    "artifactUpload": "success"
+  },
+  "artifact": {
+    "id": 15208396687,
+    "name": "backend-reports-46020869218-1",
+    "sizeInBytes": 726440,
+    "expiredWhenChecked": false,
+    "headBranch": "feature/matching-engine",
+    "headSha": "87b8f29ea8b33cff97b3ca562161dcfbdc66f09e"
+  },
+  "newPatchRemoteCI": "NOT_RUN_UNCOMMITTED"
+}

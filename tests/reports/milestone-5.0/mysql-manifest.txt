@@ -1,0 +1,46 @@
+Name:      docker.io/library/mysql:8.4.13.1@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+           
+Manifests: 
+  Name:        docker.io/library/mysql:8.4.13.1@sha256:f0c7a4430d773ef8433aae82e08cb02ade4a6ad806a18b1610a48a1728fbdfd5
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+  Annotations: 
+    org.opencontainers.image.created:         2026-11-23T23:41:45Z
+    org.opencontainers.image.revision:        b5f66ae30918ed92c170f6c9ba5dd662fccbe66c
+    org.opencontainers.image.source:          https://github.com/docker-library/mysql.git#b5f66ae30918ed92c170f6c9ba5dd662fccbe66c:8.4
+    org.opencontainers.image.url:             https://hub.docker.com/_/mysql
+    org.opencontainers.image.version:         8.4.13.1
+    com.docker.official-images.bashbrew.arch: amd64
+    org.opencontainers.image.base.digest:     sha256:39acc3cb66ca831a52a262575b93e72eca00ed8455f138b21946463d5e4080dd
+    org.opencontainers.image.base.name:       oraclelinux:9-slim
+               
+  Name:        docker.io/library/mysql:8.4.13.1@sha256:083bdfe0202e634b722804d22d86e998baff9b847747f23bb9b7d14f7ba29932
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    com.docker.official-images.bashbrew.arch: amd64
+    vnd.docker.reference.digest:              sha256:f0c7a4430d773ef8433aae82e08cb02ade4a6ad806a18b1610a48a1728fbdfd5
+    vnd.docker.reference.type:                attestation-manifest
+               
+  Name:        docker.io/library/mysql:8.4.13.1@sha256:ca75bd73d5bdbd296b5a2136f5b9cc24ef59e79231dfd7cd86b05a075bb0f2b5
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64/v8
+  Annotations: 
+    org.opencontainers.image.base.name:       oraclelinux:9-slim
+    org.opencontainers.image.created:         2026-11-23T23:41:28Z
+    org.opencontainers.image.revision:        b5f66ae30918ed92c170f6c9ba5dd662fccbe66c
+    org.opencontainers.image.source:          https://github.com/docker-library/mysql.git#b5f66ae30918ed92c170f6c9ba5dd662fccbe66c:8.4
+    org.opencontainers.image.url:             https://hub.docker.com/_/mysql
+    org.opencontainers.image.version:         8.4.13.1
+    com.docker.official-images.bashbrew.arch: arm64v8
+    org.opencontainers.image.base.digest:     sha256:5fb6f03a221eccc3e831f82de80a7ba980b2a32144e047cc910fc60cd3f95c70
+               
+  Name:        docker.io/library/mysql:8.4.13.1@sha256:70284b31ac2ce858ff04d5a45f473ec30b0cf8756234d78b41957d7398ff2e8c
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    com.docker.official-images.bashbrew.arch: arm64v8
+    vnd.docker.reference.digest:              sha256:ca75bd73d5bdbd296b5a2136f5b9cc24ef59e79231dfd7cd86b05a075bb0f2b5
+    vnd.docker.reference.type:                attestation-manifest

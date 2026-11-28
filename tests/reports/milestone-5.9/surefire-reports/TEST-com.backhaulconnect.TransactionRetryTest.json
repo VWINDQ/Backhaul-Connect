@@ -1,0 +1,18 @@
+{
+  "name": "com.backhaulconnect.TransactionRetryTest",
+  "tests": "2",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.253",
+  "cases": [
+    {
+      "name": "DD03_retriesRolledBackLockFailureOnceAndDoesNotDuplicateMutation",
+      "status": "PASS"
+    },
+    {
+      "name": "DD03_doesNotRetryArbitraryApplicationFailure",
+      "status": "PASS"
+    }
+  ]
+}

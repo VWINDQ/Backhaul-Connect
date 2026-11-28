@@ -15,10 +15,21 @@ class ApiContractHttpIT extends BookingHttpSupport {
     void capture(String name,String requestSchema,Map<String,Object> request,String responseSchema,MvcResult result) throws Exception {
         assertTrue(result.getResponse().getStatus()<300,result.getResponse().getContentAsString());assertEquals("no-store",result.getResponse().getHeader("Cache-Control"));var example=new LinkedHashMap<String,Object>();example.put("name",name);example.put("requestSchema",requestSchema);example.put("request",request);example.put("responseSchema",responseSchema);example.put("response",json.readTree(result.getResponse().getContentAsString()));examples.add(example);
     }
+    Object normalized(tools.jackson.databind.JsonNode node) {
+        if(node.isObject()){var map=new TreeMap<String,Object>();node.properties().forEach(e->{
+            if(e.getKey().equals("required") && e.getValue().isEmpty())return;
+            if((e.getKey().equals("required") || e.getKey().equals("enum")) && e.getValue().isArray()) {
+                var values=new ArrayList<String>();e.getValue().forEach(v->values.add(v.toString()));Collections.sort(values);map.put(e.getKey(),values);
+            } else map.put(e.getKey(),normalized(e.getValue()));
+        });return map;}
+        if(node.isArray()){var values=new ArrayList<Object>();node.forEach(v->values.add(normalized(v)));return values;}
+        return node;
+    }
     @Test void publishedOpenApiMatchesEveryImplementedMappingAndActualResponses() throws Exception {
         var s=scenario();var spec=expect(200,mvc.perform(get("/v3/api-docs").session(s.carrier())).andReturn());assertEquals("3.1.0",spec.get("openapi").asString());
         var pathMethods=new TreeSet<String>();for(var entry:mappings.getHandlerMethods().entrySet())for(var path:entry.getKey().getPatternValues())if(path.startsWith("/api/v1"))for(var method:entry.getKey().getMethodsCondition().getMethods())pathMethods.add(method.name().toLowerCase(Locale.ROOT)+" "+path);
-        var described=new TreeSet<String>();spec.get("paths").properties().forEach(entry->entry.getValue().properties().forEach(operation->described.add(operation.getKey()+" "+entry.getKey())));assertEquals(pathMethods,described);assertEquals(32,described.size());assertTrue(described.stream().noneMatch(p->p.contains("quote") || p.contains("matches") || p.contains("impact") || p.contains("admin")));
+        var described=new TreeSet<String>();spec.get("paths").properties().forEach(entry->entry.getValue().properties().forEach(operation->described.add(operation.getKey()+" "+entry.getKey())));assertEquals(pathMethods,described);assertEquals(42,described.size());
+        try(var input=getClass().getResourceAsStream("/openapi/phase4.json")){var baseline=json.readTree(input);baseline.get("components").get("schemas").properties().forEach(e->assertEquals(normalized(e.getValue()),normalized(spec.get("components").get("schemas").get(e.getKey())),e.getKey()));baseline.get("paths").properties().forEach(e->assertEquals(normalized(e.getValue()),normalized(spec.get("paths").get(e.getKey())),e.getKey()));}
         Path directory=Path.of("target/api-contract");Files.createDirectories(directory);Files.writeString(directory.resolve("openapi.json"),json.writerWithDefaultPrettyPrinter().writeValueAsString(spec));
         capture("profile",null,null,"UserView",call("GET","/api/v1/me",null,s.carrier()));
         capture("vehicle",null,null,"VehicleView",call("GET","/api/v1/vehicles/"+s.vehicle(),null,s.carrier()));
@@ -44,7 +55,7 @@ class ApiContractHttpIT extends BookingHttpSupport {
         // Canonical examples are synthetic; omit the signed token from persisted test evidence.
         examples.stream().filter(e->e.get("request") instanceof Map).forEach(e->{var request=new LinkedHashMap<>((Map<String,Object>)e.get("request"));if(request.containsKey("quoteToken"))request.put("quoteToken","<redacted-signed-fixture-token>");if(request.containsKey("password"))request.put("password","<redacted-fixture-password>");e.put("request",request);});
         Files.writeString(directory.resolve("examples.json"),json.writerWithDefaultPrettyPrinter().writeValueAsString(examples));
-        expect(404,call("GET","/api/v1/requests/"+s.request()+"/matches",null,s.shipper()));
+        expect(409,call("GET","/api/v1/requests/"+s.request()+"/matches",null,s.shipper()));
     }
     @Test void protocolErrorsUseSafeEnvelopeAndNoStore() throws Exception {
         var carrier=actor("CARRIER");var token=csrf(carrier);var wrongMedia=mvc.perform(post("/api/v1/vehicles").session(carrier).header(token.header(),token.token()).contentType("text/plain").content("synthetic")).andReturn();

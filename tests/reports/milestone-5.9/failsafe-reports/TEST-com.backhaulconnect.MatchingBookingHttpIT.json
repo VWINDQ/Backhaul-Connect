@@ -1,0 +1,26 @@
+{
+  "name": "com.backhaulconnect.MatchingBookingHttpIT",
+  "tests": "4",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "12.659",
+  "cases": [
+    {
+      "name": "FR18_40_publicFlowUsesActualHttpOsrmAdapterOutsideTransactions",
+      "status": "PASS"
+    },
+    {
+      "name": "AC45_48_publicQuotesKeepAtomicCompetingPendingRejection",
+      "status": "PASS"
+    },
+    {
+      "name": "AC41_54_publicQuotesStillRejectTamperWrongActorRevisionAndExactExpiry",
+      "status": "PASS"
+    },
+    {
+      "name": "FR18_40_publicQuoteToDeliveryWithExplicitFixtureProvider",
+      "status": "PASS"
+    }
+  ]
+}

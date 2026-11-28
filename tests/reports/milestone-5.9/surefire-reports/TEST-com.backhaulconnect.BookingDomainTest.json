@@ -1,0 +1,26 @@
+{
+  "name": "com.backhaulconnect.BookingDomainTest",
+  "tests": "4",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.034",
+  "cases": [
+    {
+      "name": "committedOutcomeThrowsOnlyWhenCallerUnwraps",
+      "status": "PASS"
+    },
+    {
+      "name": "TC04_11_snapshotRoundTripCanonicalAndLegacyMissingExplicit",
+      "status": "PASS"
+    },
+    {
+      "name": "AC47_51_terminalRejectionAndCancellationCannotRepeat",
+      "status": "PASS"
+    },
+    {
+      "name": "AC57_64_guardedTransitionsAndImmutableOrderedEvents",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,6654 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Backhaul Connect \u2014 approved backend MVP",
+    "version": "5.8",
+    "description": "Approved docs/08 and TC-01\u201312; server-side session/CSRF, owner 404. Only implemented Phase 4 paths. Booking routing requires a provider; production Phase 4 adapter deliberately returns ROUTING_UNAVAILABLE. Phase 5 owns public matching/quote issuance/live OSRM. Business/state/privacy semantics remain in docs/12."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "getCsrf",
+        "summary": "getCsrf",
+        "tags": [
+          "Account"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Csrf"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "health",
+        "tags": [
+          "Account"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "register",
+        "summary": "register",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "login",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "logout",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "getProfile",
+        "summary": "getProfile",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "editProfile",
+        "summary": "editProfile",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vehicles": {
+      "post": {
+        "operationId": "createVehicle",
+        "summary": "createVehicle",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleInput"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listVehicle",
+        "summary": "listVehicle",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehiclePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/vehicles/{id}": {
+      "get": {
+        "operationId": "getVehicle",
+        "summary": "getVehicle",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "editVehicle",
+        "summary": "editVehicle",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehiclePatch"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/vehicles/{id}/deactivate": {
+      "post": {
+        "operationId": "deactivateVehicle",
+        "summary": "deactivateVehicle",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trips": {
+      "post": {
+        "operationId": "createTrip",
+        "summary": "createTrip",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripInput"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listTrip",
+        "summary": "listTrip",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TripStatus"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trips/{id}": {
+      "get": {
+        "operationId": "getTrip",
+        "summary": "getTrip",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "editTrip",
+        "summary": "editTrip",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripPatch"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trips/{id}/cancel": {
+      "post": {
+        "operationId": "cancelTrip",
+        "summary": "cancelTrip",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarrierCancelCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/requests": {
+      "post": {
+        "operationId": "createRequest",
+        "summary": "createRequest",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestInput"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listRequest",
+        "summary": "listRequest",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/RequestStatus"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/requests/{id}": {
+      "get": {
+        "operationId": "getRequest",
+        "summary": "getRequest",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "editRequest",
+        "summary": "editRequest",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestPatch"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/requests/{id}/cancel": {
+      "post": {
+        "operationId": "cancelRequest",
+        "summary": "cancelRequest",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipperCancelCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings": {
+      "post": {
+        "operationId": "submitBooking",
+        "summary": "submitBooking",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingSubmit"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listBooking",
+        "summary": "listBooking",
+        "tags": [
+          "CARRIER/SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER/SHIPPER",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/BookingStatus"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}": {
+      "get": {
+        "operationId": "getBooking",
+        "summary": "getBooking",
+        "tags": [
+          "CARRIER/SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER/SHIPPER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/accept": {
+      "post": {
+        "operationId": "acceptBooking",
+        "summary": "acceptBooking",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/reject": {
+      "post": {
+        "operationId": "rejectBooking",
+        "summary": "rejectBooking",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/cancel": {
+      "post": {
+        "operationId": "cancelBooking",
+        "summary": "cancelBooking",
+        "tags": [
+          "CARRIER/SHIPPER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER/SHIPPER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/pickup": {
+      "post": {
+        "operationId": "pickupBooking",
+        "summary": "pickupBooking",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/start-delivery": {
+      "post": {
+        "operationId": "startdeliveryBooking",
+        "summary": "startdeliveryBooking",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/deliver": {
+      "post": {
+        "operationId": "deliverBooking",
+        "summary": "deliverBooking",
+        "tags": [
+          "CARRIER"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/bookings/{id}/history": {
+      "get": {
+        "operationId": "bookingHistory",
+        "summary": "bookingHistory",
+        "tags": [
+          "CARRIER/SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusEventPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER/SHIPPER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/requests/{id}/matches": {
+      "get": {
+        "operationId": "findMatches",
+        "summary": "findMatches",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchingSearch"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "strategy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StrategyType",
+              "default": "BALANCED"
+            }
+          }
+        ],
+        "description": "Owned eligible OPEN request only. Read-only; shared per-actor matching/route limit12 per minute per instance. All provider failures503; partial failures200 with warnings; no eligible candidates200 empty. Precise Carrier geometry/labels/contact/plate never exposed. Generic driving does not guarantee truck suitability."
+      }
+    },
+    "/api/v1/requests/{id}/matches/{tripId}/route": {
+      "get": {
+        "operationId": "compareRoute",
+        "summary": "compareRoute",
+        "tags": [
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "SHIPPER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "strategy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StrategyType",
+              "default": "BALANCED"
+            }
+          }
+        ],
+        "description": "Owned eligible OPEN request only. Read-only; shared per-actor matching/route limit12 per minute per instance. All provider failures503; partial failures200 with warnings; no eligible candidates200 empty. Precise Carrier geometry/labels/contact/plate never exposed. Generic driving does not guarantee truck suitability."
+      }
+    },
+    "/api/v1/impact/me": {
+      "get": {
+        "operationId": "ownImpact",
+        "summary": "ownImpact",
+        "tags": [
+          "CARRIER",
+          "SHIPPER"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "CARRIER/SHIPPER",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Timestamp"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Timestamp"
+            }
+          }
+        ],
+        "description": "Current snapshot only; from<to<=asOf; half-open deliveredAt/cohort latestPickupAt range. Null means missing/N/A; estimates have provenance and coverage. Mixed LIVE/FIXTURE top-level estimates null with separate groups. Percent units for rates/shares, THB and kg CO2 estimates. No public baseline edit endpoint."
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "operationId": "adminUsers",
+        "summary": "Admin users",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "SUSPENDED"
+              ]
+            }
+          }
+        ],
+        "description": "Dedicated Administrator projection; operational locations generalized, no contact/geometry/plate/credentials. User-management email/phone separately authorized. Read-only stable createdAt DESC,id DESC."
+      }
+    },
+    "/api/v1/admin/trips": {
+      "get": {
+        "operationId": "adminTrips",
+        "summary": "Admin trips",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTripPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TripStatus"
+            }
+          }
+        ],
+        "description": "Dedicated Administrator projection; operational locations generalized, no contact/geometry/plate/credentials. User-management email/phone separately authorized. Read-only stable createdAt DESC,id DESC."
+      }
+    },
+    "/api/v1/admin/requests": {
+      "get": {
+        "operationId": "adminRequests",
+        "summary": "Admin requests",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminRequestPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/RequestStatus"
+            }
+          }
+        ],
+        "description": "Dedicated Administrator projection; operational locations generalized, no contact/geometry/plate/credentials. User-management email/phone separately authorized. Read-only stable createdAt DESC,id DESC."
+      }
+    },
+    "/api/v1/admin/bookings": {
+      "get": {
+        "operationId": "adminBookings",
+        "summary": "Admin bookings",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminBookingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/BookingStatus"
+            }
+          }
+        ],
+        "description": "Dedicated Administrator projection; operational locations generalized, no contact/geometry/plate/credentials. User-management email/phone separately authorized. Read-only stable createdAt DESC,id DESC."
+      }
+    },
+    "/api/v1/admin/users/{id}/suspend": {
+      "post": {
+        "operationId": "suspendAccount",
+        "summary": "suspend account",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "description": "Reauthorize Administrator inside global business write guard. Suspension blocked by any OPEN trip OR Pending/Active booking under BR54/DR11. OPEN Shipper request alone is allowed; suspended session cannot perform protected actions. No business-state override. User-authorized independent-review extension:409 INVALID_STATE for self-suspension or the last ACTIVE Administrator. Current actor/target/count rechecked atomically under the same write guard; denial writes nothing."
+      }
+    },
+    "/api/v1/admin/users/{id}/reactivate": {
+      "post": {
+        "operationId": "reactivateAccount",
+        "summary": "reactivate account",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionCommand"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "description": "Reauthorize Administrator inside global business write guard. Suspension blocked by any OPEN trip OR Pending/Active booking under BR54/DR11. OPEN Shipper request alone is allowed; suspended session cannot perform protected actions. No business-state override."
+      }
+    },
+    "/api/v1/admin/impact": {
+      "get": {
+        "operationId": "systemImpact",
+        "summary": "System impact",
+        "tags": [
+          "ADMINISTRATOR"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error405"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "x-required-role": "ADMINISTRATOR",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Timestamp"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Timestamp"
+            }
+          }
+        ],
+        "description": "Current snapshot only; from<to<=asOf; half-open deliveredAt/cohort latestPickupAt range. Null means missing/N/A; estimates have provenance and coverage. Mixed LIVE/FIXTURE top-level estimates null with separate groups. Percent units for rates/shares, THB and kg CO2 estimates. No public baseline edit endpoint."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,18}$",
+        "maxLength": 19,
+        "description": "Positive decimal string <= 9223372036854775807; server checks BIGINT bound."
+      },
+      "Version": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})$",
+        "maxLength": 19,
+        "description": "Nonnegative decimal string <= 9223372036854775807."
+      },
+      "InputTimestamp": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+        "description": "Explicit offset, microseconds at most; normalized UTC year 1000..9999."
+      },
+      "Timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9]\\.[0-9]{6}Z$"
+      },
+      "InputCapacity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "weightKg",
+          "volumeM3"
+        ],
+        "properties": {
+          "weightKg": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00",
+                "0.000"
+              ]
+            }
+          },
+          "volumeM3": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00",
+                "0.000"
+              ]
+            }
+          }
+        }
+      },
+      "Capacity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "weightKg",
+          "volumeM3"
+        ],
+        "properties": {
+          "weightKg": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "volumeM3": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          }
+        }
+      },
+      "LocationInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "latitude": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})(\\.[0-9]{1,6})?$",
+            "description": "[-90,90]"
+          },
+          "longitude": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})(\\.[0-9]{1,6})?$",
+            "description": "[-180,180]"
+          }
+        }
+      },
+      "OwnerLocation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "latitude": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]{6}$"
+          },
+          "longitude": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]{6}$"
+          }
+        }
+      },
+      "ExactLocation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "precision",
+          "label",
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "precision": {
+            "const": "EXACT"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "latitude": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]{6}$"
+          },
+          "longitude": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]{6}$"
+          }
+        }
+      },
+      "GridCell": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "south",
+          "west",
+          "north",
+          "east"
+        ],
+        "properties": {
+          "south": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]$"
+          },
+          "west": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]$"
+          },
+          "north": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]$"
+          },
+          "east": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,2})\\.[0-9]$"
+          }
+        }
+      },
+      "GeneralizedLocation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "precision",
+          "label",
+          "gridCell"
+        ],
+        "properties": {
+          "precision": {
+            "const": "APPROXIMATE"
+          },
+          "label": {
+            "const": "Approximate area"
+          },
+          "gridCell": {
+            "$ref": "#/components/schemas/GridCell"
+          }
+        }
+      },
+      "BookingLocation": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ExactLocation"
+          },
+          {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          }
+        ]
+      },
+      "CargoCategory": {
+        "type": "string",
+        "enum": [
+          "GENERAL",
+          "AGRICULTURAL"
+        ]
+      },
+      "VehicleType": {
+        "type": "string",
+        "enum": [
+          "TRUCK",
+          "PICKUP_TRUCK"
+        ]
+      },
+      "TripStatus": {
+        "type": "string",
+        "enum": [
+          "OPEN",
+          "RESERVED",
+          "IN_PROGRESS",
+          "COMPLETED",
+          "CANCELLED",
+          "EXPIRED"
+        ]
+      },
+      "RequestStatus": {
+        "type": "string",
+        "enum": [
+          "OPEN",
+          "PENDING_BOOKING",
+          "BOOKED",
+          "IN_TRANSIT",
+          "COMPLETED",
+          "CANCELLED",
+          "EXPIRED"
+        ]
+      },
+      "BookingStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "ACCEPTED",
+          "REJECTED",
+          "PICKED_UP",
+          "IN_TRANSIT",
+          "DELIVERED",
+          "CANCELLED"
+        ]
+      },
+      "RegisterInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "email",
+          "phone",
+          "password",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "E.164 or supported Thai domestic; strip ASCII space/hyphen/parentheses, normalize +66."
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "writeOnly": true,
+            "description": "At most 72 UTF-8 bytes; server never trims."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "CARRIER",
+              "SHIPPER"
+            ]
+          }
+        }
+      },
+      "LoginInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          }
+        }
+      },
+      "UserView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "email",
+          "phone",
+          "role",
+          "status",
+          "rowVersion"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{7,14}$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "CARRIER",
+              "SHIPPER",
+              "ADMINISTRATOR"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED"
+            ]
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "ProfilePatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rowVersion"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "E.164 or supported Thai domestic; strip ASCII space/hyphen/parentheses, normalize +66."
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "name"
+            ]
+          },
+          {
+            "required": [
+              "phone"
+            ]
+          }
+        ]
+      },
+      "VehicleInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "licensePlate",
+          "vehicleType",
+          "maximumCapacity",
+          "supportedCargo"
+        ],
+        "properties": {
+          "licensePlate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "maximumCapacity": {
+            "$ref": "#/components/schemas/InputCapacity"
+          },
+          "supportedCargo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CargoCategory"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "VehicleView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "licensePlate",
+          "vehicleType",
+          "maximumCapacity",
+          "supportedCargo",
+          "active",
+          "rowVersion"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "licensePlate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "maximumCapacity": {
+            "$ref": "#/components/schemas/Capacity"
+          },
+          "supportedCargo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CargoCategory"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "OriginalLoadInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "weightKg": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volumeM3": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "OriginalLoad": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "weightKg",
+          "volumeM3"
+        ],
+        "properties": {
+          "weightKg": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volumeM3": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "TripInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "vehicleId",
+          "origin",
+          "destination",
+          "departureAt",
+          "latestArrivalAt",
+          "advertisedCapacity",
+          "maxDetourKm",
+          "basePriceThb",
+          "detourRateThbPerKm"
+        ],
+        "properties": {
+          "vehicleId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "departureAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "latestArrivalAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "advertisedCapacity": {
+            "$ref": "#/components/schemas/InputCapacity"
+          },
+          "maxDetourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00",
+                "0.000"
+              ]
+            }
+          },
+          "basePriceThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$"
+          },
+          "detourRateThbPerKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,9})(\\.[0-9]{1,2})?$"
+          },
+          "originalLoad": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginalLoadInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "TripView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vehicleId",
+          "origin",
+          "destination",
+          "departureAt",
+          "latestArrivalAt",
+          "advertisedCapacity",
+          "remainingCapacity",
+          "maxDetourKm",
+          "basePriceThb",
+          "detourRateThbPerKm",
+          "originalLoad",
+          "status",
+          "rowVersion"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "vehicleId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OwnerLocation"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/OwnerLocation"
+          },
+          "departureAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "latestArrivalAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "advertisedCapacity": {
+            "$ref": "#/components/schemas/Capacity"
+          },
+          "remainingCapacity": {
+            "$ref": "#/components/schemas/Capacity"
+          },
+          "maxDetourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "basePriceThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "detourRateThbPerKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,9})\\.[0-9]{2}$"
+          },
+          "originalLoad": {
+            "$ref": "#/components/schemas/OriginalLoad"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TripStatus"
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "CargoInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "capacity",
+          "requiresTemperatureControl",
+          "isHazardous"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "category": {
+            "$ref": "#/components/schemas/CargoCategory"
+          },
+          "capacity": {
+            "$ref": "#/components/schemas/InputCapacity"
+          },
+          "requiresTemperatureControl": {
+            "const": false
+          },
+          "isHazardous": {
+            "const": false
+          }
+        }
+      },
+      "Cargo": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "capacity"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/CargoCategory"
+          },
+          "capacity": {
+            "$ref": "#/components/schemas/Capacity"
+          }
+        }
+      },
+      "RequestInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cargo",
+          "pickup",
+          "dropoff",
+          "earliestPickupAt",
+          "latestPickupAt",
+          "deliveryDeadlineAt",
+          "budgetThb",
+          "maxDetourKm"
+        ],
+        "properties": {
+          "cargo": {
+            "$ref": "#/components/schemas/CargoInput"
+          },
+          "pickup": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "earliestPickupAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "latestPickupAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "deliveryDeadlineAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "budgetThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00"
+              ]
+            }
+          },
+          "maxDetourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00",
+                "0.000"
+              ]
+            }
+          }
+        }
+      },
+      "RequestView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "cargo",
+          "pickup",
+          "dropoff",
+          "earliestPickupAt",
+          "latestPickupAt",
+          "deliveryDeadlineAt",
+          "budgetThb",
+          "maxDetourKm",
+          "status",
+          "rowVersion"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "cargo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "category",
+              "capacity",
+              "requiresTemperatureControl",
+              "isHazardous"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/components/schemas/CargoCategory"
+              },
+              "capacity": {
+                "$ref": "#/components/schemas/Capacity"
+              },
+              "requiresTemperatureControl": {
+                "const": false
+              },
+              "isHazardous": {
+                "const": false
+              }
+            }
+          },
+          "pickup": {
+            "$ref": "#/components/schemas/OwnerLocation"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/OwnerLocation"
+          },
+          "earliestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "latestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "deliveryDeadlineAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "budgetThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "maxDetourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RequestStatus"
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "VehiclePatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rowVersion"
+        ],
+        "properties": {
+          "licensePlate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "maximumCapacity": {
+            "$ref": "#/components/schemas/InputCapacity"
+          },
+          "supportedCargo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CargoCategory"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "licensePlate"
+            ]
+          },
+          {
+            "required": [
+              "vehicleType"
+            ]
+          },
+          {
+            "required": [
+              "maximumCapacity"
+            ]
+          },
+          {
+            "required": [
+              "supportedCargo"
+            ]
+          }
+        ]
+      },
+      "TripPatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rowVersion"
+        ],
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "departureAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "latestArrivalAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "advertisedCapacity": {
+            "$ref": "#/components/schemas/InputCapacity"
+          },
+          "maxDetourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00",
+                "0.000"
+              ]
+            }
+          },
+          "basePriceThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$"
+          },
+          "detourRateThbPerKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,9})(\\.[0-9]{1,2})?$"
+          },
+          "originalLoad": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginalLoadInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "origin"
+            ]
+          },
+          {
+            "required": [
+              "destination"
+            ]
+          },
+          {
+            "required": [
+              "departureAt"
+            ]
+          },
+          {
+            "required": [
+              "latestArrivalAt"
+            ]
+          },
+          {
+            "required": [
+              "advertisedCapacity"
+            ]
+          },
+          {
+            "required": [
+              "maxDetourKm"
+            ]
+          },
+          {
+            "required": [
+              "basePriceThb"
+            ]
+          },
+          {
+            "required": [
+              "detourRateThbPerKm"
+            ]
+          },
+          {
+            "required": [
+              "originalLoad"
+            ]
+          }
+        ]
+      },
+      "RequestPatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rowVersion"
+        ],
+        "properties": {
+          "cargo": {
+            "$ref": "#/components/schemas/CargoInput"
+          },
+          "pickup": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/LocationInput"
+          },
+          "earliestPickupAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "latestPickupAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "deliveryDeadlineAt": {
+            "$ref": "#/components/schemas/InputTimestamp"
+          },
+          "budgetThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00"
+              ]
+            }
+          },
+          "maxDetourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?$",
+            "not": {
+              "enum": [
+                "0",
+                "0.0",
+                "0.00",
+                "0.000"
+              ]
+            }
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "cargo"
+            ]
+          },
+          {
+            "required": [
+              "pickup"
+            ]
+          },
+          {
+            "required": [
+              "dropoff"
+            ]
+          },
+          {
+            "required": [
+              "earliestPickupAt"
+            ]
+          },
+          {
+            "required": [
+              "latestPickupAt"
+            ]
+          },
+          {
+            "required": [
+              "deliveryDeadlineAt"
+            ]
+          },
+          {
+            "required": [
+              "budgetThb"
+            ]
+          },
+          {
+            "required": [
+              "maxDetourKm"
+            ]
+          }
+        ]
+      },
+      "VersionCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "CancelCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "SHIPPER_CANCELLED",
+              "CARRIER_CANCELLED",
+              "PLAN_CHANGED"
+            ]
+          }
+        }
+      },
+      "CarrierCancelCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "CARRIER_CANCELLED",
+              "PLAN_CHANGED"
+            ]
+          }
+        }
+      },
+      "ShipperCancelCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "SHIPPER_CANCELLED",
+              "PLAN_CHANGED"
+            ]
+          }
+        }
+      },
+      "RejectCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "CARRIER_REJECTED"
+            ]
+          }
+        }
+      },
+      "EmptyCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "BookingSubmit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "tripId",
+          "quoteToken"
+        ],
+        "properties": {
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "tripId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "quoteToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192,
+            "writeOnly": true,
+            "description": "Server signed 10-minute BOOKING_SUBMIT quote from Phase 5 issuer; no public Phase 4 issuance endpoint."
+          }
+        }
+      },
+      "GeoJsonLineString": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "properties": {
+          "type": {
+            "const": "LineString"
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          }
+        }
+      },
+      "ShipmentView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pickup",
+          "dropoff",
+          "earliestPickupAt",
+          "latestPickupAt",
+          "deliveryDeadlineAt"
+        ],
+        "properties": {
+          "pickup": {
+            "$ref": "#/components/schemas/BookingLocation"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/BookingLocation"
+          },
+          "earliestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "latestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "deliveryDeadlineAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "PriceInformation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "currency",
+          "basePriceThb",
+          "detourRateThbPerKm",
+          "detourKm",
+          "quotedAmountThb",
+          "quotedAt"
+        ],
+        "properties": {
+          "currency": {
+            "const": "THB"
+          },
+          "basePriceThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "detourRateThbPerKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,9})\\.[0-9]{2}$"
+          },
+          "detourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "quotedAmountThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "quotedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "Contact": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "phone"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{7,14}$"
+          }
+        }
+      },
+      "Contacts": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "carrier",
+          "shipper"
+        ],
+        "properties": {
+          "carrier": {
+            "$ref": "#/components/schemas/Contact"
+          },
+          "shipper": {
+            "$ref": "#/components/schemas/Contact"
+          }
+        }
+      },
+      "Visibility": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "locationPrecision",
+          "geometryRedacted",
+          "contactsVisible"
+        ],
+        "properties": {
+          "locationPrecision": {
+            "type": "string",
+            "enum": [
+              "EXACT",
+              "MIXED"
+            ]
+          },
+          "geometryRedacted": {
+            "type": "boolean"
+          },
+          "contactsVisible": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RouteSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "destination",
+          "originalDistanceKm",
+          "newDistanceKm",
+          "detourKm",
+          "estimatedPickupAt",
+          "estimatedDeliveryAt",
+          "estimatedTripArrivalAt",
+          "sourceKind",
+          "originalGeometry",
+          "newGeometry"
+        ],
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/BookingLocation"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/BookingLocation"
+          },
+          "originalDistanceKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "newDistanceKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "detourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.[0-9]{3}$"
+          },
+          "estimatedPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "estimatedDeliveryAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "estimatedTripArrivalAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "sourceKind": {
+            "type": "string",
+            "enum": [
+              "LIVE",
+              "FIXTURE"
+            ]
+          },
+          "originalGeometry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GeoJsonLineString"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "newGeometry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GeoJsonLineString"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "BookingView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tripId",
+          "requestId",
+          "status",
+          "quotedAmountThb",
+          "quotedAt",
+          "cargoCapacity",
+          "cargo",
+          "shipment",
+          "priceInformation",
+          "contacts",
+          "visibility",
+          "estimatedRouteSummary",
+          "createdAt",
+          "updatedAt",
+          "acceptedAt",
+          "deliveredAt",
+          "rowVersion",
+          "allowedActions"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "tripId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingStatus"
+          },
+          "quotedAmountThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "quotedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "cargoCapacity": {
+            "$ref": "#/components/schemas/Capacity"
+          },
+          "cargo": {
+            "$ref": "#/components/schemas/Cargo"
+          },
+          "shipment": {
+            "$ref": "#/components/schemas/ShipmentView"
+          },
+          "priceInformation": {
+            "$ref": "#/components/schemas/PriceInformation"
+          },
+          "contacts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Contacts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/Visibility"
+          },
+          "estimatedRouteSummary": {
+            "$ref": "#/components/schemas/RouteSummary"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "acceptedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deliveredAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "allowedActions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACCEPT",
+                "REJECT",
+                "CANCEL",
+                "PICKUP",
+                "START_DELIVERY",
+                "DELIVER"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "StatusEventView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "previousStatus",
+          "nextStatus",
+          "actorKind",
+          "actorUserId",
+          "occurredAt",
+          "reasonCode"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "previousStatus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BookingStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nextStatus": {
+            "$ref": "#/components/schemas/BookingStatus"
+          },
+          "actorKind": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "SYSTEM"
+            ]
+          },
+          "actorUserId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "reasonCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "CARRIER_REJECTED",
+                  "SHIPPER_CANCELLED",
+                  "CARRIER_CANCELLED",
+                  "PLAN_CHANGED",
+                  "STALE_QUOTE",
+                  "TRIP_RESERVED",
+                  "EXPIRED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ErrorBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "fieldErrors",
+          "traceId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "fieldErrors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "message"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "traceId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Csrf": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "headerName"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "headerName": {
+            "const": "X-CSRF-TOKEN"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "UP"
+          }
+        }
+      },
+      "VehiclePage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "TripPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TripView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "RequestPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "BookingPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "StatusEventPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusEventView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "StrategyType": {
+        "type": "string",
+        "enum": [
+          "DISTANCE",
+          "COST",
+          "BALANCED"
+        ]
+      },
+      "Factor": {
+        "type": "string",
+        "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$",
+        "description": "DECIMAL128 factor serialized without display rounding."
+      },
+      "StrategyWeights": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "distance",
+          "cost",
+          "capacity"
+        ],
+        "properties": {
+          "distance": {
+            "$ref": "#/components/schemas/Factor"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/Factor"
+          },
+          "capacity": {
+            "$ref": "#/components/schemas/Factor"
+          }
+        }
+      },
+      "ScoreBreakdown": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "distanceScore",
+          "costScore",
+          "capacityScore",
+          "weights",
+          "distanceDenominatorKm"
+        ],
+        "properties": {
+          "distanceScore": {
+            "$ref": "#/components/schemas/Factor"
+          },
+          "costScore": {
+            "$ref": "#/components/schemas/Factor"
+          },
+          "capacityScore": {
+            "$ref": "#/components/schemas/Factor"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/StrategyWeights"
+          },
+          "distanceDenominatorKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{3}$"
+          }
+        }
+      },
+      "MatchRouteSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          }
+        }
+      },
+      "QuoteToken": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192,
+        "description": "Opaque HMAC token, BOOKING_SUBMIT scope, ten-minute expiry. Never log/store in handoff examples."
+      },
+      "MatchingSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "provider",
+          "profile",
+          "datasetVersion",
+          "fixtureId"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "LIVE",
+              "FIXTURE"
+            ]
+          },
+          "provider": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "datasetVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fixtureId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "MatchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tripId",
+          "vehicleType",
+          "routeSummary",
+          "availableCapacity",
+          "score",
+          "strategy",
+          "scoreBreakdown",
+          "estimatedCostThb",
+          "detourKm",
+          "estimatedPickupAt",
+          "estimatedDeliveryAt",
+          "quoteToken",
+          "quoteExpiresAt"
+        ],
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "routeSummary": {
+            "$ref": "#/components/schemas/MatchRouteSummary"
+          },
+          "availableCapacity": {
+            "$ref": "#/components/schemas/Capacity"
+          },
+          "score": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/StrategyType"
+          },
+          "scoreBreakdown": {
+            "$ref": "#/components/schemas/ScoreBreakdown"
+          },
+          "estimatedCostThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+          },
+          "detourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{3}$"
+          },
+          "estimatedPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "estimatedDeliveryAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "quoteToken": {
+            "$ref": "#/components/schemas/QuoteToken"
+          },
+          "quoteExpiresAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "MatchingSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "strategy",
+          "items",
+          "evaluatedCount",
+          "eligibleCount",
+          "routingUnavailableCount",
+          "partial",
+          "warnings",
+          "evaluatedAt",
+          "sourceKinds"
+        ],
+        "properties": {
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/StrategyType"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchResult"
+            }
+          },
+          "evaluatedCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eligibleCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "routingUnavailableCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evaluatedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "sourceKinds": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "LIVE",
+                "FIXTURE"
+              ]
+            }
+          }
+        }
+      },
+      "RouteView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tripId",
+          "originalDistanceKm",
+          "newDistanceKm",
+          "detourKm",
+          "originalGeometry",
+          "newGeometry",
+          "legDurationsSeconds",
+          "estimatedPickupAt",
+          "estimatedDeliveryAt",
+          "estimatedTripArrivalAt",
+          "estimatedCostThb",
+          "source",
+          "computedAt",
+          "quoteToken",
+          "quoteExpiresAt"
+        ],
+        "properties": {
+          "tripId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "originalDistanceKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{3}$"
+          },
+          "newDistanceKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{3}$"
+          },
+          "detourKm": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{3}$"
+          },
+          "originalGeometry": {
+            "type": "null",
+            "description": "Redacted before acceptance; private Carrier endpoint segments cannot be safely trimmed."
+          },
+          "newGeometry": {
+            "type": "null"
+          },
+          "legDurationsSeconds": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$"
+            }
+          },
+          "estimatedPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "estimatedDeliveryAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "estimatedTripArrivalAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "estimatedCostThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/MatchingSource"
+          },
+          "computedAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "quoteToken": {
+            "$ref": "#/components/schemas/QuoteToken"
+          },
+          "quoteExpiresAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "ImpactMetrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "weightUtilization",
+          "volumeUtilization",
+          "reservedWeightShare",
+          "reservedVolumeShare",
+          "estimatedCostSavingsThb",
+          "estimatedCo2AvoidedKg"
+        ],
+        "properties": {
+          "weightUtilization": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volumeUtilization": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservedWeightShare": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservedVolumeShare": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimatedCostSavingsThb": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimatedCo2AvoidedKg": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "MetricCounts": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "weightUtilization",
+          "volumeUtilization",
+          "reservedWeightShare",
+          "reservedVolumeShare",
+          "estimatedCostSavingsThb",
+          "estimatedCo2AvoidedKg"
+        ],
+        "properties": {
+          "weightUtilization": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "volumeUtilization": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reservedWeightShare": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reservedVolumeShare": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "estimatedCostSavingsThb": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "estimatedCo2AvoidedKg": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ImpactSourceGroup": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceKind",
+          "completedShipments",
+          "benefitedShippers",
+          "metrics",
+          "covered",
+          "missing"
+        ],
+        "properties": {
+          "sourceKind": {
+            "enum": [
+              "LIVE",
+              "FIXTURE"
+            ]
+          },
+          "completedShipments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "benefitedShippers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/ImpactMetrics"
+          },
+          "covered": {
+            "$ref": "#/components/schemas/MetricCounts"
+          },
+          "missing": {
+            "$ref": "#/components/schemas/MetricCounts"
+          }
+        }
+      },
+      "BaselineProvenance": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceKind",
+          "referenceCostThb",
+          "avoidedSeparateDistanceKm",
+          "originalFactor",
+          "separateFactor",
+          "loadedFactor",
+          "costSource",
+          "emissionSource",
+          "assumptions"
+        ],
+        "properties": {
+          "sourceKind": {
+            "enum": [
+              "SYNTHETIC",
+              "REFERENCED"
+            ]
+          },
+          "referenceCostThb": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avoidedSeparateDistanceKm": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "originalFactor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "separateFactor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "loadedFactor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "costSource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "emissionSource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assumptions": {
+            "type": "string"
+          }
+        }
+      },
+      "MetricCoverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "aggregation",
+          "units",
+          "covered",
+          "missing",
+          "cohortSuccessesBySource",
+          "bySource",
+          "provenance",
+          "reasons"
+        ],
+        "properties": {
+          "scope": {
+            "enum": [
+              "CARRIER",
+              "SHIPPER",
+              "SYSTEM"
+            ]
+          },
+          "aggregation": {
+            "type": "string"
+          },
+          "units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "covered": {
+            "$ref": "#/components/schemas/MetricCounts"
+          },
+          "missing": {
+            "$ref": "#/components/schemas/MetricCounts"
+          },
+          "cohortSuccessesBySource": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "bySource": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImpactSourceGroup"
+            }
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BaselineProvenance"
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ImpactView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "asOf",
+          "completedShipments",
+          "successfulMatches",
+          "matchingCohortSize",
+          "matchingSuccessRate",
+          "weightUtilization",
+          "volumeUtilization",
+          "reservedWeightShare",
+          "reservedVolumeShare",
+          "estimatedCostSavingsThb",
+          "estimatedCo2AvoidedKg",
+          "benefitedShippers",
+          "metricCoverage",
+          "assumptions",
+          "sourceKinds"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "asOf": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "completedShipments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "successfulMatches": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matchingCohortSize": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matchingSuccessRate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weightUtilization": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volumeUtilization": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservedWeightShare": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservedVolumeShare": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimatedCostSavingsThb": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimatedCo2AvoidedKg": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "benefitedShippers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "metricCoverage": {
+            "$ref": "#/components/schemas/MetricCoverage"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceKinds": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "LIVE",
+                "FIXTURE"
+              ]
+            }
+          }
+        }
+      },
+      "AdminUserView": {
+        "$ref": "#/components/schemas/UserView"
+      },
+      "AdminTripView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vehicleId",
+          "origin",
+          "destination",
+          "departureAt",
+          "latestArrivalAt",
+          "remainingCapacity",
+          "status",
+          "rowVersion"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "vehicleId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "departureAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "latestArrivalAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "remainingCapacity": {
+            "$ref": "#/components/schemas/Capacity"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TripStatus"
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "AdminRequestView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "cargo",
+          "pickup",
+          "dropoff",
+          "earliestPickupAt",
+          "latestPickupAt",
+          "deliveryDeadlineAt",
+          "budgetThb",
+          "status",
+          "rowVersion"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "cargo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "category",
+              "capacity",
+              "requiresTemperatureControl",
+              "isHazardous"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/components/schemas/CargoCategory"
+              },
+              "capacity": {
+                "$ref": "#/components/schemas/Capacity"
+              },
+              "requiresTemperatureControl": {
+                "const": false
+              },
+              "isHazardous": {
+                "const": false
+              }
+            }
+          },
+          "pickup": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "earliestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "latestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "deliveryDeadlineAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "budgetThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RequestStatus"
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "AdminShipment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pickup",
+          "dropoff",
+          "earliestPickupAt",
+          "latestPickupAt",
+          "deliveryDeadlineAt"
+        ],
+        "properties": {
+          "pickup": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "dropoff": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "earliestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "latestPickupAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "deliveryDeadlineAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        }
+      },
+      "AdminRouteSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "destination",
+          "originalGeometry",
+          "newGeometry"
+        ],
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/GeneralizedLocation"
+          },
+          "originalGeometry": {
+            "type": "null"
+          },
+          "newGeometry": {
+            "type": "null"
+          }
+        }
+      },
+      "AdminVisibility": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "locationPrecision",
+          "geometryRedacted",
+          "contactsVisible"
+        ],
+        "properties": {
+          "locationPrecision": {
+            "const": "APPROXIMATE"
+          },
+          "geometryRedacted": {
+            "const": true
+          },
+          "contactsVisible": {
+            "const": false
+          }
+        }
+      },
+      "AdminBookingView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tripId",
+          "requestId",
+          "status",
+          "quotedAmountThb",
+          "cargo",
+          "shipment",
+          "estimatedRouteSummary",
+          "contacts",
+          "visibility",
+          "createdAt",
+          "acceptedAt",
+          "deliveredAt",
+          "rowVersion",
+          "allowedActions"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "tripId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingStatus"
+          },
+          "quotedAmountThb": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}$"
+          },
+          "cargo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "category",
+              "capacity",
+              "requiresTemperatureControl",
+              "isHazardous"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/components/schemas/CargoCategory"
+              },
+              "capacity": {
+                "$ref": "#/components/schemas/Capacity"
+              },
+              "requiresTemperatureControl": {
+                "const": false
+              },
+              "isHazardous": {
+                "const": false
+              }
+            }
+          },
+          "shipment": {
+            "$ref": "#/components/schemas/AdminShipment"
+          },
+          "estimatedRouteSummary": {
+            "$ref": "#/components/schemas/AdminRouteSummary"
+          },
+          "contacts": {
+            "type": "null"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/AdminVisibility"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "acceptedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deliveredAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rowVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "allowedActions": {
+            "type": "array",
+            "maxItems": 0,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AdminUserPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AdminTripPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminTripView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AdminRequestPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRequestView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AdminBookingPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminBookingView"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-TOKEN"
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Invalid input",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Unauthenticated",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Role or CSRF denied",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Not found or not owned",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error405": {
+        "description": "Method unsupported",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "State/version/quote conflict; intentional expiry/stale changes may already be committed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "Unsupported content type",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Rate limited",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Routing unavailable, retry while valid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "Unexpected failure rolled back",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorBody"
+            }
+          }
+        }
+      }
+    }
+  }
+}

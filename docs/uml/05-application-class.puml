@@ -25,7 +25,8 @@ class RequestService {
   +cancel(...): resource
 }
 class MatchingService {
-  +findMatches(requestId: Long, strategy: StrategyType, actor: Shipper): List<MatchResult>
+  +search(requestId: long, strategy: StrategyType): SignedSearch
+  +compare(requestId: long, tripId: long, strategy: StrategyType): SignedMatch
 }
 class BookingValidation {
   +acquire(trip: BackhaulTrip, request: ShipmentRequest): RouteMetrics
@@ -50,21 +51,25 @@ class BookingExpiry {
   +expireVehicleWork(id: long, now: Instant): boolean
 }
 class ImpactService {
-  +summarizeOwn(): ImpactSummary
-  +summarizeSystem(): ImpactSummary
+  +summary(from: Instant, to: Instant, system: boolean): Result
 }
 class ImpactCalculator {
-  +calculateSavings(): Optional<BigDecimal>
-  +calculateEmissionsAvoided(): Optional<BigDecimal>
-  +calculateUtilization(): Optional<BigDecimal>
-  +calculateMatchingRate(): Optional<BigDecimal>
+  +summarize(snapshot: Snapshot): Summary
 }
 class AdminService {
-  +listAccounts(): List<User>
-  +suspendAccount(): void
-  +reactivateAccount(): void
-  +monitorOperations(): void
+  +users(page: int, size: int, status: AccountStatus): PageSlice
+  +changeStatus(id: long, version: Long, suspend: boolean): User
+  +trips(...): PageSlice
+  +requests(...): PageSlice
+  +bookings(...): PageSlice
 }
+interface ImpactRepository
+interface AdminRepository
+class SuspensionPolicy {
+  +requireAdministratorSafety(actor: User, target: User, activeAdministrators: long): void
+  +requireNoOutstandingWork(work: OutstandingWork): void
+}
+class MatchingRateLimit
 interface ResourceExpiry
 interface QuoteSigner
 class ExpiryWorker
@@ -93,20 +98,20 @@ RequestService --> RequestRepository
 RequestService ..> ResourceExpiry
 MatchingService --> MatchingEngine
 MatchingService ..> RequestRepository
-MatchingService ..> TripRepository
-MatchingService ..> VehicleRepository
+MatchingService --> BookingValidation : sign scoped quotes
+MatchingService --> MatchingRateLimit
 BookingService --> BookingRepository
 BookingService --> TripRepository
 BookingService --> RequestRepository
 BookingService ..> VehicleRepository
-BookingService --> EligibilityPolicy
 BookingService --> BookingValidation
 BookingValidation --> RoutingService
 BookingValidation --> QuoteSigner
+BookingValidation --> EligibilityPolicy
+EligibilityPolicy --> CostCalculator
 BookingExpiry ..|> ResourceExpiry
 ExpiryWorker --> BookingExpiry
 ExpiryScheduler --> ExpiryWorker
-BookingService --> CostCalculator
 TrackingService --> BookingRepository
 TrackingService --> TripRepository
 TrackingService --> RequestRepository
@@ -114,13 +119,23 @@ BookingExpiry --> BookingRepository
 BookingExpiry --> TripRepository
 BookingExpiry --> RequestRepository
 ImpactService --> ImpactCalculator
-ImpactService ..> BookingRepository
-ImpactService ..> TripRepository
-ImpactService ..> RequestRepository
+ImpactService --> ImpactRepository
 AdminService --> AccountRepository
-AdminService ..> BookingRepository
-AdminService ..> TripRepository
-AdminService ..> RequestRepository
+AdminService --> AdminRepository
+AdminService --> SuspensionPolicy
+note bottom of AdminService
+BR-54/DR-11: re-read actor, target and outstanding work
+and count ACTIVE Administrators inside the existing business write guard.
+Pending/active booking OR persisted OPEN trip blocks suspend.
+Self-suspension and last ACTIVE Administrator suspension denied (user-approved review extension).
+OPEN Shipper request alone permitted; suspended sessions denied.
+Dedicated approximate operational projections; no booking overrides.
+end note
+note bottom of ImpactService
+DD-07 current read snapshot, deliveredAt [from,to).
+Known original load, immutable capacity/accepted route snapshots.
+No invented baselines; negatives/nulls and separate LIVE/FIXTURE groups.
+end note
 note bottom of BookingService
 Atomic cross-entity transition boundary.
 Authorize, revalidate, persist all or none.

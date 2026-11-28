@@ -107,3 +107,9 @@ If route failure and expiry coincide, current guarded expiry wins: commit cleanu
 ## 9. Milestone verification and scope
 
 Add technical regression cases without renumbering AC: canonical-rounding counterexample; ETA waiting/loading/unloading and exact expiry equality; rowVersion string overflow/format; all privacy matrix cells; committed expiry/stale 409 vs rollback; routing failure vs expiry; overlapping COMPLETED planned interval vs adjacent interval; quote actor/signature/tamper/replay and no public test endpoint; JSON Schema valid LIVE/FIXTURE/missing geometry and invalid cross-field evidence; polymorphic permissions match existing role matrix. Map to BR-01–48, AC-01–23/44–64, AC-41/42/54 and DT-02–18 where applicable. Strategy execution remains Phase 5. This document defines expected behavior; executable validation results belong in milestone reports and PROGRESS.md.
+
+## Phase 5 review alignment (existing contracts)
+
+ISSUE-01: owning Carrier may ACCEPT/REJECT a PENDING booking, not CANCEL it; owning Shipper may CANCEL it. ACCEPTED cancellation remains available to both before pickup. This enforces the existing approved lifecycle, not a new API field/role. Denied commands must not perform lazy expiry cleanup or write events/capacity changes.
+
+TC-11 replay: nonce is not persisted as a single-use key. A replay while any Pending/active booking exists for the request conflicts. After terminal REJECTED/CANCELLED and resource reopening, the same unexpired, scoped, materially unchanged token may submit a new historical booking after full fresh route/eligibility revalidation. Expired/materially changed tokens fail; completion/unavailable resources cannot be reopened by replay. Repeating cancel/accept on the same terminal booking remains409. No single-use requirement is introduced.

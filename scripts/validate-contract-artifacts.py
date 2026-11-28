@@ -25,7 +25,7 @@ for artifact in [target / "route-schema-examples/fixture.json", target / "route-
 validate("persisted synthetic booking input", read(root / "docs/contracts/booking-input-v1.schema.json"),
          read(target / "booking-input-example.json"))
 api = read(target / "api-contract/openapi.json")
-for example in read(target / "api-contract/examples.json"):
+for example in read(target / "api-contract/examples.json") + read(target / "api-contract/matching-examples.json") + read(target / "api-contract/impact-examples.json") + read(target / "api-contract/admin-examples.json"):
     for kind in ["request", "response"]:
         schema = example.get(kind + "Schema")
         if schema:
@@ -61,7 +61,8 @@ for example in read(target / "api-contract/examples.json"):
     if view["status"] == "PENDING":
         carrier = example["name"] == "pending-carrier"
         counterparty = view["shipment"]["pickup"] if carrier else view["estimatedRouteSummary"]["origin"]
-        conditions += [counterparty["precision"] == "APPROXIMATE", "latitude" not in counterparty,
+        conditions += [view["allowedActions"] == (["ACCEPT", "REJECT"] if carrier else ["CANCEL"]),
+                       counterparty["precision"] == "APPROXIMATE", "latitude" not in counterparty,
                        "longitude" not in counterparty, counterparty["label"] == "Approximate area",
                        view["estimatedRouteSummary"]["newGeometry"] is None]
     def keys(value):

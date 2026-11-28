@@ -1,0 +1,30 @@
+{
+  "name": "com.backhaulconnect.ImpactHttpIT",
+  "tests": "5",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "2.796",
+  "cases": [
+    {
+      "name": "AC65_67_74_75_snapshotUtilizationCoverageSavingsAndScope",
+      "status": "PASS"
+    },
+    {
+      "name": "DD07_acceptedActualShorterRouteAndImmutableMaximumAreUsed",
+      "status": "PASS"
+    },
+    {
+      "name": "snapshotRangeIsHalfOpenCurrentOnlyAndInvalidRangeIs400",
+      "status": "PASS"
+    },
+    {
+      "name": "AC67_68_missingBaselinesStayNullAndNegativeEstimatesRemainValid",
+      "status": "PASS"
+    },
+    {
+      "name": "AC65_currentMySqlSnapshotCountsSixDeliveredOfTenAndExcludesPendingSuccesses",
+      "status": "PASS"
+    }
+  ]
+}

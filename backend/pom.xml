@@ -87,6 +87,9 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>com.backhaulconnect.BackhaulConnectApplication</mainClass>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -143,6 +146,7 @@
             <configuration>
               <includes>
                 <include>com/backhaulconnect/**/domain/**</include>
+                <include>com/backhaulconnect/matching/**</include>
               </includes>
               <rules>
                 <rule>

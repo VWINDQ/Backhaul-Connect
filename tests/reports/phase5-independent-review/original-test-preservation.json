@@ -1,0 +1,18 @@
+{
+  "baseline": "87b8f29ea8b33cff97b3ca562161dcfbdc66f09e",
+  "originalCases": 157,
+  "preserved": 157,
+  "removedOrRenamed": [],
+  "additionalCases": [
+    "com.backhaulconnect.AdminSafetyHttpIT#anotherAdministratorCanBeSuspendedAndReactivatedWithoutRemovingTheActor",
+    "com.backhaulconnect.AdminSafetyHttpIT#concurrentCrossSuspensionsLeaveExactlyOneActiveAdministrator",
+    "com.backhaulconnect.AdminSafetyHttpIT#concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor",
+    "com.backhaulconnect.AdminSafetyHttpIT#lastActiveAdministratorCannotSuspendAndDeniedCommandChangesNothing",
+    "com.backhaulconnect.AdminSafetyHttpIT#selfSuspensionIsDeniedEvenWithAnotherActiveAdministrator",
+    "com.backhaulconnect.DemoSeedConfigTest#explicitOptInLocalDatabaseAndIndependentEnvironmentCredentialsAreRequired",
+    "com.backhaulconnect.DemoSeedConfigTest#incompleteOrNonSyntheticAccountsAndWeakQuoteKeysAreRejected",
+    "com.backhaulconnect.DemoSeedConfigTest#remoteProductionUnexpectedJdbcOptionsAndDeploymentProfilesAreRejectedBeforeConnection",
+    "com.backhaulconnect.SyntheticDemoSeedIT#freshRealMySqlSeedUsesActualFixtureServicesAndRefusesEveryRerunWithoutDataChanges"
+  ],
+  "oldTestSourcesAndReports": "byte-identical to reviewed commit"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "com.backhaulconnect.ArchitectureTest",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "1.698",
+  "cases": [
+    {
+      "name": "NFR22_24_domainHasNoFrameworkWebOrPersistenceDependency",
+      "status": "PASS"
+    }
+  ]
+}

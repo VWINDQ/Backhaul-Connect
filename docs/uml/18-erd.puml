@@ -68,7 +68,15 @@ entity "impact_baselines" as baseline {
   --
   * booking_id : BIGINT <<FK,UQ>>
   reference_cost_thb : DECIMAL
-  emission_source : VARCHAR
+  avoided_separate_distance_km : DECIMAL(12,3)
+  original_factor : DECIMAL(12,6)
+  separate_factor : DECIMAL(12,6)
+  loaded_factor : DECIMAL(12,6)
+  cost_source : VARCHAR(500)
+  emission_source : VARCHAR(500)
+  * assumptions : TEXT
+  * source_kind : SYNTHETIC / REFERENCED
+  * created_at : DATETIME(6)
 }
 entity "business_write_guard" as guard {
   * id : INT <<PK>>
@@ -92,5 +100,11 @@ end note
 note bottom of guard
 Singleton transaction coordination row;
 not a business entity.
+end note
+note bottom of baseline
+Additive Flyway V4, FK RESTRICT and unique booking.
+Optional reviewed baseline, no default factors or public editor.
+Missing input => N/A; negative estimated benefits remain valid.
+All relational dates store Gregorian ISO UTC, DATETIME(6).
 end note
 @enduml

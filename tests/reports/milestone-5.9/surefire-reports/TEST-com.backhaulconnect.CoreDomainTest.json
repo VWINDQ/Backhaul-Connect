@@ -1,0 +1,46 @@
+{
+  "name": "com.backhaulconnect.CoreDomainTest",
+  "tests": "9",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.006",
+  "cases": [
+    {
+      "name": "DR10_releaseUnreadyAndAfterDepartureHasDifferentTerminalOutcomes",
+      "status": "PASS"
+    },
+    {
+      "name": "AC07_09_vehicleOwnershipCapabilitiesAndRevisions",
+      "status": "PASS"
+    },
+    {
+      "name": "AC16_17_19_requestLifecycleAndTerminalGuards",
+      "status": "PASS"
+    },
+    {
+      "name": "AC08_13_17_capacityImmutableAndExactBounds",
+      "status": "PASS"
+    },
+    {
+      "name": "AC13_knownLoadAndPriceCanonicalPolicy",
+      "status": "PASS"
+    },
+    {
+      "name": "BR13_locationsAndHalfOpenSchedules",
+      "status": "PASS"
+    },
+    {
+      "name": "BR36_40_tripReservationReleaseOnlyOnceAndNoCompletedReopen",
+      "status": "PASS"
+    },
+    {
+      "name": "DR08_42_requestWindowInclusiveThenExpiryAndReopen",
+      "status": "PASS"
+    },
+    {
+      "name": "AC20_21_tripEditingCancellationAndExpiryBoundaries",
+      "status": "PASS"
+    }
+  ]
+}

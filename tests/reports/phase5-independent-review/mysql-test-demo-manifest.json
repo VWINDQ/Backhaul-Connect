@@ -1,0 +1,115 @@
+{
+  "schemaVersion" : "1",
+  "sourceKind" : "SYNTHETIC",
+  "routingMode" : "FIXTURE",
+  "datasetVersion" : "phase5-demo-v1",
+  "seededAt" : "2026-11-28T15:03:53.412837Z",
+  "departureAt" : "2026-12-05T01:00:00Z",
+  "fixtureTripIds" : {
+    "A" : "1",
+    "B" : "2",
+    "C" : "3",
+    "D" : "4"
+  },
+  "openRequestId" : "1",
+  "bookingIds" : {
+    "PENDING" : "1",
+    "DELIVERED" : "3",
+    "ACCEPTED" : "2"
+  },
+  "accountIds" : {
+    "SHIPPER" : "3",
+    "ADMINISTRATOR" : "1",
+    "CARRIER" : "2"
+  },
+  "initialBalancedOrder" : [ "B", "A", "D" ],
+  "initialBalancedScores" : [ "61.20", "60.30", "29.33" ],
+  "impactExample" : {
+    "from" : "2026-11-28T15:03:52.412837Z",
+    "to" : "2026-11-28T15:03:53.812244Z",
+    "asOf" : "2026-11-28T15:03:53.812575Z",
+    "completedShipments" : 1,
+    "successfulMatches" : 0,
+    "matchingCohortSize" : 0,
+    "matchingSuccessRate" : null,
+    "weightUtilization" : "70.00",
+    "volumeUtilization" : "44.00",
+    "reservedWeightShare" : "50.00",
+    "reservedVolumeShare" : "50.00",
+    "estimatedCostSavingsThb" : "1700.00",
+    "estimatedCo2AvoidedKg" : "-304.000000",
+    "benefitedShippers" : 1,
+    "metricCoverage" : {
+      "scope" : "SHIPPER",
+      "aggregation" : "Utilization/share: mean per completed trip; savings/emissions: sum over covered completed bookings only",
+      "units" : {
+        "cost" : "THB estimate",
+        "factors" : "kg CO2/km",
+        "emissions" : "kg CO2 estimate",
+        "distance" : "km",
+        "ratesAndShares" : "percent"
+      },
+      "covered" : {
+        "reservedWeightShare" : 1,
+        "weightUtilization" : 1,
+        "volumeUtilization" : 1,
+        "reservedVolumeShare" : 1,
+        "estimatedCostSavingsThb" : 1,
+        "estimatedCo2AvoidedKg" : 1
+      },
+      "missing" : {
+        "reservedWeightShare" : 0,
+        "weightUtilization" : 0,
+        "volumeUtilization" : 0,
+        "reservedVolumeShare" : 0,
+        "estimatedCostSavingsThb" : 0,
+        "estimatedCo2AvoidedKg" : 0
+      },
+      "cohortSuccessesBySource" : { },
+      "bySource" : [ {
+        "sourceKind" : "FIXTURE",
+        "completedShipments" : 1,
+        "benefitedShippers" : 1,
+        "metrics" : {
+          "weightUtilization" : "70.00",
+          "volumeUtilization" : "44.00",
+          "reservedWeightShare" : "50.00",
+          "reservedVolumeShare" : "50.00",
+          "estimatedCostSavingsThb" : "1700.00",
+          "estimatedCo2AvoidedKg" : "-304.000000"
+        },
+        "covered" : {
+          "reservedWeightShare" : 1,
+          "weightUtilization" : 1,
+          "volumeUtilization" : 1,
+          "reservedVolumeShare" : 1,
+          "estimatedCostSavingsThb" : 1,
+          "estimatedCo2AvoidedKg" : 1
+        },
+        "missing" : {
+          "reservedWeightShare" : 0,
+          "weightUtilization" : 0,
+          "volumeUtilization" : 0,
+          "reservedVolumeShare" : 0,
+          "estimatedCostSavingsThb" : 0,
+          "estimatedCo2AvoidedKg" : 0
+        }
+      } ],
+      "provenance" : [ {
+        "sourceKind" : "SYNTHETIC",
+        "referenceCostThb" : "3500.00",
+        "avoidedSeparateDistanceKm" : "10.000",
+        "originalFactor" : "0.500000",
+        "separateFactor" : "0.100000",
+        "loadedFactor" : "1.000000",
+        "costSource" : "Synthetic correctness cost, not observed",
+        "emissionSource" : "Synthetic correctness factors, not observed",
+        "assumptions" : "SYNTHETIC DEMO simulation only; kg CO2/km factors are arbitrary test inputs, not scientific evidence or measured benefit"
+      } ],
+      "reasons" : [ "EMPTY_MATCHING_COHORT" ]
+    },
+    "assumptions" : [ "ESTIMATES, not measured savings or experimental results. No default reference costs or emissions factors.", "Completed deliveredAt in [from,to); current-snapshot request cohort by latestPickupAt in [from,to) and <=asOf. No historical reconstruction.", "Full utilization=(known original load+cargo)/snapshotted vehicle maximum; reserved share=cargo/advertised capacity. Missing components stay null.", "CO2 avoided=originalDistance*originalFactor+avoidedSeparateDistance*separateFactor-acceptedActualNewDistance*loadedFactor; negatives preserved.", "LIVE and FIXTURE route evidence separated; mixed source top-level estimates/rate unavailable. SYNTHETIC baseline provenance remains explicit." ],
+    "sourceKinds" : [ "FIXTURE" ]
+  },
+  "limitations" : [ "All data synthetic; no real delivery, road-route or impact claim", "Completed example is a lifecycle simulation now with a future planned schedule", "Future request cohort has not matured: current matching success rate is N/A, not fabricated", "Pending example remains OPEN trip capacity and can also appear in subsequent matching results", "No geometry exists in finite FIXTURE dataset; authorized geometry may remain unavailable", "Rerun refuses nonempty schema; partial failures are not automatically reset or retried" ]
+}

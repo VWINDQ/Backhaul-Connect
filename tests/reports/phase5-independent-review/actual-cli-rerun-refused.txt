@@ -1,0 +1,1 @@
+Synthetic demo seed refused/failed (IllegalStateException). No automatic reset/retry performed. Check the isolated demo setup; credentials are never printed.

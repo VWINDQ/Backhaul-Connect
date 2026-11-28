@@ -1,0 +1,54 @@
+{
+  "name": "com.backhaulconnect.BookingHttpIT",
+  "tests": "11",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "4.414",
+  "cases": [
+    {
+      "name": "AC44_45_53_pendingSnapshotCapacityPrivacyAndOwnerListing",
+      "status": "PASS"
+    },
+    {
+      "name": "AC47_rejectReopensRequestAndTerminalHistoryDoesNotFollowLaterEdits",
+      "status": "PASS"
+    },
+    {
+      "name": "DR10_cancelAcceptedAfterDepartureExpiresButConfirmedNeverAutoExpires",
+      "status": "PASS"
+    },
+    {
+      "name": "AC49_55_quoteReplayAndConcurrentSubmitCannotDuplicateRequest",
+      "status": "PASS"
+    },
+    {
+      "name": "AC52_midAcceptFailureRollsBackEveryEntityAndEvent",
+      "status": "PASS"
+    },
+    {
+      "name": "AC54_contentChangesWhileRoutingRejectStaleUnderGuard",
+      "status": "PASS"
+    },
+    {
+      "name": "AC46_50_51_acceptThenCancelRestoresExactlyOnceAndHidesContactsAgain",
+      "status": "PASS"
+    },
+    {
+      "name": "TC05_routingFailureRetriesWhileValidButExpiryCommitsWithConflict",
+      "status": "PASS"
+    },
+    {
+      "name": "AC48_56_concurrentAcceptOneWinnerAndCompetingPendingRejectedAtomically",
+      "status": "PASS"
+    },
+    {
+      "name": "invalidSubmitOwnershipTokenPriceAndVersionWriteNothing",
+      "status": "PASS"
+    },
+    {
+      "name": "AC54_changedRouteQuoteRejectsAndCommitsBefore409",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "source": "actual Maven test artifacts, synthetic data only; LIVE is structural example",
+  "checks": [
+    {
+      "name": "fixture.json",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "live-structural-example.json",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "persisted synthetic booking input",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "profile:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "vehicle:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "trip:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "request:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "create-vehicle:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "create-vehicle:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "create-trip:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "create-trip:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "known-load:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "known-load:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "clear-load:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "clear-load:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "create-request:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "create-request:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "register:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "register:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "login:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "login:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "safe-error:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pending-shipper:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pending-shipper:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pending-carrier:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "accept:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "accept:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pickup:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pickup:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "start-delivery:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "start-delivery:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "deliver:request",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "deliver:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "history:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "vehicles-page:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "trips-page:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "requests-page:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "bookings-page:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "matching-search:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "compare-route:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "impact-known-and-missing:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "impact-empty:response",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid Version",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid Version",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid Id",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid VersionCommand",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid VersionCommand",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid ProfilePatch",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "reject invalid GeneralizedLocation",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pending-shipper:privacy-semantics",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pending-carrier:privacy-semantics",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "accept:privacy-semantics",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "pickup:privacy-semantics",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "start-delivery:privacy-semantics",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "name": "deliver:privacy-semantics",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

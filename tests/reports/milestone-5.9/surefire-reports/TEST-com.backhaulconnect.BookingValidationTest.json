@@ -1,0 +1,38 @@
+{
+  "name": "com.backhaulconnect.BookingValidationTest",
+  "tests": "7",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.045",
+  "cases": [
+    {
+      "name": "TC11_signedWrongPurposeUnknownFieldsAndWrongTypesRejected",
+      "status": "PASS"
+    },
+    {
+      "name": "TC03_routeEvidenceRoundTripStrictnessAndActualSchemaArtifact",
+      "status": "PASS"
+    },
+    {
+      "name": "TC02_originalAndNewAreRoundedBeforeDetourAndCost",
+      "status": "PASS"
+    },
+    {
+      "name": "routeUnavailableIsExplicitAndBookingValidationHasNoExternalWorkUnderGuard",
+      "status": "PASS"
+    },
+    {
+      "name": "TC10_waitingHandlingAndInclusiveWindowBoundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "TC11_signedQuoteActorExpiryMaterialRevisionsAndTamper",
+      "status": "PASS"
+    },
+    {
+      "name": "AC44_45_allHardConstraintsApplyBeforeRoutes",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "com.backhaulconnect.MatchingBoundaryHttpIT",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "0.363",
+  "cases": [
+    {
+      "name": "AC24_31_exactWeightVolumeDetourAndBudgetPassAndOneUnitExcessIsExcluded",
+      "status": "PASS"
+    }
+  ]
+}

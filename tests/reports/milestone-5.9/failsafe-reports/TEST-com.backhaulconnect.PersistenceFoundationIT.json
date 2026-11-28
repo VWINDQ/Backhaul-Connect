@@ -1,0 +1,58 @@
+{
+  "name": "com.backhaulconnect.PersistenceFoundationIT",
+  "tests": "12",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "6.554",
+  "cases": [
+    {
+      "name": "DT15_activeRequestUniqueAndTerminalRelease",
+      "status": "PASS"
+    },
+    {
+      "name": "NFR13_rollbackRestoresAllAffectedRows",
+      "status": "PASS"
+    },
+    {
+      "name": "DT15_multiplePendingDoNotOccupyActiveTripKey",
+      "status": "PASS"
+    },
+    {
+      "name": "TC02_TC10_microsecondsAndDecimalScalesRoundTrip",
+      "status": "PASS"
+    },
+    {
+      "name": "DBChecks_negativeCapacityAndInvalidEnumsRejected",
+      "status": "PASS"
+    },
+    {
+      "name": "DT15_onlyOneConfirmedActiveBookingEvenWithRemainingCapacity",
+      "status": "PASS"
+    },
+    {
+      "name": "DD03_guardSerializesIndependentConnections",
+      "status": "PASS"
+    },
+    {
+      "name": "DBChecks_detourPriceAndAuditIdentityCannotContradict",
+      "status": "PASS"
+    },
+    {
+      "name": "DBChecks_foreignKeysRestrictHistoryDeletion",
+      "status": "PASS"
+    },
+    {
+      "name": "DD03_transactionAdapterUsesReadCommittedAndRollsBackCallbackFailure",
+      "status": "PASS"
+    },
+    {
+      "name": "BR50_51_impactBaselineConstraintsRequireProvenanceAndPreserveHistory",
+      "status": "PASS"
+    },
+    {
+      "name": "DD03_guardExistsAndFlywayIsRepeatable",
+      "status": "PASS"
+    }
+  ]
+}

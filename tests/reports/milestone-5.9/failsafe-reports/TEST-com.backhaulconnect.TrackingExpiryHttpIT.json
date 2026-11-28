@@ -1,0 +1,42 @@
+{
+  "name": "com.backhaulconnect.TrackingExpiryHttpIT",
+  "tests": "8",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "3.05",
+  "cases": [
+    {
+      "name": "DR08_requestWindowEqualityAndPendingExpiryCommitsBeforeConflict",
+      "status": "PASS"
+    },
+    {
+      "name": "periodicEntryRunsRealMySqlBatchAndVehicleCommandCleanupIsRetriable",
+      "status": "PASS"
+    },
+    {
+      "name": "AC60_61_wrongRoleOwnershipSequenceVersionAndCancellationGuard",
+      "status": "PASS"
+    },
+    {
+      "name": "DT_pickupVersusCancelHasOneAtomicWinner",
+      "status": "PASS"
+    },
+    {
+      "name": "DT_expiryDuringRoutingWinsAcceptAndDoesNotDuplicateEvents",
+      "status": "PASS"
+    },
+    {
+      "name": "AC57_58_59_62_63_64_trackingHistoryAndDeliveredPrivacy",
+      "status": "PASS"
+    },
+    {
+      "name": "pureValidationFailuresDoNotCommitExpiryAsSideEffect",
+      "status": "PASS"
+    },
+    {
+      "name": "AC21_tripCommandCommitsExpiryWithoutDependingOnWorkerAndUnauthorizedDoesNot",
+      "status": "PASS"
+    }
+  ]
+}
