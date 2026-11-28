@@ -1,0 +1,5 @@
+2026-11-28T15:14:46.4810303Z [ERROR] com.backhaulconnect.AdminSafetyHttpIT.concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor -- Time elapsed: 0.349 s <<< FAILURE!
+2026-11-28T15:14:46.4822015Z org.opentest4j.AssertionFailedError: expected: <200> but was: <403>
+2026-11-28T15:14:46.4826933Z 	at com.backhaulconnect.AdminSafetyHttpIT.concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor(AdminSafetyHttpIT.java:85)
+2026-11-28T15:14:51.3569671Z [ERROR]   AdminSafetyHttpIT.concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor:85 expected: <200> but was: <403>
+2026-11-28T15:14:51.3570586Z [ERROR] Tests run: 93, Failures: 1, Errors: 0, Skipped: 0

@@ -1,6 +1,8 @@
 # Backhaul Connect
 
-Backend ตาม Phase0–3 approved baseline; Phase4/5 implemented แล้วบน `feature/matching-engine` และ Phase5 ได้ conditional pass จาก independent review ของ commit [`87b8f29ea8b33cff97b3ca562161dcfbdc66f09e`](https://github.com/VWINDQ/Backhaul-Connect/commit/87b8f29ea8b33cff97b3ca562161dcfbdc66f09e). [GitHub Actions46020869218](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46020869218) ผ่านจริง รวม artifact upload. review fixes ที่อนุมัติเมื่อ2026-11-28 ผ่าน local gatesแล้ว:166 backend tests (157เดิม+9ใหม่), Python tests3/3, contract60/60, domain/matching97.88%; เจ้าของอนุญาตให้ agent commit/push patch นี้แล้ว และต้องตรวจ CI ของ new head แยกจาก remote baseline ดู [PROGRESS.md](PROGRESS.md). Frontend เป็นงาน teammate; ยังไม่เริ่ม Phase6/deployment/merge
+Backend ตาม Phase0–3 approved baseline; Phase4/5 implemented บน `feature/matching-engine`. Independent-review patch [`3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f`](https://github.com/VWINDQ/Backhaul-Connect/commit/3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f) มี [Push CI46158313903 ผ่าน](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158313903) แต่ [PR#1 CI46158688938 ล้ม](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158688938) บน head เดียวกันที่ concurrent administrator test ได้403. Phase5 ยังเป็น merge blocker จน fix และ exact-new-head remote checks ผ่าน; การแก้ CSRF initialization และ actual local results อยู่ [incident report](tests/reports/phase5-csrf-ci-incident/REPORT.md) และ [PROGRESS.md](PROGRESS.md). Historical reviewed87b8f29/run46020869218 และ166-test reportยังเก็บไว้. Frontend เป็นงาน teammate; ยังไม่เริ่ม Phase6/deployment/merge
+
+CSRF fix ผ่าน local target20/20 รอบโดยไม่มี retry; clean backend171/171 tests (166เดิมครบ+5ใหม่), Python3/3, contracts60/60 และ domain/matching coverage97.88%. ผลนี้ยังไม่ใช่ remote CI ของ fix commit; production security/business write guard และ frontend source คงเดิม
 
 เริ่มอ่าน AGENTS.md, PLAN.md, PROGRESS.md และ docs/11-DECISIONS.md ก่อนแก้ไขโครงการ Original FR/NFR/BR/US/UC/AC ยังคงเป็น baseline; docs/12-PHASE4-CONTRACTS.md อธิบาย technical clarifications, privacy matrix และ transaction outcomes
 
@@ -28,7 +30,7 @@ MySQL development bind เฉพาะ localhost:13306; ใช้ image digest �
 python3 scripts/backend.py spring-boot:run
 ```
 
-เรียก `GET /api/v1/auth/csrf` เพื่อรับ session cookie และ header/token; ส่ง CSRF header สำหรับ register/login/logout และทุก write command หลัง login ให้เรียก CSRF ใหม่ เพราะ token เดิมถูกยกเลิก Session cookie เป็น HttpOnly/SameSite=Lax; local HTTP ใช้ BACKHAUL_COOKIE_SECURE=false ส่วน HTTPS environment ต้องตั้ง true
+เรียก `GET /api/v1/auth/csrf` เพื่อรับ session cookie และ header/token; ส่ง CSRF header สำหรับ register/login/logout และทุก write command หลัง login ให้ await CSRF ใหม่ผ่าน single-flight initialization ให้เสร็จก่อนปล่อย concurrent writes เพราะ token เดิมถูกยกเลิก ห้ามแต่ละ worker ขอ first token พร้อมกัน ดูรายละเอียดใน frontend handoff. Session cookie เป็น HttpOnly/SameSite=Lax; local HTTP ใช้ BACKHAUL_COOKIE_SECURE=false ส่วน HTTPS environment ต้องตั้ง true
 
 Authenticated API documentation: `/v3/api-docs` และ `/swagger-ui/index.html` Contract source: [phase5.json](backend/src/main/resources/openapi/phase5.json) รวม42 implemented backend operations; [phase4.json](backend/src/main/resources/openapi/phase4.json) เก็บเป็น compatibility baseline ดู [frontend handoff](docs/17-PHASE5-API-HANDOFF.md)
 
@@ -46,7 +48,7 @@ Admin bootstrap เป็น opt-in ผ่าน BACKHAUL_ADMIN_EMAIL/PASSWORD/P
 - .agents/skills: หก project-specific skills
 - tests/reports: milestone reports และหลักฐานจากการรันจริง
 
-ไม่มี credentials ใน source control; ไม่ commit `.env`, `.local-tools` หรือ backend/target Phase5 reviewed commit87b8f29 ถูก push และ CI46020869218 ผ่านแล้ว ส่วน independent-review fixes ใหม่ให้ตรวจ publication/new-head CI จาก Git history และ Actions แยกจาก baseline ไม่มี deployment ผล local tests ไม่ใช่หลักฐาน production load/HTTPS; permitted LIVE routing มีหลักฐานแยกตาม milestone
+ไม่มี credentials ใน source control; ไม่ commit `.env`, `.local-tools` หรือ backend/target Historical Phase5 reviewed87b8f29/run46020869218 ผ่าน; independent-review3214d0e ผ่าน push46158313903 แต่ล้ม PR46158688938 จึงต้องตรวจ CI ของ CSRF fix บน exact new head แยกอีกครั้ง ไม่มี deployment ผล local tests ไม่ใช่หลักฐาน production load/HTTPS; permitted LIVE routing มีหลักฐานแยกตาม milestone
 
 ## Backend collaboration / Phase 5
 

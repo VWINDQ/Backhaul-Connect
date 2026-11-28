@@ -4,6 +4,8 @@ import com.backhaulconnect.account.domain.*;
 import com.backhaulconnect.shared.application.DomainWrites;
 import java.util.*;
 import java.util.concurrent.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpSession;
 import static org.junit.jupiter.api.Assertions.*;
@@ -62,10 +64,20 @@ class AdminSafetyHttpIT extends CoreHttpSupport {
 
     @Test void concurrentCrossSuspensionsLeaveExactlyOneActiveAdministrator() throws Exception {
         var first = administrator();var second = administrator();
-        var start = new CountDownLatch(1);
+        var firstToken = csrf(first.session());var secondToken = csrf(second.session());
+        var ready = new CountDownLatch(2);var start = new CountDownLatch(1);
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            var a = executor.submit(() -> {start.await();return call("POST", suspend(second.id()), Map.of(), first.session()).getResponse().getStatus();});
-            var b = executor.submit(() -> {start.await();return call("POST", suspend(first.id()), Map.of(), second.session()).getResponse().getStatus();});
+            var a = executor.submit(() -> {
+                ready.countDown();
+                assertTrue(start.await(10, TimeUnit.SECONDS));
+                return callWithCsrf("POST", suspend(second.id()), Map.of(), first.session(), firstToken).getResponse().getStatus();
+            });
+            var b = executor.submit(() -> {
+                ready.countDown();
+                assertTrue(start.await(10, TimeUnit.SECONDS));
+                return callWithCsrf("POST", suspend(first.id()), Map.of(), second.session(), secondToken).getResponse().getStatus();
+            });
+            assertTrue(ready.await(10, TimeUnit.SECONDS));
             start.countDown();
             var statuses = new ArrayList<>(List.of(a.get(10, TimeUnit.SECONDS), b.get(10, TimeUnit.SECONDS)));
             Collections.sort(statuses);
@@ -77,12 +89,31 @@ class AdminSafetyHttpIT extends CoreHttpSupport {
 
     @Test void concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor() throws Exception {
         var first = administrator();var second = administrator();var third = administrator();
-        var start = new CountDownLatch(1);
+        // Login clears CSRF. Complete first-token creation before either concurrent POST starts.
+        var token = csrf(first.session());
+        var ready = new CountDownLatch(2);var start = new CountDownLatch(1);
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            var a = executor.submit(() -> {start.await();return call("POST", suspend(second.id()), Map.of(), first.session()).getResponse().getStatus();});
-            var b = executor.submit(() -> {start.await();return call("POST", suspend(third.id()), Map.of(), first.session()).getResponse().getStatus();});
+            var a = executor.submit(() -> {
+                ready.countDown();
+                assertTrue(start.await(10, TimeUnit.SECONDS));
+                return callWithCsrf("POST", suspend(second.id()), Map.of(), first.session(), token);
+            });
+            var b = executor.submit(() -> {
+                ready.countDown();
+                assertTrue(start.await(10, TimeUnit.SECONDS));
+                return callWithCsrf("POST", suspend(third.id()), Map.of(), first.session(), token);
+            });
+            assertTrue(ready.await(10, TimeUnit.SECONDS));
             start.countDown();
-            assertEquals(200, a.get(10, TimeUnit.SECONDS));assertEquals(200, b.get(10, TimeUnit.SECONDS));
+            var firstResponse = a.get(10, TimeUnit.SECONDS);var secondResponse = b.get(10, TimeUnit.SECONDS);
+            var responses = List.of(sanitizedResponse(firstResponse),sanitizedResponse(secondResponse));
+            var evidence = Path.of("target/admin-safety-concurrent-outcomes.json");
+            Files.writeString(evidence,json.writerWithDefaultPrettyPrinter().writeValueAsString(responses));
+            assertEquals(200, firstResponse.getResponse().getStatus(),responses.toString());
+            assertEquals(200, secondResponse.getResponse().getStatus(),responses.toString());
+            assertEquals("SUSPENDED", jdbc.queryForObject("SELECT status FROM users WHERE id=?",String.class,second.id()));
+            assertEquals("SUSPENDED", jdbc.queryForObject("SELECT status FROM users WHERE id=?",String.class,third.id()));
+            assertEquals("ACTIVE", jdbc.queryForObject("SELECT status FROM users WHERE id=?",String.class,first.id()));
             assertEquals(1, activeAdministrators());
             expect(409, call("POST", suspend(first.id()), Map.of(), first.session()));
             assertEquals(1, activeAdministrators());

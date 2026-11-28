@@ -1,0 +1,208 @@
+{
+  "observedOn": "2026-11-28 Asia/Bangkok",
+  "repository": "VWINDQ/Backhaul-Connect",
+  "headSha": "3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f",
+  "source": "GitHub connector job summaries, decoded job log and run artifacts",
+  "runs": [
+    {
+      "runId": 46158313903,
+      "url": "https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158313903",
+      "event": "push",
+      "job": {
+        "id": 141019754444,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46158313903,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-java@v6.3.0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Build, unit, MySQL integration and architecture checks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify synthetic demo environment scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Validate generated contract artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Upload backend test and coverage reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-java@v6.3.0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      "artifact": {
+        "id": 15268946382,
+        "name": "backend-reports-46158313903-1",
+        "size_in_bytes": 748755,
+        "url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/artifacts/15268946382",
+        "archive_download_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/artifacts/15268946382/zip",
+        "expired": false,
+        "created_at": "2026-11-28T15:11:22Z",
+        "expires_at": "2026-12-12T15:11:21Z",
+        "updated_at": "2026-11-28T15:11:22Z",
+        "digest": "sha256:43fcccd369c813fa7b7a2e215d36e3534896db1f2a25d6b034c455fa6841e5bb",
+        "workflow_run": {
+          "id": 46158313903,
+          "repository_id": 1474109243,
+          "head_repository_id": 1474109243,
+          "head_branch": "feature/matching-engine",
+          "head_sha": "3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f"
+        }
+      }
+    },
+    {
+      "runId": 46158688938,
+      "url": "https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158688938",
+      "event": "pull_request",
+      "job": {
+        "id": 141020906501,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 46158688938,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-java@v6.3.0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Build, unit, MySQL integration and architecture checks",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 4
+          },
+          {
+            "name": "Verify synthetic demo environment scripts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Validate generated contract artifacts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Upload backend test and coverage reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-java@v6.3.0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      "artifact": {
+        "id": 15268359330,
+        "name": "backend-reports-46158688938-1",
+        "size_in_bytes": 203967,
+        "url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/artifacts/15268359330",
+        "archive_download_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/artifacts/15268359330/zip",
+        "expired": false,
+        "created_at": "2026-11-28T15:14:52Z",
+        "expires_at": "2026-12-12T15:14:51Z",
+        "updated_at": "2026-11-28T15:14:52Z",
+        "digest": "sha256:3d337fba092500aea621e9951aa8ffeb48aaeff5256a89e016b68b6928aaa406",
+        "workflow_run": {
+          "id": 46158688938,
+          "repository_id": 1474109243,
+          "head_repository_id": 1474109243,
+          "head_branch": "feature/matching-engine",
+          "head_sha": "3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f"
+        }
+      }
+    }
+  ],
+  "ciFailure": {
+    "test": "AdminSafetyHttpIT.concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor",
+    "line": 85,
+    "expected": 200,
+    "actual": 403,
+    "tests": 93,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "innerSecurityException": "NOT_CAPTURED_IN_ORIGINAL_CI_LOG"
+  },
+  "limitation": "Original CI lacks response/trace/security exception; reproduced mechanism below is direct local evidence, not a retrospective trace."
+}

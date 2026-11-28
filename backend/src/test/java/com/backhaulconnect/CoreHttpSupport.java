@@ -13,9 +13,30 @@ abstract class CoreHttpSupport extends HttpIntegrationSupport {
         assertEquals(200,login(session,email,password).getResponse().getStatus());return session;
     }
     MvcResult call(String method,String path,Map<String,Object> body,MockHttpSession session) throws Exception {
-        var builder=request(HttpMethod.valueOf(method),path).session(session);
-        if(body!=null){var token=csrf(session);builder.header(token.header(),token.token()).contentType("application/json").content(json.writeValueAsString(body));}
+        return callWithCsrf(method,path,body,session,body==null?null:csrf(session));
+    }
+    /** Acquire CSRF once after login, before releasing concurrent writes on the same session. */
+    MvcResult callWithCsrf(String method,String path,Map<String,Object> body,MockHttpSession session,Csrf token) throws Exception {
+        var builder = request(HttpMethod.valueOf(method),path).session(session);
+        if (body != null) {
+            Objects.requireNonNull(token,"Initialize authenticated CSRF before starting workers");
+            builder.header(token.header(),token.token())
+                    .contentType("application/json").content(json.writeValueAsString(body));
+        }
         return mvc.perform(builder).andReturn();
+    }
+    Map<String,Object> sanitizedResponse(MvcResult result) throws Exception {
+        var output = new LinkedHashMap<String,Object>();
+        output.put("httpStatus",result.getResponse().getStatus());
+        output.put("traceId",result.getResponse().getHeader("X-Trace-Id"));
+        output.put("mvcExceptionType",result.getResolvedException()==null?null:result.getResolvedException().getClass().getSimpleName());
+        var body = json.readTree(result.getResponse().getContentAsString());
+        var allowed = new LinkedHashMap<String,Object>();
+        for (String field : List.of("code","message","fieldErrors","traceId","status","role","rowVersion")) {
+            if (body.has(field)) allowed.put(field,body.get(field));
+        }
+        output.put("responseBodyAllowlist",allowed);
+        return output;
     }
     JsonNode expect(int status,MvcResult response) throws Exception {
         assertEquals(status,response.getResponse().getStatus(),response.getResponse().getContentAsString());

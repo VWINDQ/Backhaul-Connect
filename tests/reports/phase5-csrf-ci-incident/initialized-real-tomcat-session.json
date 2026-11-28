@@ -1,0 +1,31 @@
+{
+  "outcomes" : [ {
+    "httpStatus" : 200,
+    "traceId" : "2dc28e85-8b5d-4af6-ace2-04171cb875c0",
+    "mvcExceptionType" : null,
+    "responseBodyAllowlist" : {
+      "status" : "SUSPENDED",
+      "role" : "ADMINISTRATOR",
+      "rowVersion" : "1"
+    },
+    "securityDenial" : null
+  }, {
+    "httpStatus" : 200,
+    "traceId" : "0cddd5ba-f883-44f4-8d61-02dbb498dbdf",
+    "mvcExceptionType" : null,
+    "responseBodyAllowlist" : {
+      "status" : "SUSPENDED",
+      "role" : "ADMINISTRATOR",
+      "rowVersion" : "1"
+    },
+    "securityDenial" : null
+  } ],
+  "repository" : {
+    "distinctRawTokensGenerated" : false,
+    "absentLoads" : 1,
+    "generatedRawTokens" : 1
+  },
+  "forcedMissingLoadInterleaving" : false,
+  "suspendedCount" : 2,
+  "scope" : "Actual MySQL and unchanged real Spring Security; test-only repository load rendezvous/denial observer; no token/session/password values"
+}

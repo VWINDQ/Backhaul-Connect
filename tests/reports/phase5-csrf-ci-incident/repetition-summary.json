@@ -1,0 +1,710 @@
+{
+  "test": "com.backhaulconnect.AdminSafetyHttpIT#concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor",
+  "independentMavenAndMySqlRuns": true,
+  "automaticRetries": 0,
+  "requestedIterations": 20,
+  "passed": 20,
+  "failed": 0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "8711fe82-c3bb-43f6-b3d5-90536cb4c0e3",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "9b0be8e2-544e-4d9e-88dd-738d83281830",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 2,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "65a73486-a789-4412-a8af-980454b71faa",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "192481d2-90a8-4cfe-a908-a0bb2bfd967c",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 3,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "28741183-4fa0-4a15-a29d-7b058a983abc",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "99787faf-3f4d-4585-9fe2-7eb996092a2a",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 4,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "4a292948-59a4-49a3-b610-643a9229d322",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "181be35e-9003-464e-8fdc-21635239d2a9",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 5,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "b94905a6-165d-453f-b3a3-85c712883f57",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "9fc8b934-02f0-477e-bd04-6f453fca6af7",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 6,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "5f44fb7e-f181-46cd-a603-af58f217f1cd",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "edf91fb7-bae0-4ec9-95a7-41c69b42e714",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 7,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "3d0a5675-7baa-41e8-8b46-341c9844610c",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "1cc73d46-3b50-422d-b3e0-dec657d767ac",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 8,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "6eb952ad-aa44-4d1b-8b7b-359b247d6568",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "e62c0d94-cfa0-4cd1-a2d0-673152bc3da9",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 9,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "875f7c4f-45e5-4883-8348-b8bc8cd0435b",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "940a83af-79b4-4082-9161-b49bd9dd3eba",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 10,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "84f8d11c-7f99-47c6-93a2-0213ad00845f",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "82b9661b-b2f0-40a2-a1d7-db420c3c81cd",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 11,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "665ad722-ba85-4977-804b-5b0ef4bcf715",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "62f1c17d-800c-43bd-91e7-511564528aab",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 12,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "7b2a5d3b-45ac-4578-97dc-07c4d9b246d1",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "5e70e531-4caa-4634-a541-b9bc0498a3bb",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 13,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "f81b131c-8c2d-4330-9318-0b194b88911f",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "fe1f5a93-5fc1-46ff-8220-9632ebf1b899",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 14,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "8f50c12b-bbe2-406a-a160-708ef19ea7b9",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "d9118dd0-bb07-4dd6-a29c-437c62ef56db",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 15,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "731c4987-5430-4b60-872a-32de389a81a0",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "9c3608d4-4664-4895-b4ec-20dbcbd248cf",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 16,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "d8d44be9-372e-498c-a448-d9615ef43866",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "9d9074b0-4d66-4c37-ac2e-353594322db4",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 17,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "0806786e-1503-4093-9728-7c20f64cdf3b",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "6a639520-58f3-4bba-84d3-ce5c31b98609",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 18,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "31c69458-fe57-4f6a-9d92-c4828d003a1d",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "5dabc96c-e905-487a-b846-cb78f738929f",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 19,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "9df7f0a9-602c-4795-946a-7ebf30ac6886",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "e1139f12-4df5-4511-b7e0-abda592cc39b",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "iteration": 20,
+      "exitCode": 0,
+      "failsafe": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exactMethodExecuted": true,
+      "exceptionTypes": [],
+      "sanitizedResponses": [
+        {
+          "httpStatus": 200,
+          "traceId": "d837fee1-49e4-4258-a672-d4a054e6771b",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        },
+        {
+          "httpStatus": 200,
+          "traceId": "6b892492-961d-4749-beb2-e0d1c075ac89",
+          "mvcExceptionType": null,
+          "responseBodyAllowlist": {
+            "status": "SUSPENDED",
+            "role": "ADMINISTRATOR",
+            "rowVersion": "1"
+          }
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

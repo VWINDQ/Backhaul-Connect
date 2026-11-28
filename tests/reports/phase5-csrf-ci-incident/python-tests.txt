@@ -1,0 +1,8 @@
+test_environment_values_are_data_and_not_shell_executed (test_demo_scripts.DemoScriptsTest.test_environment_values_are_data_and_not_shell_executed) ... ok
+test_generated_credentials_are_private_unique_not_printed_and_never_overwritten (test_demo_scripts.DemoScriptsTest.test_generated_credentials_are_private_unique_not_printed_and_never_overwritten) ... ok
+test_normal_environment_keys_duplicates_and_public_permissions_are_refused (test_demo_scripts.DemoScriptsTest.test_normal_environment_keys_duplicates_and_public_permissions_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.088s
+
+OK

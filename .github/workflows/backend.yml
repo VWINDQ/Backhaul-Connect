@@ -38,5 +38,7 @@ jobs:
             backend/target/api-contract/
             backend/target/contract-validation.json
             backend/target/demo-seed-verification.json
+            backend/target/csrf-incident/
+            backend/target/admin-safety-concurrent-outcomes.json
           if-no-files-found: warn
           retention-days: 14
