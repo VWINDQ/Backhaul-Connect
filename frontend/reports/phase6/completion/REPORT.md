@@ -39,7 +39,7 @@ Environment ที่ทดสอบ: Windows, Chrome 158.0.8127.89, Node 24.22.
 1. เตรียม Backend synthetic demo แยกตาม [คู่มือ](../../../../docs/18-SYNTHETIC-DEMO.md) แล้วตรวจว่า `http://127.0.0.1:8081/api/v1/health` ตอบ 200. เก็บ `.env.demo` ไว้ในเครื่อง.
 2. ใน `frontend/` ใช้ `npm ci` และ `npm run dev` แล้วเปิด URL ที่ Vite แสดง. Proxy ไปที่พอร์ต 8081 โดยค่าเริ่มต้น.
 3. ชุด public ใช้ `npm run test:e2e -- e2e/public.spec.ts`. สำหรับ demo ทั้งชุด ตั้ง `BACKHAUL_REAL_DEMO=1` และเลือก Chrome ด้วย `BACKHAUL_BROWSER_EXECUTABLE` หรือใช้ Playwright Chromium ที่ติดตั้งไว้.
-4. งาน 6.7 อยู่ที่ `db1f72b`. ชุดส่งมอบเพิ่มกรณียกเลิกใน `frontend/e2e/real-demo-booking.spec.ts`, รายงาน/ภาพหน้าจอที่นี่ และปรับสถานะใน PROGRESS กับ docs/ui. ดูรายการ Phase 6 ทั้งหมดด้วย `git diff --stat 2f42bf7..feature/frontend`. Pull Request ใช้ `feature/frontend` → `main`. CI สาธารณะรัน lint, typecheck, tests, build และ public Playwright ส่วนหลักฐาน demo มาจากการรันในเครื่อง.
+4. งาน 6.7 อยู่ที่ `db1f72b`. ชุดส่งมอบเพิ่มกรณียกเลิกใน `frontend/e2e/real-demo-booking.spec.ts`, รายงาน/ภาพหน้าจอที่นี่ และปรับสถานะใน PROGRESS กับ docs/ui. ดูรายการ Phase 6 ทั้งหมดด้วย `git diff --stat 2f42bf7..feature/frontend`. Pull Request ใช้ `feature/frontend` → `main`. CI สาธารณะรัน lint, typecheck, tests, build และ public Playwright ส่วนหลักฐาน demo มาจากการรันในเครื่อง. รอบแรกของ GitHub CI หยุดที่ขั้นติดตั้ง Chromium เนื่องจาก ubuntu-latest ใช้ Ubuntu 26.04 ที่ Playwright 1.55.1 ไม่รองรับ จึงกำหนด Frontend runner เป็น Ubuntu 24.04.
 
 ## งานที่ยังต้องยืนยัน
 
