@@ -36,3 +36,7 @@
 ## หลักฐาน Milestone 6.7
 
 PG-01–17 ตรวจ responsive ที่ 375/768/1440 px. FE-AC-14 / NFR-18,21 มีหลักฐาน Chrome เรื่องการข้ามเมนู โฟกัส ข้อผิดพลาดฟอร์ม และการเปิดแผนที่ด้วยคีย์บอร์ด. FE-AC-07/15 มีหลักฐาน empty จาก demo, fallback/partial แบบจำลอง และการปกปิดข้อมูลก่อนยืนยันจาก demo. ดู [รายงานและข้อจำกัด](../../frontend/reports/phase6/responsive-accessibility/REPORT.md).
+
+## หลักฐาน Milestone 6.8
+
+ตรวจ PG-01–17 ใน Chrome และตรวจ inventory OpenAPI 42 operations. PG-13 / FE-AC-10 / AC-50–51: ตรวจยกเลิก PENDING ผ่าน UI แล้วคำร้องกลับ OPEN. กรณีคืนความจุเมื่อยกเลิกหลังรับงานยังรอหลักฐาน browser. ดู [รายงานส่งมอบ](../../frontend/reports/phase6/completion/REPORT.md).

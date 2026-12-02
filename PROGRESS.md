@@ -75,4 +75,6 @@ Milestone 6.0 readiness เสร็จและ 6.1 foundation พร้อม�
 
 2026-12-02: Milestone 6.6 PG-15–17 implemented and verified on the local Spring Boot/MySQL demo. Chrome regression 11/11. See [Impact/Admin checkpoint](frontend/reports/phase6/impact-admin/REPORT.md).
 
-2026-12-02: Milestone 6.7 refined responsive layouts, keyboard focus and map/matching fallback. PG-01–17 representative views checked at 375/768/1440 in Chrome. Demo regression 11/11. See [Responsive and accessibility checkpoint](frontend/reports/phase6/responsive-accessibility/REPORT.md). Milestone 6.8 not started.
+2026-12-02: Milestone 6.7 refined responsive layouts, keyboard focus and map/matching fallback. PG-01–17 representative views checked at 375/768/1440 in Chrome. Demo regression 11/11. See [Responsive and accessibility checkpoint](frontend/reports/phase6/responsive-accessibility/REPORT.md).
+
+2026-12-02: Phase 6 frontend handoff verified locally. Chrome with Spring Boot/MySQL FIXTURE 11/11, Vitest 7/7, lint/typecheck/build passed. Checked PG-01–17, 41 typed application operations plus health probe, and PENDING booking cancellation through the UI. See [Phase 6 completion report](frontend/reports/phase6/completion/REPORT.md). Phase 7–10 await separate approval.

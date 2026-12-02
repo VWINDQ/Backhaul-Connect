@@ -1,6 +1,6 @@
 # Frontend Acceptance Criteria and E2E Plan
 
-**Planned checks, not executed tests.** FE-AC/E2E identifiers เป็น trace labels ภายใน frontend ไม่แทน AC-01–76 หรือเพิ่ม business rules ใช้ docs/04/10/11/12 เป็น expected outcome
+**เกณฑ์และแผนทดสอบ** ผลที่รันจริงและข้อจำกัดของ Phase 6 อยู่ใน [รายงานส่งมอบ](../../frontend/reports/phase6/completion/REPORT.md). FE-AC/E2E identifiers เป็น trace labels ภายใน frontend ไม่แทน AC-01–76 หรือเพิ่ม business rules ใช้ docs/04/10/11/12 เป็น expected outcome
 
 ## Frontend acceptance criteria
 
@@ -52,4 +52,4 @@ Viewport/browser matrix: Chromium375/768/1440 ทุก PG; core role journeys F
 
 On failure เก็บ screenshot/trace/network safe errors + traceId โดย redact password/token/contact/coordinates; record test ID/AC/env/browser/dataset/provider/seed/Clock/command/pass/fail/skip reason. Reports ใน approved future test report location ต้องแยก real infra, component stub, fixture routing, live verified, unverified
 
-Planned exit: required FE checks pass against implemented contracts, unresolved skips blocked with reason, responsive/accessibility evidence reviewed, no false success/private leak; performance NFR-01–05 และ backend coverage NFR-25 ใช้ respective backend/performance evidence ไม่อนุมานจาก browser happy path ปัจจุบันทั้ง15 E2E scenarios **NOT RUN**
+Planned exit: required FE checks pass against implemented contracts, unresolved skips blocked with reason, responsive/accessibility evidence reviewed, no false success/private leak; performance NFR-01–05 และ backend coverage NFR-25 ใช้ respective backend/performance evidence ไม่อนุมานจาก browser happy path ผล Chrome ในรายงานครอบคลุมบางส่วนของ scenario matrix โดยแยกสิ่งที่ยังต้องยืนยันใน Phase 7

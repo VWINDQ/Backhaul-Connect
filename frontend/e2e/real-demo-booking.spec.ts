@@ -113,7 +113,25 @@ test('two actors submit a fresh fixture quote and complete shipment tracking', a
     page.once('dialog', (dialog) => dialog.accept());
     await submission.click();
     await expect(page).toHaveURL(/\/shipper\/bookings\/\d+$/);
+    const cancelledId = new URL(page.url()).pathname.split('/').pop()!;
+    const cancellation = page.waitForResponse((response) =>
+      new URL(response.url()).pathname === `/api/v1/bookings/${cancelledId}/cancel` &&
+      response.request().method() === 'POST');
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.getByRole('button', { name: 'ยกเลิกการจอง' }).click();
+    expect((await cancellation).status()).toBe(200);
+    await expect(page.getByText('ยกเลิกแล้ว', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'ยกเลิกการจอง' })).toHaveCount(0);
+    const reopened = await page.request.get(`/api/v1/requests/${requestId}`);
+    expect((await reopened.json() as components['schemas']['RequestView']).status).toBe('OPEN');
+
+    await page.goto(`/shipper/requests/${requestId}/matches/${tripId}`);
+    await expect(submission).toBeEnabled();
+    page.once('dialog', (dialog) => dialog.accept());
+    await submission.click();
+    await expect(page).toHaveURL(/\/shipper\/bookings\/\d+$/);
     const bookingId = new URL(page.url()).pathname.split('/').pop()!;
+    expect(bookingId).not.toBe(cancelledId);
     await expect(page.getByText('รอตอบกลับ', { exact: true })).toBeVisible();
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 
@@ -141,6 +159,16 @@ test('two actors submit a fresh fixture quote and complete shipment tracking', a
     ]);
     await expect(page.getByRole('button', { name: 'ยืนยันส่งมอบ' })).toHaveCount(0);
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    await page.getByRole('navigation', { name: 'พื้นที่ผู้ส่งสินค้า' })
+      .getByRole('link', { name: 'การจอง' }).click();
+    const finishedBooking = page.getByRole('link', { name: new RegExp(`การจอง #${bookingId} ·`) });
+    await expect(finishedBooking).toBeVisible();
+    await page.getByLabel('สถานะการจอง').selectOption('DELIVERED');
+    await expect(finishedBooking).toBeVisible();
+    await checkResponsive(page, 'PG-13 list');
+    await finishedBooking.click();
+    await page.getByRole('link', { name: 'ติดตามการขนส่ง' }).click();
+    await expect(page.locator('.booking-timeline strong').last()).toHaveText('ส่งสำเร็จ');
     await page.setViewportSize({ width: 375, height: 850 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
     await checkResponsive(page, 'PG-14');

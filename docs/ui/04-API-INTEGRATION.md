@@ -1,11 +1,11 @@
 # Phase 6 API integration matrix
 
-ตรวจจาก approved OpenAPI ที่ commit `2f42bf7def6490a4c8a113ccffccf4f511956878` พบ 42 operations ตารางระบุเป้าหมายการเชื่อมและยังไม่ใช่ผล integration test
+ตรวจจาก approved OpenAPI ที่ commit `2f42bf7def6490a4c8a113ccffccf4f511956878` พบ 42 operations ตรวจ method/path/operation ID และ types ตรงกับ contract ใน 6.8 โดย 41 รายการอยู่ใน typed frontend client และ health เป็น integration probe
 
 | Method | Path | Operation ID | Page/workflow | Status |
 |---|---|---|---|---|
 | GET | `/api/v1/auth/csrf` | `getCsrf` | PG-02 | เชื่อมจริงและตรวจใน Chrome |
-| GET | `/api/v1/health` | `health` | Infrastructure | เชื่อมจริงและตรวจใน Chrome |
+| GET | `/api/v1/health` | `health` | Infrastructure | ตรวจจาก Playwright API probe |
 | POST | `/api/v1/auth/register` | `register` | PG-02 | เชื่อมจริงและตรวจใน Chrome |
 | POST | `/api/v1/auth/login` | `login` | PG-02 | เชื่อมจริงและตรวจใน Chrome |
 | POST | `/api/v1/auth/logout` | `logout` | Infrastructure | เชื่อมจริงและตรวจใน Chrome |
@@ -31,7 +31,7 @@
 | GET | `/api/v1/bookings/{id}` | `getBooking` | PG-08/PG-13/PG-14 | เชื่อมจริงและตรวจใน Chrome |
 | POST | `/api/v1/bookings/{id}/accept` | `acceptBooking` | PG-08/PG-13 | เชื่อมจริงและตรวจใน Chrome |
 | POST | `/api/v1/bookings/{id}/reject` | `rejectBooking` | PG-08/PG-13 | เชื่อมจริงและตรวจใน Chrome |
-| POST | `/api/v1/bookings/{id}/cancel` | `cancelBooking` | PG-13 | เชื่อมจริง ยังไม่ได้รันคำสั่งผ่าน browser |
+| POST | `/api/v1/bookings/{id}/cancel` | `cancelBooking` | PG-13 | ตรวจใน Chrome กับ demo ขณะ PENDING |
 | POST | `/api/v1/bookings/{id}/pickup` | `pickupBooking` | PG-14 | เชื่อมจริงและตรวจใน Chrome |
 | POST | `/api/v1/bookings/{id}/start-delivery` | `startdeliveryBooking` | PG-14 | เชื่อมจริงและตรวจใน Chrome |
 | POST | `/api/v1/bookings/{id}/deliver` | `deliverBooking` | PG-14 | เชื่อมจริงและตรวจใน Chrome |
