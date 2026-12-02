@@ -73,4 +73,6 @@ Milestone 6.0 readiness เสร็จและ 6.1 foundation พร้อม�
 
 2026-12-02: Milestone 6.5 PG-12–14 implemented. Playwright Chrome regression 9/9 with real demo backend, including stale quote recovery, role privacy and full FIXTURE booking timeline. See [Booking checkpoint](frontend/reports/phase6/bookings/REPORT.md).
 
-2026-12-02: Milestone 6.6 PG-15–17 implemented and verified on the local Spring Boot/MySQL demo. Chrome regression 11/11. See [Impact/Admin checkpoint](frontend/reports/phase6/impact-admin/REPORT.md). Milestone 6.7 not started.
+2026-12-02: Milestone 6.6 PG-15–17 implemented and verified on the local Spring Boot/MySQL demo. Chrome regression 11/11. See [Impact/Admin checkpoint](frontend/reports/phase6/impact-admin/REPORT.md).
+
+2026-12-02: Milestone 6.7 refined responsive layouts, keyboard focus and map/matching fallback. PG-01–17 representative views checked at 375/768/1440 in Chrome. Demo regression 11/11. See [Responsive and accessibility checkpoint](frontend/reports/phase6/responsive-accessibility/REPORT.md). Milestone 6.8 not started.

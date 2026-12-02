@@ -105,7 +105,7 @@ export function Authentication({ flow }: { flow: 'login' | 'register' }) {
   });
   if (viewer.data) return <Navigate to={roleHome[viewer.data.role]} replace />;
 
-  return <main id="main" className="container account-page">
+  return <main id="main" tabIndex={-1} className="container account-page">
     <section className="account-card">
       <h1>{create ? 'สร้างบัญชี' : 'เข้าสู่ระบบ'}</h1>
       {!create && registered && <p role="status">สมัครสมาชิกแล้ว เข้าสู่ระบบเพื่อเริ่มใช้งาน</p>}
@@ -113,11 +113,11 @@ export function Authentication({ flow }: { flow: 'login' | 'register' }) {
       <form noValidate onSubmit={handleSubmit((values) => mutation.mutate(values))}>
         {create && <>
           <label>บทบาท<select {...register('role')}><option value="SHIPPER">ผู้ส่งสินค้า</option><option value="CARRIER">ผู้ขนส่ง</option></select></label>
-          <label>ชื่อ<input autoComplete="name" {...register('name')} aria-invalid={!!errors.name} /><small>{errors.name?.message}</small></label>
-          <label>เบอร์โทรศัพท์<input type="tel" autoComplete="tel" {...register('phone')} aria-invalid={!!errors.phone} /><small>{errors.phone?.message}</small></label>
+          <label>ชื่อ<input autoComplete="name" {...register('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} /></label>{errors.name && <small id="name-error">{errors.name.message}</small>}
+          <label>เบอร์โทรศัพท์<input type="tel" autoComplete="tel" {...register('phone')} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} /></label>{errors.phone && <small id="phone-error">{errors.phone.message}</small>}
         </>}
-        <label>อีเมล<input type="email" autoComplete="email" {...register('email')} aria-invalid={!!errors.email} /><small>{errors.email?.message}</small></label>
-        <label>รหัสผ่าน<input type="password" autoComplete={create ? 'new-password' : 'current-password'} {...register('password')} aria-invalid={!!errors.password} /><small>{errors.password?.message}</small></label>
+        <label>อีเมล<input type="email" autoComplete="email" {...register('email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} /></label>{errors.email && <small id="email-error">{errors.email.message}</small>}
+        <label>รหัสผ่าน<input type="password" autoComplete={create ? 'new-password' : 'current-password'} {...register('password')} aria-invalid={!!errors.password} aria-describedby={errors.password ? "password-error" : undefined} /></label>{errors.password && <small id="password-error">{errors.password.message}</small>}
         <button className="primary" disabled={mutation.isPending} type="submit">{mutation.isPending ? 'กำลังดำเนินการ…' : create ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'}</button>
       </form>
       <Link to={create ? '/login' : '/register'}>{create ? 'มีบัญชีแล้ว เข้าสู่ระบบ' : 'สมัครสมาชิก'}</Link>
@@ -160,11 +160,11 @@ export function AccountArea({ role }: { role?: User['role'] }) {
       if (!result.response.ok && result.response.status !== 401) throw new AccountError(result.error);
     },
   });
-  if (viewer.isPending) return <main id="main" className="container" aria-busy="true">กำลังตรวจสอบบัญชี…</main>;
-  if (viewer.isError) return <main id="main" className="container"><Feedback error={viewer.error} /><button type="button" onClick={() => void viewer.refetch()}>ลองใหม่</button></main>;
+  if (viewer.isPending) return <main id="main" tabIndex={-1} className="container" aria-busy="true">กำลังตรวจสอบบัญชี…</main>;
+  if (viewer.isError) return <main id="main" tabIndex={-1} className="container"><Feedback error={viewer.error} /><button type="button" onClick={() => void viewer.refetch()}>ลองใหม่</button></main>;
   if (!viewer.data) return <Navigate to="/login" replace />;
   if (role && role !== viewer.data.role) return <Navigate to={roleHome[viewer.data.role]} replace />;
-  return <main id="main" className="container account-page">
+  return <main id="main" tabIndex={-1} className="container account-page">
     <Feedback error={logout.error} />
     <Link className="carrier-secondary" to={roleHome[viewer.data.role]}>กลับหน้าภาพรวม</Link>
     <EditProfile user={viewer.data} onLogout={() => logout.mutate()} />
@@ -174,8 +174,8 @@ export function AccountArea({ role }: { role?: User['role'] }) {
 
 export function RoleGuard({ role, children }: { role: User['role']; children: ReactNode }) {
   const viewer = useViewer();
-  if (viewer.isPending) return <main id="main" className="container" role="status">กำลังตรวจสอบบัญชี…</main>;
-  if (viewer.isError) return <main id="main" className="container"><Feedback error={viewer.error} /><button type="button" onClick={() => void viewer.refetch()}>ลองใหม่</button></main>;
+  if (viewer.isPending) return <main id="main" tabIndex={-1} className="container"><span role="status">กำลังตรวจสอบบัญชี…</span></main>;
+  if (viewer.isError) return <main id="main" tabIndex={-1} className="container"><Feedback error={viewer.error} /><button type="button" onClick={() => void viewer.refetch()}>ลองใหม่</button></main>;
   if (!viewer.data) return <Navigate to="/login" replace />;
   if (viewer.data.role !== role) return <Navigate to={roleHome[viewer.data.role]} replace />;
   return children;

@@ -1,3 +1,4 @@
+import { checkResponsive } from './responsive';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
@@ -34,6 +35,7 @@ test('scoped Impact displays null and zero distinctly and rejects invalid dates'
   await expect(page.getByRole('heading', { name: 'ผลลัพธ์การขนส่งของฉัน' })).toBeVisible();
   await expect(page.getByText('อัตราการจับคู่สำเร็จ', { exact: true }).locator('..')).toContainText('N/A');
 
+  await checkResponsive(page, 'PG-15 personal');
   const from = page.getByLabel('ตั้งแต่ (เวลาไทย)');
   const to = page.getByLabel('ถึงก่อน (เวลาไทย)');
   await from.fill('2020-01-01T08:00');
@@ -83,6 +85,7 @@ test('Admin monitors safe records and suspends and reactivates an idle synthetic
     }
     await page.getByLabel('สถานะ').selectOption('DELIVERED');
     await expect(page.getByRole('listitem').first()).toContainText('ส่งสำเร็จ');
+    await checkResponsive(page, 'PG-16');
     await page.screenshot({ path: info.outputPath('operations.png'), fullPage: true });
 
     const impact = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/admin/impact');
@@ -92,10 +95,12 @@ test('Admin monitors safe records and suspends and reactivates an idle synthetic
     await expect(page.getByRole('heading', { name: 'FIXTURE · ข้อมูลเส้นทางตัวอย่าง' })).toBeVisible();
     await page.setViewportSize({ width: 375, height: 812 });
     expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(375);
+    await checkResponsive(page, 'PG-15 system');
     await page.screenshot({ path: info.outputPath('impact-mobile.png'), fullPage: true });
 
     await page.getByRole('link', { name: 'บัญชีผู้ใช้' }).click();
     const memberRow = page.getByRole('listitem').filter({ hasText: name });
+    await checkResponsive(page, 'PG-17');
     await expect(memberRow).toContainText('ใช้งานได้');
     page.once('dialog', (dialog) => dialog.dismiss());
     await memberRow.getByRole('button', { name: /^ระงับบัญชี/ }).click();

@@ -1,3 +1,4 @@
+import { checkResponsive } from './responsive';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -57,6 +58,7 @@ test('real session rotates CSRF and accepts concurrent authorized writes', async
   expect(csrfRequests).toBe(2);
 
   await page.getByRole('link', { name: 'โปรไฟล์' }).click();
+  await checkResponsive(page, 'PG-03');
   const currentName = await page.getByLabel('ชื่อ', { exact: true }).inputValue();
   const updatedName = currentName.endsWith(' QA') ? currentName.slice(0, -3) : currentName + ' QA';
   await page.getByLabel('ชื่อ', { exact: true }).fill(updatedName);

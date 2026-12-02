@@ -20,7 +20,7 @@ export function ShipperLayout() {
           <Icon size={20} aria-hidden="true" /><span>{label}</span>
         </NavLink>)}
       </nav>
-      <main id="main" className="carrier-main"><Outlet /></main>
+      <main id="main" tabIndex={-1} className="carrier-main"><Outlet /></main>
     </div>
   </RoleGuard>;
 }

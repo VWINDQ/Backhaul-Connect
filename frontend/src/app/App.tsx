@@ -1,4 +1,5 @@
-import { Route, Routes, Link, useLocation } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Route, Routes, Link, useLocation, useNavigationType } from 'react-router';
 import { MapPin, Truck } from 'lucide-react';
 import { AccountArea, Authentication } from '../features/auth/Account';
 
@@ -21,10 +22,25 @@ import { AdminLayout, Operations, Users } from '../features/admin/Admin';
 
 export function App() {
   const { pathname } = useLocation();
+  const navigation = useNavigationType();
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    document.getElementById('main')?.focus({ preventScroll: true });
+    if (navigation !== 'POP') window.scrollTo(0, 0);
+  }, [pathname, navigation]);
+
   const workspace = /^\/(carrier|shipper|admin|profile)(?:\/|$)/.test(pathname);
   return (
     <>
-      <a className="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+      <a className="skip" href="#main" onClick={(event) => {
+        const main = document.getElementById('main');
+        if (!main) return;
+        event.preventDefault();
+        main.focus();
+        main.scrollIntoView({ block: 'start' });
+      }}>ข้ามไปยังเนื้อหา</a>
       <header className="masthead">
         <Link to="/" className="brand"><Truck size={22} aria-hidden="true" /> Backhaul Connect</Link>
         {!workspace && <nav aria-label="หลัก"><Link to="/login">เข้าสู่ระบบ</Link><Link to="/register">สมัครสมาชิก</Link></nav>}
@@ -69,7 +85,7 @@ export function App() {
           <Route path="impact" element={<Impact scope="admin" />} />
           <Route path="users" element={<Users />} />
         </Route>
-        <Route path="*" element={<main id="main" className="container"><h1>ไม่พบหน้านี้</h1><Link to="/">กลับหน้าแรก</Link></main>} />
+        <Route path="*" element={<main id="main" tabIndex={-1} className="container"><h1>ไม่พบหน้านี้</h1><Link to="/">กลับหน้าแรก</Link></main>} />
       </Routes>
     </>
   );
@@ -77,7 +93,7 @@ export function App() {
 
 function Landing() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <section className="hero-band">
         <div className="container hero">
         <div>

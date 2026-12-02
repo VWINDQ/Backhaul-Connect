@@ -1,3 +1,4 @@
+import { checkResponsive } from './responsive';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -82,7 +83,9 @@ test('two actors submit a fresh fixture quote and complete shipment tracking', a
     await expect(page.getByText('Synthetic Carrier origin ' + key)).toHaveCount(0);
     await page.getByRole('button', { name: 'แสดงแผนที่จุดรับส่ง' }).click();
     await expect(page.locator('.leaflet-container')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible();
     await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(2);
+    await checkResponsive(page, 'PG-12');
     await page.screenshot({ path: info.outputPath('route-comparison.png'), fullPage: true, animations: 'disabled' });
 
     const submission = page.getByRole('button', { name: 'ส่งคำขอจอง' });
@@ -114,6 +117,7 @@ test('two actors submit a fresh fixture quote and complete shipment tracking', a
     await expect(page.getByText('รอตอบกลับ', { exact: true })).toBeVisible();
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 
+    await checkResponsive(page, 'PG-13 detail');
     await carrier.goto(`/carrier/incoming/${bookingId}`);
     await expect(carrier.getByText(/พื้นที่โดยประมาณ/)).toBeVisible();
     await expect(carrier.getByRole('button', { name: 'ยกเลิกการจอง' })).toHaveCount(0);
@@ -139,6 +143,7 @@ test('two actors submit a fresh fixture quote and complete shipment tracking', a
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
     await page.setViewportSize({ width: 375, height: 850 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    await checkResponsive(page, 'PG-14');
     await page.screenshot({ path: info.outputPath('tracking-mobile.png'), fullPage: true, animations: 'disabled' });
   } finally {
     await carrierContext.close();

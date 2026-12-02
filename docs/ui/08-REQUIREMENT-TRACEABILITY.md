@@ -32,3 +32,7 @@
 | PG-14 | FR-37–40, AC-57–64 | Carrier pickup/start/deliver, real ordered history visible in both sessions, Shipper cannot act |
 
 เส้น geometry แบบ LIVE, เงื่อนไข race/rollback ทั้งหมด และ full system acceptance ยังรอ Phase 7.
+
+## หลักฐาน Milestone 6.7
+
+PG-01–17 ตรวจ responsive ที่ 375/768/1440 px. FE-AC-14 / NFR-18,21 มีหลักฐาน Chrome เรื่องการข้ามเมนู โฟกัส ข้อผิดพลาดฟอร์ม และการเปิดแผนที่ด้วยคีย์บอร์ด. FE-AC-07/15 มีหลักฐาน empty จาก demo, fallback/partial แบบจำลอง และการปกปิดข้อมูลก่อนยืนยันจาก demo. ดู [รายงานและข้อจำกัด](../../frontend/reports/phase6/responsive-accessibility/REPORT.md).

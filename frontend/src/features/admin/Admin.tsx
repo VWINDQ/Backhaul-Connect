@@ -22,7 +22,7 @@ export function AdminLayout() {
           <Icon size={20} aria-hidden="true" /><span>{name}</span>
         </NavLink>)}
       </nav>
-      <main id="main" className="carrier-main"><Outlet /></main>
+      <main id="main" tabIndex={-1} className="carrier-main"><Outlet /></main>
     </div>
   </RoleGuard>;
 }

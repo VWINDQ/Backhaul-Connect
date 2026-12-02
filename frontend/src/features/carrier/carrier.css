@@ -21,7 +21,7 @@
 .carrier-metric { display: grid; gap: 8px; color: #171714; }
 .carrier-metric svg { color: #735600; }
 .carrier-metric strong { font-size: 28px; font-variant-numeric: tabular-nums; }
-.carrier-dashboard-columns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+.carrier-dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .carrier-brief { display: grid; gap: 4px; width: 100%; border-bottom: 1px solid #eee9dc; padding-block: 8px; }
 .carrier-brief span { color: #585447; font-size: 14px; }
 .carrier-items { display: grid; gap: 8px; margin-block: 12px; }
@@ -36,8 +36,8 @@
 .carrier-form legend { font-weight: 600; padding: 0 4px; }
 .carrier-form .carrier-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .carrier-form-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.carrier-location { border: 1px solid #d9d5c8; border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
-.carrier-map { height: 240px; background: #f3f1e9; }
+.carrier-location { min-inline-size: 0; border: 1px solid #d9d5c8; border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.carrier-map { isolation: isolate; height: 240px; background: #f3f1e9; }
 @media (max-width: 900px) {
   .carrier-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .carrier-nav { flex-direction: row; justify-content: center; flex-wrap: wrap; padding: 4px; }
@@ -46,6 +46,6 @@
 @media (max-width: 600px) {
   .carrier-dashboard-columns, .carrier-form-columns { grid-template-columns: 1fr; }
   .carrier-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .carrier-nav { flex-wrap: nowrap; }
-  .carrier-nav a { flex: 1; flex-direction: column; padding: 6px 1px; gap: 2px; font-size: 12px; }
+  .carrier-nav { flex-wrap: wrap; }
+  .carrier-nav a { flex: 1 1 max-content; flex-direction: column; padding: 6px 1px; gap: 2px; font-size: 12px; }
 }

@@ -1,3 +1,4 @@
+import { checkResponsive } from './responsive';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -27,6 +28,7 @@ test('Carrier creates and edits a vehicle and trip, then rejects and accepts fix
   await page.getByRole('button', { name: 'เข้าสู่ระบบ' }).click();
   await expect(page.getByRole('heading', { name: 'ภาพรวมผู้ขนส่ง' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'สรุปการขนส่ง' })).toBeVisible();
+  await checkResponsive(page, 'PG-04');
   await page.screenshot({ path: info.outputPath('carrier-dashboard.png'), fullPage: true });
   await page.setViewportSize({ width: 375, height: 850 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -41,8 +43,10 @@ test('Carrier creates and edits a vehicle and trip, then rejects and accepts fix
   await page.getByLabel('สินค้าทั่วไป').check();
   await page.getByRole('button', { name: 'บันทึกรถ' }).click();
   await expect(page).toHaveURL(/\/carrier\/vehicles$/);
+  await checkResponsive(page, 'PG-05 list');
   await page.getByRole('link', { name: new RegExp(plate) }).click();
   await expect(page.getByRole('heading', { name: plate })).toBeVisible();
+  await checkResponsive(page, 'PG-05 detail');
   await page.getByRole('button', { name: 'แก้ไขรถ' }).click();
   await page.getByLabel('ปริมาตรบรรทุกสูงสุด (m³)').fill('6');
   await page.getByRole('button', { name: 'บันทึกรถ' }).click();
@@ -65,9 +69,15 @@ test('Carrier creates and edits a vehicle and trip, then rejects and accepts fix
   await destination.getByLabel('ชื่อสถานที่').fill('SYNTHETIC QA destination');
   await destination.getByLabel('ละติจูด').fill('13.7');
   await destination.getByLabel('ลองจิจูด').fill('100.5');
-  await origin.getByRole('button', { name: 'เลือกพิกัดบนแผนที่' }).click();
+  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
+  const showMap = origin.getByRole('button', { name: 'เลือกพิกัดบนแผนที่' });
+  await showMap.focus();
+  await page.keyboard.press('Enter');
+  await checkResponsive(page, 'PG-06');
   const map = origin.locator('.leaflet-container');
   await expect(map).toBeVisible();
+  await expect(origin.getByRole('status')).toContainText('กรอกละติจูดและลองจิจูด');
+  await expect(origin.getByRole('link', { name: 'OpenStreetMap' })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
   await map.click({ position: { x: 90, y: 70 } });
   await expect(origin.getByLabel('ละติจูด')).not.toHaveValue('18.7');
   await origin.getByLabel('ละติจูด').fill('18.7');
@@ -83,8 +93,10 @@ test('Carrier creates and edits a vehicle and trip, then rejects and accepts fix
   await page.screenshot({ path: info.outputPath('carrier-trip-form.png'), fullPage: true });
   await page.getByRole('button', { name: 'บันทึกเที่ยวรถ' }).click();
   await expect(page).toHaveURL(/\/carrier\/trips$/);
+  await checkResponsive(page, 'PG-07 list');
   await page.getByRole('link', { name: new RegExp('SYNTHETIC QA ' + key) }).click();
   await expect(page.getByRole('heading', { name: new RegExp(label) })).toBeVisible();
+  await checkResponsive(page, 'PG-07 detail');
   const tripId = new URL(page.url()).pathname.split('/').pop()!;
   await page.getByRole('link', { name: 'แก้ไขเที่ยวรถ' }).click();
   await page.getByLabel('ราคาเริ่มต้น (บาท)').fill('1750');
@@ -124,6 +136,7 @@ test('Carrier creates and edits a vehicle and trip, then rejects and accepts fix
   }
 
   await page.getByRole('link', { name: 'คำขอจอง', exact: true }).click();
+  await checkResponsive(page, 'PG-08 list');
   await page.getByRole('link', { name: new RegExp('คำขอ #' + bookingIds[0] + ' ·') }).click();
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'ปฏิเสธคำขอจอง' }).click();
@@ -133,6 +146,7 @@ test('Carrier creates and edits a vehicle and trip, then rejects and accepts fix
   await expect(page.getByRole('button', { name: 'รับคำขอจอง' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'ยกเลิกคำขอจอง' })).toHaveCount(0);
   await expect(page.getByText(/พื้นที่โดยประมาณ/)).toBeVisible();
+  await checkResponsive(page, 'PG-08 detail');
   const menu = await page.getByRole('navigation', { name: 'พื้นที่ผู้ขนส่ง' }).boundingBox();
   expect(menu?.height).toBeLessThanOrEqual(72);
   await page.screenshot({ path: info.outputPath('carrier-incoming-mobile.png'), fullPage: true });

@@ -92,7 +92,7 @@ export function Matching() {
       </section>
       {matches.isFetching && !matches.isPending && <p role="status">กำลังอัปเดตผล…</p>}
       {error instanceof CarrierError && error.details?.code === 'ROUTING_UNAVAILABLE'
-        ? <div role="alert" className="form-error">ระบบคำนวณเส้นทางไม่พร้อม กรุณาลองใหม่ภายหลัง</div>
+        ? <><div role="alert" className="form-error">ระบบคำนวณเส้นทางไม่พร้อม</div><button type="button" className="carrier-secondary" onClick={() => void matches.refetch()}>ลองค้นหาอีกครั้ง</button></>
         : error instanceof CarrierError && error.details?.code === 'RATE_LIMITED'
           ? <div role="alert" className="form-error">ค้นหาบ่อยเกินไป กรุณารอสักครู่แล้วลองอีกครั้ง</div>
           : <QueryState pending={matches.isPending} error={error} retry={() => void matches.refetch()} />}
