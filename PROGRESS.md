@@ -64,3 +64,13 @@ Publication authorization2026-11-28: owner explicitly requested agent commit and
 ผู้ใช้อนุมัติ Phase 6 บน `feature/frontend` จาก baseline `2f42bf7def6490a4c8a113ccffccf4f511956878` ข้อนี้มีผลเหนือสถานะ Phase 6 ในบันทึกเดิม ให้ทำตาม milestone และ gate ที่ระบุใน [Phase 6 readiness](docs/ui/00-PHASE6-READINESS.md) Phase 7–10 รออนุมัติแยก
 
 Milestone 6.0 readiness เสร็จและ 6.1 foundation พร้อมทดสอบ. Milestone 6.2 มี account UI, generated API types และ isolated CSRF tests ผลจริงและ blocker อยู่ใน [frontend checkpoint report](frontend/reports/phase6/REPORT.md).
+
+2026-12-01: Windows demo ใช้ OpenJDK 21 และ MySQL 8.4 แบบแยกใน worktree. Health check ผ่าน และ real browser authentication/CSRF gate ผ่าน (รวม concurrent writes) ดูหลักฐานใน frontend/reports/phase6/REPORT.md
+
+2026-12-01: Milestone 6.3 Carrier PG-04–08 implemented and verified against isolated real demo backend with FIXTURE routing. See [Carrier checkpoint](frontend/reports/phase6/carrier/REPORT.md). Milestone 6.4 not started.
+
+2026-12-02: Milestone 6.4 Shipper PG-09–11 implemented. Playwright regression 8/8 with real demo backend and FIXTURE routing. See [Shipper checkpoint](frontend/reports/phase6/shipper/REPORT.md). Milestone 6.5 not started.
+
+2026-12-02: Milestone 6.5 PG-12–14 implemented. Playwright Chrome regression 9/9 with real demo backend, including stale quote recovery, role privacy and full FIXTURE booking timeline. See [Booking checkpoint](frontend/reports/phase6/bookings/REPORT.md).
+
+2026-12-02: Milestone 6.6 PG-15–17 implemented and verified on the local Spring Boot/MySQL demo. Chrome regression 11/11. See [Impact/Admin checkpoint](frontend/reports/phase6/impact-admin/REPORT.md). Milestone 6.7 not started.

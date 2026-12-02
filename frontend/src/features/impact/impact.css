@@ -1,0 +1,12 @@
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.impact-metric { padding: 14px; border-radius: 10px; border: 1px solid #e4dfcf; background: #faf8ef; }
+.impact-metric dt { font-size: .875rem; }
+.impact-metric dd { margin: 6px 0 0; font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.impact-metric small, .impact-metric .impact-coverage { font-size: .8rem; font-weight: 500; color: #575144; }
+.impact-method summary { cursor: pointer; font-weight: 700; min-height: 44px; align-content: center; }
+.impact-method article { border-top: 1px solid #e4dfcf; padding-top: 12px; }

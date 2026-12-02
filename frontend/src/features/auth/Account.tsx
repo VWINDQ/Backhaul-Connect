@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
@@ -165,6 +166,17 @@ export function AccountArea({ role }: { role?: User['role'] }) {
   if (role && role !== viewer.data.role) return <Navigate to={roleHome[viewer.data.role]} replace />;
   return <main id="main" className="container account-page">
     <Feedback error={logout.error} />
+    <Link className="carrier-secondary" to={roleHome[viewer.data.role]}>กลับหน้าภาพรวม</Link>
     <EditProfile user={viewer.data} onLogout={() => logout.mutate()} />
   </main>;
+}
+
+
+export function RoleGuard({ role, children }: { role: User['role']; children: ReactNode }) {
+  const viewer = useViewer();
+  if (viewer.isPending) return <main id="main" className="container" role="status">กำลังตรวจสอบบัญชี…</main>;
+  if (viewer.isError) return <main id="main" className="container"><Feedback error={viewer.error} /><button type="button" onClick={() => void viewer.refetch()}>ลองใหม่</button></main>;
+  if (!viewer.data) return <Navigate to="/login" replace />;
+  if (viewer.data.role !== role) return <Navigate to={roleHome[viewer.data.role]} replace />;
+  return children;
 }

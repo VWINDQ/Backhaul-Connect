@@ -5,9 +5,9 @@ import { App } from '../src/app/App';
 
 afterEach(cleanup);
 
-it('offers a working link to the public workflow section', () => {
+it('shows the public workflow without a jump link', () => {
   render(<MemoryRouter><App /></MemoryRouter>);
-  expect(screen.getByRole('link', { name: 'ดูวิธีทำงาน' })).toHaveAttribute('href', '#workflow');
+  expect(screen.queryByRole('link', { name: 'ดูวิธีทำงาน' })).toBeNull();
   expect(screen.getByRole('heading', { name: 'จากคำร้องถึงการยืนยัน' })).toBeVisible();
 });
 
