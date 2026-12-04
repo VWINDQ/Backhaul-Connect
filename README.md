@@ -1,10 +1,16 @@
 # Backhaul Connect
 
-สถานะล่าสุด 2026-12-04: main `2be4b1e1dc93da38253ec524d2185d8ecf740b9a` รวม Frontend PR#4 และ Backend PR#5 แล้ว ยืนยัน [Main backend CI47292913000](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47292913000) สำเร็จบน commit นี้ Phase0–5 approved;Phase6 conditional acceptance;Phase7 integration/testing ได้รับอนุญาตและผ่าน local gates แล้วบน `fix/phase7-backend` กับ `fix/phase7-frontend` แยกกัน exact source-head Push/PR CI ผ่านแล้ว ขณะนี้รอ independent review จึงยังไม่ merge
+สถานะล่าสุด 2026-12-05: main `b8ab33558f7eadb39029040cfc00e4777098347a` รวม Phase7 Backend PR#6 และ Frontend PR#7 แล้ว [Frontend main CI47379833563](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833563) ผ่าน รวม16 real-backend browser cases แต่ [Backend main CI47379833621](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833621) ล้มก่อน compilation/tests เพราะ Maven Central HTTP429 ขณะโหลด parent POM ไม่ใช่ observed application test failure. กำลังแก้เฉพาะ cache/CI บน `fix/phase7-ci-reliability`; **Phase7 ยังไม่ fully approved** จน owner merge fix และตรวจทั้ง backend/frontend checks บน merged main ผ่าน ดู [CI recovery report](tests/reports/phase7-ci-reliability/REPORT.md)
 
 Local Phase7: backend172/172 (171เดิม+AC40เพิ่ม1),contracts60/60,domain98.77%/matching96.22%,frontend11unit tests/build/lint/types ผ่าน ActualChrome/Chromium/WebKit full16/16 ก่อน Impact follow-up;เฉพาะ Impact ที่เปลี่ยนผ่าน Chrome/WebKit2/2 และ latest remote Chromium16/16 ผ่านทั้งPush/PR ไม่มีskip/retry. API42operations,realMySQL concurrency/rollback และ boundedLIVE geometry6callsผ่าน;ไม่ใช่ performance/capacity/real-world savings evidence ดู [System integration](docs/20-SYSTEM-INTEGRATION.md),[AC01–76 matrix](docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md),[actual report](tests/reports/phase7/REPORT.md)
 
 ข้อจำกัด:actualSafariยังปิดRemoteAutomation,Edgeไม่ติดตั้ง,manualscreenreader/nativebrowserzoomไม่ได้ตรวจ;cross-tab stale write failclosed403แล้วreloadเพื่อrecover. Formalperformance/usabilityอยู่Phase8,HTTPS/deploymentPhase9และPhase10ยังไม่ได้รับอนุญาต ไม่ load-test publicOSRM
+
+## Maven dependency cache / CI recovery
+
+`scripts/backend.py` ใช้ `.local-tools/m2` จึง cache directory นี้โดยตรง ส่วน Maven ZIP cache `.local-tools/maven-distributions` แยกและยังตรวจ pinned SHA-256 ทุกครั้ง. Backend verify และ frontend real-backend browser ใช้ compatible keys ที่ผูก OS/architecture/Java21.0.13.1+2 และ hash ของ POM/settings/Wrapper/runner;แยก suffix verify/browser และ restore กันได้โดยไม่ reuse คนละconfiguration. ไม่ cache credentials/settings/env/build outputs และไม่ใช้ cache hit เพื่อข้าม tests. Cache miss/eviction ยังต้องติดต่อ Maven Central;branch scopes หมายความว่า main อาจเริ่ม cold cache หลัง owner merge. ไม่มี test retry/version downgrade/mirror เปลี่ยน
+
+P3 palette discrepancy P7-007 ยังรอ owner approval: old navy/teal guidance ต่างจาก merged black/yellow UI. ไม่มีการ redesign frontend ใน fix นี้
 
 ## Phase7 reproducible local acceptance
 

@@ -1,0 +1,25 @@
+{
+  "head": "bd1ff4a09d5855ed532a1db7bdd86f4dfd4de611",
+  "runId": 47384247440,
+  "jobId": 145220229944,
+  "phase": "cold dependency resolution before tests",
+  "applicationTests": "NOT_STARTED",
+  "failureLines": [
+    "2026-12-04T17:11:36.4292113Z Cache not found for input keys: maven-deps-v1-Linux-X64-jdk21.0.13.1+2-598e5f8c51f42afa575a430e356961ed05597693db49fa8c314ced46ee32ceca-browser, maven-deps-v1-Linux-X64-jdk21.0.13.1+2-598e5f8c51f42afa575a430e356961ed05597693db49fa8c314ced46ee32ceca-verify",
+    "2026-12-04T17:11:38.4181241Z [WARNING] GET request to https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.3/spring-boot-starter-parent-4.1.3.pom failed (attempt 1 of 4) due to status 429. Retrying in 5000 ms (due to retryInterval 5000 ms multiplied by execution count 1)...",
+    "2026-12-04T17:11:43.4412792Z [WARNING] GET request to https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.3/spring-boot-starter-parent-4.1.3.pom failed (attempt 2 of 4) due to status 429. Retrying in 10000 ms (due to retryInterval 5000 ms multiplied by execution count 2)...",
+    "2026-12-04T17:11:53.4630864Z [WARNING] GET request to https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.3/spring-boot-starter-parent-4.1.3.pom failed (attempt 3 of 4) due to status 429. Retrying in 15000 ms (due to retryInterval 5000 ms multiplied by execution count 3)...",
+    "2026-12-04T17:12:08.4942861Z [FATAL] Non-resolvable parent POM for com.backhaulconnect:backend:0.0.1: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): Could not transfer artifact org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 from/to approved-central (https://repo.maven.apache.org/maven2): HTTP Status: 429 and 'parent.relativePath' points at no local POM @ line 4, column 11",
+    "2026-12-04T17:12:08.4975303Z [ERROR]     Non-resolvable parent POM for com.backhaulconnect:backend:0.0.1: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): Could not transfer artifact org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 from/to approved-central (https://repo.maven.apache.org/maven2): HTTP Status: 429 and 'parent.relativePath' points at no local POM @ line 4, column 11 -> [Help 2]"
+  ],
+  "manualRecovery": {
+    "count": 1,
+    "scope": "failed browser-build job only after backend verify cache saved",
+    "status": "SUCCESS",
+    "jobId": 145226308620,
+    "restoredTier": "verify from backend workflow",
+    "browserResult": "16/16PASS;no skips/retries",
+    "savedTier": "browser"
+  },
+  "history": "https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47384247440/attempts/1"
+}

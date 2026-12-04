@@ -1,0 +1,36 @@
+{
+  "status": "LOCAL_AND_SOURCE_HEAD_CI_PASS_OWNER_MERGE_PENDING",
+  "baseline": "b8ab33558f7eadb39029040cfc00e4777098347a",
+  "branch": "fix/phase7-ci-reliability",
+  "local": {
+    "backend": 172,
+    "backendFailures": 0,
+    "backendErrors": 0,
+    "backendSkipped": 0,
+    "contracts": 60,
+    "frontendUnit": 11,
+    "browser": 16,
+    "browserSkipped": 0,
+    "browserRetries": 0,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "generatedTypes": "PASS",
+    "demoPython": 3,
+    "bootstrapPython": 9,
+    "workflowYamlCacheCompatibility": "PASS"
+  },
+  "branchCI": {
+    "verifiedHead": "bd1ff4a09d5855ed532a1db7bdd86f4dfd4de611",
+    "results": "PUSH_AND_PR_BACKEND_FRONTEND_PASS",
+    "evidence": "branch-ci-evidence.json",
+    "manualPretestNetworkReruns": 1,
+    "sharedCacheRestore": "browser restored backend verify key;actual log verified"
+  },
+  "ownerMerge": "PENDING",
+  "mergedMainBackendCI": "PENDING_FIX_MERGE",
+  "mergedMainFrontendCI": "PENDING_FIX_MERGE",
+  "phase7FullyApproved": false,
+  "phase8DeploymentStarted": false,
+  "pr": "https://github.com/VWINDQ/Backhaul-Connect/pull/8"
+}
