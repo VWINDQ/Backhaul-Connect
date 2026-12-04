@@ -1,0 +1,64 @@
+{
+  "verifiedOn": "2026-12-04 Asia/Bangkok",
+  "status": "PASS_LOCAL",
+  "branch": "feature/matching-engine",
+  "base": "2f42bf7def6490a4c8a113ccffccf4f511956878",
+  "backend": {
+    "surefire-reports": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failsafe-reports": {
+      "tests": 98,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "all171TestsPreserved": true,
+  "pythonBootstrapTests": 9,
+  "pythonDemoTests": 3,
+  "contracts": {
+    "passed": 60,
+    "total": 60
+  },
+  "coverage": {
+    "all domain plus entire matching": {
+      "covered": 692,
+      "total": 707,
+      "percent": 97.88
+    },
+    "domain": {
+      "covered": 482,
+      "total": 488,
+      "percent": 98.77
+    },
+    "matching": {
+      "covered": 280,
+      "total": 291,
+      "percent": 96.22
+    }
+  },
+  "actualBootstrap": {
+    "cold": "PASS_SHA256",
+    "cacheHit": "PASS_REVERIFIED_SHA256",
+    "pinnedMaven": "3.10.2",
+    "pinnedWrapper": "3.3.4",
+    "maximumDownloadAttempts": 3,
+    "networkOnlyBackoffSeconds": [
+      1,
+      2
+    ],
+    "buildTestAutomaticRetries": 0
+  },
+  "uml": {
+    "affected": "05-application-class",
+    "syntax": "PASS",
+    "svgRender": "PASS",
+    "pngVisualInspection": "PASS"
+  },
+  "remoteNewHead": "PENDING_PUBLICATION; verify exact commit Actions separately",
+  "noFrontendSourceOrMainMergeOrDeployment": true
+}

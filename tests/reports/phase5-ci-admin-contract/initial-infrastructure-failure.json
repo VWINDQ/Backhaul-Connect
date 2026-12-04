@@ -1,0 +1,18 @@
+{
+  "reason": "Docker Desktop was stopped; Docker socket missing; MySQL container initialization could not start",
+  "result": {
+    "surefire-reports": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failsafe-reports": {
+      "tests": 87,
+      "failures": 0,
+      "errors": 87,
+      "skipped": 0
+    }
+  },
+  "resolution": "Started Docker Desktop, confirmed docker info success before a new explicit clean regression; no automatic test retries"
+}

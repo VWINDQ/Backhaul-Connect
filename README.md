@@ -1,5 +1,9 @@
 # Backhaul Connect
 
+สถานะ2026-12-04: main `2f42bf7` รวม Phase5 และ CSRF fix จาก PR#3 แล้ว; Frontend Draft PR#4 เป็นงาน teammate บน `feature/frontend`. Backend follow-up บน `feature/matching-engine` แก้ Maven bootstrap reliability และคืน AC-71 error code ให้ตรง approved contract (`ACCOUNT_HAS_OPEN_WORK` สำหรับงานค้าง; `INVALID_STATE` สำหรับ self/last-active Administrator). ดู actual verification ใน [PROGRESS.md](PROGRESS.md) และ [follow-up report](tests/reports/phase5-ci-admin-contract/REPORT.md). ยังไม่มี automatic merge หรือ deployment
+
+ข้อความต่อไปนี้เก็บสถานะก่อน merge เป็น historical context:
+
 Backend ตาม Phase0–3 approved baseline; Phase4/5 implemented บน `feature/matching-engine`. Independent-review patch [`3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f`](https://github.com/VWINDQ/Backhaul-Connect/commit/3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f) มี [Push CI46158313903 ผ่าน](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158313903) แต่ [PR#1 CI46158688938 ล้ม](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158688938) บน head เดียวกันที่ concurrent administrator test ได้403. Phase5 ยังเป็น merge blocker จน fix และ exact-new-head remote checks ผ่าน; การแก้ CSRF initialization และ actual local results อยู่ [incident report](tests/reports/phase5-csrf-ci-incident/REPORT.md) และ [PROGRESS.md](PROGRESS.md). Historical reviewed87b8f29/run46020869218 และ166-test reportยังเก็บไว้. Frontend เป็นงาน teammate; ยังไม่เริ่ม Phase6/deployment/merge
 
 CSRF fix ผ่าน local target20/20 รอบโดยไม่มี retry; clean backend171/171 tests (166เดิมครบ+5ใหม่), Python3/3, contracts60/60 และ domain/matching coverage97.88%. ผลนี้ยังไม่ใช่ remote CI ของ fix commit; production security/business write guard และ frontend source คงเดิม
@@ -12,6 +16,7 @@ CSRF fix ผ่าน local target20/20 รอบโดยไม่มี retry;
 
 ```sh
 python3 scripts/init-local-env.py
+python3 scripts/bootstrap-maven.py
 docker compose config --quiet
 docker compose up -d --wait mysql
 python3 scripts/backend.py clean verify
@@ -21,6 +26,8 @@ python3 scripts/validate-contract-artifacts.py
 `init-local-env.py` สร้าง random database credentials และ quote secret ใน ignored `.env` ครั้งเดียวและไม่เขียนทับไฟล์เดิม `backend.py` อ่าน `.env` โดยไม่ shell-eval; ใช้ JAVA_HOME ที่กำหนดไว้ก่อน หรือ project-local Java 21 บนเครื่องนี้ Build enforces Java 21 และ Maven 3.10.2; dependency mirror ใช้ Maven Central พร้อม local caches ใน ignored `.local-tools/`
 
 `validate-contract-artifacts.py` ใช้ Python `jsonschema` (local verification ใช้ 4.25.1) เพื่อตรวจ artifacts ที่ Maven tests สร้างจริง ไม่สร้างผลทดสอบขึ้นเอง หากยังไม่มี package ให้ติดตั้งใน project-local virtual environment; Python schema validation แยกจาก Maven build
+
+`bootstrap-maven.py` อ่าน URL/SHA-256 จาก Wrapper properties เดิม, cache verified ZIP ใน ignored `.local-tools/maven-distributions` และติดตั้งลง Wrapper cache ของ version/URL นั้นเท่านั้น. ตรวจ SHA-256 ทุก cache hit; checksum mismatch/404 failทันที. Retry เฉพาะ download ที่เป็น408/429/5xx/network สูงสุด3 attempts พร้อม bounded backoff1s/2s. `backend.py clean verify` รันครั้งเดียวตามเดิม ไม่ wrap tests ด้วย retry. CI cache key ผูกกับ OS/architecture/Wrapper properties และ cache เฉพาะ distribution ZIP; ไม่เก็บ credentials/env/test sessions
 
 MySQL development bind เฉพาะ localhost:13306; ใช้ image digest ที่ pin ไว้และ named volume คงข้อมูล Tests ใช้ isolated Testcontainers MySQL จริง ไม่ใช้ H2 ไม่ต้องลบ development volume เพื่อทดสอบ
 

@@ -1,0 +1,37 @@
+[ {
+  "response" : {
+    "code" : "ACCOUNT_HAS_OPEN_WORK",
+    "message" : "Resolve open trips and pending/active bookings before suspension",
+    "fieldErrors" : [ ],
+    "traceId" : "182845a9-f3cc-41f5-9d0f-7836d50f12a7"
+  },
+  "httpStatus" : 409,
+  "name" : "open-trip"
+}, {
+  "response" : {
+    "code" : "ACCOUNT_HAS_OPEN_WORK",
+    "message" : "Resolve open trips and pending/active bookings before suspension",
+    "fieldErrors" : [ ],
+    "traceId" : "8aa7117c-ca04-445a-8ce0-f79150896c34"
+  },
+  "httpStatus" : 409,
+  "name" : "pending-booking"
+}, {
+  "response" : {
+    "code" : "ACCOUNT_HAS_OPEN_WORK",
+    "message" : "Resolve open trips and pending/active bookings before suspension",
+    "fieldErrors" : [ ],
+    "traceId" : "1cbe1ecd-af31-4ac4-bc6d-39f09b9db389"
+  },
+  "httpStatus" : 409,
+  "name" : "active-booking-carrier"
+}, {
+  "response" : {
+    "code" : "ACCOUNT_HAS_OPEN_WORK",
+    "message" : "Resolve open trips and pending/active bookings before suspension",
+    "fieldErrors" : [ ],
+    "traceId" : "5c0b2636-2d0d-4e0f-ae08-5891b535373d"
+  },
+  "httpStatus" : 409,
+  "name" : "active-booking-shipper"
+} ]

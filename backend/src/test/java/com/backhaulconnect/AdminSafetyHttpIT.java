@@ -47,6 +47,7 @@ class AdminSafetyHttpIT extends CoreHttpSupport {
         var first = administrator();
         administrator();
         var denied = expect(409, call("POST", suspend(first.id()), Map.of(), first.session()));
+        assertEquals("INVALID_STATE", denied.get("code").asString());
         assertTrue(denied.get("message").asString().contains("own accounts"));
         assertEquals(2, activeAdministrators());
         assertEquals(0, jdbc.queryForObject("SELECT row_version FROM users WHERE id=?", Integer.class, first.id()));

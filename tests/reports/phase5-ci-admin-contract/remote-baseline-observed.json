@@ -1,0 +1,36 @@
+{
+  "observedOn": "2026-12-04 Asia/Bangkok",
+  "source": "GitHub connector exact-head workflow query, job summaries and logs",
+  "frontendPrHead": "a0da1a1c3ca502ac0339ab0abe37fe0f21a868ce",
+  "backendPr": {
+    "run": 46862385856,
+    "job": 143394767465,
+    "conclusion": "failure",
+    "stage": "Wrapper Maven ZIP download, before compile/tests",
+    "httpStatus": "NOT_CAPTURED_BY_QUIET_WGET"
+  },
+  "backendPush": {
+    "run": 46862376045,
+    "job": 143394736500,
+    "conclusion": "success",
+    "unitTests": 73,
+    "integrationTests": 98,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pythonTests": 3,
+    "contracts": 60,
+    "coverageGate": "PASS"
+  },
+  "frontendPr": {
+    "run": 46862385970,
+    "conclusion": "success"
+  },
+  "currentPinnedDistribution": {
+    "centralHeadStatus": 200,
+    "cdnHeadStatus": 200,
+    "archiveHeadStatus": 200,
+    "bytes": 9389985,
+    "coldWrapperSha256Check": "PASS"
+  }
+}

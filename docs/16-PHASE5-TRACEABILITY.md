@@ -1,5 +1,7 @@
 # Phase 5 backend requirement traceability
 
+2026-12-04 AC-71/FR-48/BR-54/DR-11 correction: SuspensionPolicyTest and AdminHttpIT now assert exact ACCOUNT_HAS_OPEN_WORK for work blockers plus unchanged user status/version/timestamp and event count on real MySQL. AdminSafetyHttpIT asserts self/last-active failures retain INVALID_STATE. This restores docs08, without renumbering criteria/changing blockers or frontend. Follow-up evidence: tests/reports/phase5-ci-admin-contract/REPORT.md.
+
 Approved scope FR-18–29/41–50 and AC-24–43/65–76; original identifiers/expected rows preserved. This implementation RTM supplements Phase4 RTM in13, never rewrites baseline requirements. PASS means executed backend behavior named below; UI display/browser/real-world performance/usability are explicitly outside Phase5 implementation and unverified. Actual commands/counts/coverage/provider evidence: tests/reports/milestone-5.9/REPORT.md. No invented measured benefits.
 
 | AC | FR | Executed evidence | Result / scope |

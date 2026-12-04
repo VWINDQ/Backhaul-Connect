@@ -58,6 +58,8 @@ metricCoverage ระบุ scope/aggregation/units/covered/missing/cohortSucces
 
 Authorized review extension2026-11-28: suspend ตัวเองหรือ last ACTIVE Administrator ได้409 INVALID_STATE โดยตรวจ actor/target/count ใน write guard เดียวกัน; field/endpoint เดิมไม่เปลี่ยน. Suspend จะ409 หากมี Pending/Active Booking หรือ persisted OPEN Trip อย่างใดอย่างหนึ่ง. OPEN Shipper Request อย่างเดียวไม่ block ตาม DR11 แต่ผู้ใช้ suspended ทำ protected actions/login ไม่ได้ และ session เดิมถูก invalidated. Reactivate ไม่เปลี่ยน/ข้าม lifecycle งาน; re-login ใหม่
 
+Contract correction2026-12-04 (AC-71/BR-54/DR-11): work blocker ต้องส่ง **409 ACCOUNT_HAS_OPEN_WORK** ตาม approved docs08; implementation เดิมส่ง INVALID_STATE ผิดและได้รับการแก้ให้ตรง contract แล้ว. Self-suspension/last ACTIVE Administrator ยังคง **409 INVALID_STATE**. Frontend รองรับ legacy INVALID_STATE แบบ generic fallback ชั่วคราวได้ แต่ห้ามจัดทุก INVALID_STATE เป็นงานค้างหรือผูก logic กับ English message; ไม่ต้องเปลี่ยน shared fields/HTTP status. OPEN Shipper Request อย่างเดียวไม่ใช่ work blocker
+
 ## Routing/demo และหลักฐาน
 
 Default DISABLED ให้503; เลือก FIXTURE หรือ LIVE ผ่าน server env ชัดเจน ไม่มี fallback. Fixture เป็น finite tuples ใน `routing/phase5-demo.json`; ใช้ future-valid synthetic date windows. LIVE ต้องมี reviewed provider URL/policy; generic driving/car ไม่รับรอง truck height/weight/hazmat suitability. UI attribution: OSRM, OpenStreetMap contributors, ODbL และ fix-map link ตาม provider policy. Reference: https://routing.openstreetmap.de/about.html และ https://www.openstreetmap.org/copyright

@@ -14,6 +14,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '21.0.13.1+2'
+      - name: Verify Maven bootstrap failure handling
+        run: python3 -m unittest discover -s tests -p 'test_maven_bootstrap.py' -v
+
+      - name: Cache pinned Maven distribution
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .local-tools/maven-distributions
+          key: ${{ runner.os }}-${{ runner.arch }}-maven-zip-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Bootstrap and verify pinned Maven
+        run: |
+          python3 scripts/bootstrap-maven.py
+          python3 scripts/backend.py --version
+
       - name: Build, unit, MySQL integration and architecture checks
         run: python3 scripts/backend.py clean verify
 
@@ -40,5 +54,6 @@ jobs:
             backend/target/demo-seed-verification.json
             backend/target/csrf-incident/
             backend/target/admin-safety-concurrent-outcomes.json
+            backend/target/admin-open-work-errors.json
           if-no-files-found: warn
           retention-days: 14

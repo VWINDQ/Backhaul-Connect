@@ -1,0 +1,18 @@
+{
+  ".github/workflows/backend.yml": "917cc0e9d6a58c71815386d4e27055cb5034454a4445dfd088780226c1419331",
+  "PLAN.md": "096ba91ab9c15544dda7ff751115f3bb4c660b8f6bb29d08b163e0f7fd8788b0",
+  "PROGRESS.md": "481ee91fe30c68d5d1af6e6d42e5d3b99c33090d84202269195511b2827e4b6f",
+  "README.md": "1b114eec75e58d0a3344101d5cb824f256f571e5f589f23cbb00b9ee08e6f7ce",
+  "backend/src/main/java/com/backhaulconnect/admin/domain/SuspensionPolicy.java": "96722bee3706904864b93f344d9bc673ebdfb7da5d159c870c944fbb104496b1",
+  "backend/src/main/resources/openapi/phase5.json": "868336cccb46753637640a76c5892cd68fc913db029065529c95ad51651c3d68",
+  "backend/src/test/java/com/backhaulconnect/AdminHttpIT.java": "0db46e27f0491a2cfeb1a673097f40294615fdcea17420ae31e33806199f8b7e",
+  "backend/src/test/java/com/backhaulconnect/AdminSafetyHttpIT.java": "68140d16004ca09f2f5c0119bce795b8b6d66c9b21b5439feed5ffc514c9ba90",
+  "backend/src/test/java/com/backhaulconnect/SuspensionPolicyTest.java": "94a91546a0981aba2d3ddee6bdcd3631f2802e9224579c66096dffcf49f2ec10",
+  "docs/11-DECISIONS.md": "0b26f620debaf2654e10ba75396fab6fa7fe05484a2c42aff787317ef82abf3c",
+  "docs/16-PHASE5-TRACEABILITY.md": "98e9a36ab66451bc6de49d335dff0683fbc7401219848075e8bca222d84a55ca",
+  "docs/17-PHASE5-API-HANDOFF.md": "7e2724954cb981fee57f772230bdb588188ab4236d2099bf38f760796e462c27",
+  "docs/uml/05-application-class.puml": "ecfe5c31f850b40506a6a4dcf6de6cbc2dd91d158a154ffbbb5d8d79eba85330",
+  "docs/uml/rendered/05-application-class.svg": "b53c82d11dbe398f8410e0f1e57145d478ace5d823f3347244e232a389fa526b",
+  "scripts/bootstrap-maven.py": "f2c36d79cd34a58382bcae9b11b421fffc230eb8d275c3bbf2ec8a84c235cce4",
+  "tests/test_maven_bootstrap.py": "51c1e411410e4b1a4bce6a561fb5c9b76c3136ee8d36121d4527a0e05176ff81"
+}

@@ -126,8 +126,8 @@ AdminService --> SuspensionPolicy
 note bottom of AdminService
 BR-54/DR-11: re-read actor, target and outstanding work
 and count ACTIVE Administrators inside the existing business write guard.
-Pending/active booking OR persisted OPEN trip blocks suspend.
-Self-suspension and last ACTIVE Administrator suspension denied (user-approved review extension).
+Pending/active booking OR persisted OPEN trip: 409 ACCOUNT_HAS_OPEN_WORK.
+Self-suspension or last ACTIVE Administrator: 409 INVALID_STATE (user-approved extension).
 OPEN Shipper request alone permitted; suspended sessions denied.
 Dedicated approximate operational projections; no booking overrides.
 end note

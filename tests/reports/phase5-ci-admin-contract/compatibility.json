@@ -1,0 +1,7 @@
+{
+  "publicOperations": 42,
+  "openApiChange": "suspendAccount description only; methods, paths, fields, schemas unchanged",
+  "existingContractChecks": 60,
+  "frontendHistoricalReportsMigrationsWriteGuardByteIdentical": true,
+  "protectedFiles": 177
+}
