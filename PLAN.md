@@ -73,3 +73,7 @@ Measure complete full-search latency at agreed dataset sizes without truncating 
 
 
 Review-fix local exit2026-11-28 PASS:166 backend tests (157 original preserved +9 additional),3 Python tests,60/60 contracts,97.88% domain/matching line coverage,18 UML syntax/3 affected renders and actual fresh local FIXTURE seed/reseed refusal. Concrete file/commit/draft PR plan prepared for owner, targeting main without auto-merge. New remote CI must be checked for the published head after authorized agent commit/push; historical87b8f29/run46020869218 remain the reviewed remote evidence. No next-phase implementation starts.
+
+## Phase 6 frontend authorization — 2026-11-28
+
+ผู้ใช้อนุมัติ Phase 6 บน `feature/frontend` จาก baseline `2f42bf7def6490a4c8a113ccffccf4f511956878` ข้อนี้มีผลเหนือสถานะ Phase 6 ในบันทึกเดิม ให้ทำตาม milestone และ gate ที่ระบุใน [Phase 6 readiness](docs/ui/00-PHASE6-READINESS.md) Phase 7–10 รออนุมัติแยก

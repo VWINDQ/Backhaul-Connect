@@ -11,3 +11,7 @@ Enforce role and ownership server-side. Filter all hard constraints before scori
 
 ## Quality
 Implement only approved scope. Add unit/integration tests with AC/DT references; real MySQL for locking/migrations, Playwright for real user flows; run build/lint/tests and report actual output. Maintain docs/diagrams/RTM and update PROGRESS.md each milestone. Never claim success if tests not run. No external deploy, purchase or destructive action without explicit permission. Inspect installed tools before choosing versions or third-party skills. Skills under .agents/skills are local guidance; read manually if discovery unavailable.
+
+## Phase 6 frontend authorization — 2026-11-28
+
+ผู้ใช้อนุมัติ Phase 6 บน `feature/frontend` จาก baseline `2f42bf7def6490a4c8a113ccffccf4f511956878` ข้อนี้มีผลเหนือสถานะ Phase 6 ในบันทึกเดิม ให้ทำตาม milestone และ gate ที่ระบุใน [Phase 6 readiness](docs/ui/00-PHASE6-READINESS.md) Phase 7–10 รออนุมัติแยก

@@ -1,0 +1,51 @@
+.carrier-shell { display: grid; grid-template-columns: 212px minmax(0, 1fr); min-height: calc(100dvh - 58px); }
+.carrier-nav { display: flex; flex-direction: column; gap: 4px; padding: 20px 12px; background: #171714; color: #e8e4d8; }
+.carrier-nav a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+.carrier-nav a:hover { background: #322e24; }
+.carrier-nav a[aria-current="page"] { background: #ffcf24; color: #171714; }
+.carrier-nav svg { flex: 0 0 auto; }
+.carrier-main { width: min(100%, 1350px); margin-inline: auto; padding: clamp(16px, 3vw, 36px); overflow-wrap: anywhere; }
+.carrier-page-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.carrier-page-title h1 { font-size: clamp(24px, 3vw, 34px); margin: 0; }
+.carrier-card { background: #fff; border: 1px solid #d9d5c8; border-radius: 12px; padding: clamp(12px, 2vw, 24px); }
+.carrier-action, .carrier-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 600; cursor: pointer; }
+.carrier-action { color: #171714; background: #ffcf24; }
+.carrier-secondary { background: #fff; color: #171714; border-color: #9a8f74; }
+.carrier-action:hover, .carrier-secondary:hover { background: #fff0ad; }
+.carrier-action:disabled, .carrier-secondary:disabled { cursor: default; opacity: .54; }
+.carrier-flow, .carrier-form { display: grid; gap: 12px; }
+.carrier-flow h2 { margin: 0; font-size: 20px; }
+.carrier-flow > a, .carrier-form > button { justify-self: start; }
+.carrier-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.carrier-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.carrier-metric { display: grid; gap: 8px; color: #171714; }
+.carrier-metric svg { color: #735600; }
+.carrier-metric strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.carrier-dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.carrier-brief { display: grid; gap: 4px; width: 100%; border-bottom: 1px solid #eee9dc; padding-block: 8px; }
+.carrier-brief span { color: #585447; font-size: 14px; }
+.carrier-items { display: grid; gap: 8px; margin-block: 12px; }
+.carrier-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 12px; align-items: center; background: #fff; border: 1px solid #d9d5c8; border-radius: 8px; padding: 14px; }
+.carrier-row:hover { border-color: #a98112; }
+.carrier-badge { display: inline-block; justify-self: start; background: #fff2bd; color: #503a00; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+.carrier-pager { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-block: 12px; }
+.carrier-filter select, .carrier-form input:not([type="checkbox"]), .carrier-form select { min-height: 44px; padding: 8px 10px; border: 1px solid #8c8267; border-radius: 8px; background: #fff; color: #171714; width: 100%; }
+.carrier-filter { display: grid; gap: 4px; max-width: 220px; }
+.carrier-form label { display: grid; gap: 4px; min-width: 0; }
+.carrier-form fieldset { min-width: 0; }
+.carrier-form legend { font-weight: 600; padding: 0 4px; }
+.carrier-form .carrier-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.carrier-form-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.carrier-location { min-inline-size: 0; border: 1px solid #d9d5c8; border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.carrier-map { isolation: isolate; height: 240px; background: #f3f1e9; }
+@media (max-width: 900px) {
+  .carrier-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .carrier-nav { flex-direction: row; justify-content: center; flex-wrap: wrap; padding: 4px; }
+  .carrier-nav a { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .carrier-dashboard-columns, .carrier-form-columns { grid-template-columns: 1fr; }
+  .carrier-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .carrier-nav { flex-wrap: wrap; }
+  .carrier-nav a { flex: 1 1 max-content; flex-direction: column; padding: 6px 1px; gap: 2px; font-size: 12px; }
+}

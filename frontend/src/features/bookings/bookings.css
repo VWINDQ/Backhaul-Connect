@@ -1,0 +1,6 @@
+.booking-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.booking-timeline { display: grid; gap: 14px; padding-left: 17px; border-left: 2px solid #d9d5c8; }
+.booking-timeline li { position: relative; display: grid; }
+.booking-timeline li::before { content: ""; position: absolute; left: -23px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #ffcf24; border: 1px solid #816100; }
+.booking-timeline span { font-size: 14px; color: #585447; }
+@media (max-width: 760px) { .booking-layout { grid-template-columns: minmax(0, 1fr); } }

@@ -64,3 +64,23 @@ Phase5 exit: complete and ready for independent review; frontend handoff sent th
 Independent-review patch exit (2026-11-28): PASS local. Exact original157 identities/source files and historical reports preserved. Existing write guard/migrations/frontend unchanged. New self/last-active admin policy is an explicitly authorized extension, not an unnoticed old requirement. Actual final commands/results/limits/files: tests/reports/phase5-independent-review/REPORT.md; concrete owner staging/commit/push and main-target draft PR plan are prepared. New remote workflow (including Python/script/schema checks) must be verified against the published new head; no automatic merge/Phase6/deployment.
 
 Publication authorization2026-11-28: owner explicitly requested agent commit and push on feature/matching-engine using the existing Git identity (VWINDQ). This supersedes earlier owner-self-commit instructions for this patch only. No PR creation, main merge or deployment is authorized by that request. Commit/CI identifiers are observable in Git/Actions after publication; prior verification reports remain evidence of their recorded runs.
+
+## Phase 6 frontend authorization — 2026-11-28
+
+ผู้ใช้อนุมัติ Phase 6 บน `feature/frontend` จาก baseline `2f42bf7def6490a4c8a113ccffccf4f511956878` ข้อนี้มีผลเหนือสถานะ Phase 6 ในบันทึกเดิม ให้ทำตาม milestone และ gate ที่ระบุใน [Phase 6 readiness](docs/ui/00-PHASE6-READINESS.md) Phase 7–10 รออนุมัติแยก
+
+Milestone 6.0 readiness เสร็จและ 6.1 foundation พร้อมทดสอบ. Milestone 6.2 มี account UI, generated API types และ isolated CSRF tests ผลจริงและ blocker อยู่ใน [frontend checkpoint report](frontend/reports/phase6/REPORT.md).
+
+2026-12-01: Windows demo ใช้ OpenJDK 21 และ MySQL 8.4 แบบแยกใน worktree. Health check ผ่าน และ real browser authentication/CSRF gate ผ่าน (รวม concurrent writes) ดูหลักฐานใน frontend/reports/phase6/REPORT.md
+
+2026-12-01: Milestone 6.3 Carrier PG-04–08 implemented and verified against isolated real demo backend with FIXTURE routing. See [Carrier checkpoint](frontend/reports/phase6/carrier/REPORT.md). Milestone 6.4 not started.
+
+2026-12-02: Milestone 6.4 Shipper PG-09–11 implemented. Playwright regression 8/8 with real demo backend and FIXTURE routing. See [Shipper checkpoint](frontend/reports/phase6/shipper/REPORT.md). Milestone 6.5 not started.
+
+2026-12-02: Milestone 6.5 PG-12–14 implemented. Playwright Chrome regression 9/9 with real demo backend, including stale quote recovery, role privacy and full FIXTURE booking timeline. See [Booking checkpoint](frontend/reports/phase6/bookings/REPORT.md).
+
+2026-12-02: Milestone 6.6 PG-15–17 implemented and verified on the local Spring Boot/MySQL demo. Chrome regression 11/11. See [Impact/Admin checkpoint](frontend/reports/phase6/impact-admin/REPORT.md).
+
+2026-12-02: Milestone 6.7 refined responsive layouts, keyboard focus and map/matching fallback. PG-01–17 representative views checked at 375/768/1440 in Chrome. Demo regression 11/11. See [Responsive and accessibility checkpoint](frontend/reports/phase6/responsive-accessibility/REPORT.md).
+
+2026-12-02: Phase 6 frontend handoff verified locally. Chrome with Spring Boot/MySQL FIXTURE 11/11, Vitest 7/7, lint/typecheck/build passed. Checked PG-01–17, 41 typed application operations plus health probe, and PENDING booking cancellation through the UI. See [Phase 6 completion report](frontend/reports/phase6/completion/REPORT.md). Phase 7–10 await separate approval.

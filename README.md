@@ -75,3 +75,7 @@ Explicit local demo เท่านั้น: `python3 scripts/init-demo-env.py`
 Full-search latency/provider capacity เป็น verification งาน Phase7–8 ที่ยังไม่ทำ: ต้องแยก complete search time/routing queue/network/computation และใช้ permitted provisioned provider ห้าม load-test public OSRM. ไม่มีผล performance ใหม่ที่อ้างขึ้นเอง
 
 รายงาน review fixes: [actual verification](tests/reports/phase5-independent-review/REPORT.md); [commit/PR plan targeting main](docs/19-PHASE5-REVIEW-PR-PLAN.md). Historical milestone reports คงเดิมทั้งหมด และทั้ง157 testsเดิมยังอยู่ครบ
+
+## Phase 6 frontend
+
+งานพัฒนา frontend อยู่ใน `frontend/` บน branch `feature/frontend` ดูวิธีติดตั้งและรันใน [Frontend README](frontend/README.md) และผลตรวจล่าสุดใน [Phase 6 checkpoint](frontend/reports/phase6/REPORT.md)
