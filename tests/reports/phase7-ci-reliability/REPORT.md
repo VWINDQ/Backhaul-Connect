@@ -13,7 +13,7 @@
 - Backend verify และ frontend real-backend browser jobs cache `.local-tools/m2` โดยตรงด้วย action SHA เดิมที่ pin ไว้ แยกจาก distribution ZIP cache
 - Key ผูก OS, architecture, Java21.0.13.1+2 และ hash ของ backend POMs, Maven settings, Wrapper properties และ `scripts/backend.py`. ไม่มี broad restore fallback ข้าม dependency configuration
 - ใช้ primary suffix `verify` และ `browser` ต่างกัน แต่แต่ละฝั่ง restore อีกฝั่งได้เมื่อ configuration ตรงกัน. GitHub caches เปลี่ยน contents ของ key เดิมไม่ได้ จึงแยก primary keys เพื่อไม่ให้ browser build ที่มี dependencies น้อยกว่าขวาง full verification cache. [GitHub cache reference](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)
-- ทั้งสอง jobs ใช้ cache paths/exclusions เหมือนกัน ตัด `.lastUpdated`, `.part`, `.lock` ออกจาก archive. ไม่ cache settings, credentials, environment, test output หรือ build output
+- ทั้งสอง jobs ใช้ literal directory path `.local-tools/m2` เหมือนกันและ save เมื่อ job สำเร็จ. Settings, credentials, environment, test output และ build output อยู่นอก cache path นี้
 - เพิ่ม distribution ZIP cache เดิมให้ browser job. `bootstrap-maven.py` ยังตรวจ unchanged SHA-256 รวม cache hits. SpringBoot4.1.3/Maven3.10.2/Java21/Wrapper3.3.4 และ Central-only mirror คงเดิม ไม่มี dependency-verification bypass, offline-only switch หรือ automatic test retry
 - Frontend trigger ครอบคลุม branch นี้และ dependency configuration ที่กระทบ browser backend. ทุก test step ยังคงรันแม้ cache hit
 
@@ -42,3 +42,7 @@ P7-009 records this external dependency availability incident in the current Pha
 P7-007 remains P3 and requires owner approval to reconcile older navy/teal documentation with merged black/yellow design guidance. This branch does not redesign frontend or silently change approved requirements. Existing actual Safari/Edge/manual VoiceOver/native zoom and cross-tab manual-reload limitations remain as documented
 
 Required next gates: publish focused commit → verify its Push/PR backend+frontend checks and cache behavior → owner reviews/merges PR → verify exact merged main backend+frontend runs. A green feature branch alone does not close Phase7 final approval
+
+## Publication evidence
+
+Initialcommit083ff60:Pushbackend47383370797และfrontend47383370824success;backendlogยืนยันcolddependencycachemiss→172tests/contracts60PASS→cacheverifykeysave. ZIPcachehitยังตรวจchecksumตามbootstrapเดิม. PR8targetmainเปิดเป็นDraft. ปรับcachepathเป็นliteralเดียวให้ทั้งสองjobตรงกัน;finalheadCIและownermerge/mainchecksยังต้องตรวจแยก. Seeinitial-ci-evidence.json. No Phase7 full approval inferred from these branch checks.
