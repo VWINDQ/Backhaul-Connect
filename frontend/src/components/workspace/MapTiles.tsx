@@ -7,6 +7,6 @@ export function MapTiles({ onUnavailable }: { onUnavailable: (unavailable: boole
     tileerror: () => onUnavailable(true),
   }));
   return <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">แก้ไขแผนที่</a>'
     eventHandlers={events} />;
 }

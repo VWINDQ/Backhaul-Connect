@@ -1,7 +1,7 @@
 import { checkResponsive } from './responsive';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import type { components } from '../src/api/generated/phase5';
 
 test.skip(process.env.BACKHAUL_REAL_DEMO !== '1', 'Requires isolated demo');
