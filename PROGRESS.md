@@ -1,6 +1,12 @@
 # Project Progress
 
-## Current status — Phase5 blocking CI fix (2026-11-28)
+## Current status — Backend follow-up for Draft PR#4 (2026-12-04)
+
+Merged main baseline `2f42bf7def6490a4c8a113ccffccf4f511956878` includes the Phase5 CSRF fix through PR#3. Frontend Draft PR#4 head `a0da1a1c3ca502ac0339ab0abe37fe0f21a868ce` is separate teammate work. Frontend PR CI46862385970 passed. Backend PR CI46862385856 failed before compile/tests at quiet wget downloading Maven3.10.2; exact HTTP/network cause was not recorded. Same-head backend push46862376045 passed171 backend tests,3 Python tests,60 contracts and coverage; current cold ZIP download and pinned SHA-256 also succeeded. No evidence that a version downgrade is needed.
+
+Owner explicitly authorizes this focused backend fix, commit and push on feature/matching-engine. Restore approved AC-71/docs08 `409 ACCOUNT_HAS_OPEN_WORK` for OPEN-trip OR Pending/Active-booking blockers; retain self/last-active Administrator `409 INVALID_STATE` and existing atomic write guard. Exact-code/no-write HTTP and domain assertions added, no frontend source changes. Separate Maven bootstrap/cache verifies the unchanged distribution SHA-256 and bounds retries to3 transient download attempts,1s/2s backoff; builds/tests are never retried automatically. Local exit PASS: all171 original backend tests (73 unit/architecture+98 MySQL),0 failures/errors/skips; bootstrap Python9/9 and demo3/3; contracts60/60; domain+matching692/707=97.88% (domain98.77%,matching96.22%). Real cold/cache-hit checks and affected UML syntax/SVG/PNG visual checks PASS. Initial run failed because Docker Desktop was stopped; its infrastructure-failure summary is preserved, then Docker readiness was verified before an explicit clean regression. Historical reports/frontend/migrations/write guard preserved. This is the local pre-publication snapshot; exact-new-head remote CI must be observed separately after the authorized push. Evidence: tests/reports/phase5-ci-admin-contract/REPORT.md. No main merge/deployment or later-phase implementation.
+
+## Historical Phase5 blocking CI fix (2026-11-28)
 
 Published independent-review patch: `3214d0e98effeb1b4b6015fa797a7ac5f36a9e4f` on feature/matching-engine, PR#1 targeting main. [Push Actions46158313903](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158313903) passed; [PR Actions46158688938](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/46158688938) failed at AdminSafetyHttpIT line85 (expected200/actual403,93 integration tests/1failure). Connector artifact metadata verifies both runs have this same head SHA. Phase5 remains blocked for merge pending fix verification and successful exact-new-head remote checks.
 

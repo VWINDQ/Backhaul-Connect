@@ -1,0 +1,3 @@
+Maven download: attempt=1 HTTP=200
+Maven distribution cache: MISS; download SHA-256 verified
+Pinned apache-maven-3.10.2 installed for Maven Wrapper; no build/tests executed

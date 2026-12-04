@@ -55,16 +55,32 @@ class AdminHttpIT extends PublicMatchingSupport {
     }
     @Test void AC70_71_76_openTripAndPendingOrActiveBookingsIndependentlyBlockSuspension() throws Exception {
         var s=scenario();var admin=admin();String carrier=userId(s.carrier());String shipper=userId(s.shipper());
-        expect(409,call("POST",command(carrier,"suspend"),Map.of(),admin.session())); // OPEN trip, no booking.
+        var errors = new ArrayList<Map<String,Object>>();
+        assertOpenWorkDenied("open-trip", carrier, admin, errors);
         String id=publicSubmit(s,publicQuote(s));
         var before=jdbc.queryForMap("SELECT status,row_version,updated_at FROM users WHERE id=?",shipper);
-        expect(409,call("POST",command(shipper,"suspend"),Map.of(),admin.session()));
+        assertOpenWorkDenied("pending-booking", shipper, admin, errors);
         assertEquals(before,jdbc.queryForMap("SELECT status,row_version,updated_at FROM users WHERE id=?",shipper));assertEquals(1,events(id));
         expect(200,call("POST","/api/v1/bookings/"+id+"/accept",Map.of(),s.carrier()));
-        for(String party:List.of(carrier,shipper))expect(409,call("POST",command(party,"suspend"),Map.of(),admin.session()));
+        assertOpenWorkDenied("active-booking-carrier", carrier, admin, errors);
+        assertOpenWorkDenied("active-booking-shipper", shipper, admin, errors);
+        Files.writeString(Path.of("target/admin-open-work-errors.json"),json.writerWithDefaultPrettyPrinter().writeValueAsString(errors));
         for(String action:List.of("pickup","start-delivery","deliver"))expect(200,call("POST","/api/v1/bookings/"+id+"/"+action,Map.of(),s.carrier()));
         expect(200,call("POST",command(carrier,"suspend"),Map.of(),admin.session()));
         assertEquals("SUSPENDED",state("users",carrier));assertEquals(5,events(id));assertEquals("300.000",weight(s.trip()));
+    }
+    private void assertOpenWorkDenied(String name, String target, Admin admin, List<Map<String,Object>> errors) throws Exception {
+        var before = jdbc.queryForMap("SELECT status,row_version,updated_at FROM users WHERE id=?",target);
+        var eventCount = jdbc.queryForObject("SELECT COUNT(*) FROM booking_status_events",Long.class);
+        var response = call("POST",command(target,"suspend"),Map.of(),admin.session());
+        var body = expect(409,response);
+        assertEquals("ACCOUNT_HAS_OPEN_WORK",body.get("code").asString());
+        assertEquals(0,body.get("fieldErrors").size());
+        assertEquals(body.get("traceId").asString(),response.getResponse().getHeader("X-Trace-Id"));
+        assertEquals("no-store",response.getResponse().getHeader("Cache-Control"));
+        assertEquals(before,jdbc.queryForMap("SELECT status,row_version,updated_at FROM users WHERE id=?",target));
+        assertEquals(eventCount,jdbc.queryForObject("SELECT COUNT(*) FROM booking_status_events",Long.class));
+        errors.add(Map.of("name",name,"httpStatus",409,"response",body));
     }
     @Test void DR11_openShipperRequestCanSuspendExistingSessionDeniedAndReactivateRestoresLogin() throws Exception {
         var s=scenario();var admin=admin();String shipper=userId(s.shipper());

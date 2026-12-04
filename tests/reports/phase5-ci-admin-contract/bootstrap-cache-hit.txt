@@ -1,0 +1,2 @@
+Maven distribution cache: HIT; SHA-256 verified
+Pinned apache-maven-3.10.2 installed for Maven Wrapper; no build/tests executed

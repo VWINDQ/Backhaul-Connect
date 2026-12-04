@@ -1,5 +1,11 @@
 # Decision Log — Backhaul Connect
 
+## 2026-12-04 Backend CI / AC-71 contract correction
+
+Owner authorizes the focused backend patch, regression, commit and push on feature/matching-engine after PR#4 investigation. Approved docs08 already requires409 ACCOUNT_HAS_OPEN_WORK for an OPEN trip OR Pending/Active booking blocking suspension. Returning INVALID_STATE in requireNoOutstandingWork was an implementation defect, not a newly approved contract. Restore ACCOUNT_HAS_OPEN_WORK and assert exact code/no-write with real MySQL. Self/last-active Administrator safety continues409 INVALID_STATE under the existing write guard. No FR/BR/AC/DR/DD/TC renumbering, changed business blocker, DTO/schema field change or frontend source edit.
+
+PR run46862385856 on frontend head a0da1a1 failed before Maven/tests because quiet wget could not fetch the pinned3.10.2 ZIP; exact HTTP/network cause was not logged. Same-head push46862376045 passed171 backend/3 Python/60 contracts/coverage. Current cold download and pinned SHA-256 succeeded; do not infer a nonexistent version or fabricate a root HTTP status. Add separate bootstrap with HTTP/error-category diagnostics, checksum-keyed verified ZIP cache and maximum3 download attempts only for transient HTTP408/429/5xx/network failures, bounded1s/2s backoff; fail immediately on404 or integrity mismatch. Full build/tests execute once, with unchanged Maven/JDK/dependency pins. Preserve historical reports; no automatic main merge/deployment or frontend implementation.
+
 ## Phase 2 approval interpretation
 User: “อนุมัติ Phase 2 เริ่ม Phase 3 ได้”. Interpret as approval of Phase 2 including DR-07–12. Explicitly disclose this interpretation; user can correct it before implementation. This overlay supersedes historical “pending approval” markers in frozen Phase 0–2 documents for those decisions only. Original baseline IDs remain unchanged; no silent rewrite of requirements. DR-01–06 are inherited clarifications from SDS. RD-01–10 approved with Phase 1.
 

@@ -3277,7 +3277,7 @@
             }
           }
         ],
-        "description": "Reauthorize Administrator inside global business write guard. Suspension blocked by any OPEN trip OR Pending/Active booking under BR54/DR11. OPEN Shipper request alone is allowed; suspended session cannot perform protected actions. No business-state override. User-authorized independent-review extension:409 INVALID_STATE for self-suspension or the last ACTIVE Administrator. Current actor/target/count rechecked atomically under the same write guard; denial writes nothing."
+        "description": "Reauthorize Administrator inside global business write guard. Return409 ACCOUNT_HAS_OPEN_WORK when any OPEN trip OR Pending/Active booking blocks suspension under BR54/DR11 and approved AC71 error contract. OPEN Shipper request alone is allowed; suspended session cannot perform protected actions. No business-state override. User-authorized independent-review extension:409 INVALID_STATE for self-suspension or the last ACTIVE Administrator. Current actor/target/count rechecked atomically under the same write guard; denial writes nothing."
       }
     },
     "/api/v1/admin/users/{id}/reactivate": {
