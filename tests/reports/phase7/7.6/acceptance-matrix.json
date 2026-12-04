@@ -8,7 +8,7 @@
       "scenario": "ไม่มี Email นี้ในระบบ → สมัครด้วยข้อมูลถูกต้อง → สร้างบัญชีสำเร็จ",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "real-demo-auth; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -20,7 +20,7 @@
       "scenario": "Email ถูกใช้งานแล้ว → สมัครด้วย Email เดิม → ปฏิเสธการสมัคร",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -32,7 +32,7 @@
       "scenario": "บัญชีใช้งานได้ → Login ถูกต้อง → เข้าสู่ระบบตาม Role",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "real-demo-auth; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -44,7 +44,7 @@
       "scenario": "Password ไม่ถูกต้อง → Login → ปฏิเสธการเข้าสู่ระบบ",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "real-demo-auth; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -56,7 +56,7 @@
       "scenario": "ผู้ใช้ Login แล้ว → Logout → ยุติสิทธิ์ Session/Token ตามกลไกที่เลือก",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "real-demo-auth; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -68,7 +68,7 @@
       "scenario": "Role Shipper → เรียก API สร้างเที่ยวรถ → HTTP 403",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -80,7 +80,7 @@
       "scenario": "Carrier → เพิ่มรถด้วยข้อมูลถูกต้อง → บันทึก Vehicle สำเร็จ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -92,7 +92,7 @@
       "scenario": "Maximum Weight = -500 kg → เพิ่มหรือแก้ไขรถ → ปฏิเสธข้อมูล",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -104,7 +104,7 @@
       "scenario": "Carrier A เป็นเจ้าของรถ → Carrier B แก้ไข → ปฏิเสธ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -116,7 +116,7 @@
       "scenario": "รถมีเที่ยวหรือ Booking ที่กำลังใช้งาน → ปิดใช้งานรถ → ปฏิเสธและแจ้งเหตุผล",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -128,7 +128,7 @@
       "scenario": "ผู้ใช้มี Profile ตนเอง → แก้ข้อมูลถูกต้อง → บันทึกและแสดงข้อมูลใหม่",
       "backendTests": "AccountHttpIT / AccountDomainTest",
       "browserTests": "real-demo-auth; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -140,7 +140,7 @@
       "scenario": "รถพร้อมใช้งานและข้อมูลถูกต้อง → สร้าง Trip → สร้างสถานะ OPEN",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -152,7 +152,7 @@
       "scenario": "รถรองรับ 1000 kg → ประกาศ Available Weight 1200 kg → ปฏิเสธ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -164,7 +164,7 @@
       "scenario": "Departure ในอดีต → สร้าง Trip → ปฏิเสธ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -176,7 +176,7 @@
       "scenario": "รถมีเที่ยวที่ใช้งานอยู่ → สร้างเที่ยวเวลาทับซ้อน → ปฏิเสธ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -188,7 +188,7 @@
       "scenario": "Shipper มีข้อมูลสินค้าถูกต้อง → สร้าง Request → สร้างสถานะ OPEN",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -200,7 +200,7 @@
       "scenario": "น้ำหนักหรือปริมาตร = 0 → สร้าง Request → ปฏิเสธ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -212,7 +212,7 @@
       "scenario": "สินค้านอก MVP → สร้าง Request → แจ้งไม่รองรับสินค้า",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -224,7 +224,7 @@
       "scenario": "Request มี Active Booking → แก้น้ำหนักหรือปลายทาง → ปฏิเสธ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -236,7 +236,7 @@
       "scenario": "Trip OPEN ไม่มี Booking ค้าง → เจ้าของแก้หรือยกเลิก → บันทึกสำเร็จ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -248,7 +248,7 @@
       "scenario": "Trip/Request หมดเวลารับงานและไม่มี Active Booking → ค้นหาหรือเรียกดู → EXPIRED และไม่ถูกนำมาจับคู่",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -260,7 +260,7 @@
       "scenario": "ผู้ใช้มีหลายรายการ → เปิดจัดการรถ/เที่ยว/คำร้อง → แสดงเฉพาะรายการที่มีสิทธิ์",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -272,7 +272,7 @@
       "scenario": "Request OPEN ไม่มี Booking ค้าง → เจ้าของแก้หรือยกเลิก → บันทึกสำเร็จ",
       "backendTests": "CoreHttpIT / CoreDomainTest",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -284,7 +284,7 @@
       "scenario": "Cargo 300 kg, remaining 600 kg → Matching → ผ่าน Weight Constraint",
       "backendTests": "CandidateRetrievalIT / MatchingBoundaryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -296,7 +296,7 @@
       "scenario": "Cargo 700 kg, remaining 600 kg → Matching → ตัดรถออก",
       "backendTests": "CandidateRetrievalIT / MatchingBoundaryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -308,7 +308,7 @@
       "scenario": "Cargo 3 m³, remaining 2 m³ → Matching → ตัดรถออก",
       "backendTests": "CandidateRetrievalIT / MatchingBoundaryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -320,7 +320,7 @@
       "scenario": "รถไม่รองรับประเภทสินค้า → Matching → ตัดรถออก",
       "backendTests": "CandidateRetrievalIT / MatchingBoundaryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -332,7 +332,7 @@
       "scenario": "รับส่งไม่ทันเวลา → Matching → ตัดรถออก",
       "backendTests": "MatchingEngineIT / BookingValidationTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -344,7 +344,7 @@
       "scenario": "Detour 60 km, max 50 km → Matching → ตัดรถออก",
       "backendTests": "MatchingEngineIT / BookingValidationTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -356,7 +356,7 @@
       "scenario": "Cost 3000 THB, budget 2500 THB → Matching → ตัดรถออก",
       "backendTests": "MatchingEngineIT / BookingValidationTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -368,7 +368,7 @@
       "scenario": "ผ่านทุก Hard Constraint → Matching → Score 0–100",
       "backendTests": "MatchingStrategyTest / MatchingEngineIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -380,7 +380,7 @@
       "scenario": "รถหลายคันผ่านเงื่อนไข → Distance Strategy → รถที่ detour น้อยที่สุดอยู่ลำดับแรก",
       "backendTests": "MatchingStrategyTest / MatchingEngineIT",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -392,7 +392,7 @@
       "scenario": "รถหลายคันผ่านเงื่อนไข → Cost Strategy → รถราคาต่ำที่สุดอยู่ลำดับแรก",
       "backendTests": "MatchingStrategyTest / MatchingEngineIT",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -404,7 +404,7 @@
       "scenario": "Balanced Strategy → คำนวณ Score → คะแนนตรงสูตรที่กำหนด",
       "backendTests": "MatchingStrategyTest / MatchingEngineIT",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -416,7 +416,7 @@
       "scenario": "รถสองคันคะแนนเท่ากัน → จัดอันดับ → Tie-breaker detour แล้ว Trip ID",
       "backendTests": "MatchingStrategyTest / MatchingEngineIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -428,7 +428,7 @@
       "scenario": "ไม่มีรถผ่าน constraint → Matching → No Matching Results ไม่เกิด Error",
       "backendTests": "MatchingHttpIT / MatchingEngineIT",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -440,7 +440,7 @@
       "scenario": "มี Matching Results → เปิดรายละเอียด → แสดง score breakdown และข้อมูลประกอบ",
       "backendTests": "MatchingHttpIT / MatchingEngineIT",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -452,7 +452,7 @@
       "scenario": "รถไม่ผ่าน constraint → เปลี่ยน strategy → รถยังถูกตัดออก",
       "backendTests": "MatchingHttpIT / MatchingEngineIT",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -464,7 +464,7 @@
       "scenario": "Original/New route ครบ → เปิด Route Comparison → แสดงทั้งสองเส้นทาง",
       "backendTests": "MatchingHttpIT / MatchingBookingHttpIT / OsrmRoutingTest",
       "browserTests": "real-demo-booking; phase7-booking; bounded external LIVE authorized geometry",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "Approved privacy overlay: comparison redacted; both actual LIVE polylines rendered only after ACCEPTED; controlled blank basemap"
@@ -476,7 +476,7 @@
       "scenario": "Original 700 km, New 720 km → คำนวณ detour → 20 km",
       "backendTests": "OsrmRoutingTest.AC40_original700kmAndNew720kmProduce20kmDetourFromProviderMeters",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "C (actual local HTTP adapter) + B",
       "evidence": "7.6/targeted-test-inventory.json (new Osrm AC40 test)",
       "limitations": "700/720/20 numeric case controlled local HTTP provider; LIVE smoke uses actual different public Berlin distances"
@@ -488,7 +488,7 @@
       "scenario": "Base 1700 THB, detour 5 km, rate 20 THB/km → คำนวณราคา → 1800 THB",
       "backendTests": "MatchingHttpIT / MatchingBookingHttpIT / OsrmRoutingTest",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -500,7 +500,7 @@
       "scenario": "Routing Service ไม่ตอบสนอง → Matching → แจ้งข้อมูลเส้นทางไม่พร้อม ไม่สร้างระยะทางเอง",
       "backendTests": "MatchingHttpIT / MatchingBookingHttpIT / OsrmRoutingTest",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -512,7 +512,7 @@
       "scenario": "Route duration/time window ถูกต้อง → เปิดรายละเอียด → แสดงระยะทาง เวลา ราคา พร้อมคำอธิบาย",
       "backendTests": "MatchingHttpIT / MatchingBookingHttpIT / OsrmRoutingTest",
       "browserTests": "real-demo-shipper (42 loading/error/partial UI transport controlled)",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.3/matching-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -524,7 +524,7 @@
       "scenario": "Shipper เป็นเจ้าของคำร้องและรถผ่าน constraints → Submit → สร้าง PENDING",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -536,7 +536,7 @@
       "scenario": "Booking PENDING → ตรวจความจุ → ความจุไม่ถูกหัก",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -548,7 +548,7 @@
       "scenario": "รถเหลือ 600 kg / 2.4 m³ → Accept สินค้า 300 kg / 1.2 m³ → เหลือ 300 kg / 1.2 m³",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -560,7 +560,7 @@
       "scenario": "Pending Booking → Carrier reject → REJECTED",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -572,7 +572,7 @@
       "scenario": "คำขอจองสองรายการสำหรับรถคันเดียวกัน → Accept พร้อมกัน → สำเร็จเพียงหนึ่ง",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -584,7 +584,7 @@
       "scenario": "รถถูกจองหลัง Matching → Submit คำขอเดิม → ปฏิเสธหรือแจ้ง rematch",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -596,7 +596,7 @@
       "scenario": "ACCEPTED ยังไม่ pickup → Cancel → คืนความจุและ CANCELLED",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -608,7 +608,7 @@
       "scenario": "CANCELLED แล้ว → Cancel ซ้ำ → ไม่เพิ่มความจุซ้ำ",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -620,7 +620,7 @@
       "scenario": "อัปเดตล้มเหลวระหว่าง Accept → Transaction ไม่สำเร็จ → Rollback ทั้งหมด",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -632,7 +632,7 @@
       "scenario": "Carrier มี Pending ของเที่ยวตน → เปิดรายการ → แสดงข้อมูลที่จำเป็นต่อการตัดสินใจ",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-carrier",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -644,7 +644,7 @@
       "scenario": "ราคา/ข้อมูลสำคัญเปลี่ยนหลัง Submit → Carrier accept → ไม่ยืนยันด้วยข้อมูลใหม่โดยพลการ",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -656,7 +656,7 @@
       "scenario": "Request มี Pending/Active Booking → Submit ใหม่ → ปฏิเสธการสร้าง Booking ซ้ำ",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -668,7 +668,7 @@
       "scenario": "Booking หนึ่งได้รับการยืนยัน → มี Pending อื่นในเที่ยวเดียวกัน → Reject รายการที่เหลือและปรับ Request ตามกฎ",
       "backendTests": "BookingHttpIT / MatchingBookingHttpIT / Phase5ReviewHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -680,7 +680,7 @@
       "scenario": "ACCEPTED → Carrier confirm pickup → PICKED_UP",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -692,7 +692,7 @@
       "scenario": "PICKED_UP → Start delivery → IN_TRANSIT",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -704,7 +704,7 @@
       "scenario": "IN_TRANSIT → Confirm delivery → DELIVERED",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -716,7 +716,7 @@
       "scenario": "PENDING → เปลี่ยนเป็น DELIVERED → ปฏิเสธ",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -728,7 +728,7 @@
       "scenario": "IN_TRANSIT → Shipper cancel → ปฏิเสธ",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -740,7 +740,7 @@
       "scenario": "เปลี่ยนสถานะสำเร็จ → ดูประวัติ → มีเวลา ผู้ดำเนินการ และสถานะที่เปลี่ยน",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -752,7 +752,7 @@
       "scenario": "Shipper เป็นเจ้าของ Booking → เปิด tracking → แสดงสถานะล่าสุดและประวัติ",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "real-demo-booking; phase7-booking",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -764,7 +764,7 @@
       "scenario": "DELIVERED → แก้สถานะย้อนหลัง → ปฏิเสธ",
       "backendTests": "TrackingExpiryHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.4/transaction-mysql.json",
       "limitations": "Browser scenario NOT_VERIFIED; backend evidence only (no browser concurrency/fault injection claimed)"
@@ -776,7 +776,7 @@
       "scenario": "10 Bookings, 6 DELIVERED → เปิด dashboard → Completed Shipments = 6",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "real-demo-impact-admin; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Exact6of10 synthetic MySQL scenario; browser scoped counts/source displayed, no real deliveries claimed"
@@ -788,7 +788,7 @@
       "scenario": "Baseline 3500 THB, Backhaul 1800 THB → คำนวณ savings → 1700 THB",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Exact arithmetic/cohort synthetic backend evidence; no observed real-world savings/emissions claim; exact browser value NOT_VERIFIED"
@@ -800,7 +800,7 @@
       "scenario": "ไม่มี Baseline หรือ Emission Factor → คำนวณ CO₂ → แจ้งข้อมูลไม่พอ ไม่แสดง 0 โดยพลการ",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "real-demo-impact-admin; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -812,7 +812,7 @@
       "scenario": "Baseline emissions น้อยกว่า Backhaul → คำนวณ CO₂ avoided → แสดงค่าติดลบได้",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Exact arithmetic/cohort synthetic backend evidence; no observed real-world savings/emissions claim; exact browser value NOT_VERIFIED"
@@ -824,7 +824,7 @@
       "scenario": "ผู้ใช้ไม่ใช่ Admin → เรียก Admin API → ปฏิเสธสิทธิ์",
       "backendTests": "AdminHttpIT / AdminSafetyHttpIT / AccountHttpIT",
       "browserTests": "real-demo-impact-admin; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -836,7 +836,7 @@
       "scenario": "บัญชีถูกระงับ → Login → ปฏิเสธ",
       "backendTests": "AdminHttpIT / AdminSafetyHttpIT / AccountHttpIT",
       "browserTests": "real-demo-impact-admin; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -848,7 +848,7 @@
       "scenario": "บัญชีมีงานขนส่งไม่เสร็จ → Admin suspend → แจ้งให้จัดการงานค้างก่อน",
       "backendTests": "AdminHttpIT / AdminSafetyHttpIT / AccountHttpIT",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Actual work409/no writes verified HTTP/MySQL; frontend supports bothcodes by source review; work-blocker browser scenario NOT_VERIFIED"
@@ -860,7 +860,7 @@
       "scenario": "Admin login → เปิดหน้าจัดการ → ดูผู้ใช้ Trip Request Booking Impact Analytics ได้",
       "backendTests": "AdminHttpIT / AdminSafetyHttpIT / AccountHttpIT",
       "browserTests": "real-demo-impact-admin; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -872,7 +872,7 @@
       "scenario": "คำร้องจบการประเมิน 30 รายการ จัดสรรรถสำเร็จ 24 → คำนวณ success rate → 80%",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Exact arithmetic/cohort synthetic backend evidence; no observed real-world savings/emissions claim; exact browser value NOT_VERIFIED"
@@ -884,7 +884,7 @@
       "scenario": "ความจุสูงสุด 1000 kg น้ำหนักรวมที่ทราบ 700 kg → คำนวณ utilization → 70%",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "NOT_SCENARIO_TESTED / backend-only boundary",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "Exact arithmetic/cohort synthetic backend evidence; no observed real-world savings/emissions claim; exact browser value NOT_VERIFIED"
@@ -896,7 +896,7 @@
       "scenario": "Dashboard แสดง estimate → เปิดรายละเอียด → มี Baseline, assumptions, units, time period",
       "backendTests": "ImpactHttpIT / ImpactCalculatorTest",
       "browserTests": "real-demo-impact-admin (scope/source/null/zero); all provenance branches backend only",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"
@@ -908,7 +908,7 @@
       "scenario": "บัญชี suspended และ Admin มีสิทธิ์ → Reactivate → Login ได้ตามปกติ",
       "backendTests": "AdminHttpIT / AdminSafetyHttpIT / AccountHttpIT",
       "browserTests": "real-demo-impact-admin; phase7-security",
-      "status": "PASS_SCOPED; clean172/172 PASS; CI pending",
+      "status": "PASS_SCOPED; clean172/172 + source-head CI PASS",
       "infrastructure": "U + M + F/C + B",
       "evidence": "7.6/targeted-test-inventory.json",
       "limitations": "FIXTURE/controlled synthetic correctness; no production/performance claim"

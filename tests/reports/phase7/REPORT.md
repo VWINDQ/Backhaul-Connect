@@ -11,7 +11,7 @@ Baseline2be4b1e1dc93da38253ec524d2185d8ecf740b9a; user authorizes7.0–7.7 on202
 |7.4|PASS realMySQL/browser|43 targetedtransaction/adminIT;original2 browserjourneys+newworkflow1;exactcapacityrestore/duplicate409/rebook/deliver/history|
 |7.5|PASS scoped engines|Chrome/Chromium/WebKit final16/16each0failure/skip/retry;screenshots inspected;actualSafari/Edge/manualVoiceOver/nativezoom limits explicit|
 |7.6|PASS scoped matrix|76individualACrows+DT01–18+NFR26;backend/browser/controlled/FIXTURE/LIVE/NOTVERIFIED distinguished|
-|7.7|LOCAL_PASS_REMOTE_CI_PENDING|172backend,60contracts,Python3+9,frontend9/lint/types/build/audit0,UML18;freshcoverage>=80%;exactheadCIpublication next|
+|7.7|PASS_SOURCE_HEAD_PUSH_PR_CI|172backend,60contracts,Python3+9,frontend11/lint/types/build/audit0,UML18;freshcoverage>=80%;verified code-headPush/PRCI,see7.7/ci-evidence.json|
 
 Two npm dev-tool dependency advisories were fixed during7.2;final audit0. Preserve evidence of failures/limitations and classify confirmed defects P0–P3 before exit. Final complete case/command/source lists, bug register, AC/DT/NFR evidence, coverage and CI identifiers will be recorded from actual runs.
 
@@ -40,3 +40,21 @@ ActualSafari27.2NOT_VERIFIED:RemoteAutomationdisabled;Edgenotinstalled;manualVoi
 ## Publication / independent review
 
 Main2be4b1eunchanged;MainCI47292913000successverifiedthroughGitHubAPI.Separatefix/phase7-backendandfix/phase7-frontendworktrees;nooverwrittenteammatechanges.RemoteCIfornewcommitsstillPENDINGuntilactualGitHubexecution.Noautomaticmerge.Updatedfilesandsource/evidenceinventoryrecordedseparatelybeforepublication;privateenv/runtime/logsnotcommitted.
+
+## PR CI incident and focused correction
+
+Initialfrontendpush47345945687passed16browsercases,butPR47346267493oneAdminImpactassertionfailed(15PASS/1FAIL).Thedefaultreporthistoricalcutoffcanexcludefreshseeddata;backendcorrectlyappliesdeliveredAtin[from,to).Existing7.4freshShipperreportalsoverifieddefault0afterDELIVERED.Noretry/sleep/datarewriteorbackendrulechange.Impact-onlysecondprecisionfiltersnowselectexactpastserver-asOfcutoff;testassertsreal200/completed>0/FIXTUREandretainsoriginalheadingassertion.2newtimeunitregressionsincreasefrontend9→11;affectedChrome2/2andWebKit2/2PASSafterzero-secondnativecanonicalizationfix.Newfrontendheadf1c3be0CIpendingbeforeexit.Incidentandallfailedrunsretainedin7.7/ci-impact-window-incident.json/failure-history.json.
+
+Modifiedfileinventory:modified-files.json(groupedbyseparatereviewbranches);sourcehashesinsource-inventory.json.BackendapplicationJava,approveddocs01–04/APIfieldshapes/writeguardunchanged.RootREADMEcurrentlocalfrontendcountissupersededbythisincidentfollow-upuntilfinalstatusrefresh.
+
+## Independent review / merge plan
+
+DraftPR#6backendand#7frontendtargetmain;reviewbothasonePhase7acceptancepackage.Eachbranchpreservesteammatebaselineandsharedcontracts.Mergeremainsownercontrolled;noneperformed.Reviewerchecksactualruns/incident,matrixscopesandbrowserlimitations/P3palettealignment;donotinterpretcontrolled/FIXTUREasexternalLIVEorperformanceevidence.Afterownermerges,mainfrontendworkflowshouldrunforrelevantpaths;nomerged-mainCIofnewworkflowcanbeclaimedbeforethat.Phase8requiresseparateauthorization.
+
+## Phase7 exit result — ready for independent review
+
+ครบ7.0–7.7ตามscope;no unresolvedP0/P1.All171backendtestsandoriginalfrontendcasespreserved.Backend172/contracts60/domain98.77%/matching96.22%;frontendfinal11unit,fullremote16browserbothpushandPRPASSonf1c3be0.AfterImpactfollow-uplocalonlyaffectedChrome/WebKit2casesrerun;priorfull16eachengineevidenceretained,notmisrepresentedassame-headfullrerun.
+
+Backend143f66e:Push47346052406/PR47346253165success.Frontendf1c3be0:FrontendPush47347948580/PR47347956218andBackendPush47347948773/PR47347956363success.Rootfinalfollowupisdocs/evidenceonly;latestPR6CIcheckedafterpublication.FinalcurrentCIlinkswillalsobereportedinreviewhandoff.
+
+DraftPR[6](https://github.com/VWINDQ/Backhaul-Connect/pull/6)and[7](https://github.com/VWINDQ/Backhaul-Connect/pull/7)targetmainforindependentreview;nomergeperformed.Phase8–10notstarted.AllknownlimitationsandP3palettealignmentremainexplicit.Stopatthisgate.

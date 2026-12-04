@@ -53,7 +53,7 @@
       "milestone": "7.4",
       "kind": "NEW_HARNESS_FAILURE",
       "cause": "New workflow completed cancellation/rebooking/tracking but final assertion used nonexistent impact label; wrong new TypeScript StatusEventPage name also caught;second explicit run still had old text because harness replacement did not match;fixed correct impact detail link and label",
-      "resolution": "Use actual \u0e07\u0e32\u0e19\u0e2a\u0e48\u0e07\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08 label and generated StatusEventPage; rerun new case explicitly, no hidden retry",
+      "resolution": "Use actual งานส่งสำเร็จ label and generated StatusEventPage; rerun new case explicitly, no hidden retry",
       "runs": 2
     },
     {
@@ -85,6 +85,28 @@
       "kind": "UML_TOOL_ENVIRONMENT",
       "cause": "Initial Java PlantUML sandbox process exited134 with empty log",
       "resolution": "Explicit headless Java with localtool permission; actual outcome recorded separately; no diagram assertions bypassed"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "OPTIONAL_TOOL_UNAVAILABLE",
+      "cause": "Python PyYAML is not installed;optional workflow syntax parser import failed before validation",
+      "resolution": "Used alreadyinstalled js-yaml in frontend tooling;YAMLvalid,verify+realbackendjobs/main/APItriggers parsed;no package installed"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "REMOTE_PR_BROWSER_FAILURE",
+      "runId": 47346267493,
+      "jobId": 145086663748,
+      "actual": "15PASS/1FAIL real-demo-impact-admin sourceheading",
+      "cause": "Original Admin browser test assumed default historical Impact range contains freshly seeded DELIVERED examples. UI default to=floor(now/minute)-1minute, backend correctly filters deliveredAt in [from,to). Fresh CI scheduling/minute rollover can exclude all completed fixtures. Existing Phase7.4 actual fresh-Shipper screenshot also shows DELIVERED history then default report0/out-of-range.",
+      "resolution": "Keep default range/backend/rules unchanged. Impact-only inputs accept seconds; Admin test selects real deliveredAt/asOf-bounded explicit past interval, asserts actual200/completed>0/FIXTURE and retains original visibleheading. No sleeps/retries/data rewrites/conditional assertion bypass.",
+      "followup": "newfrontendcommit/push/PRCIrequired;initialfailedrunpreserved"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "WEBKIT_DATETIME_CANONICALIZATION",
+      "actual": "AffectedImpact1PASS/1FAIL:fill seconds00 was normalized by native datetime-local and Playwright rejected original noncanonical string",
+      "resolution": "Canonicalize trailing00seconds to minute form while retaining nonzero seconds;UTC cutoff unchanged;explicit affected rerun follows;no sleep/retry"
     }
   ]
 }

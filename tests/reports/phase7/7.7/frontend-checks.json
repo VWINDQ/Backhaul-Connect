@@ -3,11 +3,13 @@
   "lint": "PASS",
   "typecheck": "PASS",
   "unit": {
-    "passed": 9,
+    "passed": 11,
     "baselinePreserved": 7,
     "new": [
       "nativeTailwindScannerCompatibility",
-      "liveOnlyRoutingAttribution"
+      "liveOnlyRoutingAttribution",
+      "reportSecondsAcrossBangkokUTCYearBoundary",
+      "malformedReportTimeRejected"
     ]
   },
   "build": "PASS",
@@ -16,5 +18,5 @@
     "Node26 module.register deprecation",
     "third-party Zod PURE-comment annotations removed by Rollup; build completed"
   ],
-  "CI": "PENDING exact-head push"
+  "CI": "PASS f1c3be0 push47347948580/PR47347956218;11unit/public4/realbackend16"
 }

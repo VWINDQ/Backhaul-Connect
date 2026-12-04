@@ -31,9 +31,14 @@
     {
       "id": "P7-005",
       "severity": "P2",
-      "status": "FIXED_PENDING_REMOTE_CI",
+      "status": "FIXED_VERIFIED_REMOTE_PUSH_AND_PR",
       "finding": "Frontend workflow push trigger omitted main and API type freshness check",
-      "fix": "main/fixbranch/OpenAPI paths plus typecheck and isolated real-backend browser job;remote execution pending"
+      "fix": "main/fixbranch/OpenAPI paths plus typecheck and isolated real-backend browser job;remote execution pending",
+      "verifiedHead": "f1c3be03ecb01a26810b6a2ecd24e725ce6b4e7d",
+      "runs": [
+        47347948580,
+        47347956218
+      ]
     },
     {
       "id": "P7-006",
@@ -48,6 +53,19 @@
       "status": "OPEN_DOCUMENT_ALIGNMENT",
       "finding": "Older approved UI guideline/readiness navy-teal palette differs from merged Phase6 black-yellow design docs/source",
       "limitation": "Do not silently redesign approved/teammate UI;owner independent review should reconcile historical guidance;no core flow blocker"
+    },
+    {
+      "id": "P7-008",
+      "severity": "P1",
+      "status": "FIXED_VERIFIED_REMOTE_PUSH_AND_PR",
+      "finding": "PR CI browser merge blocker:Admin test assumes fresh delivery lies within historical default Impact window; minute-only filter cannot select precise current server cutoff",
+      "fix": "Keep default range/backend/rules unchanged. Impact-only inputs accept seconds; Admin test selects real deliveredAt/asOf-bounded explicit past interval, asserts actual200/completed>0/FIXTURE and retains original visibleheading. No sleeps/retries/data rewrites/conditional assertion bypass.",
+      "evidence": "7.7/ci-impact-window-incident.json",
+      "verifiedHead": "f1c3be03ecb01a26810b6a2ecd24e725ce6b4e7d",
+      "runs": [
+        47347948580,
+        47347956218
+      ]
     }
   ]
 }

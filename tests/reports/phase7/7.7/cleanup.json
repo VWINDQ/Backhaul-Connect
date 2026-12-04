@@ -1,0 +1,14 @@
+{
+  "stoppedTaskOwnedTemporaryPorts": [
+    8082,
+    8083,
+    5175,
+    5176,
+    8093
+  ],
+  "liveDemoMySql": "stopped only owned instance;volume retained",
+  "fixtureBackend8081AndMySql13327": "retained for local review",
+  "privateEnvCredentials": "retained ignored/0600;nooverwrite",
+  "publicProviderCallsAfterSmoke": 0,
+  "safariProbe8094": "left unchanged: XPC shared-service ownership/port check not conclusive"
+}

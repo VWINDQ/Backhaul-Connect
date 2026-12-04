@@ -10,4 +10,3 @@
       Tests  8 passed (8)
    Start at  15:34:21
    Duration  789ms (environment 71%, import 10%, setup 9%, tests 6%, transform 4%)
-

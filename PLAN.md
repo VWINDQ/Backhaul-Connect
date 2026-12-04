@@ -13,7 +13,7 @@ Owner authorizes sequential7.0–7.7 and closing Phase6 verification gaps. Separ
 |7.4|Actual browser lifecycle/cancel/reject, exact capacity restoration, duplicate/concurrent/state/rollback/audit integrity on MySQL|PASS|
 |7.5|Actual Chrome/available engines, responsive375/768/1440, keyboard/focus/zoom/Thai/maps/errors; inspect screenshots and state limitations|PASS_SCOPED|
 |7.6|Evidence-backed AC01–76 system matrix, DT01–18/NFR review; distinguish real/double/FIXTURE/LIVE/browser/failed/unverified|PASS_SCOPED_MATRIX|
-|7.7|Preserve171 tests/frontend tests; full regression/contracts/coverage>=80%, types, browser suites, main frontend CI, exact-head CI; no P0/P1|IN_PROGRESS|
+|7.7|Preserve171 tests/frontend tests; full regression/contracts/coverage>=80%, types, browser suites, main frontend CI, exact-head CI; no P0/P1|PASS; independent review required|
 
 Report actual commands/results/files/limits at every milestone; continue only unblocked; stop for independent review at Phase7 exit. Current records: PROGRESS.md,docs/20-SYSTEM-INTEGRATION.md,docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md,tests/reports/phase7/REPORT.md.
 

@@ -1,0 +1,36 @@
+{
+  "status": "FIXED_VERIFIED_PUSH_AND_PR_CI",
+  "failedRunId": 47346267493,
+  "failedJobId": 145086663748,
+  "head": "e003628c839f7ddc008250ba1f9bb929b979482b",
+  "event": "pull_request",
+  "actual": "15browsercasesPASS/1FAIL;FIXTUREheadingabsent",
+  "pushRunSameHead": 47345945687,
+  "pushResult": "PASS16/16",
+  "rootCause": "Original Admin browser test assumed default historical Impact range contains freshly seeded DELIVERED examples. UI default to=floor(now/minute)-1minute, backend correctly filters deliveredAt in [from,to). Fresh CI scheduling/minute rollover can exclude all completed fixtures. Existing Phase7.4 actual fresh-Shipper screenshot also shows DELIVERED history then default report0/out-of-range.",
+  "evidence": [
+    "CI seed time2026-12-04T13:42:42.834322Z;seed impact explicit range completedShipments1/FIXTURE",
+    "Failed locator logged13:44:07 after5s wait; default period initialized earlier can end13:42:00",
+    "7.4/workflow-impact.png actualdefaultto15:58/asOf15:59 showing0afternewdelivery",
+    "Impact.tsx default range formula;JdbcImpactRepository deliveredAt half-open filter",
+    "Original failing CI did not log selected range; exact cutoff inference is distinguished from captured seed/screenshot/source evidence; corrected test now logs sanitized period metadata"
+  ],
+  "fix": "Keep default range/backend/rules unchanged. Impact-only inputs accept seconds; Admin test selects real deliveredAt/asOf-bounded explicit past interval, asserts actual200/completed>0/FIXTURE and retains original visibleheading. No sleeps/retries/data rewrites/conditional assertion bypass.",
+  "regressions": "11unit/typecheckPASS;affectedChrome2/2PASS;WebKitinitial1/2failedzero-secondcanonicalization,corrected2/2PASS;lint/buildPASSbeforecanonical-onlyrefinement;newheadCIrequired",
+  "confirmedRemoteDiagnostic": {
+    "jobId": 145092482182,
+    "defaultTo": "2026-12-04T13:52:00.000000Z",
+    "oldestSyntheticDeliveredAt": "2026-12-04T13:52:49.655Z",
+    "asOf": "2026-12-04T13:53:49.732536Z",
+    "defaultCompletedShipments": 0,
+    "defaultSourceKinds": [],
+    "explicitSelectedPeriod": "PASS200/completed>0/FIXTURE;full16/16PASS",
+    "source": "actual GitHub job log PHASE7_IMPACT_WINDOW;no tokens/cookies/credentials"
+  },
+  "fixedHead": "f1c3be03ecb01a26810b6a2ecd24e725ce6b4e7d",
+  "finalRuns": {
+    "push": 47347948580,
+    "pull_request": 47347956218
+  },
+  "finalBrowserResult": "16/16 PASS each;no skips/retries;both defaultempty and defaultnonempty observed across the two jobs"
+}

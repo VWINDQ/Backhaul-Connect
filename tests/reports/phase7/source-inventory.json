@@ -1,6 +1,6 @@
 {
   "baseline": "2be4b1e1dc93da38253ec524d2185d8ecf740b9a",
-  "scope": "backend fix branch files; frontend file inventory in separate commit; reports can be appended after CI",
+  "scope": "final backend branch changed files;self hash excluded;frontend paths in modified-files.json and verified f1c3be0 commit",
   "files": [
     {
       "path": "AGENTS.md",
@@ -8,15 +8,15 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "3ccaf3eab810722cd806d07303380618472fcbab59cdae794486d3c2852be12d"
+      "sha256": "cbc3edb3b8575e6fb5ce9a8a95209e77d5cfa9c3709980930c913ddaaa5af662"
     },
     {
       "path": "PROGRESS.md",
-      "sha256": "46977026d649ad65b543ca9c2a753c42af1dda783d2c223b24e63c7c064f0084"
+      "sha256": "fab3bbedcb2418eb701dbc9f7fb40ff0ab6cf171ff44a53de24671ecb9e6ed70"
     },
     {
       "path": "README.md",
-      "sha256": "6929988b9aeba90d12163db221f733042c9bdb56803de74c54682b4e110323d5"
+      "sha256": "50674e26e66b0ef6a27ad8cf90e9d3491d6b6cda2f295906b7ff3e31cfbfbb0c"
     },
     {
       "path": "backend/src/test/java/com/backhaulconnect/OsrmRoutingTest.java",
@@ -28,11 +28,11 @@
     },
     {
       "path": "docs/20-SYSTEM-INTEGRATION.md",
-      "sha256": "a5cc1a0595083d035f29bb1f9f17e8ffd6ede6177ff97ef9f156dcdd738639ee"
+      "sha256": "dc46d8c48e3b180098d6ad2b91d0ada827ca529fed5410e823a5f068fc15fef6"
     },
     {
       "path": "docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md",
-      "sha256": "8eb8c88416924abc23976d62d8ba92fb97a29aba0253008247b0ecd67ecf7e9e"
+      "sha256": "2e2eef057e6e0a6f5cf7a2ad16ef1c7c83f392ac8f7bed7f3e86dbee3aef10b4"
     },
     {
       "path": "tests/reports/phase7/7.0/carrier-login.png",
@@ -80,7 +80,7 @@
     },
     {
       "path": "tests/reports/phase7/7.2/frontend-unit-tests.txt",
-      "sha256": "9fb0a3373906ab314d2655d4110d8993d20f1fea36ca9fa714e59c9564bb3c8d"
+      "sha256": "79f365c6236968396494fd9d765c1503d9b2b692902b9c827ac96980baee286a"
     },
     {
       "path": "tests/reports/phase7/7.2/password-storage.json",
@@ -196,7 +196,7 @@
     },
     {
       "path": "tests/reports/phase7/7.6/acceptance-matrix.json",
-      "sha256": "e6a902916b57dc3cff026757e14312c09fe0d1e0be7eb0967afeb5236069921d"
+      "sha256": "146038143206335cc9e02bc43496604c31ac726e3e7d8222ed10d58dd1a543b5"
     },
     {
       "path": "tests/reports/phase7/7.6/targeted-test-inventory.json",
@@ -239,6 +239,18 @@
       "sha256": "7caeb5065471e8e62c518948eb18b23c27845d7d2767f0713c17ece0a2af5379"
     },
     {
+      "path": "tests/reports/phase7/7.7/ci-evidence.json",
+      "sha256": "ec31be4ff5f46ae2d325be003e43fe74393ded74b2ac19142258506d74876484"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/ci-impact-window-incident.json",
+      "sha256": "5089e36fcc88908181bdba8e7b43d158d935c4ab329536abb08ad220dd9ca762"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/cleanup.json",
+      "sha256": "40b19325b8309a40ade4e658d25192c544764f4a6e5565068344bef9a8a2b64f"
+    },
+    {
       "path": "tests/reports/phase7/7.7/contract-validation.json",
       "sha256": "8672f07908a1a7bfedcafd59f04be2dab19fe75506ad0beeda80b3c158786a85"
     },
@@ -256,11 +268,23 @@
     },
     {
       "path": "tests/reports/phase7/7.7/frontend-checks.json",
-      "sha256": "e619fd42f92a603faab253034782c77de1b70276c1bb2da2f09ea45b3842115b"
+      "sha256": "c6836c82797e0523a7cb32fbf8a47cc77d8aca1dddf6f9202b9630df2a9934e0"
     },
     {
       "path": "tests/reports/phase7/7.7/frontend-npm-ci.txt",
       "sha256": "f0988b0419b0b9328713d2a00a760dfea230c09fbc7028fc1a4963869c8a089a"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/impact-period-chrome.json",
+      "sha256": "dac4b424138f951369300fc25868ddf38096ec4c4b9d8d1bd022ad73ee705427"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/impact-period-webkit.json",
+      "sha256": "6e127a2cce219e46159d29684116cee0199f598bddf90c06b3685e0bc24b6cfd"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/impact-selected-period-webkit.png",
+      "sha256": "8768d80587e33c1114ca1373b19d2850a0b4ee0b3a21f023822f1fc543d1acb2"
     },
     {
       "path": "tests/reports/phase7/7.7/maven-bootstrap.txt",
@@ -268,7 +292,7 @@
     },
     {
       "path": "tests/reports/phase7/7.7/secret-scan.json",
-      "sha256": "986d1746200a525c253fa8486424f780085a75ad675edb6602eae87c0a30fa65"
+      "sha256": "ecaa8fdcc529ad11a710a15ed4b080c2d13f304951400fada4c52265af016f77"
     },
     {
       "path": "tests/reports/phase7/7.7/uml-validation.json",
@@ -280,19 +304,23 @@
     },
     {
       "path": "tests/reports/phase7/REPORT.md",
-      "sha256": "6dd797031905ac815ad6a6350a7aef6671a38b7fdad2f6fe29be6e392ffd2398"
+      "sha256": "06c96bb588ee0dd2b0cfc5d0ab05e1132edf1de16f12a317da21392b51738e78"
     },
     {
       "path": "tests/reports/phase7/bug-register.json",
-      "sha256": "2c5aaf3a3721f1065ae6b1b420cd1765420260677af45ef05c7722c530d9f825"
+      "sha256": "20ebdc9f8e1788d8aaaf5356e117ada00f8b922717dd5551a9ed8802ae4a5981"
     },
     {
       "path": "tests/reports/phase7/failure-history.json",
-      "sha256": "c73c5e4504563424e7430f75899222226d88b12bdcd367450744ae0096773eb8"
+      "sha256": "e1b4ef560bf9411a7a49aa302a661fbb7ca373be3d7b8eeae75b5eb065073d6f"
+    },
+    {
+      "path": "tests/reports/phase7/modified-files.json",
+      "sha256": "a28e4cc3bb78b64ca60079f5af76ee703a276cc84a31b63304967092a9f05b08"
     },
     {
       "path": "tests/reports/phase7/verification-summary.json",
-      "sha256": "1281a66c709699e5a4c7c26c301be30f58c027cb17222ac1e12a6682b9bfc934"
+      "sha256": "0c238861958a4a0a4b5ce088ad07589e3ffcb78436d219d2dc30787ff3750e13"
     },
     {
       "path": "tests/run-live-osrm-proxy.py",
