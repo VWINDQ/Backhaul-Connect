@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "one LIVE geometry smoke; no performance/capacity/truck suitability claim",
+  "basemap": "controlled blank tiles; routing and booking responses are real",
+  "providerCallBudget": 6,
+  "beforeAcceptance": {
+    "source": "LIVE",
+    "originalRedacted": true,
+    "newRedacted": true
+  },
+  "afterAcceptance": {
+    "source": "LIVE",
+    "geometryRedacted": false,
+    "originalPoints": 295,
+    "newPoints": 611
+  },
+  "browser": "actual installed Chrome",
+  "browserVersion": "158.0.8127.91"
+}

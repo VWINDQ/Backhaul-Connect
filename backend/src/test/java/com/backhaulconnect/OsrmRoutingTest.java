@@ -52,6 +52,17 @@ class OsrmRoutingTest {
         server.start();
     }
 
+    @Test void AC40_original700kmAndNew720kmProduce20kmDetourFromProviderMeters() {
+        response = exchange -> valid(exchange, "700000", "720000", "synthetic-AC40-controlled");
+        try (var service = new OsrmRoutingService(properties(1000, 2000000, 0, 1), json, clock)) {
+            var metrics = compare(service);
+            assertEquals(new BigDecimal("700.000"), metrics.originalDistanceKm());
+            assertEquals(new BigDecimal("720.000"), metrics.newDistanceKm());
+            assertEquals(new BigDecimal("20.000"), metrics.detourKm());
+            assertEquals(2, calls.get());
+        }
+    }
+
     @AfterEach void stop() {
         server.stop(0);
         executor.shutdownNow();

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "staleWriteStatus": 403,
+  "mutationAttempts": 1,
+  "identityUnchangedByDeniedWrite": true,
+  "manualReloadRecovery": true,
+  "limitation": "No automatic cross-tab broadcast; stale in-memory tab needs explicit reload/session recovery; no blind mutation retry"
+}

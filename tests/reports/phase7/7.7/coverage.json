@@ -1,0 +1,20 @@
+{
+  "domain": {
+    "covered": 482,
+    "missed": 6,
+    "percent": 98.7705,
+    "gatePercent": 80
+  },
+  "matching": {
+    "covered": 280,
+    "missed": 11,
+    "percent": 96.2199,
+    "gatePercent": 80
+  },
+  "domainAndMatching": {
+    "covered": 692,
+    "missed": 15,
+    "percent": 97.8784,
+    "gatePercent": 80
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T09:05:33.885Z",
+    "duration": 40892.871,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  },
+  "status": "FAILED_3_KEYBOARD_PLATFORM_ASSUMPTIONS",
+  "cause": "macOS WebKit Tab skips links by default; Safari clicks do not imply focus; keyboard-activated dialog focus must be tested with pre-focused trigger",
+  "noRetries": true
+}

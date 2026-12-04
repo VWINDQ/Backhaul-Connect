@@ -1,0 +1,595 @@
+{
+  "status": "PASS",
+  "baseline": "2be4b1e1dc93da38253ec524d2185d8ecf740b9a",
+  "scope": "actual HTTP/Spring Security/MySQL/FIXTURE; no response tokens/credentials recorded",
+  "approvedOperations": 42,
+  "coveredOperations": 42,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operationId": "login",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operationId": "login",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operationId": "login",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/trips",
+      "operationId": "listTrip",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests",
+      "operationId": "listRequest",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "operationId": "register",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operationId": "login",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "operationId": "getProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "operationId": "editProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "operationId": "register",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operationId": "login",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "operationId": "getProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "operationId": "editProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles",
+      "operationId": "createVehicle",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles",
+      "operationId": "listVehicle",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles/{id}",
+      "operationId": "getVehicle",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/vehicles/{id}",
+      "operationId": "editVehicle",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles",
+      "operationId": "createVehicle",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles",
+      "operationId": "createVehicle",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles/{id}/deactivate",
+      "operationId": "deactivateVehicle",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips",
+      "operationId": "createTrip",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/trips",
+      "operationId": "listTrip",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/trips/{id}",
+      "operationId": "getTrip",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/trips/{id}",
+      "operationId": "editTrip",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips",
+      "operationId": "createTrip",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips/{id}/cancel",
+      "operationId": "cancelTrip",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "operationId": "getCsrf",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{id}/suspend",
+      "operationId": "suspendAccount",
+      "httpStatus": 409,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "operationId": "getProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{id}/suspend",
+      "operationId": "suspendAccount",
+      "httpStatus": 409,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "operationId": "createRequest",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests",
+      "operationId": "listRequest",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{id}",
+      "operationId": "getRequest",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/requests/{id}",
+      "operationId": "editRequest",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "operationId": "createRequest",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/{id}/cancel",
+      "operationId": "cancelRequest",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{id}/matches",
+      "operationId": "findMatches",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{id}/matches/{tripId}/route",
+      "operationId": "compareRoute",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{id}/matches/{tripId}/route",
+      "operationId": "compareRoute",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings",
+      "operationId": "submitBooking",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings/{id}/reject",
+      "operationId": "rejectBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings/{id}",
+      "operationId": "getBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings/{id}/history",
+      "operationId": "bookingHistory",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{id}/matches/{tripId}/route",
+      "operationId": "compareRoute",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings",
+      "operationId": "submitBooking",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings/{id}/cancel",
+      "operationId": "cancelBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings/{id}",
+      "operationId": "getBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings/{id}/history",
+      "operationId": "bookingHistory",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/{id}/matches/{tripId}/route",
+      "operationId": "compareRoute",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings",
+      "operationId": "submitBooking",
+      "httpStatus": 201,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings/{id}/accept",
+      "operationId": "acceptBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings/{id}/pickup",
+      "operationId": "pickupBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings/{id}/start-delivery",
+      "operationId": "startdeliveryBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bookings/{id}/deliver",
+      "operationId": "deliverBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings/{id}",
+      "operationId": "getBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings/{id}/history",
+      "operationId": "bookingHistory",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bookings",
+      "operationId": "listBooking",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/impact/me",
+      "operationId": "ownImpact",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/impact/me",
+      "operationId": "ownImpact",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "operationId": "adminUsers",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/trips",
+      "operationId": "adminTrips",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/requests",
+      "operationId": "adminRequests",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/bookings",
+      "operationId": "adminBookings",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/impact",
+      "operationId": "systemImpact",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles",
+      "operationId": "createVehicle",
+      "httpStatus": 400,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "operationId": "getProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "operationId": "editProfile",
+      "httpStatus": 400,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "operationId": "getProfile",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles/{id}",
+      "operationId": "getVehicle",
+      "httpStatus": 400,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles",
+      "operationId": "listVehicle",
+      "httpStatus": 400,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles",
+      "operationId": "listVehicle",
+      "httpStatus": 400,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "operationId": "createRequest",
+      "httpStatus": 400,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{id}/suspend",
+      "operationId": "suspendAccount",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{id}/reactivate",
+      "operationId": "reactivateAccount",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "operationId": "logout",
+      "httpStatus": 204,
+      "requestResponseSchema": "PASS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "operationId": "health",
+      "httpStatus": 200,
+      "requestResponseSchema": "PASS"
+    }
+  ],
+  "liveSchemasMatchApproved": true,
+  "bangkokOffsetInputCanonicalUtcOutput": "PASS",
+  "numericDecimalVersionInvalidIdEnumPaginationRejected": "PASS",
+  "workBlockerCode": "ACCOUNT_HAS_OPEN_WORK",
+  "administratorSafetyCode": "INVALID_STATE"
+}

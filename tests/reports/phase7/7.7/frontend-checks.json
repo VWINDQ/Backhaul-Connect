@@ -1,0 +1,20 @@
+{
+  "npmCi": "PASS0vulnerabilities",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unit": {
+    "passed": 9,
+    "baselinePreserved": 7,
+    "new": [
+      "nativeTailwindScannerCompatibility",
+      "liveOnlyRoutingAttribution"
+    ]
+  },
+  "build": "PASS",
+  "apiTypesCheck": "PASS; regenerated description comment only",
+  "warnings": [
+    "Node26 module.register deprecation",
+    "third-party Zod PURE-comment annotations removed by Rollup; build completed"
+  ],
+  "CI": "PENDING exact-head push"
+}

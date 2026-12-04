@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "browser": "actual installed Chrome",
+  "version": "158.0.8127.91",
+  "backendPort": 8082,
+  "frontendPort": 5175,
+  "configuredServerIdleTimeoutSeconds": 60,
+  "actualIdleWaitAtLeastSeconds": 61,
+  "expiredProfileStatus": 401,
+  "protectedRouteRecovery": "LOGIN",
+  "noBrowserClockSpoof": true,
+  "testOnlyConfiguration": true,
+  "ordinaryBackend8081Unchanged": true
+}

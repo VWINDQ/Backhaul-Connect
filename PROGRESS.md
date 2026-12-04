@@ -1,4 +1,36 @@
+# Phase7.7 local gates PASS — remote CI pending (2026-12-04)
+
+Final172/172backend(74unit/98IT),60/60contracts,Python3/9,PASS18UMLsyntax,domain98.7705%/matching96.2199%.Frontendcleaninstall/audit0,9unit/lint/types/buildPASS.FinalactualChrome16/16withnewvalidatedJAR;Chromium/WebKit16/16each0skip/retry.All171originalbackendand11originalbrowsercasespreserved.NewCIworkflowmain/OpenAPItriggersandfreshisolatedrealbackendbrowserjobprepared;publication/exactheadCIpending.NoP0/P1found;P3historicalpalettealignmentopen.Limits/docs/matrix/failurehistoryunderphase7.
+
+# Phase7.6 matrix prepared — 2026-12-04
+
+AC01–76 individually mapped in docs/21 plus machine-readable matrix;FR/BR/scenarios/backend/browser/freshtargetedevidence/limitations explicit. Freshremainingtests37unit+29IT PASS;new AC40 controlledHTTP700/720/20km casePASS(all9Osrm tests). Original171 preserved;fullsuiteexpected172 afterone acceptanceaddition. DT01–18 evidence reviewed;NFR01–05/20Phase8,HTTPSPhase9,actualSafari/Edge/VoiceOver/nativezoom unverified. No automaticall-browserACPASS claim. Phase7.7 cleanregression/coverage/CI now inprogress.
+
+# Phase7.5 browser verification — 2026-12-04
+
+WebKit26 full16/16 PASS0skip/retry after diagnosed local IPv4-literal navigation/runtime issue (use localhost) and documented macOS Option-Tab keyboard semantics. Chrome15/16 firstfull run;one new synthetic-label collision fixed and focused rerun1/1 PASS;final full Chrome gate remains7.7. CSS200% zoom/375-768-1440/map/focus screenshots inspected. ActualSafari27.2 notverified:RemoteAutomationdisabled;Edge notinstalled;manualVoiceOver/nativebrowserzoom notverified. Chromium fullrun pending. Phase7.6 matrix in progress;all failed/aborted runs recorded.
+
+# Phase7.4 verified — 2026-12-04
+
+43 real MySQL transaction/admin IT PASS0failure/error/skip:pending/accepted cancellation,exact capacity release,duplicates,reject/competingpending,concurrentaccept,pickup-vs-cancel,expiry,rollback,audit,administrator safety. Original2 actualChrome booking/Carrier journeys PASS. New UI-createdrequest→matching→quote→booking→accept→cancel/release/duplicate409→rebook→pickup→delivery→history→impact PASS after fixing new harness impact-selector errors (recorded). Evidence7.4. Phase7.5 now in progress.
+
+# Phase7.3 verified — 2026-12-04
+
+Real MySQL matching19/19, strategy/validation unit12/12, actual Chrome matching1/1 PASS. One bounded LIVE journey:exact comparison→submit→accept,6 real public Berlin OSRM calls200,minimum observed gap1.0908s,no retries/fallback;preacceptance geometry null,accepted295/611 coordinate points rendered by actual Chrome. Blank controlled basemap avoids automated public tile use. Not load/performance/truck-suitability evidence. Attribution links corrected on frontend branch;lint/typecheck/unit9 PASS. Evidence tests/reports/phase7/7.3. Phase7.4 now in progress;later gates pending.
+
 # Project Progress
+
+## Current status — Phase7 merged system acceptance (2026-12-04)
+
+User approves Phase7 from exact merged main2be4b1e1dc93da38253ec524d2185d8ecf740b9a; Phase6 conditionally accepted, Phase0–5 approved. PR#4 frontend and PR#5 backend fixes are merged facts. Prior main Backend CI47292913000 passed, but prior results are historical and do not prove current full-stack acceptance. Backend branch fix/phase7-backend, frontend worktree/branch fix/phase7-frontend; no automatic merge or later-phase implementation.
+
+7.0 PASS: clean exact baseline verified; Java21.0.13.1+2, Docker29.7.2/Compose5.4.0, Node26.0.0/npm11.12.1, actual Chrome158.0.8127.91 available. Fresh private synthetic instance on MySQL127.0.0.1:13327, real server8.4.13, FlywayV1–V4 success. Backend127.0.0.1:8081 (normal default8080 intentionally overridden for isolated demo) and Vite127.0.0.1:5174 proxy8081 health200. Actual Chrome verified unauthenticated protected-route redirect→login→Carrier workspace/authenticated profile200; screenshot inspected. No existing databases/credentials overwritten. Evidence tests/reports/phase7/7.0. npm ci passed; two transitive dependency advisories (cross-spawn critical/tar high) queued for Phase7.2 reachability/classification/remediation, not silently ignored or automatically updated.
+
+7.1 PASS actual isolated HTTP: all42 operations exercised/request-response JSON Schema validated, served OpenAPI inventory/schemas match source (unordered required/enum/type normalized only), Bangkok-offset inputs return canonical UTC microseconds; numeric decimals/versions, leading-zero IDs, invalid enum and pagination rejected with safe errors. ACCOUNT_HAS_OPEN_WORK and INVALID_STATE verified separately. Generated frontend types had one stale description comment from PR#5; regenerated on frontend branch, no type/contract field changes, fresh comparison/typecheck PASS.
+
+7.2 PASS scoped local security:13 real HTTP role/ownership/CSRF/quote/session cases;2 preserved real Chrome auth tests;2 new cross-tab/late-response browser tests;stored-input escaping browser case;real idle-expiry browser recovery on separate8082/5175 with test-only60s timeout, no browser-clock spoof. Frontend8/8 unit tests and lint PASS. Two dev-tool advisories remediated on frontend branch: cross-spawn7.1.2 and Tailwind4.1.18 patch cohort removing tar installer; audit0. Rejected incompatible tar8 override and new harness failures preserved in failure history; no original tests removed or assertions weakened. Cross-tab limitation: no automatic broadcast, stale writes403 once/no retry and explicit reload recovers current identity. Production HTTPS/manual screen-reader not claimed. 7.3 IN_PROGRESS matching/routing. Milestones7.4–7.7 pending actual execution; Phase8–10 not started. Full results/bugs/limitations tracked in tests/reports/phase7/REPORT.md and docs/20-SYSTEM-INTEGRATION.md.
+
+## Historical backend follow-up snapshot (before Phase7)
 
 ## Current status — Backend follow-up for Draft PR#4 (2026-12-04)
 

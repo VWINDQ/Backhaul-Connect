@@ -1,0 +1,53 @@
+{
+  "bugs": [
+    {
+      "id": "P7-001",
+      "severity": "P3",
+      "status": "FIXED_FRONTEND_BRANCH",
+      "finding": "Generated OpenAPI description stale after PR5; type shapes unchanged",
+      "evidence": "fresh generation diff/comment only, then byte-equal and typecheck PASS"
+    },
+    {
+      "id": "P7-002",
+      "severity": "P2",
+      "status": "FIXED_FRONTEND_BRANCH",
+      "finding": "Development dependency cross-spawn7.0.6 has Windows command/argument injection advisories; no production bundle exposure established",
+      "fix": "cross-spawn7.1.2 locked within parent compatible range; audit0"
+    },
+    {
+      "id": "P7-003",
+      "severity": "P2",
+      "status": "FIXED_FRONTEND_BRANCH",
+      "finding": "Development tar7.5.24 archive advisories through obsolete Tailwind oxide install dependency",
+      "fix": "Tailwind4.1.18 patch cohort removes tar installer/dependency; rejected incompatible tar8 override; native Scanner regression/all8 tests PASS"
+    },
+    {
+      "id": "P7-004",
+      "severity": "P2",
+      "status": "FIXED_FRONTEND_BRANCH",
+      "finding": "LIVE route views lacked explicit OSRM/ODbL/fix-map attribution required by reviewed public provider policy",
+      "fix": "LIVE-only attribution component and map fix link; regression9th unit;actualLIVE screenshot"
+    },
+    {
+      "id": "P7-005",
+      "severity": "P2",
+      "status": "FIXED_PENDING_REMOTE_CI",
+      "finding": "Frontend workflow push trigger omitted main and API type freshness check",
+      "fix": "main/fixbranch/OpenAPI paths plus typecheck and isolated real-backend browser job;remote execution pending"
+    },
+    {
+      "id": "P7-006",
+      "severity": "P3",
+      "status": "FIXED_DOCUMENTATION",
+      "finding": "Root current status still described merged PR4/5 as pending",
+      "fix": "Current baseline2be4 verified;historical reports preserved"
+    },
+    {
+      "id": "P7-007",
+      "severity": "P3",
+      "status": "OPEN_DOCUMENT_ALIGNMENT",
+      "finding": "Older approved UI guideline/readiness navy-teal palette differs from merged Phase6 black-yellow design docs/source",
+      "limitation": "Do not silently redesign approved/teammate UI;owner independent review should reconcile historical guidance;no core flow blocker"
+    }
+  ]
+}

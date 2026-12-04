@@ -1,0 +1,8 @@
+{
+  "actualSafari": "NOT_VERIFIED: Remote Automation disabled; no setting changed",
+  "edge": "NOT_AVAILABLE: not installed",
+  "screenReader": "NOT_VERIFIED: no manual VoiceOver/screen-reader session; accessible names/descriptions/keyboard automated checks only",
+  "zoom": "PASS controlledCSS200% layout reflow; native browser menu zoom not verified",
+  "performanceUsability": "DEFERRED_PHASE8",
+  "keyboard": "WebKit/macOS uses Option-Tab per Apple Safari keyboard docs; focused trigger + Enter for native dialog focus return"
+}

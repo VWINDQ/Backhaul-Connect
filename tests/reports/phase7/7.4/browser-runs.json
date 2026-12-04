@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "run": "backhaul-phase7-booking-browser.json",
+      "startTime": "2026-12-04T08:57:28.012Z",
+      "duration": 19671.164,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    {
+      "run": "backhaul-phase7-booking-browser-fixed.json",
+      "startTime": "2026-12-04T08:58:21.061Z",
+      "duration": 9845.101,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    {
+      "run": "backhaul-phase7-booking-browser-final.json",
+      "startTime": "2026-12-04T08:59:04.155Z",
+      "duration": 4891.562,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  ],
+  "finalResult": "PASS; original2 browser journeys + new1 workflow, no retries",
+  "testFailures": "New final impact label selector failed twice, prior workflow assertions passed; corrected explicit impact-detail navigation, third run PASS"
+}

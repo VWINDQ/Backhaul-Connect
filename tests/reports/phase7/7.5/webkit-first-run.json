@@ -1,0 +1,14 @@
+{
+  "status": "ABORTED_AFTER_REPEATED_NAVIGATION_TIMEOUTS",
+  "stats": {
+    "startTime": "2026-12-04T09:00:58.239Z",
+    "duration": 164431.157,
+    "expected": 0,
+    "skipped": 12,
+    "unexpected": 4,
+    "flaky": 0
+  },
+  "scope": "WebKit26 on macOS27.2.1 with IPv4-literal127.0.0.1; no app acceptance pass inferred",
+  "retries": 0,
+  "remainingSkippedDueToInterruption": 12
+}

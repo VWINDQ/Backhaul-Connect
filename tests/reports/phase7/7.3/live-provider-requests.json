@@ -1,0 +1,55 @@
+{
+  "scope": "single bounded LIVE smoke, not load/capacity/performance testing",
+  "maximumProviderCalls": 6,
+  "credentialsCookiesForwarded": false,
+  "events": [
+    {
+      "sequence": 1,
+      "gapSeconds": null,
+      "provider": "https://routing.openstreetmap.de/routed-car",
+      "publicBerlinCoordinatesOnly": true,
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "sequence": 2,
+      "gapSeconds": 1.090802040998824,
+      "provider": "https://routing.openstreetmap.de/routed-car",
+      "publicBerlinCoordinatesOnly": true,
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "sequence": 3,
+      "gapSeconds": 1.1068459170019196,
+      "provider": "https://routing.openstreetmap.de/routed-car",
+      "publicBerlinCoordinatesOnly": true,
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "sequence": 4,
+      "gapSeconds": 1.1030995000000985,
+      "provider": "https://routing.openstreetmap.de/routed-car",
+      "publicBerlinCoordinatesOnly": true,
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "sequence": 5,
+      "gapSeconds": 1.674997166999674,
+      "provider": "https://routing.openstreetmap.de/routed-car",
+      "publicBerlinCoordinatesOnly": true,
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "sequence": 6,
+      "gapSeconds": 1.1124039579990495,
+      "provider": "https://routing.openstreetmap.de/routed-car",
+      "publicBerlinCoordinatesOnly": true,
+      "status": "PASS",
+      "httpStatus": 200
+    }
+  ]
+}
