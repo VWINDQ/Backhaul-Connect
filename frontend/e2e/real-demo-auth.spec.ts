@@ -1,6 +1,6 @@
 import { checkResponsive } from './responsive';
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test.skip(process.env.BACKHAUL_REAL_DEMO !== '1', 'Requires the isolated synthetic demo backend');
 

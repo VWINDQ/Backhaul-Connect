@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { RoutingAttribution } from '../../components/workspace/RoutingAttribution';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { session } from '../auth/Account';
@@ -88,6 +89,7 @@ export function RouteComparison() {
         <section className="carrier-card carrier-flow">
           <h2>ราคาประมาณ {view.estimatedCostThb} บาท</h2>
           <p>แหล่งข้อมูล {view.source.kind}{view.source.kind === 'FIXTURE' ? ' · ข้อมูลเส้นทางทดสอบ' : ''}</p>
+          <RoutingAttribution live={view.source.kind === 'LIVE'} />
           <p>ราคานี้ใช้ได้ถึง {timeLabel(view.quoteExpiresAt)} · {stale ? 'ต้องขอราคาใหม่' : `เหลือ ${remaining} วินาที`}</p>
           <p>ส่งคำขอแล้วต้องรอผู้ขนส่งยืนยัน</p>
           <ErrorNote error={submit.error} />

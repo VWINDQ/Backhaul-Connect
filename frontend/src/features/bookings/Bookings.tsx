@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { RoutingAttribution } from '../../components/workspace/RoutingAttribution';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
 import { session } from '../auth/Account';
@@ -119,6 +120,7 @@ function BookingRoute({ item }: { item: BookingForDisplay }) {
     <p>เที่ยวเดิม {summary.originalDistanceKm} km · เที่ยวหลังเพิ่มจุดรับส่ง {summary.newDistanceKm} km · อ้อม {summary.detourKm} km</p>
     <p>ค่าเริ่มต้น {item.priceInformation.basePriceThb} บาท · {item.priceInformation.detourRateThbPerKm} บาท/km</p>
     <p>แหล่งข้อมูล {summary.sourceKind}{summary.sourceKind === 'FIXTURE' ? ' · ข้อมูลเส้นทางทดสอบ' : ''}</p>
+    <RoutingAttribution live={summary.sourceKind === 'LIVE'} />
     {!original && !updated && <p>{item.visibility.geometryRedacted ? 'เส้นทางเดินรถถูกปิดบังตามสิทธิ์ของการจอง' : 'แหล่งข้อมูลนี้ไม่มีเส้นทางเดินรถให้แสดง'}</p>}
     {(points.length > 0 || original || updated) && <button className="carrier-secondary" type="button"
       aria-expanded={show} onClick={() => setShow(!show)}>{show ? 'ซ่อนแผนที่' : 'แสดงแผนที่การจอง'}</button>}

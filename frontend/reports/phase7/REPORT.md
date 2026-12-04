@@ -1,0 +1,26 @@
+# Phase7 frontend integration verification
+
+วันที่2026-12-04;baseline2be4b1e1dc93da38253ec524d2185d8ecf740b9a;branchfix/phase7-frontend. HistoricalPhase6reportsไม่เปลี่ยน. Completebackend/systemevidenceอยู่fix/phase7-backendที่tests/reports/phase7และdocs20/21. No automatic merge.
+
+## Actual local results
+
+- `npm ci`:PASS,audit0. `npm run lint`, `npm run typecheck`, `npm run test`:PASS9/9(7เดิม+nativeScanner+LIVEattribution). `npm run build`:PASS. `openapi-typescript ... --check`:PASS;onegenerateddescriptioncommentrefreshed,noAPItypeshapechange.
+- `BACKHAUL_REAL_DEMO=1 ... playwright test --workers=1`:full16/16PASSeachactualChrome158.0.8127.91,Chromium140.0.7339.186,WebKit26.0;0skip/retry. Original11preserved+5new(security3/workflow1/accessibility1). FinalChromeusednewlyvalidatedbackendJARwithrealMySQL/FIXTURE. AllbrowserAPI/auth/CSRFfiltersreal;loading/errortransportstubslabelled;basemapcontrolledblankonly.
+- BoundedLIVEgeometry:onecomparison→submit→accept,6OSRMcalls200,nohiddenretry/fallback,minobservedgap1.0908s;beforeacceptbothgeometrynull,afteraccept295/611pointpolylinesvisibleinChrome.Screenshotinspected.NoThai/truck/performanceclaim. Probeexcludeddefault/CItestdiscovery.
+- Actualidleexpirytested61.5secondsinseparateTomcat1m instance;ordinary30msettingunchanged.Cross-tabstaleCSRFwrite403once/manualreloadrecovery;lateactualresponseignoredafterlogout.StoredHTML-likeinputrenderedastext.
+
+## Changes and regressions
+
+Tailwind4.1.13→4.1.18patchcohortremovesvulnerableoldtarinstaller;cross-spawn7.1.2locked.No tar8override(theproposalfailedstreamingcompatibilityandwasrejected). NativeScannerregressionexercisesrealAPI. LIVE-onlyOSRM/ODbL/fixmapattributionwithunitcoverage.Generatedtypecommentrefresh. Newbrowsercasespreserveexistingassertions;macOSWebKitlocalhost/Option-Tabconfigurationmatchesactualruntime/platform. Syntheticstored-inputnamesnowUUIDscoped;preservedolddatawithoutstrictlocatorcollisions.
+
+FrontendCI nowtriggersonmain/feature/frontend/fix/phase7-frontendandOpenAPIpaths,checks generatedtypes,andadds freshisolatedMySQL/FIXTURErealbrowserjob. BackendregressionremainsseparateBackendvalidationworkflow;build-onlystepinbrowserjobisnotclaimedasregression. SafeacceptancerunnerrequiresprivateSYNTHETIC_ONLYloopbackbackhaul_demo_*config,nobootstrap/seeding/productionoverrideorprintedcredentials.Noexternalprovider/tilesinCI. Remoteexact-headresultsPENDINGpublication,notinferredfromYAML.
+
+## Failures and limitations
+
+Allinitialfailuresrecordedcentrallyinfailure-history.json:rejectedtaroverride,newe2eimpactlabelmistakes,storednamecollision,WebKitIPv4navigationtimeouts/abortedrun,macOSkeyboardassumptions,Nodeglobalslintandtestharnesssetup. Fixesrerunexplicitly;retries0. Third-partyZodPUREannotation/Node26deprecationwarningsnonblockingbuildsuccess.
+
+ActualSafari27.2NOT_VERIFIED(RemoteAutomationdisabled;notchanged),Edgenotinstalled;WebKitdoesnotmeanSafari.Nativebrowsermenuzoom/manualVoiceOverNOT_VERIFIED;CSS200%reflow/accessiblelabels/keyboardtested. Noformalusabilitysurvey/performance/capacityexperiments.Phase8–10notstarted.Cross-tabnosilentmutationretry;nobroadcastautorefresh.P3historicalpaletteguidanceconflictforownerreview,noUIredesign.
+
+## PR CI incident follow-up — 2026-12-04
+
+Push47345945687on e003628passed16/16,but PR47346267493failed15/16onAdminFIXTUREheading.DefaultImpactcutoffexcludesnewest1–2minutes,sofreshexamplesmaycorrectlyfalloutsideperiod;baselineassertiondependedonCIelapsedtime.Backendhalf-openfilteranddefaultbehaviorunchanged.Impact-onlydatetimeinputsnowacceptseconds;testselectsexplicitpastserver-asOf/deliveredAt-boundrangeandasserts200/completed>0/FIXTUREbeforeoriginalheadingassertion.Nosleep,retry,datarewriteorweakenedassertions.2newunitregressions→11totalPASS;lint/typecheck/buildPASS;affectedChrome2/2PASS.WebKitandnewheadCIrecordedcentrallyatbackendtests/reports/phase7/7.7/ci-impact-window-incident.json;Phase7exitremainsgateduntilnewCIpasses.

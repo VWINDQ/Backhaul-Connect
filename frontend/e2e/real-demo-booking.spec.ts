@@ -1,7 +1,7 @@
 import { checkResponsive } from './responsive';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import type { APIRequestContext, Page } from '@playwright/test';
 import type { components } from '../src/api/generated/phase5';
 

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { bangkokInput, utc } from '../../components/workspace/LocationFields';
+import { bangkokReportInput, reportUtc } from './reportTime';
 import { session } from '../auth/Account';
 import { PageTitle, QueryState, read, timeLabel, type Schema } from '../carrier/shared';
 import './impact.css';
@@ -99,8 +99,8 @@ export function Impact({ scope }: { scope: 'carrier' | 'shipper' | 'admin' }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
-    const from = utc(String(fields.get('from')));
-    const to = utc(String(fields.get('to')));
+    const from = reportUtc(String(fields.get('from')));
+    const to = reportUtc(String(fields.get('to')));
     if (from >= to || new Date(to).getTime() > Date.now()) {
       setValidation('เลือกเวลาเริ่มต้นก่อนเวลาสิ้นสุด และเลือกเวลาสิ้นสุดไม่เกินเวลาปัจจุบัน');
       return;
@@ -113,8 +113,8 @@ export function Impact({ scope }: { scope: 'carrier' | 'shipper' | 'admin' }) {
     <PageTitle title={scope === 'admin' ? 'ผลลัพธ์การขนส่งทั้งระบบ' : 'ผลลัพธ์การขนส่งของฉัน'} />
     <form className="carrier-card carrier-form" onSubmit={submit}>
       <div className="carrier-form-columns">
-        <label>ตั้งแต่ (เวลาไทย)<input name="from" type="datetime-local" required defaultValue={bangkokInput(range.from)} /></label>
-        <label>ถึงก่อน (เวลาไทย)<input name="to" type="datetime-local" required defaultValue={bangkokInput(range.to)} /></label>
+        <label>ตั้งแต่ (เวลาไทย)<input name="from" type="datetime-local" step="1" required defaultValue={bangkokReportInput(range.from)} /></label>
+        <label>ถึงก่อน (เวลาไทย)<input name="to" type="datetime-local" step="1" required defaultValue={bangkokReportInput(range.to)} /></label>
       </div>
       {validation && <p role="alert" className="form-error">{validation}</p>}
       <button className="carrier-action" disabled={query.isFetching}>ดูผลตามช่วงเวลา</button>

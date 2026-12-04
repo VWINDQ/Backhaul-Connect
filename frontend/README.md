@@ -60,3 +60,11 @@ npm run test:e2e -- e2e/public.spec.ts
 | `vite` | `7.3.8` |
 | `vitest` | `5.1.2` |
 | `zod` | `4.6.7` |
+
+## Phase7 integration follow-up (2026-12-04)
+
+Mergedbaseline2be4b1e;Phase7fixesอยู่fix/phase7-frontendแยกbackendbranchดู[actualreport](reports/phase7/REPORT.md)และ[handoff](../docs/ui/10-PHASE7-INTEGRATION-HANDOFF.md). หยุดที่independentreviewไม่มีautomaticmerge/Phase8/deployment.
+
+หลังfreshsyntheticseedตามdocs/18ให้รันจากrepositoryroot:`python3 frontend/scripts/run-acceptance-backend.py --env-file .env.demo`(8081;normalbackenddefault8080). ตรวจbackendhealthก่อนbrowsertests.`BACKHAUL_REAL_DEMO=1 npm run test:e2e -- --workers=1`ใช้actualSpring/MySQL/FIXTURE;`BACKHAUL_BROWSER_ENGINE=webkit`เลือกWebKit;`BACKHAUL_BROWSER_EXECUTABLE`เลือกactualinstalledChrome. macOSWebKitใช้localhost/Option-Tab;actualSafariไม่เท่ากับWebKit. Maptilescontrolledblankเพื่อไม่automateddownloadpublictiles;routeAPI/geometryไม่stub. LIVEsmoke/idleexpiryแยกmanualscriptsไม่อยู่defaultCIและห้ามrerunpublicproviderอัตโนมัติ.
+
+`npm ci`ล็อกcompatibleTailwind4.1.18/cross-spawn7.1.2;audit0. เช็กtypesด้วย`node node_modules/openapi-typescript/bin/cli.js ../backend/src/main/resources/openapi/phase5.json -o src/api/generated/phase5.ts --check`. FrontendCIเพิ่มmain/OpenAPItrigger+realbackendbrowserjob;รอผลexactheadในsystemreport.

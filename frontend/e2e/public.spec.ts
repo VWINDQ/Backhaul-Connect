@@ -1,8 +1,9 @@
 import { checkResponsive } from './responsive';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 for (const width of [375, 768, 1280, 1440]) {
-  test(`public frontend at ${width}px`, async ({ page }, testInfo) => {
+  test(`public frontend at ${width}px`, async ({ page, browserName }, testInfo) => {
+    const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -11,11 +12,11 @@ for (const width of [375, 768, 1280, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({ path: testInfo.outputPath(`landing-${width}.png`), fullPage: true });
     if (width === 375) {
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tab);
       await expect(page.getByRole('link', { name: 'ข้ามไปยังเนื้อหา' })).toBeFocused();
       await page.keyboard.press('Enter');
       await expect(page.getByRole('main')).toBeFocused();
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tab);
       await expect(page.locator('.hero-actions').getByRole('link', { name: 'เข้าสู่ระบบ' })).toBeFocused();
       await page.keyboard.press('Enter');
       await expect(page.getByRole('main')).toBeFocused();
