@@ -1,0 +1,22 @@
+{
+  "baseline": "2be4b1e1dc93da38253ec524d2185d8ecf740b9a",
+  "java": "21.0.13.1+2",
+  "docker": "29.7.2",
+  "compose": "5.4.0",
+  "mysql": "8.4.13",
+  "flyway": {
+    "V1": "SUCCESS",
+    "V2": "SUCCESS",
+    "V3": "SUCCESS",
+    "V4": "SUCCESS"
+  },
+  "node": "26.0.0",
+  "npm": "11.12.1",
+  "chrome": "158.0.8127.91",
+  "backendPort": 8081,
+  "frontendPort": 5174,
+  "databasePort": 13327,
+  "routing": "FIXTURE",
+  "freshSyntheticUsers": 3,
+  "noExistingDatabaseCredentialOverwrite": true
+}

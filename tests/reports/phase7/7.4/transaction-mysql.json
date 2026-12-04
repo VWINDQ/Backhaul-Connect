@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "totalTests": 43,
+  "scope": "real MySQL/Spring MockMvc; controlled routing/clock/fault injection explicitly separate from public provider",
+  "suites": [
+    {
+      "name": "com.backhaulconnect.Phase5ReviewHttpIT",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "cases": [
+        "ISSUE01_carrierCannotCancelPendingEvenWhenExpiryIsDue",
+        "AC50_51_bothAcceptedPartiesCanCancelExactlyOnce(String)[1]",
+        "AC50_51_bothAcceptedPartiesCanCancelExactlyOnce(String)[2]",
+        "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[1]",
+        "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[2]",
+        "TC11_terminalBookingDoesNotConsumeStillValidScopedQuote(String)[3]",
+        "ISSUE01_shipperPendingCancelAndCarrierRejectRemainAuthorized"
+      ]
+    },
+    {
+      "name": "com.backhaulconnect.BookingHttpIT",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "cases": [
+        "AC44_45_53_pendingSnapshotCapacityPrivacyAndOwnerListing",
+        "AC47_rejectReopensRequestAndTerminalHistoryDoesNotFollowLaterEdits",
+        "DR10_cancelAcceptedAfterDepartureExpiresButConfirmedNeverAutoExpires",
+        "AC49_55_quoteReplayAndConcurrentSubmitCannotDuplicateRequest",
+        "AC52_midAcceptFailureRollsBackEveryEntityAndEvent",
+        "AC54_contentChangesWhileRoutingRejectStaleUnderGuard",
+        "AC46_50_51_acceptThenCancelRestoresExactlyOnceAndHidesContactsAgain",
+        "TC05_routingFailureRetriesWhileValidButExpiryCommitsWithConflict",
+        "AC48_56_concurrentAcceptOneWinnerAndCompetingPendingRejectedAtomically",
+        "invalidSubmitOwnershipTokenPriceAndVersionWriteNothing",
+        "AC54_changedRouteQuoteRejectsAndCommitsBefore409"
+      ]
+    },
+    {
+      "name": "com.backhaulconnect.TrackingExpiryHttpIT",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "cases": [
+        "DR08_requestWindowEqualityAndPendingExpiryCommitsBeforeConflict",
+        "periodicEntryRunsRealMySqlBatchAndVehicleCommandCleanupIsRetriable",
+        "AC60_61_wrongRoleOwnershipSequenceVersionAndCancellationGuard",
+        "DT_pickupVersusCancelHasOneAtomicWinner",
+        "DT_expiryDuringRoutingWinsAcceptAndDoesNotDuplicateEvents",
+        "AC57_58_59_62_63_64_trackingHistoryAndDeliveredPrivacy",
+        "pureValidationFailuresDoNotCommitExpiryAsSideEffect",
+        "AC21_tripCommandCommitsExpiryWithoutDependingOnWorkerAndUnauthorizedDoesNot"
+      ]
+    },
+    {
+      "name": "com.backhaulconnect.AdminSafetyHttpIT",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "cases": [
+        "anotherAdministratorCanBeSuspendedAndReactivatedWithoutRemovingTheActor",
+        "concurrentCrossSuspensionsLeaveExactlyOneActiveAdministrator",
+        "concurrentSuspensionsOfTwoOtherAdministratorsPreserveTheRemainingActor",
+        "lastActiveAdministratorCannotSuspendAndDeniedCommandChangesNothing",
+        "selfSuspensionIsDeniedEvenWithAnotherActiveAdministrator"
+      ]
+    },
+    {
+      "name": "com.backhaulconnect.PersistenceFoundationIT",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "cases": [
+        "DT15_activeRequestUniqueAndTerminalRelease",
+        "NFR13_rollbackRestoresAllAffectedRows",
+        "DT15_multiplePendingDoNotOccupyActiveTripKey",
+        "TC02_TC10_microsecondsAndDecimalScalesRoundTrip",
+        "DBChecks_negativeCapacityAndInvalidEnumsRejected",
+        "DT15_onlyOneConfirmedActiveBookingEvenWithRemainingCapacity",
+        "DD03_guardSerializesIndependentConnections",
+        "DBChecks_detourPriceAndAuditIdentityCannotContradict",
+        "DBChecks_foreignKeysRestrictHistoryDeletion",
+        "DD03_transactionAdapterUsesReadCommittedAndRollsBackCallbackFailure",
+        "BR50_51_impactBaselineConstraintsRequireProvenanceAndPreserveHistory",
+        "DD03_guardExistsAndFlywayIsRepeatable"
+      ]
+    }
+  ]
+}

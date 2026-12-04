@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T08:37:21.123Z",
+    "duration": 3018.86,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "P7 security: cross-tab token becomes stale, fails closed once, and reload recovers current identity",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "P7 security: delayed real old-session response is discarded after logout",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    }
+  ]
+}

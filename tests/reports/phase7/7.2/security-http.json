@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "scenario": "guest protected resources denied without sensitive disclosure",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "public Administrator registration prohibited",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "invalid credentials generic safe401",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "Shipper Carrier Administrator role matrix enforced server-side",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "real JSESSIONID rotates on successful login; values never recorded",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "foreign vehicle/request/matching object access404 and no mutation",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "missing and invalid CSRF403; profile/version unchanged; real filters",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "preacceptance geometry redacted with explicit FIXTURE provenance",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "tampered quote rejected409 without booking/request mutation",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "quote from another actor/request cannot authorize a booking",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "suspension invalidates active session on next protected request and blocks login generically",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "reactivation permits a fresh authenticated session",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    },
+    {
+      "scenario": "logout invalidates protected session",
+      "status": "PASS",
+      "scope": "real HTTP/Spring Security/MySQL/FIXTURE"
+    }
+  ],
+  "caseCount": 13,
+  "noPasswordsTokensCookieSessionValuesStored": true,
+  "actualAuthorizationAndCsrfFilters": true,
+  "productionHttps": "NOT_VERIFIED_LOCAL_HTTP_ONLY"
+}

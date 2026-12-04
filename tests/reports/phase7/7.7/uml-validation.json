@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "command": "java -Djava.awt.headless=true -jar .local-tools/downloads/plantuml.jar -checkonly docs/uml/*.puml",
+  "exitCode": 0,
+  "diagrams": 18,
+  "architectureChange": false,
+  "approvedDiagramsUnchanged": true,
+  "inspection": "matching strategy, accept/cancel/tracking state/transaction/privacy, component/DB boundaries reviewed; no requirement or contract change"
+}

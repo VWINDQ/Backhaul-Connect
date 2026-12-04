@@ -1,0 +1,338 @@
+{
+  "baseline": "2be4b1e1dc93da38253ec524d2185d8ecf740b9a",
+  "scope": "final backend branch changed files;self hash excluded;frontend paths in modified-files.json and verified f1c3be0 commit",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b62caa6590f19746488320f82d9ac74d9379792e2d3c7ec20c4af379e18e9f8b"
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "cbc3edb3b8575e6fb5ce9a8a95209e77d5cfa9c3709980930c913ddaaa5af662"
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "fab3bbedcb2418eb701dbc9f7fb40ff0ab6cf171ff44a53de24671ecb9e6ed70"
+    },
+    {
+      "path": "README.md",
+      "sha256": "50674e26e66b0ef6a27ad8cf90e9d3491d6b6cda2f295906b7ff3e31cfbfbb0c"
+    },
+    {
+      "path": "backend/src/test/java/com/backhaulconnect/OsrmRoutingTest.java",
+      "sha256": "8ec7fac860c4395fed02978cf7cd241845b4b65a431dc175bba2557a719e1a8d"
+    },
+    {
+      "path": "docs/11-DECISIONS.md",
+      "sha256": "a91d6deefbbad01c41849993213f0b8a2d1ab5e03c76fe0726f5cd239bfe55df"
+    },
+    {
+      "path": "docs/20-SYSTEM-INTEGRATION.md",
+      "sha256": "dc46d8c48e3b180098d6ad2b91d0ada827ca529fed5410e823a5f068fc15fef6"
+    },
+    {
+      "path": "docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md",
+      "sha256": "2e2eef057e6e0a6f5cf7a2ad16ef1c7c83f392ac8f7bed7f3e86dbee3aef10b4"
+    },
+    {
+      "path": "tests/reports/phase7/7.0/carrier-login.png",
+      "sha256": "65ac6003807fe49317abaff224f785449d2d394321feb1c0d306b7cbf931b708"
+    },
+    {
+      "path": "tests/reports/phase7/7.0/environment.json",
+      "sha256": "9f2818c18a243c05fcf764c31c79b74875cbbba32bf9240b18fdd0a8c7286e28"
+    },
+    {
+      "path": "tests/reports/phase7/7.0/readiness.json",
+      "sha256": "c1bf98b0a638abee17676fad7e27c78f546a50e8310cda8df5ec5ba8a882de48"
+    },
+    {
+      "path": "tests/reports/phase7/7.1/api-operations.json",
+      "sha256": "c99a381165c13f73f29df3a80f5a76d406a9c222c9f21b5e96a1f1d1216bcbed"
+    },
+    {
+      "path": "tests/reports/phase7/7.1/live-openapi.json",
+      "sha256": "427e84b0f1c0436b202dc53e7581b8bf057a1d80a8afaff9031e810947a41577"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/baseline-auth-browser.json",
+      "sha256": "338e47cfe6fdfbfcf9abbdf057ac7e074ae51dafc54279a4f247f0d6f208936d"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/cross-tab-late-response-browser.json",
+      "sha256": "1f7c32e7b4ad1212c581a7e59b938ec2eb02887064e3685b05eba9a9031f6593"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/cross-tab.json",
+      "sha256": "033d10a0c525962bc3ba50abd198c5788343f98e0a8f2235c672173de549225b"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/dependency-audit-after.json",
+      "sha256": "3ecc084f36a0d6a5b2d45296e4874f961c8ea2c22b55ee194b713206cc297c97"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/dependency-audit-before.json",
+      "sha256": "404a7441679607a049f3d6459f214a2784216eee5119b3f23c71d1968d6ddf7f"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/expired-session-login.png",
+      "sha256": "8667f09ed6c64358fb936f4e7a16cde0b97da2bdc3781af5928d76ff9c4a5411"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/frontend-unit-tests.txt",
+      "sha256": "79f365c6236968396494fd9d765c1503d9b2b692902b9c827ac96980baee286a"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/password-storage.json",
+      "sha256": "9f35454990cd9d3af62942775e4902c5199f396d2101aaa1c8a29c052d48af58"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/security-http.json",
+      "sha256": "d534ca195309d3b3e4d9599daf81437548f56a34871a56be058a16a171454633"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/session-expiry.json",
+      "sha256": "b15e5f31f286983e1309606ee4578475f4b72897e2ccea612b52bac4d0265b3b"
+    },
+    {
+      "path": "tests/reports/phase7/7.2/stored-input-browser.json",
+      "sha256": "e8b32b16bdafabfc0051258d7ed9b7254931a24223308c26225a316f6956b89c"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/live-authorized-geometry.png",
+      "sha256": "3d3e9485a271fa3b382f8098610b75a867002da35b9482b9aa12a22891fa080b"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/live-geometry.json",
+      "sha256": "d04637ffd7064e049b957f2109b0f6330343aeb88e5de9f8704972f82b7010c7"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/live-provider-requests.json",
+      "sha256": "e8315c41c9a0f898a77476c5f8be51da9ea663201c5cb20bd71e46e4d68f6b2d"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/matching-mysql.json",
+      "sha256": "e5d04105801cc4b15b0847ff2d225a6a643dfb58dfe3a7a70837902233242857"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/shipper-dashboard.png",
+      "sha256": "4f6d3eb1ef9b52b996406858442cf7f64664d97174fabe305cc60c89d4b7c3b9"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/shipper-matching-mobile.png",
+      "sha256": "522dce6960e0979e973780c16d4c3a94559bb241ef11a6a83eb659f2d95171ee"
+    },
+    {
+      "path": "tests/reports/phase7/7.3/shipper-request-form.png",
+      "sha256": "656f2f2247208b990ecc10009fccc3311e5ed147c4e8cf4419e760b8c40c712f"
+    },
+    {
+      "path": "tests/reports/phase7/7.4/accepted-cancelled.png",
+      "sha256": "39a0a0d5720071e0bb98cb03beaca38847a4151bb5e83b555e6c9e6bbfdd9af4"
+    },
+    {
+      "path": "tests/reports/phase7/7.4/browser-runs.json",
+      "sha256": "d772fcc3c4596a087703109362be685e9e35ff5552d29c564a4919d7bda53dee"
+    },
+    {
+      "path": "tests/reports/phase7/7.4/transaction-mysql.json",
+      "sha256": "5467f1d9b9ec01b0f0a52e053db4081624ce8ca446ab896e68cd099622dbbdd5"
+    },
+    {
+      "path": "tests/reports/phase7/7.4/workflow-impact.png",
+      "sha256": "d6c03e8245c8d651bf2b190e7f5858483bd88fd2870624c8853dc476b37bcdeb"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/actual-safari.json",
+      "sha256": "5b9812098def369d568814e8960da47063dc1254805170744ec0e1dbb8850dd7"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/chrome-first.json",
+      "sha256": "d407a5cce7ed917f5c5fdc536af6e0e41094085943ff40b18c2200d59be5c59e"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/chrome-xss-fixed.json",
+      "sha256": "835fa952f97505ce3857fa3e4845a375d99277a61c85f3d07319b5cce0568e67"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/limitations.json",
+      "sha256": "3738561705d12c27df318d649e8872fbab4c1e586d41cf9fc03b2df3a5ae220b"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-first-run.json",
+      "sha256": "f460edd993878cefd6b2f6c9fcc28f0c92cb1c79f2450001f149c35139bc6b47"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-localhost-first.json",
+      "sha256": "f47e73d7404a8e9825447f2d6fa299acb43fa355f48aac963adb0f06b9a6e406"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-login-css-zoom-200.png",
+      "sha256": "4ac4b3df186ef5ccbe220d5fe1f3cb271c885cd2894d08d2201a176ea8fd5f4d"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-map-resize-1440.png",
+      "sha256": "173b102c9128b2ff8c3b214a4d2eae91aa8475a7f8fa616c9c55da6214791380"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-map-resize-375.png",
+      "sha256": "3a957f1881f273bec4f463c6d142e842d1a2e75c89b745ce7d1f36de8dd0e75e"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-map-resize-768.png",
+      "sha256": "05c6d7e411d49d516f6e3cdfcbd4b8bfe4915ce1b698bc68d20d810e4216e3b8"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-shipper-matching-mobile.png",
+      "sha256": "82d8f16dc33f9ad03888ea662c6d345ce9521fbdcc6edd75325a89c97c9a1955"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit-tracking-mobile.png",
+      "sha256": "a267efd898d76e5f3a1ca50927eca81c3f7a7abf2e25923a0d96de5517e3c184"
+    },
+    {
+      "path": "tests/reports/phase7/7.5/webkit.json",
+      "sha256": "33774542c22d0a5939a67cfbf4e595ad40778c55fa532accf66b699e3fcf4d0a"
+    },
+    {
+      "path": "tests/reports/phase7/7.6/acceptance-matrix.json",
+      "sha256": "146038143206335cc9e02bc43496604c31ac726e3e7d8222ed10d58dd1a543b5"
+    },
+    {
+      "path": "tests/reports/phase7/7.6/targeted-test-inventory.json",
+      "sha256": "0415530842a11fb4dd4e483f6c4595cb26ec1589d73abc61f7ae6e95d19e54eb"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/backend-tests.json",
+      "sha256": "0f8e04050acd55eb99e4d5eee09a2792f2e079288dff31cd9a0e8e5672aba708"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-browser.json",
+      "sha256": "aef52cbac5e2790bf34e8ccd226804a78641864eec168fdba4e2e9debba56e46"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-carrier-trip-form.png",
+      "sha256": "b5b549dc0a1da3922ad470f031790cc133b2dd654a129abaf5583bedc920eaae"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-impact-mobile.png",
+      "sha256": "b9a7dc2fccd8a68853532d96a378623cd0203f4fecd04e2906fbe3546510bb74"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-landing-375.png",
+      "sha256": "4b15caca5505d069e24f41babb1dc3f254f08457dce9ab42c244ba73a68a7d07"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-login-768.png",
+      "sha256": "b8ec43be5f39bf44867735df8210ede0d1033ec27b6076937b81dc9153537bc0"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-map-resize-1440.png",
+      "sha256": "6efb10deea2a8c32732511e60a319675b0c401e5dfdb14870995a9379d3a111e"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chrome-tracking-mobile.png",
+      "sha256": "c5bd2d42390893a7ddb53a5558b5d7132ae250721b52dfa74ed51c1f2636a2e1"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/chromium-browser.json",
+      "sha256": "7caeb5065471e8e62c518948eb18b23c27845d7d2767f0713c17ece0a2af5379"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/ci-evidence.json",
+      "sha256": "ec31be4ff5f46ae2d325be003e43fe74393ded74b2ac19142258506d74876484"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/ci-impact-window-incident.json",
+      "sha256": "5089e36fcc88908181bdba8e7b43d158d935c4ab329536abb08ad220dd9ca762"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/cleanup.json",
+      "sha256": "40b19325b8309a40ade4e658d25192c544764f4a6e5565068344bef9a8a2b64f"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/contract-validation.json",
+      "sha256": "8672f07908a1a7bfedcafd59f04be2dab19fe75506ad0beeda80b3c158786a85"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/contracts.txt",
+      "sha256": "a8a77baa76dded6100e0e5811e39f8690efd808170b867f82c0decd8485bec2a"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/coverage.json",
+      "sha256": "8e0034ba952580ad842e253c3d68ed6a24d462487e3dd86285cd123f07451d61"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/demo-scripts.txt",
+      "sha256": "53b15aa010d1de90f612fb70d8ab940f1a3cca2795817ccda889d08b4750f5a6"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/frontend-checks.json",
+      "sha256": "c6836c82797e0523a7cb32fbf8a47cc77d8aca1dddf6f9202b9630df2a9934e0"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/frontend-npm-ci.txt",
+      "sha256": "f0988b0419b0b9328713d2a00a760dfea230c09fbc7028fc1a4963869c8a089a"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/impact-period-chrome.json",
+      "sha256": "dac4b424138f951369300fc25868ddf38096ec4c4b9d8d1bd022ad73ee705427"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/impact-period-webkit.json",
+      "sha256": "6e127a2cce219e46159d29684116cee0199f598bddf90c06b3685e0bc24b6cfd"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/impact-selected-period-webkit.png",
+      "sha256": "8768d80587e33c1114ca1373b19d2850a0b4ee0b3a21f023822f1fc543d1acb2"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/maven-bootstrap.txt",
+      "sha256": "85c0b49c40832d222e5e9154e8ffcbe5ef48da528fac3daf3c61aa20a5be4939"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/secret-scan.json",
+      "sha256": "ecaa8fdcc529ad11a710a15ed4b080c2d13f304951400fada4c52265af016f77"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/uml-validation.json",
+      "sha256": "f5e541ec30d11c0036589e7653a6928079bfb05617cb2e4cd73a3d8ab28bd55a"
+    },
+    {
+      "path": "tests/reports/phase7/7.7/webkit-browser.json",
+      "sha256": "c4c24cb9ff554bf78d83cd4f0ffa284c21524316d3e492c6b9f5f2fe6e248c0b"
+    },
+    {
+      "path": "tests/reports/phase7/REPORT.md",
+      "sha256": "06c96bb588ee0dd2b0cfc5d0ab05e1132edf1de16f12a317da21392b51738e78"
+    },
+    {
+      "path": "tests/reports/phase7/bug-register.json",
+      "sha256": "20ebdc9f8e1788d8aaaf5356e117ada00f8b922717dd5551a9ed8802ae4a5981"
+    },
+    {
+      "path": "tests/reports/phase7/failure-history.json",
+      "sha256": "e1b4ef560bf9411a7a49aa302a661fbb7ca373be3d7b8eeae75b5eb065073d6f"
+    },
+    {
+      "path": "tests/reports/phase7/modified-files.json",
+      "sha256": "a28e4cc3bb78b64ca60079f5af76ee703a276cc84a31b63304967092a9f05b08"
+    },
+    {
+      "path": "tests/reports/phase7/verification-summary.json",
+      "sha256": "0c238861958a4a0a4b5ce088ad07589e3ffcb78436d219d2dc30787ff3750e13"
+    },
+    {
+      "path": "tests/run-live-osrm-proxy.py",
+      "sha256": "7d750afedcf8df97821d59619e3dcae1a0d75e583bacbb361ee2b66016744a0d"
+    },
+    {
+      "path": "tests/system-api-acceptance.py",
+      "sha256": "375102bef70ea798259e1e17b5d801f79111b0dfbc69b18f20176979f002d278"
+    },
+    {
+      "path": "tests/system-security-acceptance.py",
+      "sha256": "ab3a2472efd99a2e5b7d0c3a4aa87c05ac0349e7097c874bf4a0ef512763710c"
+    }
+  ]
+}

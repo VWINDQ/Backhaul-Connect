@@ -1,5 +1,45 @@
 # Backhaul Connect
 
+สถานะล่าสุด 2026-12-04: main `2be4b1e1dc93da38253ec524d2185d8ecf740b9a` รวม Frontend PR#4 และ Backend PR#5 แล้ว ยืนยัน [Main backend CI47292913000](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47292913000) สำเร็จบน commit นี้ Phase0–5 approved;Phase6 conditional acceptance;Phase7 integration/testing ได้รับอนุญาตและผ่าน local gates แล้วบน `fix/phase7-backend` กับ `fix/phase7-frontend` แยกกัน exact source-head Push/PR CI ผ่านแล้ว ขณะนี้รอ independent review จึงยังไม่ merge
+
+Local Phase7: backend172/172 (171เดิม+AC40เพิ่ม1),contracts60/60,domain98.77%/matching96.22%,frontend11unit tests/build/lint/types ผ่าน ActualChrome/Chromium/WebKit full16/16 ก่อน Impact follow-up;เฉพาะ Impact ที่เปลี่ยนผ่าน Chrome/WebKit2/2 และ latest remote Chromium16/16 ผ่านทั้งPush/PR ไม่มีskip/retry. API42operations,realMySQL concurrency/rollback และ boundedLIVE geometry6callsผ่าน;ไม่ใช่ performance/capacity/real-world savings evidence ดู [System integration](docs/20-SYSTEM-INTEGRATION.md),[AC01–76 matrix](docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md),[actual report](tests/reports/phase7/REPORT.md)
+
+ข้อจำกัด:actualSafariยังปิดRemoteAutomation,Edgeไม่ติดตั้ง,manualscreenreader/nativebrowserzoomไม่ได้ตรวจ;cross-tab stale write failclosed403แล้วreloadเพื่อrecover. Formalperformance/usabilityอยู่Phase8,HTTPS/deploymentPhase9และPhase10ยังไม่ได้รับอนุญาต ไม่ load-test publicOSRM
+
+## Phase7 reproducible local acceptance
+
+ใช้ fresh private synthetic environment และ unused loopback DB portตาม [demo setup](docs/18-SYNTHETIC-DEMO.md);ไม่ reset DB หรือเขียนทับ credentials. สร้าง `.env.demo` ใน checkout ที่มีfrontendfix,เปิดCompose/seedตาม guide แล้ว buildJAR หากใช้หลายworktreesให้ส่งprivateenvผ่านlocal filesystemอย่างระวังและรักษา0600/ignored;ห้ามcommit
+
+```sh
+python3 scripts/backend.py -DskipTests package dependency:build-classpath -Dmdep.outputFile=target/demo-classpath.txt -DincludeScope=runtime
+python3 scripts/init-demo-env.py
+
+docker compose --env-file .env.demo -f compose.demo.yaml up -d --wait mysql
+python3 scripts/seed-synthetic-demo.py
+python3 frontend/scripts/run-acceptance-backend.py --env-file .env.demo
+```
+
+ในอีกterminal (backend8081;normalbackenddefault8080) รันจากfrontend:
+
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+node node_modules/openapi-typescript/bin/cli.js ../backend/src/main/resources/openapi/phase5.json -o src/api/generated/phase5.ts --check
+npx playwright install chromium webkit
+BACKHAUL_REAL_DEMO=1 npm run test:e2e -- --workers=1
+BACKHAUL_REAL_DEMO=1 BACKHAUL_BROWSER_ENGINE=webkit npm run test:e2e -- --workers=1
+```
+
+ActualChromeเพิ่ม `BACKHAUL_BROWSER_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'`. macOSWebKitใช้localhostและOption-Tabตามplatform;Chrome/Chromiumใช้127.0.0.1. Controlledblankbasemapหลีกเลี่ยงautomatedpublictileloads แต่API/routegeometryยังจริง ส่วนLIVEsmokeเป็นmanual-reviewed boundedprobeแยก ไม่อยู่default/CI suite และห้ามรันซ้ำอัตโนมัติ
+
+ถ้าจะ clean build ขณะมีbackendรันจากtargetJARให้หยุดเฉพาะprocessของตนก่อน หรือcopyJARไปprivate runtimeแล้วใช้`--jar`ก่อนclean ห้ามลบvolumeเพื่อให้testsผ่าน Completebackend regression/Python/schema/UMLcommandsและผลจริงอยู่Phase7report
+
+## Historical status before Phase7 (preserved)
+
+
 สถานะ2026-12-04: main `2f42bf7` รวม Phase5 และ CSRF fix จาก PR#3 แล้ว; Frontend Draft PR#4 เป็นงาน teammate บน `feature/frontend`. Backend follow-up บน `feature/matching-engine` แก้ Maven bootstrap reliability และคืน AC-71 error code ให้ตรง approved contract (`ACCOUNT_HAS_OPEN_WORK` สำหรับงานค้าง; `INVALID_STATE` สำหรับ self/last-active Administrator). ดู actual verification ใน [PROGRESS.md](PROGRESS.md) และ [follow-up report](tests/reports/phase5-ci-admin-contract/REPORT.md). ยังไม่มี automatic merge หรือ deployment
 
 ข้อความต่อไปนี้เก็บสถานะก่อน merge เป็น historical context:

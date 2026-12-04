@@ -1,0 +1,12 @@
+{
+  "scope": "affectedImpact/AdminonlyafterCIincidentfix",
+  "stats": {
+    "startTime": "2026-12-04T13:49:00.788Z",
+    "duration": 5153.014999999999,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "retries": 0
+}

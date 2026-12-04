@@ -1,0 +1,112 @@
+{
+  "failures": [
+    {
+      "milestone": "7.1",
+      "kind": "HARNESS_DIAGNOSTIC",
+      "runs": 2,
+      "cause": "Exact schema identity assertion did not normalize order-insensitive required/enum arrays; no app mutation before failure",
+      "resolution": "Normalized only unordered JSON Schema keywords, retained every constraint; complete enhanced probe42/42 PASS"
+    },
+    {
+      "milestone": "7.2",
+      "kind": "REJECTED_REMEDIATION",
+      "cause": "tar8 override removed audit advisory but breaks Tailwind4.1.13 streamed extract API; compatibility test failed TypeError before acceptance",
+      "resolution": "Rejected override; patched Tailwind4.1.18 cohort removes installer/tar dependency entirely; native scanner regression and all original tests passed"
+    },
+    {
+      "milestone": "7.2",
+      "kind": "HARNESS_DIAGNOSTIC",
+      "cause": "New scanner test initially used file URL in jsdom transformed module context",
+      "resolution": "Read lockfile from explicit frontend working directory; no assertion weakened; all8 tests PASS"
+    },
+    {
+      "milestone": "7.2",
+      "kind": "HARNESS_DIAGNOSTIC",
+      "cause": "New HTTP security harness expected403 for unsupported ADMINISTRATOR registration enum; approved/current existing test requires400",
+      "resolution": "Assert400 VALIDATION_ERROR and unchanged user count; full13 cases PASS"
+    },
+    {
+      "milestone": "7.2",
+      "kind": "HARNESS_ABORTED",
+      "cause": "New delayed-response browser harness attempted logout on dashboard instead of Profile and awaited capture without a deadline",
+      "resolution": "Stopped only stalled test process tree; open actual Profile logout control and add explicit failure deadline; both real security cases PASS"
+    },
+    {
+      "milestone": "7.2",
+      "kind": "LINT_FAILURE",
+      "cause": "New Node expiry probe used globals without explicit Node imports under ESLint",
+      "resolution": "Added explicit Node imports; no lint rules disabled"
+    },
+    {
+      "milestone": "7.3",
+      "kind": "ENVIRONMENT_SETUP_FAILURE",
+      "cause": "First relay backend startup omitted private quote secret; startup failed closed before any provider request; probe failed connection",
+      "resolution": "Supplied existing environment secret without changing security; subsequent one journey used exactly6 provider calls"
+    },
+    {
+      "milestone": "7.3",
+      "kind": "LINT_FAILURE",
+      "cause": "New Node LIVE probe Buffer global lacked explicit import",
+      "resolution": "Imported node:buffer; lint/typecheck/all9 unit tests PASS"
+    },
+    {
+      "milestone": "7.4",
+      "kind": "NEW_HARNESS_FAILURE",
+      "cause": "New workflow completed cancellation/rebooking/tracking but final assertion used nonexistent impact label; wrong new TypeScript StatusEventPage name also caught;second explicit run still had old text because harness replacement did not match;fixed correct impact detail link and label",
+      "resolution": "Use actual งานส่งสำเร็จ label and generated StatusEventPage; rerun new case explicitly, no hidden retry",
+      "runs": 2
+    },
+    {
+      "milestone": "7.5",
+      "kind": "BROWSER_RUNTIME_HOST_COMPATIBILITY",
+      "cause": "WebKit26 on macOS27.2.1 repeatedly times out navigating IPv4 literal127.0.0.1; data URL works; same Vite app on localhost loads45 requests and screenshot succeeds; aborted initial suite4timeouts/12unrun",
+      "resolution": "Use localhost only for WebKit baseURL; no application/HTTP/session/CSRF change; explicit fresh suite run follows; no hidden retries"
+    },
+    {
+      "milestone": "7.5",
+      "kind": "HARNESS_ISOLATION_FAILURE",
+      "cause": "Chrome full suite15passed/1failed: repeated stored-input test reused display name, strict locator matched2 preserved synthetic rows",
+      "resolution": "Add UUID to new synthetic display name; no real data deleted/assertions weakened; explicit fresh runs follow"
+    },
+    {
+      "milestone": "7.5",
+      "kind": "PLATFORM_KEYBOARD_HARNESS_ASSUMPTIONS",
+      "cause": "WebKit localhost13passed/3failed: Tab skipped links under macOS defaults; mouse click did not focus dialog trigger",
+      "resolution": "Use documented Option-Tab for links on macOS WebKit; exercise keyboard dialog with focused trigger and Enter; retain all focus assertions and no system preference changes"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "SANDBOX_NETWORK_PERMISSION",
+      "cause": "Maven bootstrap Python suite initial sandbox run9tests/4errors:loopback server bind denied OperationNotPermitted",
+      "resolution": "Rerun explicitly with local-network permission; no tests changed, skipped or retried automatically"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "UML_TOOL_ENVIRONMENT",
+      "cause": "Initial Java PlantUML sandbox process exited134 with empty log",
+      "resolution": "Explicit headless Java with localtool permission; actual outcome recorded separately; no diagram assertions bypassed"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "OPTIONAL_TOOL_UNAVAILABLE",
+      "cause": "Python PyYAML is not installed;optional workflow syntax parser import failed before validation",
+      "resolution": "Used alreadyinstalled js-yaml in frontend tooling;YAMLvalid,verify+realbackendjobs/main/APItriggers parsed;no package installed"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "REMOTE_PR_BROWSER_FAILURE",
+      "runId": 47346267493,
+      "jobId": 145086663748,
+      "actual": "15PASS/1FAIL real-demo-impact-admin sourceheading",
+      "cause": "Original Admin browser test assumed default historical Impact range contains freshly seeded DELIVERED examples. UI default to=floor(now/minute)-1minute, backend correctly filters deliveredAt in [from,to). Fresh CI scheduling/minute rollover can exclude all completed fixtures. Existing Phase7.4 actual fresh-Shipper screenshot also shows DELIVERED history then default report0/out-of-range.",
+      "resolution": "Keep default range/backend/rules unchanged. Impact-only inputs accept seconds; Admin test selects real deliveredAt/asOf-bounded explicit past interval, asserts actual200/completed>0/FIXTURE and retains original visibleheading. No sleeps/retries/data rewrites/conditional assertion bypass.",
+      "followup": "newfrontendcommit/push/PRCIrequired;initialfailedrunpreserved"
+    },
+    {
+      "milestone": "7.7",
+      "kind": "WEBKIT_DATETIME_CANONICALIZATION",
+      "actual": "AffectedImpact1PASS/1FAIL:fill seconds00 was normalized by native datetime-local and Playwright rejected original noncanonical string",
+      "resolution": "Canonicalize trailing00seconds to minute form while retaining nonzero seconds;UTC cutoff unchanged;explicit affected rerun follows;no sleep/retry"
+    }
+  ]
+}

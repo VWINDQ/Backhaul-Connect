@@ -1,5 +1,24 @@
 # Milestone Plan — Backhaul Connect
 
+## Authorized Phase7 — merged baseline2be4b1e (2026-12-04)
+
+Owner authorizes sequential7.0–7.7 and closing Phase6 verification gaps. Separate fix/phase7-backend and fix/phase7-frontend branches/worktrees; no automatic merge. Phase8 performance experiments/Phase9 deployment/Phase10 implementation remain unauthorized.
+
+| Milestone | Deliverables / gate | Current status |
+|---|---|---|
+|7.0|Exact baseline, tool/environment, isolated synthetic DB/Flyway/backend/frontend/proxy, actual browser login/protected routes|PASS actual Chrome/real MySQL/FIXTURE; evidence under phase7/7.0|
+|7.1|All42 API operations, types/schema/IDs/decimals/versions/time/pagination/errors/privacy compatibility|PASS actual HTTP42/42; types regenerated comment only; schema/time/negative input checks|
+|7.2|Real roles/session/ownership/CSRF/quotes/secrets/cross-tab review; classify dependency advisories|PASS scoped real HTTP/browser;13 HTTP+6 browser cases,8 unit;dev advisories fixed/audit0;cross-tab/manual HTTPS limits explicit|
+|7.3|Three strategies/hard constraints/order/failures/rate limits; finite FIXTURE and permitted limited LIVE/browser geometry|PASS_SCOPED|
+|7.4|Actual browser lifecycle/cancel/reject, exact capacity restoration, duplicate/concurrent/state/rollback/audit integrity on MySQL|PASS|
+|7.5|Actual Chrome/available engines, responsive375/768/1440, keyboard/focus/zoom/Thai/maps/errors; inspect screenshots and state limitations|PASS_SCOPED|
+|7.6|Evidence-backed AC01–76 system matrix, DT01–18/NFR review; distinguish real/double/FIXTURE/LIVE/browser/failed/unverified|PASS_SCOPED_MATRIX|
+|7.7|Preserve171 tests/frontend tests; full regression/contracts/coverage>=80%, types, browser suites, main frontend CI, exact-head CI; no P0/P1|PASS; independent review required|
+
+Report actual commands/results/files/limits at every milestone; continue only unblocked; stop for independent review at Phase7 exit. Current records: PROGRESS.md,docs/20-SYSTEM-INTEGRATION.md,docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md,tests/reports/phase7/REPORT.md.
+
+## Historical planning snapshots
+
 Current authorized backend follow-up2026-12-04: main2f42bf7 includes prior Phase5/CSRF fixes; teammate frontend Draft PR#4 is at a0da1a1. Investigate backend PR bootstrap failure46862385856 versus same-head successful push46862376045. On feature/matching-engine restore approved ACCOUNT_HAS_OPEN_WORK for AC-71 work blockers without changing self/last-active INVALID_STATE, guards or frontend. Deliver separate checksum-verified Maven download/cache/diagnostics with bounded network-only retry, exact-code/no-write regressions, full171-test preservation/contracts/coverage/affected UML, historical-report preservation, then owner-authorized commit/push and exact-head remote CI verification. Do not merge main or begin subsequent phases. Current results in PROGRESS.md and tests/reports/phase5-ci-admin-contract/REPORT.md.
 
 Historical Phase5 planning and approval snapshots follow:

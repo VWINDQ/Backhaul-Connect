@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T08:25:08.196Z",
+    "duration": 3400.541,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "real session rotates CSRF and accepts concurrent authorized writes",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "registers a synthetic Shipper and rejects an incorrect password",
+      "results": [
+        {
+          "status": "passed",
+          "retry": 0
+        }
+      ]
+    }
+  ]
+}
