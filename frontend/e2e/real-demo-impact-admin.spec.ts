@@ -84,7 +84,13 @@ test('Admin monitors safe records and suspends and reactivates an idle synthetic
       expect(item.visibility).toEqual({ locationPrecision: 'APPROXIMATE', geometryRedacted: true, contactsVisible: false });
       expect(item.estimatedRouteSummary.newGeometry).toBeNull();
     }
+    const deliveredPage = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return url.pathname === '/api/v1/admin/bookings' && url.searchParams.get('status') === 'DELIVERED';
+    });
     await page.getByLabel('สถานะ').selectOption('DELIVERED');
+    const delivered = (await (await deliveredPage).json()).items as { deliveredAt: string }[];
+    const oldestDelivery = Math.min(...delivered.map((booking) => new Date(booking.deliveredAt).getTime()));
     await expect(page.getByRole('listitem').first()).toContainText('ส่งสำเร็จ');
     await checkResponsive(page, 'PG-16');
     await page.screenshot({ path: info.outputPath('operations.png'), fullPage: true });
@@ -93,6 +99,29 @@ test('Admin monitors safe records and suspends and reactivates an idle synthetic
     await page.getByRole('link', { name: 'ผลลัพธ์ระบบ' }).click();
     const snapshot = await (await impact).json();
     expect(snapshot.metricCoverage.scope).toBe('SYSTEM');
+    console.info('PHASE7_IMPACT_WINDOW=' + JSON.stringify({
+      defaultFrom: snapshot.from, defaultTo: snapshot.to, asOf: snapshot.asOf,
+      completedShipments: snapshot.completedShipments, sourceKinds: snapshot.sourceKinds,
+      oldestSyntheticDeliveredAt: new Date(oldestDelivery).toISOString(),
+    }));
+    // Default historical cutoff intentionally excludes the newest 1–2 minutes.
+    // Select a real server-asOf-bounded interval instead of depending on CI duration.
+    const cutoff = Math.floor(new Date(snapshot.asOf).getTime() / 1000) * 1000;
+    expect(cutoff).toBeGreaterThan(oldestDelivery);
+    const bangkok = (millis: number) => new Date(millis + 7 * 3600_000).toISOString().slice(0, 19).replace(/:00$/, '');
+    await page.getByLabel('ตั้งแต่ (เวลาไทย)').fill(bangkok(oldestDelivery - 86400_000));
+    await page.getByLabel('ถึงก่อน (เวลาไทย)').fill(bangkok(cutoff));
+    expect(await page.getByLabel('ถึงก่อน (เวลาไทย)').evaluate((input) => (input as HTMLInputElement).validity.valid)).toBe(true);
+    const selectedPeriod = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return url.pathname === '/api/v1/admin/impact' && url.searchParams.get('to') === new Date(cutoff).toISOString();
+    });
+    await page.getByRole('button', { name: 'ดูผลตามช่วงเวลา' }).click();
+    const selectedResponse = await selectedPeriod;
+    expect(selectedResponse.status()).toBe(200);
+    const selected = await selectedResponse.json();
+    expect(selected.completedShipments).toBeGreaterThan(0);
+    expect(selected.sourceKinds).toContain('FIXTURE');
     await expect(page.getByRole('heading', { name: 'FIXTURE · ข้อมูลเส้นทางตัวอย่าง' })).toBeVisible();
     await page.setViewportSize({ width: 375, height: 812 });
     expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(375);
