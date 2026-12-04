@@ -1,3 +1,13 @@
+# Phase7 final CI recovery — 2026-12-05
+
+Current main `b8ab33558f7eadb39029040cfc00e4777098347a` merged Backend PR6 and Frontend PR7. Frontend main run47379833563 PASS(public/unit/build and16realbackendbrowser);Backend main47379833621/job145204624934 failed resolving Boot parent4.1.3 from Maven Central with429 before compilation/tests. No application test failure observed in that run
+
+Focused branchfix/phase7-ci-reliability caches actual `.local-tools/m2` in both backend/browser workflows,plusexisting SHA-verified Maven ZIP cache in browserjob. Compatiblekeyscope OS/arch/Java/POM/settings/Wrapper/backend.py;separateverify/browser primarykeys avoid immutable partial-browser cache blocking full verification cache. No versions/security/tests/source/UI redesign changed
+
+Fresh local clean verify172/172,contracts60/60,frontend11unit and16browser(lint/typecheck/build/generatedtypes),Python demo3/bootstrap9 PASS;domain98.7705%,matching96.2199%. BranchCI/publication stillpending. Ownermergeandnewmergedmainbackend+frontendchecks required beforePhase7fullapproval. P7-007P3palette discrepancy remainsowner-approved-documentalignmentwork;noPhase8/deployment
+
+Evidence:tests/reports/phase7-ci-reliability;historical reports below remain unchanged.
+
 # Phase7 complete for independent review — 2026-12-04
 
 Phase7.0–7.7 มี evidence-backed status ครบแล้ว: backend172/172(171เดิม+1),contracts60/60,domain98.7705%/matching96.2199%,frontend11unit tests และ latestremoteChromium16/16 ทั้งPush/PR ผ่าน;localChrome/Chromium/WebKitfull16/16ก่อนImpactfollow-upและaffectedImpactChrome/WebKit2/2หลังfixผ่าน ไม่มีhiddenretry/skip

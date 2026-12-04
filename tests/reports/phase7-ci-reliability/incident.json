@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-05 Asia/Bangkok",
+  "baseline": "b8ab33558f7eadb39029040cfc00e4777098347a",
+  "mergedPRs": [
+    6,
+    7
+  ],
+  "frontendMain": {
+    "runId": 47379833563,
+    "conclusion": "success",
+    "realBackendBrowserCases": 16
+  },
+  "backendMain": {
+    "runId": 47379833621,
+    "jobId": 145204624934,
+    "conclusion": "failure",
+    "phase": "POM parent dependency resolution before compilation",
+    "artifact": "org.springframework.boot:spring-boot-starter-parent:pom:4.1.3",
+    "provider": "https://repo.maven.apache.org/maven2",
+    "httpStatus": 429,
+    "applicationTests": "NOT_EXECUTED;not an observed test failure"
+  },
+  "findings": [
+    "scripts/backend.py passes -Dmaven.repo.local=.local-tools/m2",
+    "Existing backend cache stores only .local-tools/maven-distributions ZIPs,not POM/JAR dependencies",
+    "Frontend real-backend browser job previously lacked both Maven ZIP and dependency caches",
+    "Existing resolver already logged bounded HTTP retries;no automatic test retry added"
+  ],
+  "mitigation": "Pinned actions/cache step for actual .local-tools/m2 in backend verification and frontend real-backend browser;compatible OS/arch/exactJava/hash-scoped verify/browser cache variants restore each other;browser also reuses unchanged SHA-verified Maven ZIP cache",
+  "unchanged": [
+    "SpringBoot4.1.3",
+    "Maven3.10.2",
+    "Java21.0.13.1+2",
+    "Wrapper3.3.4",
+    "distributionSHA256",
+    "MavenCentralOnlyMirror",
+    "all172backendTests",
+    "11frontendUnits",
+    "16browserCases",
+    "60contractChecks",
+    "applicationAndFrontendSource"
+  ],
+  "limitations": [
+    "Cold/evicted cache still requires Maven Central and may receive429",
+    "Caches respect GitHub branch/PR/default-branch visibility;featurecache does not prime main directly",
+    "No broad cross-configuration restore fallback",
+    "Owner must merge PR;new merged main backend and frontend checks must pass before full Phase7 approval"
+  ]
+}

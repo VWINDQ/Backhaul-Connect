@@ -1,6 +1,6 @@
 {
   "baseline": "2be4b1e1dc93da38253ec524d2185d8ecf740b9a",
-  "status": "COMPLETE_FOR_INDEPENDENT_REVIEW",
+  "status": "INTEGRATION_VERIFIED_FINAL_MERGED_MAIN_CI_RECOVERY_PENDING",
   "milestones": {
     "7.0": "PASS",
     "7.1": "PASS",
@@ -55,5 +55,14 @@
     "P3HistoricalPaletteDocumentationAlignment",
     "PerformanceUsabilityPhase8Deferred",
     "ProductionHTTPSPhase9Deferred"
-  ]
+  ],
+  "phase7FullyApproved": false,
+  "currentRecovery": {
+    "baseline": "b8ab33558f7eadb39029040cfc00e4777098347a",
+    "frontendMain": 47379833563,
+    "backendMain": 47379833621,
+    "backendResult": "PRECOMPILE_EXTERNAL_429",
+    "report": "../phase7-ci-reliability/REPORT.md",
+    "ownerMergeAndMainChecks": "PENDING"
+  }
 }

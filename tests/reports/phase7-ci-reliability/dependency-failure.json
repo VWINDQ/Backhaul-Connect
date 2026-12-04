@@ -1,0 +1,12 @@
+{
+  "runId": 47379833621,
+  "jobId": 145204624934,
+  "source": "GitHub Actions job log",
+  "sanitizedDependencyFailureLines": [
+    "2026-12-04T16:47:26.2724298Z [WARNING] GET request to https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.3/spring-boot-starter-parent-4.1.3.pom failed (attempt 1 of 4) due to status 429. Retrying in 5000 ms (due to retryInterval 5000 ms multiplied by execution count 1)...",
+    "2026-12-04T16:47:31.2941820Z [WARNING] GET request to https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.3/spring-boot-starter-parent-4.1.3.pom failed (attempt 2 of 4) due to status 429. Retrying in 10000 ms (due to retryInterval 5000 ms multiplied by execution count 2)...",
+    "2026-12-04T16:47:41.3151246Z [WARNING] GET request to https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.3/spring-boot-starter-parent-4.1.3.pom failed (attempt 3 of 4) due to status 429. Retrying in 15000 ms (due to retryInterval 5000 ms multiplied by execution count 3)...",
+    "2026-12-04T16:47:56.3485864Z [FATAL] Non-resolvable parent POM for com.backhaulconnect:backend:0.0.1: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): Could not transfer artifact org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 from/to approved-central (https://repo.maven.apache.org/maven2): HTTP Status: 429 and 'parent.relativePath' points at no local POM @ line 4, column 11",
+    "2026-12-04T16:47:56.3491052Z [ERROR]     Non-resolvable parent POM for com.backhaulconnect:backend:0.0.1: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 (absent): Could not transfer artifact org.springframework.boot:spring-boot-starter-parent:pom:4.1.3 from/to approved-central (https://repo.maven.apache.org/maven2): HTTP Status: 429 and 'parent.relativePath' points at no local POM @ line 4, column 11 -> [Help 2]"
+  ]
+}

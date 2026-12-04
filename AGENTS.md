@@ -1,5 +1,9 @@
 # AGENTS.md — Backhaul Connect
 
+## Phase7 final CI recovery authorization — 2026-12-05
+
+User authorizes focused fix/phase7-ci-reliability from mergedmainb8ab335:dependency caching at actual .local-tools/m2,full172/11/16/60 regression,current-state/incident documentation,focusedPR/exactheadCI and owner-controlled merge followed by mainbackend/frontendCI verification.No automatic merge,testretries,versiondowngrade,untrustedmirror,frontendredesign,Phase8or deployment.Phase7 fullapproval remains pending until merged main checks pass. This supersedes earlier branch/gate snapshots below.
+
 ## Phase 7 authorization — 2026-12-04
 
 User explicitly authorizes sequential Milestones7.0–7.7 (including remaining Phase6 verification gaps) from merged baseline2be4b1e1dc93da38253ec524d2185d8ecf740b9a. This supersedes older Phase7 gates/branch restrictions below. Backend/security/database/regression work uses fix/phase7-backend; frontend/browser/UI/accessibility/CI work uses separate fix/phase7-frontend worktree; preserve teammate changes and coordinate contracts/docs. No automatic merge. Preserve all171 backend tests, existing frontend tests, approved IDs and historical reports. Real local Spring Boot/MySQL/React/browser evidence required, no weakened security/hidden retries/fabricated results. Continue only when each milestone is unblocked. Stop at Phase7 completion for independent review; no Phase8 experiments, Phase9 deployment or Phase10 implementation.

@@ -1,0 +1,11 @@
+{
+  "originalBackendCases": 172,
+  "freshBackendCases": 172,
+  "missingOriginalBackendCases": [],
+  "applicationTestDependencySourceChanges": [],
+  "frontendUnitCasesPassed": 11,
+  "browserCasesPassed": 16,
+  "contractsPassed": 60,
+  "versionDowngrade": false,
+  "testsDisabledOrRetried": false
+}

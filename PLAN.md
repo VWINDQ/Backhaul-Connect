@@ -1,5 +1,22 @@
 # Milestone Plan — Backhaul Connect
 
+## Current Phase7 CI recovery — 2026-12-05
+
+Merged baseline `b8ab33558f7eadb39029040cfc00e4777098347a` includes PR6/7. Frontend main47379833563 PASS;backend main47379833621 blocked by Central429 before compilation. Work on `fix/phase7-ci-reliability`;user approves dependency caching and current-status reconciliation only. No frontend redesign/Phase8/deployment/automaticmerge
+
+| Gate | Current result |
+|---|---|
+| Inspect actual repository/settings/bootstrap cache and failing job145204624934 | DONE;ZIP-only cache misses actual .local-tools/m2 |
+| Add compatible dependency cache for backend and browser jobs;preserve pins/checksums/tests | IMPLEMENTED;static YAML/key/path check PASS |
+| Full local regression | PASS172backend/11frontendunit/16browser/60contracts;Python3+9;coverage98.77%/96.22% |
+| Exact fix commit push/PR CI and actual cache behavior | PENDING publication |
+| Owner merge focused PR | PENDING;agent must not merge |
+| Merged main backend and frontend CI | PENDING fix merge;required before Phase7 fully approved |
+| P3 palette documentation alignment | Owner approval required;UI unchanged |
+
+Historical Phase7 planning follows;earlier source-head PASS is not merged-main final approval.
+
+
 ## Authorized Phase7 — merged baseline2be4b1e (2026-12-04)
 
 Owner authorizes sequential7.0–7.7 and closing Phase6 verification gaps. Separate fix/phase7-backend and fix/phase7-frontend branches/worktrees; no automatic merge. Phase8 performance experiments/Phase9 deployment/Phase10 implementation remain unauthorized.

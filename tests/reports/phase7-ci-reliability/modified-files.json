@@ -1,0 +1,29 @@
+{
+  "baseline": "b8ab33558f7eadb39029040cfc00e4777098347a",
+  "files": [
+    ".github/workflows/backend.yml",
+    ".github/workflows/frontend.yml",
+    "AGENTS.md",
+    "PLAN.md",
+    "PROGRESS.md",
+    "README.md",
+    "docs/11-DECISIONS.md",
+    "tests/reports/phase7-ci-reliability/REPORT.md",
+    "tests/reports/phase7-ci-reliability/backend-regression.json",
+    "tests/reports/phase7-ci-reliability/browser-regression.json",
+    "tests/reports/phase7-ci-reliability/contract-validation.json",
+    "tests/reports/phase7-ci-reliability/contracts.txt",
+    "tests/reports/phase7-ci-reliability/coverage.json",
+    "tests/reports/phase7-ci-reliability/demo-scripts.txt",
+    "tests/reports/phase7-ci-reliability/dependency-failure.json",
+    "tests/reports/phase7-ci-reliability/incident.json",
+    "tests/reports/phase7-ci-reliability/maven-bootstrap.txt",
+    "tests/reports/phase7-ci-reliability/npm-ci.txt",
+    "tests/reports/phase7-ci-reliability/preservation.json",
+    "tests/reports/phase7-ci-reliability/verification-summary.json",
+    "tests/reports/phase7/bug-register.json",
+    "tests/reports/phase7/verification-summary.json"
+  ],
+  "applicationOrTestSourceChanged": false,
+  "secretScan": "PASS;actualprivateenvvaluesnotfound"
+}

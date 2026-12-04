@@ -52,7 +52,10 @@
       "severity": "P3",
       "status": "OPEN_DOCUMENT_ALIGNMENT",
       "finding": "Older approved UI guideline/readiness navy-teal palette differs from merged Phase6 black-yellow design docs/source",
-      "limitation": "Do not silently redesign approved/teammate UI;owner independent review should reconcile historical guidance;no core flow blocker"
+      "limitation": "Do not silently redesign approved/teammate UI;owner independent review should reconcile historical guidance;no core flow blocker",
+      "ownerApproval": "REQUIRED_BEFORE_PALETTE_DOCUMENT_ALIGNMENT",
+      "implementationAction": "NONE_FRONTEND_UNCHANGED",
+      "lastReviewed": "2026-12-05"
     },
     {
       "id": "P7-008",
@@ -66,6 +69,20 @@
         47347948580,
         47347956218
       ]
+    },
+    {
+      "id": "P7-009",
+      "severity": "P2",
+      "category": "EXTERNAL_CI_DEPENDENCY_AVAILABILITY",
+      "status": "CACHE_MITIGATION_PENDING_MERGED_MAIN_CI",
+      "finding": "MavenCentral429preventsBoot4.1.3parentPOMresolutionbeforecompilation;ZIP-onlycachedoesnotcoveractual.local-tools/m2",
+      "baseline": "b8ab33558f7eadb39029040cfc00e4777098347a",
+      "runId": 47379833621,
+      "jobId": 145204624934,
+      "applicationTestResult": "NOT_EXECUTED",
+      "mitigation": "Compatibledependencycachesinbackend/browserworkflows;noautomatic test retry or version/mirror change",
+      "evidence": "../phase7-ci-reliability/incident.json",
+      "approvalGate": "Ownermergeandmergedmainbackend/frontendPASSrequired"
     }
   ]
 }

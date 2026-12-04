@@ -1,0 +1,14 @@
+{
+  "domain": {
+    "covered": 482,
+    "missed": 6,
+    "percent": 98.7705,
+    "minimum": 80
+  },
+  "matching": {
+    "covered": 280,
+    "missed": 11,
+    "percent": 96.2199,
+    "minimum": 80
+  }
+}
