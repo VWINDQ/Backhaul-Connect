@@ -9,7 +9,7 @@ Merged baseline `b8ab33558f7eadb39029040cfc00e4777098347a` includes PR6/7. Front
 | Inspect actual repository/settings/bootstrap cache and failing job145204624934 | DONE;ZIP-only cache misses actual .local-tools/m2 |
 | Add compatible dependency cache for backend and browser jobs;preserve pins/checksums/tests | IMPLEMENTED;static YAML/key/path check PASS |
 | Full local regression | PASS172backend/11frontendunit/16browser/60contracts;Python3+9;coverage98.77%/96.22% |
-| Exact fix commit push/PR CI and actual cache behavior | PENDING publication |
+| Exact fix commit push/PR CI and actual cache behavior | PASS bd1ff4a Push/PR backend+frontend;sharedcache actualrestoreverified;latest docs-only head CI checked before handoff |
 | Owner merge focused PR | PENDING;agent must not merge |
 | Merged main backend and frontend CI | PENDING fix merge;required before Phase7 fully approved |
 | P3 palette documentation alignment | Owner approval required;UI unchanged |

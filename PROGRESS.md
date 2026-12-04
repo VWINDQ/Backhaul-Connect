@@ -1,3 +1,9 @@
+# Phase7 CI recovery branch verified — 2026-12-05
+
+PR8(fix/phase7-ci-reliability)sourceheadbd1ff4aผ่านPush/PRbackendและfrontendCI. Backend172/60,frontend11unit/public4/realbackend16passed. ColdbrowserPushjobก่อนtestsพบCentral429;หลังbackendverifycacheถูกsaveสั่งmanualrerunเฉพาะfailedbuildjob1ครั้งอย่างเปิดเผย.Actualjob145226308620restoreverifykeyจากbackendและผ่าน16casesแล้วsavebrowserkey.No automatic test retries or source/test/version changes
+
+Current mainยังbaselineb8ab335;ownermergePR8และexactmergedmainbackend/frontendchecksยังPENDING จึงไม่ประกาศPhase7fullyapproved. Final evidence-only followup CIต้องตรวจอีกครั้งก่อนhandoff.NoPhase8/deployment.P3paletteยังรอownerapproval.Evidence tests/reports/phase7-ci-reliability/branch-ci-evidence.json/cold-cache-incident.json
+
 # Phase7 final CI recovery — 2026-12-05
 
 Current main `b8ab33558f7eadb39029040cfc00e4777098347a` merged Backend PR6 and Frontend PR7. Frontend main run47379833563 PASS(public/unit/build and16realbackendbrowser);Backend main47379833621/job145204624934 failed resolving Boot parent4.1.3 from Maven Central with429 before compilation/tests. No application test failure observed in that run

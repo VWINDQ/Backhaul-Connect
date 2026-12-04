@@ -46,3 +46,13 @@ Required next gates: publish focused commit → verify its Push/PR backend+front
 ## Publication evidence
 
 Initialcommit083ff60:Pushbackend47383370797และfrontend47383370824success;backendlogยืนยันcolddependencycachemiss→172tests/contracts60PASS→cacheverifykeysave. ZIPcachehitยังตรวจchecksumตามbootstrapเดิม. PR8targetmainเปิดเป็นDraft. ปรับcachepathเป็นliteralเดียวให้ทั้งสองjobตรงกัน;finalheadCIและownermerge/mainchecksยังต้องตรวจแยก. Seeinitial-ci-evidence.json. No Phase7 full approval inferred from these branch checks.
+
+## Cold-cache follow-up
+
+Headbd1ff4a:backendPush47384247664และbackendPR47384264130ผ่าน172/60;frontendPR47384263978ผ่าน11unit/public4/realbrowser16. FrontendPush47384247440 browserbuildjob145220229944ล้มด้วยCentral429ตอนcoldcacheก่อนtests. หลังbackendverifycacheถูกsaveสั่งmanualrerunเฉพาะfailedbuildjobหนึ่งครั้งอย่างเปิดเผยเพื่อตรวจcompatibleverify→browserrestore;ไม่มีsource/test retrywrapperเพิ่ม. Originalattempt1และsanitizedcold-cache-incident.jsonคงอยู่. ผลrecovery/warmcacheต้องตรวจจากactualjoblogก่อนปิดbranchgate;mainยังรอownermerge.
+
+## Verified branch recovery
+
+Sourceheadbd1ff4a Pushbackend47384247664/PRbackend47384264130และPRfrontend47384263978success. Pushfrontend47384247440successในmanualnetworkrecoveryattempt2;initialattempt1ก่อนtestsยังเก็บไว้. Actualjob145226308620restoredependencykeyลงท้ายverifyจากbackendแล้ว16/16PASSและsavebrowserprimarykey. นี่เป็นactualcross-workflowcacheverification ไม่ใช่เพียงการอ่านYAML. Seebranch-ci-evidence.json/cold-cache-incident.json
+
+Finalreportfollowupแก้เฉพาะevidence/status;ตรวจlatestPush/PRchecksของheadนั้นผ่านก่อนให้ownermergePR8. Currentmainb8ab335ยังไม่ได้fix;maincacheอาจcoldstartเพราะbranchscope. ยังไม่fullyapprovePhase7จนexactmergedmainbackendและfrontendCIผ่าน. P3paletteรอownerapprovalและไม่มีUIredesign

@@ -1,0 +1,74 @@
+{
+  "head": "bd1ff4a09d5855ed532a1db7bdd86f4dfd4de611",
+  "runs": [
+    {
+      "id": 47384247664,
+      "name": "Backend validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 33,
+      "jobs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384247664/jobs",
+      "logs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384247664/logs",
+      "workflow_id": 432776434,
+      "event": "push"
+    },
+    {
+      "id": 47384247440,
+      "name": "Frontend checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 14,
+      "jobs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384247440/jobs",
+      "logs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384247440/logs",
+      "workflow_id": 438118303,
+      "event": "push"
+    },
+    {
+      "id": 47384263978,
+      "name": "Frontend checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 15,
+      "jobs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384263978/jobs",
+      "logs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384263978/logs",
+      "workflow_id": 438118303,
+      "event": "pull_request"
+    },
+    {
+      "id": 47384264130,
+      "name": "Backend validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 34,
+      "jobs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384264130/jobs",
+      "logs_url": "https://api.github.com/repos/VWINDQ/Backhaul-Connect/actions/runs/47384264130/logs",
+      "workflow_id": 432776434,
+      "event": "pull_request"
+    }
+  ],
+  "backendJob": 145220228231,
+  "backend": [
+    "2026-12-04T17:11:41.9340599Z Cache restored from key: Linux-X64-maven-zip-ed7036b8ee73ac693d2efe717b5648baab204920cd59c1798eed021a4d624a5d",
+    "2026-12-04T17:12:05.4767622Z [INFO] Tests run: 74, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-04T17:13:25.9519353Z [INFO] Tests run: 98, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-04T17:13:30.9136126Z Contract artifact validation: 60/60 passed",
+    "2026-12-04T17:13:37.7764313Z Cache saved with key: maven-deps-v1-Linux-X64-jdk21.0.13.1+2-598e5f8c51f42afa575a430e356961ed05597693db49fa8c314ced46ee32ceca-verify"
+  ],
+  "frontendPRJob": 145220286671,
+  "frontendPR": [
+    "2026-12-04T17:11:45.9545011Z Cache restored from key: Linux-X64-maven-zip-ed7036b8ee73ac693d2efe717b5648baab204920cd59c1798eed021a4d624a5d",
+    "2026-12-04T17:13:56.1279274Z   16 passed (34.2s)",
+    "2026-12-04T17:14:03.4859022Z Cache saved with key: maven-deps-v1-Linux-X64-jdk21.0.13.1+2-598e5f8c51f42afa575a430e356961ed05597693db49fa8c314ced46ee32ceca-browser"
+  ],
+  "recoveryJob": 145226308620,
+  "recovery": [
+    "2026-12-04T17:21:16.6017900Z Cache restored from key: Linux-X64-maven-zip-ed7036b8ee73ac693d2efe717b5648baab204920cd59c1798eed021a4d624a5d",
+    "2026-12-04T17:21:20.0741249Z Cache restored from key: maven-deps-v1-Linux-X64-jdk21.0.13.1+2-598e5f8c51f42afa575a430e356961ed05597693db49fa8c314ced46ee32ceca-verify",
+    "2026-12-04T17:23:38.8716130Z   16 passed (34.7s)",
+    "2026-12-04T17:23:50.7514534Z Cache saved with key: maven-deps-v1-Linux-X64-jdk21.0.13.1+2-598e5f8c51f42afa575a430e356961ed05597693db49fa8c314ced46ee32ceca-browser"
+  ],
+  "manualPretestNetworkReruns": 1,
+  "testRetriesAdded": 0,
+  "ownerMerge": "PENDING",
+  "mergedMainBackendAndFrontend": "PENDING"
+}
