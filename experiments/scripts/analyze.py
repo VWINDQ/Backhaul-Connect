@@ -52,7 +52,7 @@ def analysis():
             source=d if metric=='success_rate_pct' else perseed[perseed.scale==scale]
             table=source.pivot(index='seed',columns='strategy',values=metric).reindex(columns=ALG).dropna()
             row={'scale':scale,'metric':metric,'complete_seed_blocks':len(table),'method':'Friedman paired4','inference_limit':'n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes'}
-            if len(table)<3 or all(np.allclose(table[a],table[ALG[0]]) for a in ALG):row.update(p_value=None,statistic=None,note='Insufficient blocks or all tied; not applicable')
+            if len(table)<3 or all(np.array_equal(table[a].to_numpy(),table[ALG[0]].to_numpy()) for a in ALG):row.update(p_value=None,statistic=None,note='Insufficient blocks or all tied; not applicable')
             else:
                 with warnings.catch_warnings(record=True) as ws:
                     result=stats.friedmanchisquare(*[table[a] for a in ALG])
@@ -128,8 +128,12 @@ def nfr():
     for path in (EXP/'results').glob('http-*/run.json'):
         if json.loads(path.read_text())['status']=='COMPLETE':complete.append(path.parent)
     if complete:
-        p=complete[-1];level=pd.read_csv(p/'load-levels.csv');integ=pd.read_csv(p/'integrity.csv');h=pd.read_csv(p/'http.csv');normal=h[h.scenario=='normal-load'];ok=20 in level.level.values and (integ.violations==0).all() and normal.status.between(200,299).all()
-        add('NFR-04','PASS' if ok else 'FAIL',{'max_simultaneous_clients':int(level.level.max()),'normal_http_operations':len(normal),'normal_failures':int((~normal.status.between(200,299)).sum()),'invariant_checks':len(integ),'violations':int(integ.violations.sum())},'20independent clients with40role accounts/sessions; bounded arrival/think time, independent resources; no claim for arbitrary production load; intentional409/503 separate.')
+        p=EXP/'results/http-v4';level=pd.read_csv(p/'load-levels.csv');integ=pd.read_csv(p/'integrity.csv');h=pd.read_csv(p/'http.csv');normal=h[h.scenario=='normal-load'];ok=20 in level.level.values and (integ.violations==0).all() and normal.status.between(200,299).all()
+        extra=EXP/'results/http-search-load-v1';extra_evidence={}
+        if (extra/'run.json').exists() and json.loads((extra/'run.json').read_text())['status']=='COMPLETE':
+            eh=pd.read_csv(extra/'http.csv');ei=pd.read_csv(extra/'integrity.csv');es=pd.read_csv(extra/'searches.csv');extra_ok=eh.status.between(200,299).all() and (ei.violations==0).all() and not es.partial.any() and (es.eligible_count==20).all();ok=ok and extra_ok;extra_evidence={'actual_full_searches':len(es),'independent_sessions_max':int(es.level.max()),'integrity_checks':len(ei),'partial_searches':int(es.partial.sum()),'http_failures':int((~eh.status.between(200,299)).sum())}
+        else:ok=False
+        add('NFR-04','PASS' if ok else 'FAIL',{'supplemental_full_search_workload':extra_evidence,'max_simultaneous_clients':int(level.level.max()),'normal_http_operations':len(normal),'normal_failures':int((~normal.status.between(200,299)).sum()),'invariant_checks':len(integ),'violations':int(integ.violations.sum())},'20independent clients with40role accounts/sessions; bounded arrival/think time, independent resources; no claim for arbitrary production load; intentional409/503 separate.')
         seed=json.loads((p/'seed-manifest.json').read_text());ok=seed['trips']==1000 and seed['requests']==2000
         add('NFR-05','PASS' if ok else 'FAIL',seed,'Actual fresh MySQL counts plus pagination/matching/booking/tracking/impact/admin/EXPLAIN/storage. Initial allOPEN, status mix created through real lifecycle; local DB only.')
     else:add('NFR-04','NOT_VERIFIED',{},'No complete20client run');add('NFR-05','NOT_VERIFIED',{},'Persisted seed available but complete workflow verification missing')
