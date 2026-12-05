@@ -1,0 +1,11 @@
+{
+  "status": "ABORTED",
+  "reason": "Operator explicitly interrupted for independently confirmed diagnostic query column bug before full run. Original run.json preserved with old RUNNING status; not a complete/performance-passing run.",
+  "exception_type": "KeyboardInterrupt",
+  "correct_columns": [
+    "SUM_ROWS_EXAMINED",
+    "SUM_ROWS_SENT"
+  ],
+  "next_run": "http-v3",
+  "production_source_changes": false
+}

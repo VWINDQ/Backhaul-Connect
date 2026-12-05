@@ -1,0 +1,201 @@
+"""Reproduce seed-level analyses/plots from immutable observations, preserving missingness."""
+import hashlib
+import itertools
+import json
+from pathlib import Path
+import warnings
+import numpy as np
+import pandas as pd
+from scipy import stats
+ROOT=Path(__file__).resolve().parents[2];EXP=ROOT/'experiments';OUT=EXP/'analysis';CHARTS=EXP/'charts'
+ALG=['FIRST_FEASIBLE','DISTANCE','COST','BALANCED'];SCALES=['SMALL','MEDIUM','LARGE']
+COLORS=['#0072B2','#E69F00','#009E73','#CC79A7']
+METRICS=['detour_km','freight_thb','weight_share_pct','volume_share_pct','weight_utilization_pct','volume_utilization_pct','modeled_cost_saving_thb','modeled_co2_avoided_kg']
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def dump(p,x):p.write_text(json.dumps(x,indent=2,allow_nan=False)+'\n')
+def ci(values,seed=802024):
+    v=np.asarray(values,dtype=float);v=v[np.isfinite(v)]
+    if not len(v):return [None,None]
+    rng=np.random.default_rng(seed);sample=rng.choice(v,(10000,len(v)),replace=True).mean(axis=1)
+    return [float(x) for x in np.quantile(sample,[.025,.975])]
+def describe(v):
+    v=np.asarray(v,dtype=float);v=v[np.isfinite(v)]
+    return {'n':len(v),'mean':float(v.mean()) if len(v) else None,'median':float(np.median(v)) if len(v) else None,'sd':float(v.std(ddof=1)) if len(v)>1 else None,'min':float(v.min()) if len(v) else None,'max':float(v.max()) if len(v) else None,'iqr':float(np.quantile(v,.75)-np.quantile(v,.25)) if len(v) else None,'p50':float(np.quantile(v,.5)) if len(v) else None,'p95':float(np.quantile(v,.95)) if len(v) else None,'seed_mean_ci95':ci(v)}
+
+def export():
+    OUT.mkdir(exist_ok=True);summaries=[];allocations=[];requests=[];rejected=[]
+    base=EXP/'results/allocation-v1';meta=json.loads((base/'run.json').read_text())
+    for path in sorted(base.glob('*/summary.json')):
+        s=json.loads(path.read_text());m=json.loads((EXP/'data'/s['dataset_id']/'manifest.json').read_text());s.update(scale=m['scale'],seed=m['seed'],source_commit=meta['source_commit'],dataset_sha256=m['dataset_sha256'],success_rate_pct=100*s['matched']/s['requests']);summaries.append(s)
+        for file,container in [('allocations.csv',allocations),('requests.csv',requests),('rejections.csv',rejected)]:
+            df=pd.read_csv(path.parent/file);df['scale']=m['scale'];df['seed']=m['seed'];df['strategy']=s['strategy'];df['dataset_sha256']=m['dataset_sha256'];df['source_commit']=meta['source_commit'];container.append(df)
+    pd.DataFrame(summaries).to_csv(OUT/'runs.csv',index=False)
+    for file,dfs in [('allocations',allocations),('requests',requests),('rejections',rejected)]:pd.concat(dfs,ignore_index=True).to_csv(OUT/f'{file}.csv',index=False)
+    timing=pd.concat([pd.read_csv(p) for p in sorted((EXP/'results/computation-v1').glob('fork-*.csv'))],ignore_index=True);timing['source_commit']=json.loads((EXP/'results/computation-v1/run.json').read_text())['source_commit'];timing.to_csv(OUT/'computation.csv',index=False)
+    files=list((EXP/'results').rglob('*'))+list((EXP/'data').rglob('*'))
+    dump(OUT/'raw-manifest.json',{'files':[{'path':str(p.relative_to(ROOT)),'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted(files) if p.is_file()],'scope':'immutable observations and realized input manifests, includes failed HTTP runs; no private credentials'})
+
+def analysis():
+    runs=pd.read_csv(OUT/'runs.csv');alloc=pd.read_csv(OUT/'allocations.csv');desc=[];tests=[];common=[];effects=[]
+    perseed=alloc.groupby(['scale','seed','strategy'])[METRICS].mean().reset_index()
+    for scale in SCALES:
+        d=runs[runs.scale==scale]
+        for alg in ALG:
+            x=d[d.strategy==alg];a=alloc[(alloc.scale==scale)&(alloc.strategy==alg)]
+            for metric in ['success_rate_pct','total_ns']:
+                desc.append({'scale':scale,'strategy':alg,'metric':metric,'unit':'percent' if metric=='success_rate_pct' else 'ns',**describe(x[metric])})
+            for metric in METRICS:
+                seedmeans=perseed[(perseed.scale==scale)&(perseed.strategy==alg)][metric]
+                desc.append({'scale':scale,'strategy':alg,'metric':metric,'replication':'seed-level conditional mean; n10; not individual allocations',**describe(seedmeans),'allocated_observations':len(a),'known_observations':int(a[metric].notna().sum()),'total_over_known_allocations':float(a[metric].sum()) if a[metric].notna().any() else None})
+        for metric in ['success_rate_pct',*METRICS[:6]]:
+            source=d if metric=='success_rate_pct' else perseed[perseed.scale==scale]
+            table=source.pivot(index='seed',columns='strategy',values=metric).reindex(columns=ALG).dropna()
+            row={'scale':scale,'metric':metric,'complete_seed_blocks':len(table),'method':'Friedman paired4'}
+            if len(table)<3 or all(np.allclose(table[a],table[ALG[0]]) for a in ALG):row.update(p_value=None,statistic=None,note='Insufficient blocks or all tied; not applicable')
+            else:
+                with warnings.catch_warnings(record=True) as ws:
+                    result=stats.friedmanchisquare(*[table[a] for a in ALG])
+                row.update(p_value=float(result.pvalue),statistic=float(result.statistic),warnings=[str(w.message) for w in ws])
+                if result.pvalue<.05:
+                    pairresults=[]
+                    for a,b in itertools.combinations(ALG,2):
+                        diff=(table[a]-table[b]).to_numpy();nonzero=diff[diff!=0]
+                        if not len(nonzero):pairresults.append({'a':a,'b':b,'p_raw':None,'note':'all zero paired differences'});continue
+                        with warnings.catch_warnings(record=True) as ws:wr=stats.wilcoxon(diff,zero_method='wilcox',method='auto')
+                        ranks=stats.rankdata(abs(nonzero));effect=(ranks[nonzero>0].sum()-ranks[nonzero<0].sum())/ranks.sum()
+                        pairresults.append({'a':a,'b':b,'p_raw':float(wr.pvalue),'median_difference':float(np.median(diff)),'mean_difference_ci95':ci(diff),'rank_biserial':float(effect),'warnings':[str(w.message) for w in ws]})
+                    valid=sorted([p for p in pairresults if p['p_raw'] is not None],key=lambda p:p['p_raw']);last=0
+                    for i,p in enumerate(valid):last=max(last,min(1,p['p_raw']*(len(valid)-i)));p['p_holm']=last
+                    row['posthoc']=pairresults
+            tests.append(row)
+        # Pairwise matched-request intersections within each identical realized dataset.
+        for seed in sorted(d.seed.unique()):
+            sd=alloc[(alloc.scale==scale)&(alloc.seed==seed)]
+            for a,b in itertools.combinations(ALG,2):
+                ab=sd[sd.strategy==a].merge(sd[sd.strategy==b],on='request_id',suffixes=('_a','_b'))
+                r={'scale':scale,'seed':int(seed),'a':a,'b':b,'common_matched_requests':len(ab),'matched_a':int((sd.strategy==a).sum()),'matched_b':int((sd.strategy==b).sum())}
+                for metric in ['detour_km','freight_thb']:
+                    r[metric+'_a_mean']=float(ab[metric+'_a'].mean()) if len(ab) else None;r[metric+'_b_mean']=float(ab[metric+'_b'].mean()) if len(ab) else None;r[metric+'_paired_mean_difference']=float((ab[metric+'_a']-ab[metric+'_b']).mean()) if len(ab) else None
+                common.append(r)
+    dump(OUT/'descriptive-statistics.json',desc);dump(OUT/'paired-tests.json',tests);pd.DataFrame(common).to_csv(OUT/'common-matched-intersections.csv',index=False)
+    # Explicit nested timings, not independent dataset replicates.
+    timing=pd.read_csv(OUT/'computation.csv');t=timing[~timing.warmup]
+    time_summary=t.groupby(['entering','strategy','fork']).elapsed_ns.agg(n='size',p50=lambda x:x.quantile(.5),p95=lambda x:x.quantile(.95),p99=lambda x:x.quantile(.99),maximum='max').reset_index();time_summary.to_csv(OUT/'computation-summary.csv',index=False)
+    paths=list((EXP/'results').glob('http-*/run.json'));httpframes=[];searchframes=[]
+    for path in paths:
+        if (path.parent/'http.csv').exists():
+            df=pd.read_csv(path.parent/'http.csv');df['experiment_id']=path.parent.name;df['run_status']=json.loads(path.read_text())['status'];httpframes.append(df)
+        if (path.parent/'searches.csv').exists():
+            df=pd.read_csv(path.parent/'searches.csv');df['experiment_id']=path.parent.name;searchframes.append(df)
+    if httpframes:
+        allhttp=pd.concat(httpframes,ignore_index=True);allhttp.to_csv(OUT/'http-all-history.csv',index=False)
+        full=allhttp[allhttp.run_status=='COMPLETE'];full=full[~full.scenario.str.contains('warmup')]
+        if len(full):
+            summary=full.groupby(['experiment_id','scenario','level','endpoint','method']).agg(n=('status','size'),p50_ms=('elapsed_ms',lambda x:x.quantile(.5)),p95_ms=('elapsed_ms',lambda x:x.quantile(.95)),p99_ms=('elapsed_ms',lambda x:x.quantile(.99)),max_ms=('elapsed_ms','max'),unexpected_statuses=('status',lambda x:sum((x<200)|(x>=400))),response_bytes_median=('response_bytes','median')).reset_index();summary.to_csv(OUT/'http-summary.csv',index=False)
+    if searchframes:pd.concat(searchframes,ignore_index=True).to_csv(OUT/'search-completeness.csv',index=False)
+
+
+def nfr():
+    rows=[]
+    def add(id,status,evidence,limits):rows.append({'id':id,'status':status,'evidence':evidence,'limitations':limits})
+    hs=OUT/'http-summary.csv'
+    if hs.exists():
+        http=pd.read_csv(hs);rest=http[http.scenario.isin(['rest','write'])]
+        ok=len(rest)>0 and (rest.n>=100).all() and (rest.p95_ms<=1000).all() and (rest.unexpected_statuses==0).all()
+        add('NFR-01','PASS' if ok else 'FAIL',{'per_endpoint_rows':len(rest),'worst_p95_ms':float(rest.p95_ms.max()) if len(rest) else None,'threshold_ms':1000},'Declared primary general REST and profile PATCH100 observations each; normal-load lifecycle writes have lower per-endpoint N, reported separately. Local shared hardware only.')
+        matching=http[http.scenario.str.fullmatch(r'matching-\d+-measured')]
+        ok=len(matching)==4 and (matching.n>=100).all() and (matching.p95_ms<=10000).all() and (matching.unexpected_statuses==0).all()
+        add('NFR-03','PASS' if ok else 'FAIL',{'scenario_rows':len(matching),'worst_p95_ms':float(matching.p95_ms.max()) if len(matching) else None,'threshold_ms':10000},'Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. External LIVE NOT_VERIFIED; no production-capacity claim.')
+    else:
+        add('NFR-01','NOT_VERIFIED',{},'No complete HTTP run');add('NFR-03','NOT_VERIFIED',{},'No complete HTTP run; failures preserved')
+    timing=pd.read_csv(OUT/'computation-summary.csv');five=timing[timing.entering==500];ok=len(five)==12 and (five.p95<=2e9).all() and (five.n>=30).all()
+    add('NFR-02','PASS' if ok else 'FAIL',{'fork_strategy_groups':len(five),'worst_p95_ms':float(five.p95.max()/1e6),'threshold_ms':2000,'entering_candidates':500},'3separate JVM forks;FF short-circuit explicit;precomputed synthetic metrics, no HTTP/DB. Warmups not replications; GC count recorded, GC-time not captured in primary harness.')
+    complete=[]
+    for path in (EXP/'results').glob('http-*/run.json'):
+        if json.loads(path.read_text())['status']=='COMPLETE':complete.append(path.parent)
+    if complete:
+        p=complete[-1];level=pd.read_csv(p/'load-levels.csv');integ=pd.read_csv(p/'integrity.csv');h=pd.read_csv(p/'http.csv');normal=h[h.scenario=='normal-load'];ok=20 in level.level.values and (integ.violations==0).all() and normal.status.between(200,299).all()
+        add('NFR-04','PASS' if ok else 'FAIL',{'max_simultaneous_clients':int(level.level.max()),'normal_http_operations':len(normal),'normal_failures':int((~normal.status.between(200,299)).sum()),'invariant_checks':len(integ),'violations':int(integ.violations.sum())},'20independent clients with40role accounts/sessions; bounded arrival/think time, independent resources; no claim for arbitrary production load; intentional409/503 separate.')
+        seed=json.loads((p/'seed-manifest.json').read_text());ok=seed['trips']==1000 and seed['requests']==2000
+        add('NFR-05','PASS' if ok else 'FAIL',seed,'Actual fresh MySQL counts plus pagination/matching/booking/tracking/impact/admin/EXPLAIN/storage. Initial allOPEN, status mix created through real lifecycle; local DB only.')
+    else:add('NFR-04','NOT_VERIFIED',{},'No complete20client run');add('NFR-05','NOT_VERIFIED',{},'Persisted seed available but complete workflow verification missing')
+    add('NFR-20','NOT_VERIFIED',{'actual_participants':0,'owner_response':'No participants; prepare materials'},'Thai protocol/consent/task sheets/custom7item questionnaire/private importer only. No AI/hypothetical participants.')
+    regression=ROOT/'tests/reports/phase8/regression-summary.json'
+    if regression.exists():
+        r=json.loads(regression.read_text());coverage=r.get('coverage',{});ok=r.get('status')=='PASS' and all(coverage.get(k,0)>=80 for k in ['domain','matching'])
+        add('NFR-25','PASS' if ok else 'NOT_VERIFIED',r,'Full baseline tests unchanged; experiment harness excluded from production coverage.')
+    else:add('NFR-25','NOT_VERIFIED',{},'Final clean regression/coverage pending; historical coverage not current Phase8 evidence')
+    rows.sort(key=lambda x:int(x['id'].split('-')[1]));dump(OUT/'nfr-evaluation.json',rows)
+    (ROOT/'tests/reports/phase8/nfr-evaluation.json').write_text((OUT/'nfr-evaluation.json').read_text())
+    return rows
+
+
+def charts():
+    import matplotlib;matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    CHARTS.mkdir(exist_ok=True);plt.rcParams['svg.hashsalt']='backhaul-phase8-v1';plt.rcParams.update({'font.size':10,'figure.figsize':(9,5),'axes.spines.top':False,'axes.spines.right':False})
+    runs=pd.read_csv(OUT/'runs.csv');alloc=pd.read_csv(OUT/'allocations.csv');timing=pd.read_csv(OUT/'computation.csv');timing=timing[~timing.warmup]
+    def save(fig,name,source):
+        fig.text(.01,.005,source,fontsize=7);fig.tight_layout(rect=[0,.04,1,1]);fig.savefig(CHARTS/f'{name}.png',dpi=300);fig.savefig(CHARTS/f'{name}.svg',metadata={'Date':None});plt.close(fig)
+    def notice(number,title,message):
+        fig,ax=plt.subplots();ax.axis('off');ax.text(.5,.65,title,ha='center',fontsize=14);ax.text(.5,.42,message,ha='center',va='center',wrap=True,fontsize=11);save(fig,number,'Evidence gap; no fabricated observations')
+    fig,axes=plt.subplots(1,3,figsize=(12,4),sharey=True)
+    for ax,scale in zip(axes,SCALES):
+        for j,a in enumerate(ALG):
+            x=runs[(runs.scale==scale)&(runs.strategy==a)].success_rate_pct;bounds=ci(x);mean=x.mean();ax.bar(j,mean,color=COLORS[j]);ax.errorbar(j,mean,yerr=[[mean-bounds[0]],[bounds[1]-mean]],color='black',capsize=4)
+        ax.set_title(f'{scale}: n=10 paired seeds');ax.set_xticks(range(4),['FF','Distance','Cost','Balanced'],rotation=25);ax.set_ylabel('Allocated / all requests (%)')
+    save(fig,'01-matching-success','Mode A;95% seed-bootstrap mean CI;30datasets/120complete runs;synthetic metrics')
+    fig,ax=plt.subplots()
+    for a,c in zip(ALG,COLORS):
+        d=timing[timing.strategy==a];g=d.groupby('entering').elapsed_ns;ax.plot(g.median().index,g.median()/1e6,'o-',color=c,label=a+' median');ax.plot(g.quantile(.95).index,g.quantile(.95)/1e6,'--',color=c,label=a+' p95')
+    ax.set(xlabel='Actual entering candidates',ylabel='Computation ms (log scale)',yscale='log',title='Ready-route production Java;90 recorded samples/point');ax.legend(fontsize=7,ncol=2);save(fig,'02-computation-scaling','Mode B;3forks x30nested timing samples;8warmups excluded;FF can short-circuit')
+    fig,ax=plt.subplots();data=[alloc[alloc.strategy==a].detour_km for a in ALG];ax.boxplot(data,tick_labels=['FF','Distance','Cost','Balanced'],showfliers=False);ax.set(ylabel='Detour km per allocation',title='Conditional allocation distribution; different matched sets');save(fig,'03-detour-distribution','Mode A pooled descriptive allocations;not independent seed replicates;see common-intersections CSV')
+    fig,axes=plt.subplots(1,2,figsize=(11,4))
+    for j,a in enumerate(ALG):
+        d=alloc[alloc.strategy==a];axes[0].bar(j,d.freight_thb.mean(),color=COLORS[j]);axes[1].bar(j,len(d),color=COLORS[j]);axes[0].text(j,d.freight_thb.mean(),f'N={len(d)}',ha='center',va='bottom',fontsize=8)
+    for ax in axes:ax.set_xticks(range(4),['FF','Distance','Cost','Balanced'],rotation=20)
+    axes[0].set(ylabel='THB per matched request',title='Conditional freight');axes[1].set(ylabel='Allocated requests',title='Coverage; unmatched cost is missing');save(fig,'04-cost-and-coverage','120complete runs;common-request fair comparisons exported separately;no zero cost assigned to unmatched')
+    fig,axes=plt.subplots(1,2,figsize=(11,4))
+    for ax,metrics,title in [(axes[0],['weight_share_pct','volume_share_pct'],'Reserved share'),(axes[1],['weight_utilization_pct','volume_utilization_pct'],'Full utilization with known original load')]:
+        for j,m in enumerate(metrics):
+            vals=[alloc[alloc.strategy==a][m].mean() for a in ALG];ax.bar(np.arange(4)+(j-.5)*.35,vals,.35,label=m.split('_')[0]);
+            for i,a in enumerate(ALG):ax.text(i+(j-.5)*.35,vals[i],str(int(alloc[alloc.strategy==a][m].notna().sum())),fontsize=6,ha='center')
+        ax.set_xticks(range(4),['FF','Distance','Cost','Balanced'],rotation=20);ax.set(ylabel='Percent',title=title);ax.legend(fontsize=8)
+    save(fig,'05-capacity-coverage','Annotations=known sample N;unknown original load remains null;shares and utilization use distinct denominators')
+    fig,ax=plt.subplots()
+    for a,c in zip(ALG,COLORS):
+        d=alloc[alloc.strategy==a].groupby(['scale','seed'])[['detour_km','freight_thb']].mean();ax.scatter(d.detour_km,d.freight_thb,color=c,label=a,alpha=.7)
+    ax.set(xlabel='Mean detour km / matched request',ylabel='Mean THB / matched request',title='Trade-off: one point per dataset/strategy (n30 each)');ax.legend();save(fig,'06-tradeoffs','Conditional means have different coverage;see01/04/common-matched-intersections;no causal superiority claim')
+    for number,metric,title,unit in [('07-modeled-savings','modeled_cost_saving_thb','Hypothetical modeled savings (not observed benefit)','THB'),('08-modeled-co2','modeled_co2_avoided_kg','Hypothetical modeled CO2 (not measured emissions)','kg CO2')]:
+        fig,ax=plt.subplots()
+        for j,a in enumerate(ALG):
+            d=alloc[alloc.strategy==a][metric];ax.bar(j,d.mean(),color=COLORS[j]);ax.text(j,d.mean(),f'known={d.notna().sum()}\nmissing={d.isna().sum()}',ha='center',va='bottom',fontsize=7)
+        ax.axhline(0,color='black',lw=.8);ax.set_xticks(range(4),['FF','Distance','Cost','Balanced']);ax.set(ylabel=f'{unit} per covered allocation',title=title);save(fig,number,'Production calculator;explicit hypothetical factors/cost reference;negatives/null retained;not real delivery/CO2 evidence')
+    h=OUT/'http-summary.csv'
+    if h.exists():
+        http=pd.read_csv(h);d=http[http.scenario.isin(['rest','write'])];fig,ax=plt.subplots(figsize=(12,6));labels=d.method+' '+d.endpoint;ax.barh(labels,d.p95_ms,color=COLORS[0]);ax.axvline(1000,color='red',ls='--',label='NFR01 p95<=1000ms');ax.set(xlabel='Client wall latency ms',title='Per-endpoint REST p95;100 observations each');ax.legend();save(fig,'09-api-latency','Mode C;isolated realMySQL/session;warmups excluded;login/BCrypt separate;see raw statuses')
+        normal=http[http.scenario=='normal-load'];fig,ax=plt.subplots()
+        for level in sorted(normal.level.unique()):
+            raw=[]
+            for path in (EXP/'results').glob('http-*/http.csv'):
+                if json.loads((path.parent/'run.json').read_text())['status']=='COMPLETE':raw.append(pd.read_csv(path))
+            d=pd.concat(raw);d=d[(d.scenario=='normal-load')&(d.level==level)];ax.scatter(level,d.elapsed_ms.quantile(.95),color=COLORS[0]);ax.annotate(f'N={len(d)}',(level,d.elapsed_ms.quantile(.95)),fontsize=8)
+        ax.set(xlabel='Independent simultaneous clients',ylabel='Normal workload pooled p95 ms',title='Concurrency latency;mix/counts differ, see per-endpoint CSV');ax.set_xticks([1,5,10,20]);ax2=ax.twinx()
+        for path in (EXP/'results').glob('http-*/load-levels.csv'):
+            d=pd.read_csv(path);raw=pd.read_csv(path.parent/'http.csv');d['ops']=[sum((raw.scenario=='normal-load')&(raw.level==v)) for v in d.level];ax2.plot(d.level,d.ops/d.elapsed_seconds,'s--',color=COLORS[1]);ax2.set_ylabel('HTTP operations/s including pacing')
+        save(fig,'10-concurrency','Mode C controlledloopback;40roleaccounts at20clients;counts/pacing are part of workload;not arbitrarycapacity')
+        d=http[http.scenario.str.fullmatch(r'matching-\d+-measured')];fig,ax=plt.subplots();ax.bar(d.scenario,d.p95_ms,color=COLORS[2]);ax.axhline(10000,color='red',ls='--');ax.tick_params(axis='x',rotation=20);ax.set(ylabel='Complete client HTTP p95 ms',title='Measured full-search latency;no invented component breakdown');save(fig,'11-full-search-evidence','100searches/count;provider=local1ms syntheticHTTP;retrieval/scoring/queue spans not instrumented;externalLIVEunverified')
+    else:
+        for n,t in [('09-api-latency','REST latency'),('10-concurrency','Concurrent clients'),('11-full-search-evidence','Full search')]:notice(n,t,'No complete HTTP experiment; failed observations preserved.\nNo performance result is fabricated.')
+    nfrs=nfr();fig,ax=plt.subplots(figsize=(10,4));ax.axis('off');table=ax.table(cellText=[[x['id'],x['status']] for x in nfrs],colLabels=['Original NFR','Observed status'],loc='center',cellLoc='center');table.auto_set_font_size(False);table.set_fontsize(11);table.scale(1,1.6);ax.set_title('Phase8 evidence status;scope/limits in nfr-evaluation.json');save(fig,'12-nfr-status','Local declaredworkload only;no unconditionalPhase8approval;NFR20requiresactualhumans')
+    notice('13-usability-completion','Human task completion: NOT_VERIFIED','Owner confirmed no participants.\nThai protocol and header-only templates prepared.\nNo participant completion bars or simulated humans.');notice('14-usability-questionnaire','Custom questionnaire: NOT_VERIFIED','No actual human responses.\nSeven-item Likert questionnaire is not SUS.\nNo scores or comments invented.')
+    rejects=pd.read_csv(OUT/'rejections.csv');g=rejects.groupby(['reason','strategy'])['count'].sum().unstack().fillna(0).reindex(columns=ALG);fig,ax=plt.subplots(figsize=(11,5));g.plot.bar(ax=ax,color=COLORS);ax.set(ylabel='Visited pair checks (log scale)',yscale='log',title='First rejection reason;FF visits fewer pairs and short-circuits');ax.tick_params(axis='x',rotation=20);save(fig,'15-rejection-reasons','PriorityUNAVAILABLE/CARGO/WEIGHT/VOLUME/DETOUR/BUDGET/TIME/ROUTING/OTHER;counts not request failure rates')
+    dump(OUT/'chart-manifest.json',{'raw_manifest_sha256':sha(OUT/'raw-manifest.json'),'analysis_source_sha256':sha(Path(__file__)),'files':[{'path':str(p.relative_to(ROOT)),'sha256':sha(p)} for p in sorted(CHARTS.glob('*')) if p.is_file()]})
+
+
+def main(command):
+    if command=='export':return export()
+    if command=='analyze':return analysis()
+    if command=='nfr':return nfr()
+    if command=='charts':return charts()

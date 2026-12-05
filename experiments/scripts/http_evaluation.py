@@ -151,7 +151,7 @@ def snapshot(c,label):
 def load(run_id):
     if not run_id:raise SystemExit('--run-id required')
     c=config();out,meta=runner.start_result('load',run_id);records=[];lock=threading.Lock();integrity=[];searches=[];backend=None;provider=None
-    meta.update(replaces_failed_run='http-v1 (auth IP arrival pacing, preserved)',auth_interarrival_seconds=1.1,provider_delay_ms=1,provider_concurrency=4,provider_minimum_interval_ms=0,provider_retries=0,jvm_flags=['-Xms512m','-Xmx2048m'],arrival_policy='250ms think time; matching >=5.1s per actor between arrivals; no retries',http_limitations='client wall includes parsing; localhost shared hardware; external LIVE capacity not verified')
+    meta.update(replaces_failed_run='http-v1 auth pacing; http-v2 explicitly aborted for preidentified diagnostic-column bug; both preserved',auth_interarrival_seconds=1.1,provider_delay_ms=1,provider_concurrency=4,provider_minimum_interval_ms=0,provider_retries=0,jvm_flags=['-Xms512m','-Xmx2048m'],arrival_policy='250ms think time; matching >=5.1s per actor between arrivals; no retries',http_limitations='client wall includes parsing; localhost shared hardware; external LIVE capacity not verified')
     try:
         shutil.copyfile(WORK/'seed-manifest.json',out/'seed-manifest.json')
         (out/'database-before.tsv').write_text(sql(c,"SELECT 'trips' metric,COUNT(*) n FROM backhaul_trips UNION ALL SELECT 'requests',COUNT(*) FROM shipment_requests; SELECT VERSION(); SELECT role,status,COUNT(*) FROM users GROUP BY role,status; SELECT status,COUNT(*) FROM backhaul_trips GROUP BY status; SELECT status,COUNT(*) FROM shipment_requests GROUP BY status; SELECT @@transaction_isolation,@@innodb_buffer_pool_size,@@max_connections; SELECT SUM(data_length+index_length) storage_bytes FROM information_schema.tables WHERE table_schema=DATABASE();"))
@@ -188,6 +188,7 @@ def load(run_id):
                 items=answer.get('items',[])
                 searches.append({'scenario':count,'warmup':i<10,'user_alias':user.alias,'request_id':rid,'evaluated_count':answer.get('evaluatedCount'),'eligible_count':answer.get('eligibleCount'),'routing_unavailable_count':answer.get('routingUnavailableCount'),'partial':answer.get('partial'),'route_http_attempts':attempts,'returned_items':len(items),'expected_prefiltered_candidates':count,'note':'evaluatedCount is prefilter population; actual routed comparisons=attempts/2'})
                 if len(items)!=count or attempts!=count*2:raise RuntimeError('Candidate completeness mismatch; output retained')
+            dump_csv(out/'http.csv',records);dump_csv(out/'searches.csv',searches);dump_csv(out/'provider.csv',Provider.events)
             print(f'Complete HTTP matching {count} candidates x100 recorded +10 warmup',flush=True)
         # Acquire one authoritative quote for booking/read setup; no payload is logged.
         quote=shippers[0].call('GET','/api/v1/requests/81/matches/1/route',expected=200,record=False)
@@ -206,7 +207,7 @@ def load(run_id):
         capacity=lambda w,v:{'weightKg':w,'volumeM3':v}
         def journey(i,level,repetition):
             shipper=shippers[i];carrier=carriers[i]
-            vehicle=carrier.call('POST','/api/v1/vehicles',{'licensePlate':f'P8-L{level}-{i}-{repetition}','vehicleType':'TRUCK','maximumCapacity':capacity('3000','20'),'supportedCargo':['GENERAL']},scenario='normal-load',level=level,expected=201)
+            vehicle=carrier.call('POST','/api/v1/vehicles',{'licensePlate':f'P8-{run_id}-L{level}-{i}-{repetition}','vehicleType':'TRUCK','maximumCapacity':capacity('3000','20'),'supportedCargo':['GENERAL']},scenario='normal-load',level=level,expected=201)
             trip=carrier.call('POST','/api/v1/trips',{'vehicleId':vehicle['id'],'origin':location('Origin','18.7','99'),'destination':location('Destination','13.7','100.5'),'departureAt':ts(0),'latestArrivalAt':ts(14),'advertisedCapacity':capacity('600','3'),'maxDetourKm':'50','basePriceThb':'100','detourRateThbPerKm':'10'},scenario='normal-load',level=level,expected=201)
             request=shipper.call('POST','/api/v1/requests',{'cargo':{'name':'SYNTHETIC load','category':'GENERAL','capacity':capacity('300','1'),'requiresTemperatureControl':False,'isHazardous':False},'pickup':location('Pickup','18.5','99.1'),'dropoff':location('Dropoff','13.8','100.6'),'earliestPickupAt':ts(0),'latestPickupAt':ts(3),'deliveryDeadlineAt':ts(13),'budgetThb':'2500','maxDetourKm':'50'},scenario='normal-load',level=level,expected=201)
             shipper.call('PATCH',f"/api/v1/requests/{request['id']}",{'rowVersion':request['rowVersion'],'budgetThb':'2501'},scenario='normal-load',level=level,expected=200)
@@ -239,11 +240,12 @@ def load(run_id):
         shippers[0].call('GET','/api/v1/requests/81/matches/1/route',scenario='provider-malformed',expected=503)
         Provider.mode='normal'
         integrity+=snapshot(c,'final')
-        (out/'database-after.tsv').write_text(sql(c,"SELECT status,COUNT(*) FROM backhaul_trips GROUP BY status; SELECT status,COUNT(*) FROM shipment_requests GROUP BY status; SELECT status,COUNT(*) FROM bookings GROUP BY status; SELECT event_name,COUNT_STAR,SUM_TIMER_WAIT FROM performance_schema.events_waits_summary_global_by_event_name WHERE event_name LIKE '%lock%' ORDER BY SUM_TIMER_WAIT DESC LIMIT 10; SELECT DIGEST_TEXT,COUNT_STAR,SUM_TIMER_WAIT,ROWS_EXAMINED,ROWS_SENT FROM performance_schema.events_statements_summary_by_digest WHERE SCHEMA_NAME=DATABASE() ORDER BY SUM_TIMER_WAIT DESC LIMIT 20; SHOW GLOBAL STATUS WHERE Variable_name IN ('Threads_connected','Threads_running','Innodb_deadlocks','Innodb_row_lock_waits','Innodb_row_lock_time','Questions','Slow_queries');"))
+        dump_csv(out/'load-levels.csv',levels)
+        (out/'database-after.tsv').write_text(sql(c,"SELECT status,COUNT(*) FROM backhaul_trips GROUP BY status; SELECT status,COUNT(*) FROM shipment_requests GROUP BY status; SELECT status,COUNT(*) FROM bookings GROUP BY status; SELECT event_name,COUNT_STAR,SUM_TIMER_WAIT FROM performance_schema.events_waits_summary_global_by_event_name WHERE event_name LIKE '%lock%' ORDER BY SUM_TIMER_WAIT DESC LIMIT 10; SELECT DIGEST_TEXT,COUNT_STAR,SUM_TIMER_WAIT,SUM_ROWS_EXAMINED,SUM_ROWS_SENT FROM performance_schema.events_statements_summary_by_digest WHERE SCHEMA_NAME=DATABASE() ORDER BY SUM_TIMER_WAIT DESC LIMIT 20; SHOW GLOBAL STATUS WHERE Variable_name IN ('Threads_connected','Threads_running','Innodb_deadlocks','Innodb_row_lock_waits','Innodb_row_lock_time','Questions','Slow_queries');"))
         (out/'gc-heap.txt').write_text(subprocess.check_output([str(runner.JAVA_HOME/'bin/jcmd'),str(backend.pid),'GC.heap_info'],text=True))
         dump_csv(out/'load-levels.csv',levels);meta['status']='COMPLETE'
-    except Exception as error:
-        meta['status']='FAILED';meta['exception_type']=type(error).__name__;meta['sanitized_error']=str(error)[:400];raise
+    except BaseException as error:
+        meta['status']='ABORTED' if isinstance(error,KeyboardInterrupt) else 'FAILED';meta['exception_type']=type(error).__name__;meta['sanitized_error']=str(error)[:400];raise
     finally:
         if 'stop' in locals():stop.set();dump_csv(out/'resources.csv',monitor)
         dump_csv(out/'http.csv',records);dump_csv(out/'searches.csv',searches);dump_csv(out/'integrity.csv',integrity);dump_csv(out/'provider.csv',Provider.events)
