@@ -36,7 +36,7 @@ def main():
     p95=http['worst_uninstrumented_measured_p95_ms']
     status=f'PR #9 merged / main `610d0496562c41f07895f02b23e6c12c85a12f94`; Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) PASS on exact merged head. Owner accepts Phase8 conditionally pending P8-001/NFR03.'
     outcome=f'Follow-up: {searches} complete1000-candidate searches (30warmup+300measured; diagnostic100 excluded from latency adjudication), {calls:,} providercalls, {partials} partials. Uninstrumented worstcohort p95={p95:.3f}ms; NFR03 latency-target **{http["latency_target_status"]}**. Original v3 partial999/1000 retained; cause **UNCONFIRMED**, reliability/exit **NOT_VERIFIED pending explicit owner residual-risk decision**. No automatic incident closure.'
-    sensitivity=f'Separate S1 trip-fixed sensitivity: {s1["complete_runs"]}additionalruns/{s1["datasets"]}datasets/{s1["request_observations"]:,}requests/{s1["simulated_allocations"]:,}simulatedallocations; primary120/30/52000/18979 unchanged. Original route metrics varied across requests for the same trip; S1 fixes baseline pertrip while retaining signed pair increments. Neither model establishes geographic/road validity.'
+    sensitivity=f'Separate S1 trip-fixed sensitivity: {s1["complete_runs"]}additionalruns/{s1["datasets"]}datasets/{s1["request_observations"]:,}requests/{s1["simulated_allocations"]:,}simulatedallocations; primary120/30/52000/18979 unchanged. V1 inconsistent baselines found in{s1["route_baselines"]["original_inconsistent_trips"]:,}/{s1["route_baselines"]["trips_assessed"]:,}trips. S1 audited{s1["route_baselines"]["route_pairs_audited"]:,}pairs: fixed originalkm/duration pertrip, unchanged signed increments/detours. Neither model establishes geographic/road validity.'
     checks=f'New full regression PASS: {reg["backend"]["tests"]}backend, {reg["frontend_unit_tests"]}frontendunit, 16realbackend browser+4public, {reg["contract_checks"]}contracts,18UML; no failures/errors/skips or hidden retries. Domain{reg["coverage"]["domain"]:.2f}%/matching{reg["coverage"]["matching"]:.2f}% coverage. Preserved {summary["preservation"]["protected_application_workflow_uml_files"]}protected files and all original raw evidence.'
     limits='NFR20 **WAIVED for MVP**, not PASS; actualhumanparticipants0. ExternalLIVEcapacity/trucksuitability and P7-007palette documentation remain limitations. No Phase9/10/deployment/automaticmerge. Current public exports use symbolic workstation paths; old archive paths are listed without rewriting historical evidence.'
     block='## Current Phase 8 independent-review follow-up — 2026-12-06\n\n'+status+'\n\n'+outcome+'\n\n'+sensitivity+'\n\n'+checks+'\n\n'+limits
@@ -69,8 +69,9 @@ def main():
         [r['run_id'],r['n'],f'{r["latency_ms"]["p50"]:.3f}',f'{r["latency_ms"]["p95"]:.3f}',f'{r["latency_ms"]["p99"]:.3f}',
          sum(x['partial_responses'] for x in all_rows if x['run_id']==r['run_id']),sum(x['provider_calls'] for x in all_rows if x['run_id']==r['run_id']),
          'excluded: observer/JFR' if r['diagnostic'] else 'uninstrumented'] for r in measured])
-    tradeoffs=table(['Scale','Strategy','V1 success %','S1 success %','Paired change pp (mean/10seeds)'],[
-        [r['scale'],r['strategy'],f'{r["original_mean_success_pct"]:.3f}',f'{r["s1_mean_success_pct"]:.3f}',f'{r["paired_success_difference_pp"]:+.3f}'] for r in s1['per_scale_strategy']])
+    tradeoffs=table(['Scale','Strategy','V1 success %','S1 success %','Paired change pp (mean/10seeds)','95% paired-seed CI pp'],[
+        [r['scale'],r['strategy'],f'{r["original_mean_success_pct"]:.3f}',f'{r["s1_mean_success_pct"]:.3f}',f'{r["paired_success_difference_pp"]:+.3f}',
+         '['+', '.join(f'{x:+.3f}' for x in r['paired_seed_mean_difference_ci95_pp'])+']'] for r in s1['per_scale_strategy']])
     report='''# Phase 8 independent review — final verification report (2026-12-06)
 
 งานตรวจตามขอบเขตที่อนุมัติเสร็จแล้ว ผลไม่ใช่การประกาศ incident fixed หรือ unconditional Phase8 approval.

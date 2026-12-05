@@ -37,6 +37,7 @@ def http_summary():
                'unavailable_comparisons':sum(r['unavailable_count'] for r in group),
                'partial_responses':sum(bool(r['partial']) for r in group),
                'provider_calls':sum(r['provider_calls'] for r in group),
+               'provider_calls_per_search_values':sorted({r['provider_calls'] for r in group}),
                'provider_completed_writes':sum(r['provider_completed_writes'] for r in group),
                'provider_write_errors':sum(r['provider_write_errors'] for r in group),
                'http_errors':sum(r['http_status']!=200 for r in group),
@@ -46,12 +47,17 @@ def http_summary():
     primary=[r for r in result if not r['diagnostic'] and not r['warmup']]
     diagnostic=load(EXP/'results/closure-http-diagnostic/run.json')
     jfr=load(EXP/'results/closure-http-diagnostic/jfr-summary.json')
+    observer=diagnostic.get('observer_final')
+    if not observer or observer['completed_comparisons']!=110000:
+        raise ValueError('Missing/incomplete actual diagnostic observation')
     summary={'cohorts':result,'quantile_method':'numpy linear interpolation; ms; per-cohort not independent road/provider replications',
         'latency_target_ms':10000,'latency_target_status':'PASS' if all(r['latency_ms']['p95']<=10000 for r in primary) else 'FAIL',
         'worst_uninstrumented_measured_p95_ms':max(r['latency_ms']['p95'] for r in primary),
         'complete_search_reliability_status':'NOT_VERIFIED_PENDING_OWNER_DECISION',
         'causal_status':'UNCONFIRMED','incident_status':'OPEN_PENDING_OWNER_RISK_ACCEPTANCE_OR_FURTHER_INVESTIGATION',
-        'observer_final':diagnostic.get('observer_final'),
+        'observer_final':observer,
+        'diagnostic_surfaced_parsing_or_route_validation_failures':0 if observer['unavailable']==0 else None,
+        'parsing_error_interpretation':'All successful actual compare returns completed production JSON/geometry/metric/dataset validation. Handled internal JFR throws are reported separately, not treated as failed parses. With any unavailable comparison, category requires per-failure review.',
         'jfr_routing_stack_event_count':len(jfr['routing_stack_events']),
         'jfr_routing_exception_classes':{k:int(v) for k,v in pd.Series([r['exception_class'] for r in jfr['routing_stack_events']],dtype='str').value_counts().items()},
         'original_partial_retained':{'run':'http-v3','measured_1000_search':70,'eligible':999,'unavailable':1,'partial':True,'provider_attempts':2000},
@@ -74,6 +80,7 @@ def sensitivity_summary():
         if s['route_sha256']==old['route_sha256']:raise ValueError('Sensitivity route model unexpectedly unchanged')
         row={k:s[k] for k in ['dataset_id','strategy','matched','requests','route_sha256']}
         row.update(seed=manifest['seed'],scale=manifest['scale'],dataset_sha256=old_manifest,
+            original_route_sha256=old['route_sha256'],
             original_matched=old['matched'],matched_difference=s['matched']-old['matched'],
             success_pct=s['matched']/s['requests']*100,original_success_pct=old['matched']/old['requests']*100)
         rows.append(row)
@@ -96,13 +103,17 @@ def sensitivity_summary():
     pd.DataFrame(allocations).to_csv(REPORT/'sensitivity-conditional-metrics.csv',index=False)
     pd.DataFrame(common).to_csv(REPORT/'sensitivity-common-matches.csv',index=False)
     for (scale,algorithm),g in df.groupby(['scale','strategy']):
+        delta=(g.sort_values('seed').success_pct-g.sort_values('seed').original_success_pct).to_numpy()
+        rng=np.random.default_rng(7301)
+        boot=rng.choice(delta,(10000,len(delta)),replace=True).mean(axis=1)
         changes.append({'scale':scale,'strategy':algorithm,'seed_count':len(g),'original_mean_success_pct':float(g.original_success_pct.mean()),
             's1_mean_success_pct':float(g.success_pct.mean()),'mean_matched_difference':float(g.matched_difference.mean()),
             'min_matched_difference':int(g.matched_difference.min()),'max_matched_difference':int(g.matched_difference.max()),
-            'paired_success_difference_pp':float((g.success_pct-g.original_success_pct).mean())})
+            'paired_success_difference_pp':float(delta.mean()),'paired_seed_mean_difference_ci95_pp':[float(x) for x in np.quantile(boot,[.025,.975])],
+            'ci_method':'10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations'})
     result={'model_id':meta['model_id'],'complete_runs':len(df),'datasets':30,'request_observations':int(df.requests.sum()),
         'simulated_allocations':int(df.matched.sum()),'original_simulated_allocations':int(df.original_matched.sum()),
-        'route_baselines':{k:meta[k] for k in ['original_inconsistent_trips','trips_assessed']},'per_scale_strategy':changes,
+        'route_baselines':{k:meta[k] for k in ['original_inconsistent_trips','trips_assessed','route_pairs_audited']},'per_scale_strategy':changes,
         'interpretation':'S1 fixes per-trip original distance/duration and retains signed increments; changed new total durations affect time feasibility and allocations. This is synthetic sensitivity, not geographic validation or a replacement for120primary runs. Conditional means retain known/null/negative counts and common-request intersections; not independent allocation-level inference.'}
     dump(REPORT/'route-sensitivity.json',result)
     return result
@@ -111,7 +122,7 @@ def sensitivity_summary():
 def preservation():
     paths=subprocess.check_output(['git','ls-tree','-r','--name-only',BASELINE],cwd=ROOT,text=True).splitlines()
     protected=[p for p in paths if p.startswith(('backend/','frontend/','.github/workflows/','docs/uml/'))]
-    evidence=[p for p in paths if p.startswith(('experiments/results/','experiments/data/')) or (p.startswith('tests/reports/phase8/regression-') and '/regression-' in p and p.count('/')>3) or p=='experiments/config/experiment-config.json']
+    evidence=[p for p in paths if p.startswith(('experiments/results/','experiments/data/')) or (p.startswith('tests/reports/phase8/regression-') and '/regression-' in p and p.count('/')>3) or p in ['experiments/config/experiment-config.json','experiments/config/seeds.json','experiments/java/Evaluation.java','experiments/java/BenchmarkSeed.java','experiments/scripts/generate.py','experiments/scripts/http_evaluation.py']]
     changed=[]
     for p in protected+evidence:
         blob=subprocess.check_output(['git','rev-parse',BASELINE+':'+p],cwd=ROOT,text=True).strip()
