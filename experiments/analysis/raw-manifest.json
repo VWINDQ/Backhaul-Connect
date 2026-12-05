@@ -1,0 +1,3150 @@
+{
+  "files": [
+    {
+      "path": "experiments/data/LARGE-1001/manifest.json",
+      "sha256": "45114b1b0b362e180bc3df3c7ac400ae86480c2fc2426646241aa6035457b969",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1001/requests.tsv",
+      "sha256": "64917b9d4c0a80ede1600250c4bbef2c4a22d1315d4fc7ae43fc9291da943211",
+      "bytes": 44092
+    },
+    {
+      "path": "experiments/data/LARGE-1001/trips.tsv",
+      "sha256": "497ad253649d11de3d06e350f434cc20e237e4f15f20a1ed1a2894483a9e4d5b",
+      "bytes": 24589
+    },
+    {
+      "path": "experiments/data/LARGE-1002/manifest.json",
+      "sha256": "ab3a19a05e6e57dd0b98d1c6a995d991ad09e38e1a25ac6fda41c87b46bb5fdc",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1002/requests.tsv",
+      "sha256": "259a66d5c82d7ecc33038c8bcfccb21e0e5b19e850f9beec1c3274d85e3b9d8e",
+      "bytes": 44181
+    },
+    {
+      "path": "experiments/data/LARGE-1002/trips.tsv",
+      "sha256": "c9f1d43b7decd885ba6d4e994b5835e4245accc987c6b5f1c9d4b3e541f44f76",
+      "bytes": 24736
+    },
+    {
+      "path": "experiments/data/LARGE-1003/manifest.json",
+      "sha256": "db5f48f35a0eb497ff20f79ca8b5307fa94119de11c14c3780167ba62c58d63c",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1003/requests.tsv",
+      "sha256": "3fc099099be269e65ad5be1666d6ae1a780dfc7d8180f2f286e8f9504e10b3b2",
+      "bytes": 44243
+    },
+    {
+      "path": "experiments/data/LARGE-1003/trips.tsv",
+      "sha256": "8a755a5efead5ff2c292f1a1b3a423e412521d71597f011c9a01a44c46f87fbe",
+      "bytes": 24649
+    },
+    {
+      "path": "experiments/data/LARGE-1004/manifest.json",
+      "sha256": "1e871169a56128282f0772876a80768a723cb78df7b5869ba1f431b2fb169a7c",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1004/requests.tsv",
+      "sha256": "7dc26b8957d18df2046c46cc6623eb20df518aabee1714efaab95a82bf7cd28b",
+      "bytes": 44214
+    },
+    {
+      "path": "experiments/data/LARGE-1004/trips.tsv",
+      "sha256": "4bf7434aeaaa47fd22fb63924cd2056d5dfb679df63eccf1c3a1b8a1736a4697",
+      "bytes": 24665
+    },
+    {
+      "path": "experiments/data/LARGE-1005/manifest.json",
+      "sha256": "6f235a01c4996daf4a2203025e6f900969df7141e2758290189a397327d6cff3",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1005/requests.tsv",
+      "sha256": "b4d07ebe92acaa6bdce4878644e5ec0b8c787a3d2a4ac3ccdb7add802be3f2ba",
+      "bytes": 44123
+    },
+    {
+      "path": "experiments/data/LARGE-1005/trips.tsv",
+      "sha256": "4cfb74d46331df70942912ce8ab9b35da083d86388cd4af5b7a43358b3a46bb6",
+      "bytes": 24607
+    },
+    {
+      "path": "experiments/data/LARGE-1006/manifest.json",
+      "sha256": "e82b8a1226c3fe5c1dce463ff5dfb90a0bf754088f62d2e1a7e9c04eeb5dd7f9",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1006/requests.tsv",
+      "sha256": "fdc7c0a6951547cf8f58edd04de0af7f6f1e21e3f74acdd28624a674ba975cb2",
+      "bytes": 44107
+    },
+    {
+      "path": "experiments/data/LARGE-1006/trips.tsv",
+      "sha256": "5f47381f945819407beca17df0c98231ba70ba788f2d56337814030c15621889",
+      "bytes": 24567
+    },
+    {
+      "path": "experiments/data/LARGE-1007/manifest.json",
+      "sha256": "10307e17cbc5f307d520e8e9abce67e9283548bdf33c64f55a0d6560326e43f4",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1007/requests.tsv",
+      "sha256": "48467297df9fea31155c0186dbda3c5f6c6add9cee5f1a0e36ae546d806c9330",
+      "bytes": 44179
+    },
+    {
+      "path": "experiments/data/LARGE-1007/trips.tsv",
+      "sha256": "f94c6712c32afa2be84e5546fac766ed42abfa15aa2bd259d4f2733c7206b055",
+      "bytes": 24534
+    },
+    {
+      "path": "experiments/data/LARGE-1008/manifest.json",
+      "sha256": "b627a2427e2383aae67ccd013a15e5d7fc6c66bab04642750dda03ce29d899be",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1008/requests.tsv",
+      "sha256": "6db9210dcd31c41ebaff979f08269760b52e06d043bb39fd8b26099eb8b7378a",
+      "bytes": 44221
+    },
+    {
+      "path": "experiments/data/LARGE-1008/trips.tsv",
+      "sha256": "b892023b35d06f4a407fd3564a682171931907370b208b65cecdb5ef8b772b43",
+      "bytes": 24567
+    },
+    {
+      "path": "experiments/data/LARGE-1009/manifest.json",
+      "sha256": "9c1109a20b3186c39ff94c989d8fbb67e9e545e772c7fddf60f210d1e4e16d3f",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1009/requests.tsv",
+      "sha256": "bef8d823215e92a05d33df8ab33b5b3a78f7b7a7e859f1dbf2a30792e6c8676e",
+      "bytes": 44119
+    },
+    {
+      "path": "experiments/data/LARGE-1009/trips.tsv",
+      "sha256": "2c8505cb9a6b13c82bc04b6d3dc7f0ea92aab70b24f58178cce2f82120622f68",
+      "bytes": 24602
+    },
+    {
+      "path": "experiments/data/LARGE-1010/manifest.json",
+      "sha256": "779ef7cbcca15369215fcad1bf09125f5608f13421c3f965ad393a31b45c8193",
+      "bytes": 1029
+    },
+    {
+      "path": "experiments/data/LARGE-1010/requests.tsv",
+      "sha256": "07714bc0d31907bdfc09ae2d0b7239977f938a403f67fe8fd99893562bcb2c0c",
+      "bytes": 44051
+    },
+    {
+      "path": "experiments/data/LARGE-1010/trips.tsv",
+      "sha256": "f660efd0a3939e4f3649d1cecac599b31b692626cdb33b1fa892640f4b4c1a71",
+      "bytes": 24610
+    },
+    {
+      "path": "experiments/data/MEDIUM-1001/manifest.json",
+      "sha256": "14dc2b42181be5daaecc0412cbfdf0ab335604de376b3faed96152160a3a03ff",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1001/requests.tsv",
+      "sha256": "dff48cfc15e6cce3f8d34f3fbc8ec7c9551dbc70c87a333b379c4ebf5c946b65",
+      "bytes": 11017
+    },
+    {
+      "path": "experiments/data/MEDIUM-1001/trips.tsv",
+      "sha256": "456e3208611a046900105e6073ae0175a482399585107f8a963b0d263c7d4712",
+      "bytes": 4890
+    },
+    {
+      "path": "experiments/data/MEDIUM-1002/manifest.json",
+      "sha256": "f9afc4342dc14dadd08cfa4127b7bde633ff6930785c67cd021268214d886ecc",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1002/requests.tsv",
+      "sha256": "56db8168f52067a0302f864ae5f3d29c533029581526c1ee20a2a834708e88bf",
+      "bytes": 11008
+    },
+    {
+      "path": "experiments/data/MEDIUM-1002/trips.tsv",
+      "sha256": "532c2963d824d144614427b211c046c555d97b4ce25804046a266f3bab97d517",
+      "bytes": 4927
+    },
+    {
+      "path": "experiments/data/MEDIUM-1003/manifest.json",
+      "sha256": "a181dcdb9d326f4f09d3bf80a64049d2a4dab07dd69b5f2b036e66082c931503",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1003/requests.tsv",
+      "sha256": "e17c7850b6eb39660c19c915a96c41d3af2174bc7c3257b83465102808c83c0b",
+      "bytes": 10995
+    },
+    {
+      "path": "experiments/data/MEDIUM-1003/trips.tsv",
+      "sha256": "aa78d7a3cb2e2b67bdc69a816d84c467e8c01291754a08862c1c5436fb038b3b",
+      "bytes": 4908
+    },
+    {
+      "path": "experiments/data/MEDIUM-1004/manifest.json",
+      "sha256": "5b5202468abcbb896150bbae01f9dfe967d9937c0775eead4b6e69b637e9c728",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1004/requests.tsv",
+      "sha256": "6e14c12f94c07f103c05b43ac0ae0ae560fc0d9dacc3e86a4d1d57bbdd6873c9",
+      "bytes": 11125
+    },
+    {
+      "path": "experiments/data/MEDIUM-1004/trips.tsv",
+      "sha256": "bc29fa42841ee660144ce3d8a814a84ead91ace57ad353d5c8bc5d2d39b44407",
+      "bytes": 4927
+    },
+    {
+      "path": "experiments/data/MEDIUM-1005/manifest.json",
+      "sha256": "cd736d9606d0929e8269e50fdf16f98892e69f8a5c83ee0cf25d33bf02224540",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1005/requests.tsv",
+      "sha256": "cb311875a2da0025a9a0f45b5e13503735ce2a33137d2515c25c899c20bd30d4",
+      "bytes": 10986
+    },
+    {
+      "path": "experiments/data/MEDIUM-1005/trips.tsv",
+      "sha256": "c96511d4ffa36dc67495531571761d620965b6a80321532fedf90dc40a901403",
+      "bytes": 4924
+    },
+    {
+      "path": "experiments/data/MEDIUM-1006/manifest.json",
+      "sha256": "552726847ba06dc1afadc6f1395f583890e32aa408fac491dc1371c9c45e8596",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1006/requests.tsv",
+      "sha256": "03382f76ba612a7acb08b2409f792edda752d88db8f02bb8298307e0648d2ce7",
+      "bytes": 11039
+    },
+    {
+      "path": "experiments/data/MEDIUM-1006/trips.tsv",
+      "sha256": "4ca01cff125ee81a713b7a16f06407fc1cd3fa7bf20b3873deed2ff8d135915c",
+      "bytes": 4925
+    },
+    {
+      "path": "experiments/data/MEDIUM-1007/manifest.json",
+      "sha256": "645fc5a1892d3596cb2eb2a27afac0009a312d33e533625165946f20fad33075",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1007/requests.tsv",
+      "sha256": "0db4d6776d6ce6480ddcfedc85e203678062c593731ed6712647f396c4b02fee",
+      "bytes": 11017
+    },
+    {
+      "path": "experiments/data/MEDIUM-1007/trips.tsv",
+      "sha256": "540635bc068dc264f669ffe2ab077839c7bc36f2c95d2a436211924039c443c1",
+      "bytes": 4905
+    },
+    {
+      "path": "experiments/data/MEDIUM-1008/manifest.json",
+      "sha256": "aca55da8afbc799375876042f2f0443c69ea28b1907e4455964377d13e8923ff",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1008/requests.tsv",
+      "sha256": "b8f7bba11e68e9124c4bf5ffa2d93a7f37fa1bb693d2dd77d65b29a9cc0249e8",
+      "bytes": 11039
+    },
+    {
+      "path": "experiments/data/MEDIUM-1008/trips.tsv",
+      "sha256": "50e6f914e266d5415b459e933ac9648803b62e004591913b1f28079d66744425",
+      "bytes": 4914
+    },
+    {
+      "path": "experiments/data/MEDIUM-1009/manifest.json",
+      "sha256": "8ab2ec76b7a13381a83254dd175b1127f665f600404f334196a040479b538eba",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1009/requests.tsv",
+      "sha256": "7ebd9f51b5db460a3739d1cdaa25cfbbd31b21414961e3fb78c61533f5948af4",
+      "bytes": 11084
+    },
+    {
+      "path": "experiments/data/MEDIUM-1009/trips.tsv",
+      "sha256": "1fd5b3c1c371f0f5d0dc1041b5be58ad7d466b80f1fd657b0d92d1e824145c7b",
+      "bytes": 4936
+    },
+    {
+      "path": "experiments/data/MEDIUM-1010/manifest.json",
+      "sha256": "3e13e3f7251e921b59f3e5a3ec9df06689755711d575f7ffe8e09b5f99c02c27",
+      "bytes": 1026
+    },
+    {
+      "path": "experiments/data/MEDIUM-1010/requests.tsv",
+      "sha256": "6b86ac39710a3ef9fec0536029dba036a2500adadd429a02e7454d4bf8ac4cd3",
+      "bytes": 10974
+    },
+    {
+      "path": "experiments/data/MEDIUM-1010/trips.tsv",
+      "sha256": "9b8f113acfeecd83138eee21710d45f2c3a800d3c718cd6051e8b2f34c026fe9",
+      "bytes": 4938
+    },
+    {
+      "path": "experiments/data/SMALL-1001/manifest.json",
+      "sha256": "be1ce991e4380098325295f88bb1f41c77ebb71d70332eef0997612932fc93a9",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1001/requests.tsv",
+      "sha256": "319afc229988e7622799dfc9b87b81041503d9589421a001cb59a02046db36b2",
+      "bytes": 2235
+    },
+    {
+      "path": "experiments/data/SMALL-1001/trips.tsv",
+      "sha256": "55918cf901d8747418403b21001051cfb714467b6efdefd6c56bc56db3f96613",
+      "bytes": 1092
+    },
+    {
+      "path": "experiments/data/SMALL-1002/manifest.json",
+      "sha256": "568d7b36c3867253ee55a965aff2f77260b164c70fc1a12c37b382c2d82c5e1e",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1002/requests.tsv",
+      "sha256": "21a80b10de1114ae51ec7cb9a1e367759981b77d41cab819a90f7d0e164cb608",
+      "bytes": 2233
+    },
+    {
+      "path": "experiments/data/SMALL-1002/trips.tsv",
+      "sha256": "64de78b64a283e6eabc46649c61cb9430155ae577c0984cb893073e9ae2531ae",
+      "bytes": 1068
+    },
+    {
+      "path": "experiments/data/SMALL-1003/manifest.json",
+      "sha256": "659d85607630efa24ece1fdf82b0803ec70a1438e7569ee857bebda462c45eee",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1003/requests.tsv",
+      "sha256": "c25fd983f47800008e8226dd08fba5e65de7924c43469b429ccafd35bcb63f11",
+      "bytes": 2244
+    },
+    {
+      "path": "experiments/data/SMALL-1003/trips.tsv",
+      "sha256": "21085b1bf3c09c51c3b28e8529c2944b556c7fcab83c20dc0a810ed0a28cd33c",
+      "bytes": 1085
+    },
+    {
+      "path": "experiments/data/SMALL-1004/manifest.json",
+      "sha256": "d17424e815c55fd4bd5220857611bfe323269f6c569d04ad9207fbf96da7aeef",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1004/requests.tsv",
+      "sha256": "6de9c6eadd49dccc9a4ddbe13308c7a0a1efbac6531939274b3fa264403eb7e8",
+      "bytes": 2223
+    },
+    {
+      "path": "experiments/data/SMALL-1004/trips.tsv",
+      "sha256": "19295ae3a008048d83aff6e5068bea2f4958524e9cba95a34bab1848cdde2975",
+      "bytes": 1083
+    },
+    {
+      "path": "experiments/data/SMALL-1005/manifest.json",
+      "sha256": "f0cf0009422c49cfdd288befb529caba4ef77a56a1793b783977c50ea1f51424",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1005/requests.tsv",
+      "sha256": "f6bb089cffea3c533bb954278d3b56528aaa4afda925a614715ffcf505c86101",
+      "bytes": 2245
+    },
+    {
+      "path": "experiments/data/SMALL-1005/trips.tsv",
+      "sha256": "85c1af56639bac914218c3bd3fce7328ffbd72accf414abe4344474d906c5224",
+      "bytes": 1081
+    },
+    {
+      "path": "experiments/data/SMALL-1006/manifest.json",
+      "sha256": "31aaa9b0c8458a55afb34c5ef656f6f9dc670cbabd1ea8d9c457b3ee4bb20730",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1006/requests.tsv",
+      "sha256": "d94f7b5e4a35958036a6ff0d81b2dbf804435c670702ea4211c6868cc544c7de",
+      "bytes": 2252
+    },
+    {
+      "path": "experiments/data/SMALL-1006/trips.tsv",
+      "sha256": "b10ba023cc2847c949d8479c27998bedd1264411a53973a5a0a1c75ff5116c99",
+      "bytes": 1082
+    },
+    {
+      "path": "experiments/data/SMALL-1007/manifest.json",
+      "sha256": "89d23b7200f17b5844d283dc406c142d48d123d70fd2c74d60d4db020207d149",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1007/requests.tsv",
+      "sha256": "18bcc56765a5ab3b68e15ac93071fc93be213dce40604508558242edd3fe01aa",
+      "bytes": 2229
+    },
+    {
+      "path": "experiments/data/SMALL-1007/trips.tsv",
+      "sha256": "1126cf5c5004fd745a99ae46884e8502577e13860284539bff9e1951e1855eb7",
+      "bytes": 1087
+    },
+    {
+      "path": "experiments/data/SMALL-1008/manifest.json",
+      "sha256": "9e5a7e6fe46de97a3cae3c67c3733c959baacdb6a0633fda0d502643f9d905b2",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1008/requests.tsv",
+      "sha256": "756628a7716d425d57a6500d4474e9ea63aeee8322dc4dfb8bbe0e407e49d32b",
+      "bytes": 2241
+    },
+    {
+      "path": "experiments/data/SMALL-1008/trips.tsv",
+      "sha256": "0b93a1fe156c235dfba5b0d1618a6e5459a94a17ab59b25ecd53eb3f992cce4f",
+      "bytes": 1072
+    },
+    {
+      "path": "experiments/data/SMALL-1009/manifest.json",
+      "sha256": "9d6f503de0534e0e946f14a11129f7e1ad3bdfc8fea1005773e1efa4fdc225c3",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1009/requests.tsv",
+      "sha256": "73b4722e04ccba5c22ecfb4ff4c481e7f29e25a43d1e7a27a5d4077c45783882",
+      "bytes": 2232
+    },
+    {
+      "path": "experiments/data/SMALL-1009/trips.tsv",
+      "sha256": "6147f0eca372a5954a97af6ef5929889ce5077390c7ad47cbb1fc7f5ff5062d3",
+      "bytes": 1102
+    },
+    {
+      "path": "experiments/data/SMALL-1010/manifest.json",
+      "sha256": "80e71fac45316bc0b1073cc62476d7a545cdb8b01299ebceaefb1e737645d1fc",
+      "bytes": 1019
+    },
+    {
+      "path": "experiments/data/SMALL-1010/requests.tsv",
+      "sha256": "6ef359a656a33bfdf86d6779ebe8938d5a68395bbe40b96974cd18d0b98c7f0d",
+      "bytes": 2236
+    },
+    {
+      "path": "experiments/data/SMALL-1010/trips.tsv",
+      "sha256": "c27cbfabb70660eebbe22c114b735e43e564064e49c968068b7b301d0011509e",
+      "bytes": 1059
+    },
+    {
+      "path": "experiments/results/STUDY-INDEX.json",
+      "sha256": "8de6bb9b63c467f20ba3477ee7fe8573ce7dfe6686feac0bc79a5ed93fe2fb5e",
+      "bytes": 1273
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-BALANCED/allocations.csv",
+      "sha256": "17ec2d55bae854864957847ee37443f33bfdaaba0024aead5258d563aa9f9473",
+      "bytes": 53806
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-BALANCED/rejections.csv",
+      "sha256": "8d55237ab108303862bf1070e4f9c97b03c2b2dd917f0a8f65c7de295637598e",
+      "bytes": 253
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-BALANCED/requests.csv",
+      "sha256": "daf52bf04888696fd8af46a30eab7d1da66f3f31a1e5d01ab83bdde27f1bd92d",
+      "bytes": 58553
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-BALANCED/summary.json",
+      "sha256": "4212ffe3eedab5a2929bcd09be2cd8fbc1f0d312fcfca1131c337785c365c3e2",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-COST/allocations.csv",
+      "sha256": "2feeadbdaf32f2a4084c98ffc6b216e4e01da19db4ccd52b9d5a01e17500d944",
+      "bytes": 51123
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-COST/rejections.csv",
+      "sha256": "e05512c88b6932526e08c6a0c9218d18c4bd316f9d545896460581a01087fc31",
+      "bytes": 225
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-COST/requests.csv",
+      "sha256": "fe52677ee94f1ef55d91e3153df0e8f6182c672c7ac15ae154c0769a8ceda5e5",
+      "bytes": 54539
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-COST/summary.json",
+      "sha256": "f8df9a092802601db9906988c5668ea8220da61b5b88ae9a12bd6798686fa9a1",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-DISTANCE/allocations.csv",
+      "sha256": "de10c76ff73f999f147439a28cc2934de5b22c38a3c99c915cf8d7c9228cac7e",
+      "bytes": 55277
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-DISTANCE/rejections.csv",
+      "sha256": "bd197217a285f966447e25f697f870e3a11b0c7a4902d35ffdb94fc6ef77ba19",
+      "bytes": 253
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-DISTANCE/requests.csv",
+      "sha256": "8b5c2afb674d25845a272d621abba52e946d0e89e65cf93f48458c3d03536ba1",
+      "bytes": 58581
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-DISTANCE/summary.json",
+      "sha256": "e8010eb44ec2b7d41226da7b5a595eacbb7f2bab5c8880f8f189135cb8ea9b16",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "ce6b0d78d5c3cc86fa32e7420d3f0f43e6d31fe37a3c61e79252d7dca7945368",
+      "bytes": 58173
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "71ce6ea6a054b1fdea4e7fb12a664be99b2d264513308c05cc96e79a5def10da",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-FIRST_FEASIBLE/requests.csv",
+      "sha256": "9fa34b199992903d2ac4e72d0729ac71ea3a945f269d5abb924b7ad9aa37399f",
+      "bytes": 64288
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1001-FIRST_FEASIBLE/summary.json",
+      "sha256": "4d31fa32a6c05e39abd5b3bf820d67d9a4deedf808891d6dda60acf96b009ed3",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-BALANCED/allocations.csv",
+      "sha256": "cc35ec44eac24daf65100641bb6b782ddb70e3b847363559f2cd42b410098d74",
+      "bytes": 55090
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-BALANCED/rejections.csv",
+      "sha256": "96d4ba60e5268772527532565cb20df2fed93c123750c94351ee4ab22e06ae60",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-BALANCED/requests.csv",
+      "sha256": "30a4d9e05bc10d98434e703edfd52ddae8d1b0c6e49afc70a070093a1b31246d",
+      "bytes": 58368
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-BALANCED/summary.json",
+      "sha256": "510c8e9daa1835d3621661859fa569fef5c83d71b9088b08e567e65e2394cf78",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-COST/allocations.csv",
+      "sha256": "c055d0ddc2fde2710b59d2eab94962a071dd6ebd4e0cff22765857fd49acf718",
+      "bytes": 52547
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-COST/rejections.csv",
+      "sha256": "a56fbfc84233dea0ca993379a62c56cb82d1a803b07dbc874e005037e63b6d6c",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-COST/requests.csv",
+      "sha256": "9e4282dc7d9ddaaec5974b4065da222fb06a8fdcd13b10768becf88305f6c697",
+      "bytes": 54339
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-COST/summary.json",
+      "sha256": "3e07349f86c987af9f7623429a0013b14cfaa3119cb7e52da690f44d0bd9a791",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-DISTANCE/allocations.csv",
+      "sha256": "261e42c31c18682c23488e8f2022883cb86d2888c22bef97a450ac480588c7c7",
+      "bytes": 55597
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-DISTANCE/rejections.csv",
+      "sha256": "4184b31d5811d2e99c83baf3e36e817cfed3eaeaf16a4eb4a6bcf716fbb7207f",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-DISTANCE/requests.csv",
+      "sha256": "bd6b22057ecc6d1f36c92ed1952e40d2625636ad43daf4e012c1fe3fb7968281",
+      "bytes": 58328
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-DISTANCE/summary.json",
+      "sha256": "7c8884f7f88f00c90e45617b97e93d3ed7725f3febe85422e912f81815ceb9f4",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "b3f9085d44b3debb4c76a49eb6f43c5308b16bec80128f6168b3b83bde00cbe5",
+      "bytes": 59926
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "a4174fda7e075135f317128e0b601022f35ffe3e9b6737acb72143ee3d6470e4",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-FIRST_FEASIBLE/requests.csv",
+      "sha256": "93a17d196c76b733df9afc20342c573b89ae31af86fc24173d9c0f16ed51346a",
+      "bytes": 64013
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1002-FIRST_FEASIBLE/summary.json",
+      "sha256": "42d8af635df788a047d1fe07a4c7bd80656eeb461f32ef463713ecdb90e32c04",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-BALANCED/allocations.csv",
+      "sha256": "2042e7b88bad39aec37f0f174e8a9559310829eed39931e26933fa46d54a9cf9",
+      "bytes": 53520
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-BALANCED/rejections.csv",
+      "sha256": "2ab4b39444da8774c6a1223e106bcc5d44c6e8b2f6f1abc109102f34ffb72363",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-BALANCED/requests.csv",
+      "sha256": "9b1dcdb1d6b367e19b0598613b4f652e24f3234ea2e1dacd7c1be543cc7a0d3d",
+      "bytes": 58221
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-BALANCED/summary.json",
+      "sha256": "c98c28342e32a3a77ae19a34867a9905ad3299cfa00b1c5a3914d5cfb76cfde5",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-COST/allocations.csv",
+      "sha256": "44df143cdacab9e4f2e425da293e27c23a7a1459e6da9beb155d0fcd4d4f4d0b",
+      "bytes": 50806
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-COST/rejections.csv",
+      "sha256": "51c1a8eee18238ba778b0514a756edf965e297169d97317e8e910d9f7dc84fcf",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-COST/requests.csv",
+      "sha256": "baafc9a6c3111d50e066e5e74c983c2b9262bf9c87809ddd4914ae2bd2500d24",
+      "bytes": 54171
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-COST/summary.json",
+      "sha256": "17f607a7bc576c593bc17747e0577f43fab3868b120b4e1e838222d378433c06",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-DISTANCE/allocations.csv",
+      "sha256": "3cbf818c360b60f5f646ba11ae3354c3c08659d3846026da7528ae422a05e40a",
+      "bytes": 53345
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-DISTANCE/rejections.csv",
+      "sha256": "43d59be12a3c433d66f85b54f86309b5b04b80fec83807303a52bcdddd77d013",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-DISTANCE/requests.csv",
+      "sha256": "4e8fada3c80cc82213bfab3b20465039b6a6a0790aabcd14704ae263054b9dd3",
+      "bytes": 58185
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-DISTANCE/summary.json",
+      "sha256": "8c2ae0a39ec8927a99e0b6f2193d08e7bcf25b865faaed1997f1f47d3ec7bdc5",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "33ef40ac3b89f51e6e5edf314533e7824343419655ed3997fa914a0b28273acc",
+      "bytes": 57658
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "d331dd1eb81daa3aafec0cdc5827a12d0964351d976f240edcf5097ca5b5eba8",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-FIRST_FEASIBLE/requests.csv",
+      "sha256": "bd0d796a6645fba31257bcdb4bb8acb1e382ec95a0da45181b7ef05d7498517e",
+      "bytes": 63894
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1003-FIRST_FEASIBLE/summary.json",
+      "sha256": "6784d5ab4a86a043fa62ef209b654875b245199c2a50312582cb3331e85012e8",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-BALANCED/allocations.csv",
+      "sha256": "2298de843d5352989038a7b1f318c24abf65e57df48131b5cc278751106430ea",
+      "bytes": 53585
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-BALANCED/rejections.csv",
+      "sha256": "782594b2f1d6530c89a6d20b971c264f44f68525e4554c007adabc42f4f2f13a",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-BALANCED/requests.csv",
+      "sha256": "7939d2cdf7aa5848d38c0b7a37ae6a408d637cdd978472aeeec6d4ea60132e10",
+      "bytes": 58505
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-BALANCED/summary.json",
+      "sha256": "d693f2fafa08234b1366cf0d89e5319f9bff049d9ed6aea7f539e7ae4c159a76",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-COST/allocations.csv",
+      "sha256": "65230157faef9f3744b60c6942bdbd109f8e5e6d2e5c5130d7452476ab2a645e",
+      "bytes": 51057
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-COST/rejections.csv",
+      "sha256": "b4ec320f1b34be197e83e2c0cc80631f380f12ce20a268d8d1efc23eb0cb7e3e",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-COST/requests.csv",
+      "sha256": "83aeb9f5bdba18e46a15e1e8f6e8934f143fe9eb55a6779ba0dc28221f34cfd9",
+      "bytes": 54433
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-COST/summary.json",
+      "sha256": "60d06943b73fca15a0ad661bdb21c1eb4d2dcdc4a400cc45dd7e946eb7eda72f",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-DISTANCE/allocations.csv",
+      "sha256": "acf7530b2ef200a93a5bb88df01ca264400b3001df7e6303fa7aa9ce8000d493",
+      "bytes": 56502
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-DISTANCE/rejections.csv",
+      "sha256": "bd2a3cfcf516582c8062113b103119e419d4b812959cef16ba2cdc6bf2b1282f",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-DISTANCE/requests.csv",
+      "sha256": "f457d30424e56edde008e86174179c2d55345d620fd75c8520df70bfba56fa91",
+      "bytes": 58514
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-DISTANCE/summary.json",
+      "sha256": "1af29c298d8e18d25abf7de6bc4bda118a611aee78ec0de7cda98fb5757bdf7b",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "b51471f6588f7a8701af6f4454c99c168e01e41cb7d80bb23f402025393fa5c5",
+      "bytes": 59397
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "a7a31bd27981e5becf5f260d3fae66823ef0751da136bb63062c3d5289f97223",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-FIRST_FEASIBLE/requests.csv",
+      "sha256": "33dbe2622290c5e584c563f5acf8f744d63c28c0f17bbf2074ef5aec30d8ddc4",
+      "bytes": 64214
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1004-FIRST_FEASIBLE/summary.json",
+      "sha256": "54ae5e7025ffbfdb84aa1b3345b1c1779fdd502f4ea5b858f73e3186da1dc54c",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-BALANCED/allocations.csv",
+      "sha256": "6e1e7459d11079327c2bd60986483d8e680a783f9a261b4ab4ce0fc9e16b7de1",
+      "bytes": 53359
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-BALANCED/rejections.csv",
+      "sha256": "f8afe7d6872d5f81329b378b92155dcf52ecbdc4a17dd01ec290f4b74c9ba75a",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-BALANCED/requests.csv",
+      "sha256": "160386ed49fa20989ee097b8f592588be5197cfb39f1fcd902f63ea0dfb79113",
+      "bytes": 58231
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-BALANCED/summary.json",
+      "sha256": "d7eae91851b92f07e0db7002c153f5fecc004971e310a7b37f30dadb6f198a84",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-COST/allocations.csv",
+      "sha256": "920e59233e09ff13d7137c1e77fdac6f46eaf2e6a65af9100b6710223ea6dac6",
+      "bytes": 51620
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-COST/rejections.csv",
+      "sha256": "3305cf7d700e3986fdde7bb7c02e6cfe6cc445c3528cc23d702cf769e9be6807",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-COST/requests.csv",
+      "sha256": "e8e3b81dbb2a4ffe3b08e0326f20bf36935236d6045ac453cea5bbcc3ed2c91c",
+      "bytes": 54211
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-COST/summary.json",
+      "sha256": "b9b1ff49bbcb82f288b8b56188a289078731aa729ab6ada8adb536c1a030d6b2",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-DISTANCE/allocations.csv",
+      "sha256": "1f47344bf851158f74f500bd92b3c07f455d0d31548a09ef1252aac24c5c5805",
+      "bytes": 54682
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-DISTANCE/rejections.csv",
+      "sha256": "9c93e9e619665e0d77b3577378e3e44e90aa3e131e0b0b0498b343617708788d",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-DISTANCE/requests.csv",
+      "sha256": "a9723af5666d1da492eec43397f292bcaa66fc4ca10f47e0b60e857b045c8591",
+      "bytes": 58210
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-DISTANCE/summary.json",
+      "sha256": "03cf50bd9503b0ecf52781ce2c0975aec944015e5ba320a362ab81f6270ef0bb",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "a7e75ae4fdaadd2c53282c8106772a26eea4ed3d4dc7b346cc8173c32d452815",
+      "bytes": 58665
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "b59bb660a162af1e8996811dc4a535bbcb558d8c099c1ade0288ece25c30941f",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-FIRST_FEASIBLE/requests.csv",
+      "sha256": "a9ecdc995313f5453b1b92cfa20fad5fde58fbf615051715f9130da1c942068e",
+      "bytes": 63903
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1005-FIRST_FEASIBLE/summary.json",
+      "sha256": "b2f35c2c0940b3ec971d5249d46108ab0489cd1b6739e15575ab4ed2d6200b81",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-BALANCED/allocations.csv",
+      "sha256": "da1b7b3004bf8da2ae153143f5bab683820078cec60bcccb0809ebd959b13fe2",
+      "bytes": 54658
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-BALANCED/rejections.csv",
+      "sha256": "1b18c32ed7ecf167d8352b21dc7b638ab2282d391546615ae4b27908a58903d7",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-BALANCED/requests.csv",
+      "sha256": "55805ca647cef2701ae259c6f7c7ebca9363a460698c10604d279c34af52238a",
+      "bytes": 58235
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-BALANCED/summary.json",
+      "sha256": "900024bd5181a1790086ebe49d7c1d7c837cbf5e85b223730305c2f97e7750a5",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-COST/allocations.csv",
+      "sha256": "e2f5cc1f6800a90ca74e527855c1757f11a3b421c818a1a9d89c59f65315fb84",
+      "bytes": 51936
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-COST/rejections.csv",
+      "sha256": "0d26d249da349ff6158005676bbf8ec7de7f321011aa42442cc949910a31fead",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-COST/requests.csv",
+      "sha256": "5f4b595cdf2adb19bd19ee99b5a3044d0848b8d56f796521c8287c4789d29188",
+      "bytes": 54196
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-COST/summary.json",
+      "sha256": "cac261f5dc3e0fb36797ec2a23960912f625d051ef703ac33eb01dda8136bdbd",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-DISTANCE/allocations.csv",
+      "sha256": "b01924b767be76e3601cfbc1077d95c903f0260fc61e46e01f9381e63e52bca3",
+      "bytes": 55347
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-DISTANCE/rejections.csv",
+      "sha256": "43a7483e26516dee19986fc6f4b6f34b691274cf09a8f5172a66e1750c0d7e5b",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-DISTANCE/requests.csv",
+      "sha256": "80d3bdb2f329ed282ac78262dc2d1a0e58e7e54fdd6cd5f82f4fcb2e9422c2f0",
+      "bytes": 58235
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-DISTANCE/summary.json",
+      "sha256": "a8bb7c170f335539cb11f5fe812740ef35c4ac68ce21772c90caa459e0a5cb74",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "1aedc0d0ba64380a3520ca459a3e80b6e49e3e7abf8fe96d1061f8a26757463f",
+      "bytes": 59376
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "e865eacdaad30ed6c7da924a4a38cf07401cc2f0237a5c03f6b9504988189e0b",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-FIRST_FEASIBLE/requests.csv",
+      "sha256": "76fd4890ed9e5bdc6c8d5c3e699d0f3a17350565fff00650f6a1ca16073fac30",
+      "bytes": 63914
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1006-FIRST_FEASIBLE/summary.json",
+      "sha256": "bc31be69d56589564550972b5975628bcea9c4f6d1e9746f4c14ab26e6a83865",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-BALANCED/allocations.csv",
+      "sha256": "3c6c1dda1821dc4f74302093cf1bbf33373a77d04bacafa8e8c03a0249b57918",
+      "bytes": 52903
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-BALANCED/rejections.csv",
+      "sha256": "6dd16d72734d69d3607bd3cf43fa79605ae2651c0147c673b5006af3e3321171",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-BALANCED/requests.csv",
+      "sha256": "4939129cc57866cfe35d9b801a845f0723306c1317285b4a8225bc7e50ee8eeb",
+      "bytes": 58479
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-BALANCED/summary.json",
+      "sha256": "101c6eca464bce87948203beed46e9a00329ce90bc1150e585424c9752ffed5f",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-COST/allocations.csv",
+      "sha256": "b058b6a021ce95b779cb811e2401ea249373b4296d2b239487a50c19ac70643a",
+      "bytes": 50698
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-COST/rejections.csv",
+      "sha256": "6f27c3336f264040a361c3c6893756bb1533c08c02cacfef71b4c837f1c71f22",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-COST/requests.csv",
+      "sha256": "064eb79ea0f11f03e4deff0a3cd5b18affd4e947f668811049880c514f58ceca",
+      "bytes": 54447
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-COST/summary.json",
+      "sha256": "f2bde9199630e802403c5e03832f2a28ff08d206a0d05fbb39985c4da1b7f6f0",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-DISTANCE/allocations.csv",
+      "sha256": "484d238a70f0a106e127981c757ec1a91b7af0ca05e4563adafcc2cac91174d4",
+      "bytes": 53602
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-DISTANCE/rejections.csv",
+      "sha256": "02ef51b38454ed410fb3203ba1deb3d671e3b6443d936375be11cd956d7b465c",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-DISTANCE/requests.csv",
+      "sha256": "aed1f9864b72d924bc111e8a9927a0fc1b2220e98d166d367ba876b11471a6d8",
+      "bytes": 58467
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-DISTANCE/summary.json",
+      "sha256": "236de094571f42927a75894b5e87426152051016cf8084ec6e30e23cd3a17994",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "b1894864740ff6414e4dda32e4decd4ef8bf13b2f575164dc9b3b0b9d3df2a83",
+      "bytes": 57706
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "11938bc1136a23fa43e1227c292062d29c39ac3166ff1ca367ba129c56297a2f",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-FIRST_FEASIBLE/requests.csv",
+      "sha256": "c037de7854b72c9738ee339015b6ffc5e5367210b71d0ff434e075ea77583f4b",
+      "bytes": 64158
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1007-FIRST_FEASIBLE/summary.json",
+      "sha256": "22f26ffe0967cec3d29aa22489f44f54ae6c119ddd3143787a325070558a4883",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-BALANCED/allocations.csv",
+      "sha256": "461065e780b06ac46a463943ae85b61940f561ff09da715c52395d26f4a4e32b",
+      "bytes": 51925
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-BALANCED/rejections.csv",
+      "sha256": "8a2749bed7f440502f3a6076b093758d75bacd677b3593af96b910884d99aba5",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-BALANCED/requests.csv",
+      "sha256": "4b2c17191eecf59080b0031c2fb3522a5a9194c79c21d9a35a8cc4b9f12975ff",
+      "bytes": 58586
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-BALANCED/summary.json",
+      "sha256": "fce7ed9a4f09187ddbe6d675e959e1572d6df05a491d217c60ad2e16fdeb1768",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-COST/allocations.csv",
+      "sha256": "a0b5942d037692a849fee09807aca44acc3c2d4bafdfcc3ea2e59b366d712a76",
+      "bytes": 48691
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-COST/rejections.csv",
+      "sha256": "84bceb6ff53d4908bf063fc32d7d4c1d1056ff8bda9d8cfc4312c048265168fa",
+      "bytes": 225
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-COST/requests.csv",
+      "sha256": "56448b953c519763124c6d6c16e9ce298c98a4d92d1d08bdb15ab6064fbb706a",
+      "bytes": 54545
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-COST/summary.json",
+      "sha256": "19f78d0ce9fc0d88bcfc57adb8dfc919c42fe4553d1c2bf8f66283b320c5b6ea",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-DISTANCE/allocations.csv",
+      "sha256": "f830c4323e1808d1c772148aa5fb88f34007395782d3528bc5c614d122688480",
+      "bytes": 53461
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-DISTANCE/rejections.csv",
+      "sha256": "99eaf592bd790393da392c9152a5c854652c73914f140320c6a87ee49d788580",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-DISTANCE/requests.csv",
+      "sha256": "f8612132bfea4372a6cf8c7dc79745a7be367377afef814e389791e01de0010d",
+      "bytes": 58562
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-DISTANCE/summary.json",
+      "sha256": "744062df8fcaf0f3ef05d75c0b96210110f135c75b6ed3730cd96e62f78bf283",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "e50e02aa3fc5bb671d07508d9641c7e9ab9e42a8b9fb7dbe6e85d53f4eeb23e0",
+      "bytes": 58524
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "4d89da663db23ba00a8cd03817aa752ab5af833bb3bbd080a606ac650378198f",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-FIRST_FEASIBLE/requests.csv",
+      "sha256": "6428ee47212904b64634f4647dab3b078ce89967ee3f2965f9dc996a4b18f34e",
+      "bytes": 64356
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1008-FIRST_FEASIBLE/summary.json",
+      "sha256": "d4bcff2fa9e232b29a56f3e023471893c40c51863a918a0724afab990d543d81",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-BALANCED/allocations.csv",
+      "sha256": "93e7d7b41fa8b44d72af442e52afa2ef5e1b4df978a9f79a7ccc31654723b8bc",
+      "bytes": 54637
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-BALANCED/rejections.csv",
+      "sha256": "3231dbf630c376cc9668a499b89757b476ee3990f4b8565f2801170e80e00a33",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-BALANCED/requests.csv",
+      "sha256": "4954d5b72f8fdf3df4de6d741361fc9fc29ced3dab44c4066c2c696d8da08401",
+      "bytes": 58361
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-BALANCED/summary.json",
+      "sha256": "93430de67bb371cac82fceeaba2a0024ca3e892d4bf78ac86e978b381dc67008",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-COST/allocations.csv",
+      "sha256": "e33d4aa4c929024eb5b77d8d596c403af6c55256068ef4b9670cab0379da2775",
+      "bytes": 51389
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-COST/rejections.csv",
+      "sha256": "d3d60ea355ef35c7e1f86165f14e4f8c34ebf94ab8622b81f2ae9bc2e77cfe68",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-COST/requests.csv",
+      "sha256": "1764222206cb62288fdf44f2bae1e579419b1d3daebb04b1d90329228b73db57",
+      "bytes": 54296
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-COST/summary.json",
+      "sha256": "6094e3dbda95950091d371177c8006d5d8065b0690f756c8ca628fc86477bac4",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-DISTANCE/allocations.csv",
+      "sha256": "82a2f7ceaa47c68fe2d67d2850d6a05d4b6064553d7303698f0c26b9e91d2c18",
+      "bytes": 55881
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-DISTANCE/rejections.csv",
+      "sha256": "718727d4850b5c8436b913ce3d9b076d81b75147fc92c3e39e1782a45e4ad72b",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-DISTANCE/requests.csv",
+      "sha256": "7b21fc0f7a7beef12fc11b5973bcddde008106ae04b88883c06856f2c7106e73",
+      "bytes": 58371
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-DISTANCE/summary.json",
+      "sha256": "b7222d4527d7ca509e00f642ab05013809b4fdafe6eef2436bf609704d5ed73d",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "0b5084163ff1d991fe73ccdbd305d84ef149f0ffda9d0831de937f302db16d43",
+      "bytes": 59695
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "46ccebb3035db92f8d79ce0e9b2e4cf1f1dac55731335aecea8df8458ada15bb",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-FIRST_FEASIBLE/requests.csv",
+      "sha256": "53363a28a001cfe07e9552be5caa03445cd338ae131684161fa29248bfec8c3e",
+      "bytes": 64061
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1009-FIRST_FEASIBLE/summary.json",
+      "sha256": "edcabf8887783b15fc85118b0d1eb2668dcfcfdaf1dc8763cbddffe7cb59cbe0",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-BALANCED/allocations.csv",
+      "sha256": "8a98c1e8849debeef39bd8f701bfdeaa4f316a4b64d7b41c480243d857c63e1f",
+      "bytes": 52578
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-BALANCED/rejections.csv",
+      "sha256": "52a9780bed5865c794b99bfb308c623b1c1c529470bec28bebc723a4a57c764a",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-BALANCED/requests.csv",
+      "sha256": "de75f553eb36a8fba4679aae2c645c05887b03993a250a011f1dc4532ee12fb4",
+      "bytes": 58443
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-BALANCED/summary.json",
+      "sha256": "74854efd1da0ea2f25ba4dd39dd62694b15e7aea802ac5891572e1ef7199291e",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-COST/allocations.csv",
+      "sha256": "0c658afa198b3ccf2bd2810fbd5e1661cdc20c9691ca385187ab4c84e79811ca",
+      "bytes": 50742
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-COST/rejections.csv",
+      "sha256": "0cf1b8d8ea3ed350a85c5cd2c8277b6dd29ce67aa12b198ff0e9738be61e6d5e",
+      "bytes": 224
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-COST/requests.csv",
+      "sha256": "0db6bd4e6e2ac4d5162a6a50e3889456a68c57320e2fa315efc6bc50bd6de7fb",
+      "bytes": 54400
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-COST/summary.json",
+      "sha256": "9aec97ff1f8682e7f057b12811baaa822025b390830d3c78ca3c4ce2b959a069",
+      "bytes": 532
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-DISTANCE/allocations.csv",
+      "sha256": "e377347918d2c5088054381dfbe1452840ca3a0c1e9cb4b3fb471dcb7495e008",
+      "bytes": 53508
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-DISTANCE/rejections.csv",
+      "sha256": "e6966e250d5b714822f79992585c88ff494ac54881490460ec82e1208ebf96b1",
+      "bytes": 252
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-DISTANCE/requests.csv",
+      "sha256": "336cea1d9d781b27cd2da44a236bb4bc4e7e5d94313e7a96ff1fa384b54786e5",
+      "bytes": 58446
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-DISTANCE/summary.json",
+      "sha256": "aa1d8c1e4cadbf97afec7b61b96c187b2e0cc9d54c647fcd8d0ab83186bbfc75",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "38cade30338a46ed50379dad42a8a5a5470e3e02a5e92266a1e2cf40e9e7de95",
+      "bytes": 58780
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "90ccbbf4d1b8a609a7fd4b02a6d2f54e6ae2227eb0606261f0de754a11ee5dc6",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-FIRST_FEASIBLE/requests.csv",
+      "sha256": "49d939a56e280cbde2fb032b5f6ef0b5fd5fb471af4fa477f0332c16f71c4fa6",
+      "bytes": 64208
+    },
+    {
+      "path": "experiments/results/allocation-v1/LARGE-1010-FIRST_FEASIBLE/summary.json",
+      "sha256": "ad5be1818f4af92570d8a7b3be421ff1268763160c8c8c8aa2e79a870cdb611f",
+      "bytes": 552
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-BALANCED/allocations.csv",
+      "sha256": "5fa8665576ca2bea678ad279ffe9bfd63c3974f7ac87a5e6790857e5ee041a3d",
+      "bytes": 9453
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-BALANCED/rejections.csv",
+      "sha256": "f9ce1aa9286e676d564780369c10254ed2b5fa87584dbe106b9beefb8baa8f0a",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-BALANCED/requests.csv",
+      "sha256": "1cd3aff7bb1d7776657f32c5150e62758c6fa9e1c48761ef084833f5333ac8e7",
+      "bytes": 15061
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-BALANCED/summary.json",
+      "sha256": "261d96fb9aebcc410b7a84e5c4eb32214abdcee70935b498bd33bbef7ab0f417",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-COST/allocations.csv",
+      "sha256": "97e2d89d35828059094398a74c64fec2fe479d71158ba8cd2cde18e3131683ee",
+      "bytes": 9094
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-COST/rejections.csv",
+      "sha256": "f8afe3d0e9a1f0abeb5aa1cf6d9d9efedb908ed6f1885a769c8c2b714e2ad123",
+      "bytes": 222
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-COST/requests.csv",
+      "sha256": "0af4f0ab2324263ce72ae4505068e89e71c2e8731f46953f0825d915ccefee99",
+      "bytes": 14058
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-COST/summary.json",
+      "sha256": "d7d8b01036fae150ab5a53dd30496beee51b84ebf2553eae044139887892ce07",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-DISTANCE/allocations.csv",
+      "sha256": "d6062e859d214b12dfe5fdad583e58dcad60117cc96e228b1c3f1a0b3dae38fd",
+      "bytes": 9289
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-DISTANCE/rejections.csv",
+      "sha256": "3ee3d8ae22c6db34c395792aabeb1def2a2c359bbaa5ced9822facd1743431ec",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-DISTANCE/requests.csv",
+      "sha256": "63a13f224106740e6c81176e0a2ebc552c1ab73a7df2b62fa702438d3f5aa1a9",
+      "bytes": 15062
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-DISTANCE/summary.json",
+      "sha256": "2e51d236ec550b764e39a5b58dbc38da47b0b9e8654a40d60d58b95b5bff8502",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "89472c1b3d6bc5550bf6458a6a2f5665e3d442bb8f0611470a5317884c240451",
+      "bytes": 9979
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "3454af0196038d7594fcaabbf72d2a91c297d5630210e992e26a05f56851dedb",
+      "bytes": 290
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-FIRST_FEASIBLE/requests.csv",
+      "sha256": "6cdb2dcd8d3275774b8c6faa2f92eddcf08ddc78e427f0055ce287eee8706557",
+      "bytes": 16414
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1001-FIRST_FEASIBLE/summary.json",
+      "sha256": "0e987682f883682550fb85aecfe9b256de4f8ee245677235360fd0f1f2cd8e5e",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-BALANCED/allocations.csv",
+      "sha256": "d7fb871054e3847a21d24135a3aa329b35cfe752301ace7513e155e36818c752",
+      "bytes": 10635
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-BALANCED/rejections.csv",
+      "sha256": "3650632297d585ed434661ec5f0af6f7d14af4849fc8cf05b4c28e91a2beba9c",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-BALANCED/requests.csv",
+      "sha256": "7d749156a5e4b9e68df465ba543c3fffa1e73c5076ebb821902bf23afdd0c677",
+      "bytes": 14973
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-BALANCED/summary.json",
+      "sha256": "788f23ab81098c223435e20282e2f900fb2fa2ca3fed73f5216ce23590e4d39c",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-COST/allocations.csv",
+      "sha256": "dfad93996d8be48f8f38296db01d0198aa093119e6b3d0523672fea9dd0df1cf",
+      "bytes": 10352
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-COST/rejections.csv",
+      "sha256": "da2220cc4b74d9efebc0c8f02075a6cffae362e1df016a50ee47896c491a9898",
+      "bytes": 223
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-COST/requests.csv",
+      "sha256": "71ec6e1c8fdf1f26a8a9a3b1435460f558d0d32de1e6315db798ef2ccdf62695",
+      "bytes": 13973
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-COST/summary.json",
+      "sha256": "eb3adc273bcca6d8f74043d0ed2b05887bbd3af819149030e61ca14eed8eab52",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-DISTANCE/allocations.csv",
+      "sha256": "38259f13bb767aa90f5edd7de42e706328c31bd71237f23a4cde7a1936d00f21",
+      "bytes": 10413
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-DISTANCE/rejections.csv",
+      "sha256": "8d6398e42e8340c581b6deb27ac890cdbd7eb160ff358f0bf8151ebb59f12a24",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-DISTANCE/requests.csv",
+      "sha256": "da49706c419c38ceea5dba3a483457c041b699f3089fb4b0403cb9723e4a3195",
+      "bytes": 14965
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-DISTANCE/summary.json",
+      "sha256": "ed8302d9ecc9ab14e650547886194268e727a24656859b1aa5d04e2bbe2a7bd6",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "3b3e16693586372e6984fd3407bdccfe8180d981e2837db65b8863b58eafb5a3",
+      "bytes": 10831
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "70d80d9fcbc4f5451e9e9b05c4931b5199a1cca6b2fe61e38ccfa691a7a4cee3",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-FIRST_FEASIBLE/requests.csv",
+      "sha256": "ba2ce92ff640137d6dbd03735c6b64319728fc7862d86ac2d49ba8834098b727",
+      "bytes": 16303
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1002-FIRST_FEASIBLE/summary.json",
+      "sha256": "783f3d0b0b57676135918c6056231cbc4fd31d83ac64aca0e263b5f1f01884c2",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-BALANCED/allocations.csv",
+      "sha256": "7e7c83b2b95ba704cb9e70dd3c0f436827aba9ffd3db98969d0e346fccb86216",
+      "bytes": 9734
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-BALANCED/rejections.csv",
+      "sha256": "10753570dd30ee19733f2f8dcdf4a7b2b28839049616432a80760f74419a12ca",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-BALANCED/requests.csv",
+      "sha256": "715996e5f092e95c0e771111db8fb39669903337173fff08a89579fa6b9871f2",
+      "bytes": 15146
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-BALANCED/summary.json",
+      "sha256": "efaecf4c4d92988de87c6f7c6811eed9d6a232ca464cf396d15d90eb53c695a2",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-COST/allocations.csv",
+      "sha256": "14ce4c3b92ac07d3555adb75e1844b720b86f79796229ae6a6d0e67a267ec5ef",
+      "bytes": 8991
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-COST/rejections.csv",
+      "sha256": "f87caeac38235e1e9086901294b11d0cdbd61b7f97754d8e766530757316089b",
+      "bytes": 222
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-COST/requests.csv",
+      "sha256": "74e6aae0e6d9417cf34d2291c0e2b932eabb920f364d3bf143cbb1ced1c7444c",
+      "bytes": 14138
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-COST/summary.json",
+      "sha256": "7acd01c02404eb4b4c9e0aac37e353d3c2307bc5601441aa6b32caefc5c95e69",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-DISTANCE/allocations.csv",
+      "sha256": "d6224f0e5d47309bd4d9d6f796081033d0716b1b99e64e7105f9a998c83f12d5",
+      "bytes": 10182
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-DISTANCE/rejections.csv",
+      "sha256": "f4e9c5c17964eedbeb6f74c48b6f941c170cd61ad3e60d2b8dfd466c43d32c2d",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-DISTANCE/requests.csv",
+      "sha256": "329187b0304951d34a0d5420ce8d2ec0acf4a29602d14d94ba962933a05c18c2",
+      "bytes": 15154
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-DISTANCE/summary.json",
+      "sha256": "c8b845070c2491dcf6307e744c4d09a43a554344b2250058fc469df2dd4669a8",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "0eb7968da7844866f3a5a7cc7e16929a0a178f1f6a8db3d0f5519dc621eed084",
+      "bytes": 10123
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "e0d06f0fafa25f1d0d5644c1ac336671530b38e61cd49bb9a546c027041c56b7",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-FIRST_FEASIBLE/requests.csv",
+      "sha256": "525ce6a70ce661f32b4316208aacc813f73c730efbafd1485f9f0257c2953406",
+      "bytes": 16509
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1003-FIRST_FEASIBLE/summary.json",
+      "sha256": "bf9e78a4d5fdff8937004353bbc075843c7478c287744c78c689e026667c187a",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-BALANCED/allocations.csv",
+      "sha256": "00207cda48259e9721cb64f99ab2c0896f42d9de964d8b1088aa168b68cd6465",
+      "bytes": 10054
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-BALANCED/rejections.csv",
+      "sha256": "bb42a47e6ec31c7aaadc63e2436a3d264376d6b486fa81bc7edfa58654a498d9",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-BALANCED/requests.csv",
+      "sha256": "9b825e906e0ea4c7c0315276c2ef526cebca705c51adcaaa497cfa5e8eb57091",
+      "bytes": 15178
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-BALANCED/summary.json",
+      "sha256": "e39051a086287ea6af66fca66265ae2bd6ce6661858d65faf4a430f79777aed5",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-COST/allocations.csv",
+      "sha256": "82bd0a44b56e137ff565696e0d686b1305336eb81e463942b92a4de1c353cff9",
+      "bytes": 9130
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-COST/rejections.csv",
+      "sha256": "ce3ad994f138b1cce13d3ef34b6eed0bc3cd2bafa3119c9491e2ce2f00f1e04e",
+      "bytes": 222
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-COST/requests.csv",
+      "sha256": "36196570c4e5a5604ab87a5fe79d2e7a368710d4fd95fa67001db20bb40aad4a",
+      "bytes": 14166
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-COST/summary.json",
+      "sha256": "e1952ac3da554574cb271cefd029dfa8312f1ff9be50646d6b37b7860dbdc25d",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-DISTANCE/allocations.csv",
+      "sha256": "34e706e22fe1795da0f92b97cb4e048c5b9c2685c28484d22417b7fda0b386e9",
+      "bytes": 9857
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-DISTANCE/rejections.csv",
+      "sha256": "ecabaf24f2f5988252d2ee040f4ea57d0a4989fd7f44c7134429851387f1f383",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-DISTANCE/requests.csv",
+      "sha256": "b6cdc8096883e4427f167b2298fb06cb5f976aca94b25dbed41d10caa710209b",
+      "bytes": 15173
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-DISTANCE/summary.json",
+      "sha256": "3fdb9ddcb012cc1df4b8a868f64101178e6640c9efc93a71ace7e49fdcfa354e",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "c6959a1cb6e3de38d0d5b3441102d7f00974d1558c720f8f70f57d1df60bf67e",
+      "bytes": 10369
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "18639db11121f840caed59fa1af67f58f7f51ec172894f5d470f5742b7480264",
+      "bytes": 290
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-FIRST_FEASIBLE/requests.csv",
+      "sha256": "3ebb7b7747439102435ca2ef0df589f307d86be938e28770ca95ef4b8d0cd712",
+      "bytes": 16522
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1004-FIRST_FEASIBLE/summary.json",
+      "sha256": "5c6be22fb56143f490ae452484c50b84368cba4452435b98cea047c0ee01a1bb",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-BALANCED/allocations.csv",
+      "sha256": "f934ac76298c779741aed466ad39d92fa555cc41d4da586fc68c5330adaee4ad",
+      "bytes": 9391
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-BALANCED/rejections.csv",
+      "sha256": "6cb6e305b21912c2fbe75b9baf76a9dfaebad96dc13ec163f6a847d057bd9d48",
+      "bytes": 249
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-BALANCED/requests.csv",
+      "sha256": "e738b5f534fffc62124c9f0b6f88b9381a4b02b0fbf6d9fa31080ad7c525b96a",
+      "bytes": 15024
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-BALANCED/summary.json",
+      "sha256": "7036efe6d1bdf2d8980003864bd0ae6cc571b1bd18566e3271d9a647edb08b08",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-COST/allocations.csv",
+      "sha256": "bf4a7a64eea4d6d29cf15aa84ccd485b12a9282624558b886e7290695202c7f9",
+      "bytes": 9021
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-COST/rejections.csv",
+      "sha256": "90f6d5cf2211e8c82f4792e0b502faf4c73a866b2947a074c54b91b067ba73db",
+      "bytes": 223
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-COST/requests.csv",
+      "sha256": "e3d87cee27df0adfb11fec999c006127588d1c2b087a93bcecfafddbc21b6fd7",
+      "bytes": 14029
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-COST/summary.json",
+      "sha256": "da62abb130b4ae4cb22adf2303f3f97fd04f5d40d3313a73d66ff5ff186a046b",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-DISTANCE/allocations.csv",
+      "sha256": "8409a4d52037d21e45160d5f93a29d8cf21f307e2dfa87acb85bb64e2afb2da9",
+      "bytes": 9599
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-DISTANCE/rejections.csv",
+      "sha256": "0688829f3cac4c8371d3f33a7fae27272f61e4353a5869bac859f818f8ef0359",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-DISTANCE/requests.csv",
+      "sha256": "73dd2a00ab16cbfb35bfeb0d6bc3455f65756bbf759bfbbbb7d463035837e9a0",
+      "bytes": 15030
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-DISTANCE/summary.json",
+      "sha256": "2ac177bb1f07347d05b251016f532474405add77e864fea305f447aa2e6c1e8d",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "7973eed97a573736d8f72dbc8b3ed4a18639501a0b7912fa99107cc1f0d3bef0",
+      "bytes": 10018
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "cf81638d197549e2a97e568312ec0d7b8c3a3ffb6779ed96005ef3db009596e9",
+      "bytes": 290
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-FIRST_FEASIBLE/requests.csv",
+      "sha256": "bdb6efbd183ac4d4174476e32bf9de0b29acfd8d2466341e6d6d8c17061aa246",
+      "bytes": 16395
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1005-FIRST_FEASIBLE/summary.json",
+      "sha256": "866ce70fceba02a800eebd3ba62c8ce49f3bc665504512ce57c6ce6f24928bb6",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-BALANCED/allocations.csv",
+      "sha256": "8a7db3e720e9fabd1ceb06d09c3d506ae139e08856a4333df20533e91976f6e4",
+      "bytes": 9995
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-BALANCED/rejections.csv",
+      "sha256": "20a8b85f033fe383b5686fd984b2430918d041e0b6113e3f76be5dead0e0aa86",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-BALANCED/requests.csv",
+      "sha256": "168f8954ac266a8908b94dedd960b8b8622577e21cf56440913b1856bbcd3d06",
+      "bytes": 15072
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-BALANCED/summary.json",
+      "sha256": "594ae9632a7516cc65e78b9651858ee0f9f9ff42e24f19b76073fcc3e32c29ec",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-COST/allocations.csv",
+      "sha256": "8944848bef50abe44ccfc5ce8b2fcf85e12a4122ef066888cea9b5abd4e8585b",
+      "bytes": 9754
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-COST/rejections.csv",
+      "sha256": "dcf852574bc1744d6b401ddbc15d0f44c6aff79598a4b07873940d1c1ac7718e",
+      "bytes": 223
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-COST/requests.csv",
+      "sha256": "af2d2e708839458c3f8dbaeadc294d618745c0158871d8876a8d61c1978b4be0",
+      "bytes": 14078
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-COST/summary.json",
+      "sha256": "332654203a1714fe16b68b0743bf040fe8014467c8b102d77b78a4739e5f240e",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-DISTANCE/allocations.csv",
+      "sha256": "3d73dad836001ee958010dd1432d6a490f2840c90d4baf11974849770191b99d",
+      "bytes": 9834
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-DISTANCE/rejections.csv",
+      "sha256": "7cc55e31895c1b2ca08e1c020172a121f0c28200b0ff4902a6548949a76329f9",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-DISTANCE/requests.csv",
+      "sha256": "3e6988d1a9cc09c2b30418707a1e4164365c1cd8baba9314d584b79e3c9a6cfc",
+      "bytes": 15073
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-DISTANCE/summary.json",
+      "sha256": "37a498426f8cfd5858103925e83738d8018203689c22821c22725d720638fb86",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "f18ba339cc2718573ce9b88885d45201dd27ca4759835e1c4160e352d3e3ea0b",
+      "bytes": 10098
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "7e2fd0646bdc42a2fa60c6a2a19debbb91ccbb0e27ba82b889a69399d20fc754",
+      "bytes": 290
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-FIRST_FEASIBLE/requests.csv",
+      "sha256": "1b2a9eec6b7e359ed38ec1330c337a2e534bf3fe96c2bbf64263d88b311c63fa",
+      "bytes": 16421
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1006-FIRST_FEASIBLE/summary.json",
+      "sha256": "2e3efc39758c4eae2d5b1a0daa6741750dd672294d2b17d50eee817039f76653",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-BALANCED/allocations.csv",
+      "sha256": "9ad31c84ebad65344e975921f71920f360f307d5dfbc3b66ef8d685ef97179bd",
+      "bytes": 9984
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-BALANCED/rejections.csv",
+      "sha256": "b7353da1f442ac4600648422920d9a210592c0cc69e5f62a33e73c106c2e321c",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-BALANCED/requests.csv",
+      "sha256": "b461b125cb6b46a36ccd358a7ec947ae68b05a336193b282f6f88a5d83e244dc",
+      "bytes": 15085
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-BALANCED/summary.json",
+      "sha256": "8a76be4db26f51594a38baeb7a467d9d391f16a8d48bf311c2fa4cb1b17b1c68",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-COST/allocations.csv",
+      "sha256": "4f6a8c89d72cee8d9c82876fb404798e21e51b5f7994cf18155089a07f97010d",
+      "bytes": 9698
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-COST/rejections.csv",
+      "sha256": "73be30987194b0b37cdccd722fc95139be7087284edf61617fa60d5cfced1efd",
+      "bytes": 222
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-COST/requests.csv",
+      "sha256": "5402575d80668708acc96dce35b780fd461f71c167c7f681ff65d243169b9370",
+      "bytes": 14085
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-COST/summary.json",
+      "sha256": "7bfe6b08f667315b3664d1fab66ad050922fef1c67186c629293937c942d9208",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-DISTANCE/allocations.csv",
+      "sha256": "2ebf11575efb7b33540888dbfed54796e05bb30ddb66d853b9fbdbe64aeb3a30",
+      "bytes": 10269
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-DISTANCE/rejections.csv",
+      "sha256": "538315cb64f3c329d437349f851333cd27d5a01979d625f73aaaf54837938b67",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-DISTANCE/requests.csv",
+      "sha256": "10e604d1ae3b1e6714f6badcdb5011b2e8664481ef5e2ca288c233785f1f5eb9",
+      "bytes": 15090
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-DISTANCE/summary.json",
+      "sha256": "64117887d490759975b9aecf92cca1fc9c8cb93576f28d01acc25500c4ac9f99",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "525dd94096a6a81c8227aae5ed240dbd9921e19f5664d8f5df12832067f014bd",
+      "bytes": 10735
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "0cd1f23fcdaba34e1abf10b3f8ac583d94f7d86e8e6863f642a7b7884c59153e",
+      "bytes": 290
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-FIRST_FEASIBLE/requests.csv",
+      "sha256": "5e0d3e65dd18a8399cc8f279a6cde614d2a6bb45bc566cb09b47c7633fd3cfef",
+      "bytes": 16427
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1007-FIRST_FEASIBLE/summary.json",
+      "sha256": "07d9c0746a9c9cf97d02dcd24c17527683bf5a9ef4ee246f7a30bd0537383c9f",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-BALANCED/allocations.csv",
+      "sha256": "c2d2786e8ee7dab2a67021efef860dcfe4cac7903a8119627b05b203ccc39932",
+      "bytes": 9251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-BALANCED/rejections.csv",
+      "sha256": "481e21c9564d967a8413f7f1ae7159c5985a8249c78a54d3c8e202574962165d",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-BALANCED/requests.csv",
+      "sha256": "18e18f4b7e9c35a14f2a6a226f1828aa7a86b99e9723af28c3bb90c682917fe5",
+      "bytes": 15130
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-BALANCED/summary.json",
+      "sha256": "39ccb158eba596cd56aa0d6eafc45588aa65cc14bb15e7dfe3d37dfc5f88b316",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-COST/allocations.csv",
+      "sha256": "8ac3d2eeaf7f1bb3cbcfeb336bafc946c61c4e9f4a6da9eacad751f60685db0c",
+      "bytes": 8507
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-COST/rejections.csv",
+      "sha256": "e29bafba4b44d285d6a3bf8440cfbaf6d94a00eff9492222ab4e4e0c6e79e68a",
+      "bytes": 222
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-COST/requests.csv",
+      "sha256": "aef40deb5df7a9c500745257f69b795a09f274fbd78a3e39de13fcb8bda4e97f",
+      "bytes": 14121
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-COST/summary.json",
+      "sha256": "9929b01920c2455544399b5d51f6e7c9fdd3bc36cea447e263ab147d3f2c9828",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-DISTANCE/allocations.csv",
+      "sha256": "6551ed95c955a6a7c58a8a91f0a13403b24c7524c4b96045b0685d4f90ad1efa",
+      "bytes": 9124
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-DISTANCE/rejections.csv",
+      "sha256": "2dd14681b600cb3e845de4236585812aa8144f34e795b7166ce0e03d1dc6c141",
+      "bytes": 250
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-DISTANCE/requests.csv",
+      "sha256": "e36621f861145025de992af8c3a7309060ec4793be0c037372104fce724321f4",
+      "bytes": 15129
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-DISTANCE/summary.json",
+      "sha256": "c687b0a92c8e9789152a270366e4a83494eb9e5be3433c96e2c35cfc5e7c42d2",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "14ddc08ed08cd70aaf3841b2d400efb4ae3fcdf7f95a752a56a67aaf27fd9c24",
+      "bytes": 9289
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "4480e638c50ee75fc5abf19d937d726d210bfac28ea02b944e24d458e56bf399",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-FIRST_FEASIBLE/requests.csv",
+      "sha256": "160254b6a9bb821cd2ec0e3704e7fd76ec3d78d5b02b551451e0e58d3757d1f5",
+      "bytes": 16479
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1008-FIRST_FEASIBLE/summary.json",
+      "sha256": "26fd342a901e1d3f04b480499ea5ab0f637781c2944cebd44c5d04e8a7443988",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-BALANCED/allocations.csv",
+      "sha256": "567be32162e12727882458cf12cc10f87ee130085fbbc34061bc87e9684566e6",
+      "bytes": 9933
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-BALANCED/rejections.csv",
+      "sha256": "b02773429ca82b163e10d3432a95846a0202d37ce089d775736f9b9c0f2ca4dd",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-BALANCED/requests.csv",
+      "sha256": "8f6cb5a23e34ce85c4c10071df0583a59e9d83acc43aef812f913d5e0b1b0f8f",
+      "bytes": 15030
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-BALANCED/summary.json",
+      "sha256": "f876ca813bc59a500e7ca1722aa592179253310e8b34660a62606bd01d7aa294",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-COST/allocations.csv",
+      "sha256": "1caaf0aef631bbd744efa4d7610203a809add7eee3da0048f35f5dd426792001",
+      "bytes": 9232
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-COST/rejections.csv",
+      "sha256": "48c8cb1b9724e19441afafec256ca0fc9407db909a1627d73e5f1713d7a2affc",
+      "bytes": 222
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-COST/requests.csv",
+      "sha256": "8cf9591a4e9ffeb47ec4fcba6543c94e3bc0486e134195844a8a89a6a1779a41",
+      "bytes": 14018
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-COST/summary.json",
+      "sha256": "865e94c81c2b4f90759bb23322395efa3c941aba4115c253e9d637117b9ece82",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-DISTANCE/allocations.csv",
+      "sha256": "e9c321cb0cc0f0ae52b9999df0fb498fc83d6f735d05f0e393129fed2e2fb7ed",
+      "bytes": 9690
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-DISTANCE/rejections.csv",
+      "sha256": "b61fbe57d20dfe2aabdfb5e411b48d0dd944b0c083082ccac2987976f3fa019a",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-DISTANCE/requests.csv",
+      "sha256": "ae9683118110f50eb3efece0d1ca90199d86e6d5f10699bf0336c21cdde1d0a2",
+      "bytes": 15023
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-DISTANCE/summary.json",
+      "sha256": "a3ce8883f0c9dbbb4d45abceeebb9d146ba9f060b3734e8f8b9716f884ef6afe",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "b8874d67d4be0f26ebce4ae2e6f3f22f5833e6eed49dd11f1ac9505b6335f51c",
+      "bytes": 10118
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "f55fc5788c33e4d8d13613e2dc89721f2e080f6e6b6706891cd7a4bc30038a11",
+      "bytes": 289
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-FIRST_FEASIBLE/requests.csv",
+      "sha256": "df93cbbb22d0edfb2e4bdcd20ba1145aef0c87e446ca88c5a8656ef9e99fd95e",
+      "bytes": 16368
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1009-FIRST_FEASIBLE/summary.json",
+      "sha256": "7484504df54300fbd018e50446aeb0ea9072ae6919b7c53d36b7df19e0642179",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-BALANCED/allocations.csv",
+      "sha256": "238ce8b109c8179181ce6144f326ee6eb492563f857e4233c4bf62c112f0f319",
+      "bytes": 11079
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-BALANCED/rejections.csv",
+      "sha256": "06c75043f809dc1a102a6e4f8e513f44707c21dca094dbef7a2e626ec128ab65",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-BALANCED/requests.csv",
+      "sha256": "613d79d651605fb549d9aaaa43cb930dfc0acec46ad7bf783f38a13e24f7e9a2",
+      "bytes": 15067
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-BALANCED/summary.json",
+      "sha256": "537aa9b9aa924702c5de699531785d8d624b10dbff3205f52de6aeba360b511a",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-COST/allocations.csv",
+      "sha256": "508e2b360be4659a41fe719f35f0654b3b948d3df905940719cd569768af5a23",
+      "bytes": 10613
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-COST/rejections.csv",
+      "sha256": "c2c9511a94d53fa6ead34db3eb0883cbb5de34072913b12e1eb9e8bbbe992d03",
+      "bytes": 223
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-COST/requests.csv",
+      "sha256": "5221a54cea14268d147b308db87708b37fc56c6d7c0cba7d625bf70e801f8a2d",
+      "bytes": 14061
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-COST/summary.json",
+      "sha256": "558dca3423f64d6d7be73d3f1d0a6be463d8ca6ed5ab01b22b1aa0cc81f1d4db",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-DISTANCE/allocations.csv",
+      "sha256": "865f7f238be559ab90bd0dbe92d67e004a6737ca2c277d6d6ca1e4e0ef293877",
+      "bytes": 10964
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-DISTANCE/rejections.csv",
+      "sha256": "f69e8571527c863d00fb7a23ee45dbd02b2d39e5f32e3a8421e657c299bf5dd7",
+      "bytes": 251
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-DISTANCE/requests.csv",
+      "sha256": "6120094f321b82e1b6b8fe0b52a557db1fef563b7843d32a0048f6847a34a0ae",
+      "bytes": 15056
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-DISTANCE/summary.json",
+      "sha256": "2633c12e88196e2df4c217dd1b58ead974f699771a56f44bb6e30bf18f7806d6",
+      "bytes": 538
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "aec99d97f347b64c156930b8999ec8fa327f26c0113b591cac65a7e9f57a89be",
+      "bytes": 11650
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "45ef3e7d4ccb192b10ba1ecef6dcbb96ab33764e31ae020b6b22df3dab601a91",
+      "bytes": 291
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-FIRST_FEASIBLE/requests.csv",
+      "sha256": "9fb4b444fcf96c52fe8f0f4d52fa7abb09f65b537895c5eb9f94348f67d87c14",
+      "bytes": 16392
+    },
+    {
+      "path": "experiments/results/allocation-v1/MEDIUM-1010-FIRST_FEASIBLE/summary.json",
+      "sha256": "8d2a2f589b9044a9fda6a51caadf5a3bd52b2116ae98aa8013796fefc30b412a",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-BALANCED/allocations.csv",
+      "sha256": "a3dacbe396cc250e5b2e7abbb2c6791792030c959b5f4a4f9b994b9fbf391360",
+      "bytes": 1540
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-BALANCED/rejections.csv",
+      "sha256": "a4cede729330126005b519861429380ae7685af652a55b6f88c3715f43875736",
+      "bytes": 235
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-BALANCED/requests.csv",
+      "sha256": "49a28aa1d3bbeb261458148b1d56616abd6584b1362bddb65c72b5addc821ff0",
+      "bytes": 3009
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-BALANCED/summary.json",
+      "sha256": "66fdbbbc1c43faa50559811ebd40f6e0abd6af465aa2b9b8a16affb6790f33c0",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-COST/allocations.csv",
+      "sha256": "23e96a236cfbb1cbc8dbec877c50438f4f1a96778f00156e040be3ef1b25adba",
+      "bytes": 1504
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-COST/rejections.csv",
+      "sha256": "9411684a564b55ee8e527a2563cf017f7861a703edffb21c409b4fd0da0967db",
+      "bytes": 207
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-COST/requests.csv",
+      "sha256": "1b22e0496c57a472305912b7207afd743997f2f0a5266a872869964d9476a584",
+      "bytes": 2809
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-COST/summary.json",
+      "sha256": "b740c2f46569e71edf9822068ed910f834f9e53e21fcf28e6e41c735f90854e6",
+      "bytes": 521
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-DISTANCE/allocations.csv",
+      "sha256": "5d5e943d22ad3bb34220e88ef4bb455a438116b9736e2733411a13dd59a15c17",
+      "bytes": 1540
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-DISTANCE/rejections.csv",
+      "sha256": "e6c4940adec256cc6296401c09d0a28bde52942c17d2a3e57954314d2cf621f5",
+      "bytes": 235
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-DISTANCE/requests.csv",
+      "sha256": "75cf6edaf32154846f648ab476726733a31fdf831f18092e2a01dc39fbec83c1",
+      "bytes": 3009
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-DISTANCE/summary.json",
+      "sha256": "6da87d0f51489367b2ed17a0eec8d2df8617baa1eaf177959a864c872d45ed75",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "1002b715d4ebe283f9c4cc56d5efa320eb0c67c24df9198a7fd9fc18cf69f3d7",
+      "bytes": 1624
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "e79f269031769bdb871eacdc4b113191af36af76366001bfe45b98caf51b21cf",
+      "bytes": 275
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-FIRST_FEASIBLE/requests.csv",
+      "sha256": "baf54bebc646f9cd0d6413048e7e17eda1640a8d82d3d7efdd70f0509573fbaf",
+      "bytes": 3301
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1001-FIRST_FEASIBLE/summary.json",
+      "sha256": "ad90dae17c3281858478e588dd432df0d29e6cb5fb5fb7a06cd2239c934df83e",
+      "bytes": 541
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-BALANCED/allocations.csv",
+      "sha256": "9316b9f610e48478c7196ac13786e8c643c79d68e73838515bcc8302dd2f6a88",
+      "bytes": 1207
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-BALANCED/rejections.csv",
+      "sha256": "1e4b98f05249aceee5fe77402e25340a2b49a5c97dce46aa20631b789c33bd5d",
+      "bytes": 236
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-BALANCED/requests.csv",
+      "sha256": "9cfd5652d36bb4f0432d7ca313e2e6e55152c7edc9f75f05401c3a76f798c786",
+      "bytes": 2980
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-BALANCED/summary.json",
+      "sha256": "8f09e54af962c9464b2edee4f64d16a7dc65bfd9260bd85383edad363b9f2343",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-COST/allocations.csv",
+      "sha256": "b88d1a95e85c0cd7cb6b47cdc9d41b70e6bd03e5d501b0d6f0c0f935f2f6237b",
+      "bytes": 1275
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-COST/rejections.csv",
+      "sha256": "09e28b990eca03b2317cc959dd3b701ccc2c7709f0327a03101dff4cf4c72630",
+      "bytes": 208
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-COST/requests.csv",
+      "sha256": "78c7397b1019cc11089e739f3fedf854fa6f918c0d3422b7066ebccac9932df2",
+      "bytes": 2782
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-COST/summary.json",
+      "sha256": "542d15384f3f80dba662ae2ded0a5000a5d4dd423fb9f7b8aa3079f4d30332f9",
+      "bytes": 521
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-DISTANCE/allocations.csv",
+      "sha256": "c8f651aa046411c002da9bfdf6a6583c335f2cf40068c86f38a94804628dae9a",
+      "bytes": 1207
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-DISTANCE/rejections.csv",
+      "sha256": "41d5b596b03d86d2621abb504c33a0fdbfff13eb62b13e40776b0a2ada61c8bc",
+      "bytes": 236
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-DISTANCE/requests.csv",
+      "sha256": "20a6af928f29d7fa2d609f41e0266889ba11ad1dc71f3f255a209b800dee9ce6",
+      "bytes": 2980
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-DISTANCE/summary.json",
+      "sha256": "ca17d21f39fc41dc8f756711f81fe143a6b5e725cf039ebaeca1a06f5d0287a2",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "c3fbd20ec2cbab7ea88289d5e17b486ccf62dac38a5266e8e453ee90be75dd89",
+      "bytes": 1249
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "91bc3980e904bdf7e9e86768205bb5390ad4ed0626366830f8129ab9db6a1d18",
+      "bytes": 276
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-FIRST_FEASIBLE/requests.csv",
+      "sha256": "24510610bd44dc79957c2e8846ec75397ea83a1f8ad107020012980c9c4dbea2",
+      "bytes": 3274
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1002-FIRST_FEASIBLE/summary.json",
+      "sha256": "945f3448e8b1a9af5bebf2a2a3916fd154d4e963796c30e5ad8e17c7d7bd1dd4",
+      "bytes": 541
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-BALANCED/allocations.csv",
+      "sha256": "87df75ee1cad196a0633463316231ad36845cbfd7ecd0f2b42f86b2c43de3b43",
+      "bytes": 1319
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-BALANCED/rejections.csv",
+      "sha256": "fe85ed186c713408123f6a84df19c3bff12a08ca9e4f4842eada9b4fa6ed2ac0",
+      "bytes": 235
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-BALANCED/requests.csv",
+      "sha256": "bcc94854e457de74d50ddfec781c3c6985d43d53d26b674b47b122758d70ca83",
+      "bytes": 3065
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-BALANCED/summary.json",
+      "sha256": "577caf3022db7b0fa34cee91666ce8a01eb0117b9cd95707abfcda4595388358",
+      "bytes": 528
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-COST/allocations.csv",
+      "sha256": "976b1678613e597d5fad00aa38ab807aad89b8f13b99b9dd93fb44b8e0aa24fd",
+      "bytes": 1255
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-COST/rejections.csv",
+      "sha256": "f1e3c008a62f999c94250b33e3ac78289b08b95110f2cec7b46c542cbebada54",
+      "bytes": 207
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-COST/requests.csv",
+      "sha256": "c715d74b97c5a27defaff0a1e6d48539f228d67eb7a96959f9091e371700e7c1",
+      "bytes": 2864
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-COST/summary.json",
+      "sha256": "171103db7df2ffbe239aaeb683cb8f250895f983730f8ff86a9f73761b2c75c1",
+      "bytes": 520
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-DISTANCE/allocations.csv",
+      "sha256": "45abd4f975e12939be39acd7ae3841f5e90fb9364f2530796e6c1c0709240aae",
+      "bytes": 1319
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-DISTANCE/rejections.csv",
+      "sha256": "3da3f347e50bbce148f80d1c1107d208038f17724b936fd883d19a573e59aa34",
+      "bytes": 235
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-DISTANCE/requests.csv",
+      "sha256": "4a845644afa468bbd058785ba14be6f4e4557bc56ccbeec8aa6e6fe6ed08f57d",
+      "bytes": 3065
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-DISTANCE/summary.json",
+      "sha256": "07cc10b455b21812b50e61f76ee969ebbe67452431d4c9d12e23cc3ec519c494",
+      "bytes": 528
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "bc376e963efe08cdb435af7560214c0c6c9df7702f9ed3d6323bb28023b4ec1a",
+      "bytes": 1256
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "ac7b65a501eb14b315b89b6f0765d9481bf4b3793473132513ebcaa4dff32064",
+      "bytes": 276
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-FIRST_FEASIBLE/requests.csv",
+      "sha256": "c3da08811a42d0e022d7f82a04a5aefc4096efec9555ecece0f7000fd8cfc886",
+      "bytes": 3356
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1003-FIRST_FEASIBLE/summary.json",
+      "sha256": "4b8d1a1be5e9dd482dfb38e477524a4118085bc9a0be11d062ac585ad7aaea73",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-BALANCED/allocations.csv",
+      "sha256": "58bac47a9e58c07141623d6f0a732da3df168f16aa3e113290b416b686157c77",
+      "bytes": 1825
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-BALANCED/rejections.csv",
+      "sha256": "7d5b0a36cd61a87ffe8127cfac471e81feacb581b7d127e087d8a005b3aac228",
+      "bytes": 234
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-BALANCED/requests.csv",
+      "sha256": "467fc3951204f1f365d3aa099b85db4c63092d4ce1664502ab45ab81c6d9ba3c",
+      "bytes": 2982
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-BALANCED/summary.json",
+      "sha256": "173cb479f7476d9b168c7cf0aaf786c035df7b4ad6579b45aa0fb6569b4e2c1d",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-COST/allocations.csv",
+      "sha256": "f48927176352e9b97baab81fb6c1b342720ab23d4f84f36f3b0987735d3be1d5",
+      "bytes": 1558
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-COST/rejections.csv",
+      "sha256": "33d0f40b601ae1d4f5509d1fd783c4dacaba1d4f973dc6a511a5cb59db5f509a",
+      "bytes": 206
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-COST/requests.csv",
+      "sha256": "253d858acb71a3a146af81a2c140ce2e403401a31629a54f7aeeb94ecbe89974",
+      "bytes": 2776
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-COST/summary.json",
+      "sha256": "693c8fc0544739f731b8b6f2903581ce17c83115bf24856a201136d4a3450b3c",
+      "bytes": 522
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-DISTANCE/allocations.csv",
+      "sha256": "3b1f5f20a78736eb667e2124ffa7051813a09cd1d4686811d59291a2e1937fb9",
+      "bytes": 1825
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-DISTANCE/rejections.csv",
+      "sha256": "9159c8ca01303efaaf4508a613fc6c3ac99729a1759f311d83b5824ca0bf3ab2",
+      "bytes": 234
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-DISTANCE/requests.csv",
+      "sha256": "9378636c3866e10c77f2f2d58dcbff1b5af18787f5424aabeb1ca2d719ff6c60",
+      "bytes": 2982
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-DISTANCE/summary.json",
+      "sha256": "e2a3deac886577395db0af9e0155a40f5996d6c177ac199e399fe07038724a7e",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "d0f735a2601545455b50c079151966b764d8ccbee817bafd21c7c2a106fc67c5",
+      "bytes": 1867
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "c6454cef78e8b939014cb6910c3d75a1465a40b1b01c84cb9c444385c9304281",
+      "bytes": 242
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-FIRST_FEASIBLE/requests.csv",
+      "sha256": "d84ef04e63e24753110f46a219f4541b7c28e2d3846b7c044327ec28a383a358",
+      "bytes": 3273
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1004-FIRST_FEASIBLE/summary.json",
+      "sha256": "9ecd9ca2f8ce410287f0a5fe456333a78874477264c874ad528f919841b53383",
+      "bytes": 542
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-BALANCED/allocations.csv",
+      "sha256": "649f8aae4621781b1c2d18550e661f15c68e3c1ec6f9d9d62c2334e35b5fed5f",
+      "bytes": 914
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-BALANCED/rejections.csv",
+      "sha256": "3c2b27a9d3a59a748c459475aeac10dd05f4eb48a17081adbcc6320d23877585",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-BALANCED/requests.csv",
+      "sha256": "ced70c3e2c536df48913d23daa6641c5c9af85da605629806fe5277894e47242",
+      "bytes": 3011
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-BALANCED/summary.json",
+      "sha256": "e82fd838313b71e622931122c063ff1dd985bc2356abd8071210891bfc1e6e7e",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-COST/allocations.csv",
+      "sha256": "ec0e45f96401e49e7fc49c4f16aa616ce2eba3f7334bdb777ecc1f586a3f31fe",
+      "bytes": 862
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-COST/rejections.csv",
+      "sha256": "0605a1dbaa8fc38e9b2a4706ece72f5bfb8f1898f3a72f936a134996c53eef18",
+      "bytes": 205
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-COST/requests.csv",
+      "sha256": "db778330a616165b1dd6bcbb74c3056f54b5beaf844c209c2c9ed65215de054d",
+      "bytes": 2812
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-COST/summary.json",
+      "sha256": "a2ce5ec2173f1ecb22626b5a172a2e1e8a5ab2cf3542cc32fd94063d04342299",
+      "bytes": 521
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-DISTANCE/allocations.csv",
+      "sha256": "f4e02bc1a4a81dba73ddb4df3c785b08832ccaeb4cb8d936f9357b5ba39b53ef",
+      "bytes": 914
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-DISTANCE/rejections.csv",
+      "sha256": "fedd952adf770e8ee189d213fd120eeb274ed780a9e007e82c4c050da20b64c0",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-DISTANCE/requests.csv",
+      "sha256": "2e66dd2088160ba89fd70f2701435e28336b95db2fe33f56b7d9b905880fe947",
+      "bytes": 3011
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-DISTANCE/summary.json",
+      "sha256": "4394e538e11b08c3233ed4f7bce9f716f2d7674928132c54eeda00873531c081",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "e7252d1ce9453d625b1f9f1604f39781c5efc23a0541e1e5d247d7dd38882c4b",
+      "bytes": 912
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "1c50c40dc0f8b26fd1f2062ca19864f0782ed95c4aef7a57cde351b60243e524",
+      "bytes": 275
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-FIRST_FEASIBLE/requests.csv",
+      "sha256": "754b084e08bea982339519d3f0040bc8aa0688d3e521fdda6c7c0485a7e9b92f",
+      "bytes": 3308
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1005-FIRST_FEASIBLE/summary.json",
+      "sha256": "eaac3898b8d67719aaf8bbf5edc228b35ce47bde9f811da2762e958adaac17f3",
+      "bytes": 541
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-BALANCED/allocations.csv",
+      "sha256": "000f6cf1e1e62bb0fc72fb3a8a930d436a97bc21cd577f10ef7abf544bd091da",
+      "bytes": 1390
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-BALANCED/rejections.csv",
+      "sha256": "0ff3f01518808e78be6faa7ec125ca50810898f81db4839c1c144aa44ef39f7a",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-BALANCED/requests.csv",
+      "sha256": "d4343c33cb8d70db0e8e566e426258728fb6cbe4558603d0754700b95dee9d49",
+      "bytes": 3019
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-BALANCED/summary.json",
+      "sha256": "3a87161335fc9b462beac017ea044077d0703f49698dfe3be470b78b53a28247",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-COST/allocations.csv",
+      "sha256": "536c9494de6032f77c9928ce676e15094c157a6d596a1fe91dea1cfd5222a70b",
+      "bytes": 1479
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-COST/rejections.csv",
+      "sha256": "f50aca9affc78caeea0bbe397316625f7e1a7c4b21c606f708a84ef28c5b61fb",
+      "bytes": 205
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-COST/requests.csv",
+      "sha256": "3f6545e358d10d8118f3a07e4bfedd8b67e1848f56f82783f56fae7de02fdd4c",
+      "bytes": 2822
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-COST/summary.json",
+      "sha256": "564992dfc00930cac5e034819f27bc4ae45798357cc93ec805f444ed07c6f97b",
+      "bytes": 521
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-DISTANCE/allocations.csv",
+      "sha256": "b34eb2ca1f8b548646f1d476a5dbf22b31e3a74936e2ff26bc481ebb3aef0d33",
+      "bytes": 1390
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-DISTANCE/rejections.csv",
+      "sha256": "41eb07e8ef302120a5d1baad478abf48928ac09d5f5948a726641d5a9fb7cfdd",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-DISTANCE/requests.csv",
+      "sha256": "900cbc42036eeffa3df61d0b209cca5c5418d65d643746e46961ac75ebbf950c",
+      "bytes": 3019
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-DISTANCE/summary.json",
+      "sha256": "ed8b25b2be3ec39a6db38451a39783cb5d76e826edd6b0383b78dc54cc9b9534",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "0451b19a50defeb9e0f7c337bf2c05f4c4474d409ed34445f3c8470f20e63449",
+      "bytes": 1613
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "36206935839d98cdb54b5ba701dbfd33d5e0cf6c8decf6eadbd6ed1bd23c35c9",
+      "bytes": 275
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-FIRST_FEASIBLE/requests.csv",
+      "sha256": "3aef48311e99b0fbc9a8fd533614d7c702ca71f299ec273ffffe529a4d5eb9a6",
+      "bytes": 3314
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1006-FIRST_FEASIBLE/summary.json",
+      "sha256": "84789f39573cc8d106b5f4c5ee6f098c454398bae1c3674b8da3fb4b6327bf31",
+      "bytes": 541
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-BALANCED/allocations.csv",
+      "sha256": "b087d46a04e94891ba103e421bf5c37dd7bbc3905090daccf655c2a44f30b673",
+      "bytes": 614
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-BALANCED/rejections.csv",
+      "sha256": "fbeae848fc183450b18893b379a16d7d5951a5ff99f20c8be2e1138869742a88",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-BALANCED/requests.csv",
+      "sha256": "870e563aa459c5c6cb40586ed959f61291382ce007ddb54a5708c95b9800cad8",
+      "bytes": 3091
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-BALANCED/summary.json",
+      "sha256": "248c99e3efdf78691faacb96963a6c6d66033b1682e2f5dc5e9c3c9487e9e554",
+      "bytes": 528
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-COST/allocations.csv",
+      "sha256": "1f3a210460e60739d82ab41b1fa46f79afcc839a27240354945ef18aa52f598b",
+      "bytes": 602
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-COST/rejections.csv",
+      "sha256": "f3d9c45de74025bf957e7bef7d58ba8d569d2fed819fde89287140b95189873f",
+      "bytes": 205
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-COST/requests.csv",
+      "sha256": "bbe0f70a830a553a8abc30d1b8361d5aadcab9a0953417607d63d415cde0a76f",
+      "bytes": 2891
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-COST/summary.json",
+      "sha256": "41e4eb50095898b6a69f96a3a72a0ed540b5b27e4649401bae38e76832c8485b",
+      "bytes": 520
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-DISTANCE/allocations.csv",
+      "sha256": "26aed4bcb3fe83d578759ebe03d0b94d42a3a366da40ffc13c5e2508b13e3ec9",
+      "bytes": 768
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-DISTANCE/rejections.csv",
+      "sha256": "45566f4f36eca02b78baa9ab79e4fba329578a37f2f269cbb8e71bcb90448c49",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-DISTANCE/requests.csv",
+      "sha256": "c6862245cd6da9f95019f45323a3f21d3523fbf825f49ab35e590adb58f94742",
+      "bytes": 3093
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-DISTANCE/summary.json",
+      "sha256": "118e276788ebdb5db76ee16b6ac878fc4eefed02c6334dcfb9cb03b2f9bd4cf3",
+      "bytes": 525
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "4d431375118e306b270719de35bbd3d1c9dca02dc293b317a9398b59a5513027",
+      "bytes": 792
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "b1f9df55ba33c53e62bacad9e9bc42162a7ecf2b4378db4f06655935ebdd539d",
+      "bytes": 275
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-FIRST_FEASIBLE/requests.csv",
+      "sha256": "54129ed3a86d7a8d979d01c6237c4270461ea561d6bd1eff2b112b1e0650dcc8",
+      "bytes": 3391
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1007-FIRST_FEASIBLE/summary.json",
+      "sha256": "596ece1706ac500d218ff224b7da36f1ab432fd8d82b54c87b6b4aa1f0afbdbe",
+      "bytes": 540
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-BALANCED/allocations.csv",
+      "sha256": "bddcacdd6560fe5b43483f834611d00bf7b2509a192c2c859a5e88cb2d0c97a7",
+      "bytes": 1432
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-BALANCED/rejections.csv",
+      "sha256": "5572328b178d88d7f42b4708b03ead2ae9dd6bd6efaef4f380fbb4e6487ee9e5",
+      "bytes": 234
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-BALANCED/requests.csv",
+      "sha256": "cdad3a3d25aee46f3d3b2a87dccc60ed03c2f7a9abd6547ef21c303aae61ec5d",
+      "bytes": 2994
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-BALANCED/summary.json",
+      "sha256": "e68e0f8424d6053d1ab4bad894f155c2e42b28e43c58cef58adc39cc6fb8295e",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-COST/allocations.csv",
+      "sha256": "92f7024e21d973f714670b1e186b700535e6bd63d006cfc7f7f2c36b031dd0f8",
+      "bytes": 1400
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-COST/rejections.csv",
+      "sha256": "aeae95affefe8a74585cca8eb614885b183556d5232995a1638a2b0e44503fa8",
+      "bytes": 206
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-COST/requests.csv",
+      "sha256": "cdd3e1166bc97a75f0d4c46d7588fa29589f0b455e1a791be69c275dffd5a6ca",
+      "bytes": 2794
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-COST/summary.json",
+      "sha256": "d83921acaa3d1540f4409363aeee38e16e784e2f7562a9c8c059331ce327db8b",
+      "bytes": 521
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-DISTANCE/allocations.csv",
+      "sha256": "fe28bdb1b95d81479d4cc27de9d8e1793f25bf951fa5c3450c882e0805826ce9",
+      "bytes": 1429
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-DISTANCE/rejections.csv",
+      "sha256": "cef48c0f7d0b06797b59ef910ea2f310414b169e39ff1fe7f1ca8cbe770e9f3c",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-DISTANCE/requests.csv",
+      "sha256": "b3a41cd37723be23c6c978ed58bdfc65984bf607b0876be6056c1c4b8b4ab8c0",
+      "bytes": 2994
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-DISTANCE/summary.json",
+      "sha256": "b8bec3f8666f41494e21c4a1765de0a9859e40eab301f677f6579459d1d5392a",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "92847307ec451d1785db9097f0671f4d5878cc48f27efee733d27dc3833bf4e5",
+      "bytes": 1705
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "7f1bed8f6fd9244ac00c806da9fa8987b4d7f0907cf689f87fcb09d200eef291",
+      "bytes": 275
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-FIRST_FEASIBLE/requests.csv",
+      "sha256": "77dc15b3d064ce1afb8908effc757145ed707d88c1fcb722a99491acb3d5a45a",
+      "bytes": 3286
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1008-FIRST_FEASIBLE/summary.json",
+      "sha256": "967cb92297b0d4d174a7e4be86340eaeaa70d82473eea310247390bf2cc009d8",
+      "bytes": 541
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-BALANCED/allocations.csv",
+      "sha256": "36ef182c385a229b5fb1fa07647c1c6f8216da1a2365b33497582bb71a8cb722",
+      "bytes": 1760
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-BALANCED/rejections.csv",
+      "sha256": "c320be4afc15adefb36bc47a7d45fdd3e001b57a1411287c187f811abf8e8437",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-BALANCED/requests.csv",
+      "sha256": "b633ea4b48609389e23508cbf936dd765e9870005f82d7db427fba6c45de69e9",
+      "bytes": 3001
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-BALANCED/summary.json",
+      "sha256": "a6770a97ebd3c5b5cff62e371fd70fae5a19356ddbd7e2eb94791b8a44dbdc42",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-COST/allocations.csv",
+      "sha256": "6946cb3c0bbfb552345417dfe7d58406d4026bffbc5545ac6c21ee8a299f2fde",
+      "bytes": 1720
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-COST/rejections.csv",
+      "sha256": "aa4b2334f88acabea15e43d56e37764daa7daca8d77b20740792a5fc9c157fc2",
+      "bytes": 205
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-COST/requests.csv",
+      "sha256": "5083bcf79a5da2275b4052b1668b2f8dcde0cb8f8ef69b6496fee785f813c538",
+      "bytes": 2801
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-COST/summary.json",
+      "sha256": "915a713a07151fd97863e11a67414bd8663973889cf404655ba9d2c138d1b273",
+      "bytes": 522
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-DISTANCE/allocations.csv",
+      "sha256": "e3f89f94d228396f0650ca344d8a9c9523bd12e187d34c19af0fca3d18bafd73",
+      "bytes": 1848
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-DISTANCE/rejections.csv",
+      "sha256": "868c7c001f13c1cc7689670076e3d2a87121b8d682a3c56572c39e1422de0b16",
+      "bytes": 233
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-DISTANCE/requests.csv",
+      "sha256": "a7e7a6879df5723e603e05680e936b4f347eca18e8ba00ce1b70df9891080015",
+      "bytes": 3004
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-DISTANCE/summary.json",
+      "sha256": "6a70ed05b470029e3a0fcc34557380da56060dd8ac4d5e35b537a536baa20165",
+      "bytes": 530
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "f485b1a56555b022cff24612492deb98a651f533583bd63968172baabd57f9ac",
+      "bytes": 1882
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "62e33a6441f932d776c9a4abca72c43be9e41393327d5a0e84413788f21b029d",
+      "bytes": 242
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-FIRST_FEASIBLE/requests.csv",
+      "sha256": "560da08b8ac5bba376f1034629a4c9a613fcda9ee2b57da53ae1f8687ecec1db",
+      "bytes": 3293
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1009-FIRST_FEASIBLE/summary.json",
+      "sha256": "40bbb57cd2608254be9b5a68b74cc84b5aa92b5b964e223ee4c9ad69061961a9",
+      "bytes": 542
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-BALANCED/allocations.csv",
+      "sha256": "7bd666e348af001a1699831539fafd1557e6fcc68f2b93ff44e4d01834f5bee5",
+      "bytes": 1258
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-BALANCED/rejections.csv",
+      "sha256": "8701bb020d4e30198a2a129cda8d2e363402991c3b52697af00b03c84638520d",
+      "bytes": 234
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-BALANCED/requests.csv",
+      "sha256": "19e1393479b29f7c787af52f79b3c445c11e4b45442acef1d622471924ac53bb",
+      "bytes": 3006
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-BALANCED/summary.json",
+      "sha256": "d20cdd2e96d8a1cef811114e807d76e570bef824bb2f8ad8cc1602bd1fac1c78",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-COST/allocations.csv",
+      "sha256": "9691e089237337f4971f6633fbba4857dc7ebc6e1703b412106f2a456c4e23c4",
+      "bytes": 1104
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-COST/rejections.csv",
+      "sha256": "ebfc1a5e520e1689b37b325f3cad192e9d849ac61e5acb8ab3b9d5c3a1d1a686",
+      "bytes": 206
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-COST/requests.csv",
+      "sha256": "d8051fd675fd93786ba9a286ef655451e6e3da4f82c15c8e8ebe3f2a54d4f923",
+      "bytes": 2804
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-COST/summary.json",
+      "sha256": "a07068986aa931790c54b913762740cd5a62443a837d2522981a378b6400a9e6",
+      "bytes": 521
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-DISTANCE/allocations.csv",
+      "sha256": "a0b075ff1ac3038f02efe1445bed70884e7fdb6bbfd2fec3bf155a7d119a47a8",
+      "bytes": 1322
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-DISTANCE/rejections.csv",
+      "sha256": "5cc0f46d0e2d85820f53585472faf5b3d65fce5759239a9c163779ffa36df057",
+      "bytes": 234
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-DISTANCE/requests.csv",
+      "sha256": "299a869c4e8875e838f3a3d5fcf09c11f159483ebb299864ba0380c21ddf6678",
+      "bytes": 3006
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-DISTANCE/summary.json",
+      "sha256": "67d05b7f0309368ad0371022b3b05b18be6b4e22e13fabace8bf21108ed958be",
+      "bytes": 529
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-FIRST_FEASIBLE/allocations.csv",
+      "sha256": "e9be6310f1cdd69813d453d074d568993bae803305e9c7bb3ba89ed967c479b9",
+      "bytes": 1144
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-FIRST_FEASIBLE/rejections.csv",
+      "sha256": "8b55b713c2f64dcfea42a36824a4b980d3ef4b748c8feca8e7b37f72145993d5",
+      "bytes": 276
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-FIRST_FEASIBLE/requests.csv",
+      "sha256": "d25ef044775f155adb1faab35bd0ca76d772f2e001589ff7643856dc144bd54d",
+      "bytes": 3297
+    },
+    {
+      "path": "experiments/results/allocation-v1/SMALL-1010-FIRST_FEASIBLE/summary.json",
+      "sha256": "2da82cb2a420acf83035c3a22b87b0732532eb3e24aa73243fdec3d490a3fc22",
+      "bytes": 541
+    },
+    {
+      "path": "experiments/results/allocation-v1/run.json",
+      "sha256": "8bb89c7e64fdb3d0d098284f2560177fea4b2a56a9f6659f49fd39a4cfc9eba6",
+      "bytes": 1528
+    },
+    {
+      "path": "experiments/results/computation-v1/fork-1.csv",
+      "sha256": "0c7fc148b518de533e468d4ca08c0b3923ecd00bd9581b9ca8879bef86db7072",
+      "bytes": 25891
+    },
+    {
+      "path": "experiments/results/computation-v1/fork-2.csv",
+      "sha256": "5c9a5bc9beddaa26c79cf18a668103faf08ec6159e5d39fd6ade902040f48038",
+      "bytes": 25859
+    },
+    {
+      "path": "experiments/results/computation-v1/fork-3.csv",
+      "sha256": "8787ccd8addadc2f5e39d23954f94b740da0253766a1e903d3dda8a32177e92d",
+      "bytes": 25839
+    },
+    {
+      "path": "experiments/results/computation-v1/run.json",
+      "sha256": "c7b5138bad53c8dbc72619be3548f3a3cf5abbbeea221972c0e3082218d2fcf0",
+      "bytes": 1528
+    },
+    {
+      "path": "experiments/results/fixture-v1/http.csv",
+      "sha256": "aaff1bd9ab822084850a1f7a5acf7c6a8fa07e1bafbe1fc64ade85a398cafe81",
+      "bytes": 20594
+    },
+    {
+      "path": "experiments/results/fixture-v1/integrity.csv",
+      "sha256": "d3b82a63d67911b1000c726dc83adac1ff0692a1d49d86b8d38b0461021ac8ef",
+      "bytes": 702
+    },
+    {
+      "path": "experiments/results/fixture-v1/pagination-integrity.json",
+      "sha256": "8c6ed22be6d2e4f9c99e60112e29285fae087a02ab659f96daf726b32a837cf3",
+      "bytes": 2922
+    },
+    {
+      "path": "experiments/results/fixture-v1/run.json",
+      "sha256": "2ba641d1de4315f8796210a8c6e08879c78c8afc2af77c0bc7fa4df1067c1677",
+      "bytes": 2120
+    },
+    {
+      "path": "experiments/results/fixture-v1/searches.csv",
+      "sha256": "ca951bd07591dbe1ee446640bdfb2b855568cd37c7f940e0842b62fb47f94da1",
+      "bytes": 3046
+    },
+    {
+      "path": "experiments/results/http-search-load-v1/http.csv",
+      "sha256": "8c07d25ba259a298084cc6884ee4d0a60861c2725ccb446a99cd7572220cbb91",
+      "bytes": 4704
+    },
+    {
+      "path": "experiments/results/http-search-load-v1/integrity.csv",
+      "sha256": "3b35270590c2cf852719a8fc72cf011bdb959b08be66f004dad887d125a1bca5",
+      "bytes": 4682
+    },
+    {
+      "path": "experiments/results/http-search-load-v1/provider.csv",
+      "sha256": "5ce7d25278af0cb5e99d60187edc730882d76de35ab9d420b34c468c619906c7",
+      "bytes": 37088
+    },
+    {
+      "path": "experiments/results/http-search-load-v1/run.json",
+      "sha256": "eeceace407ae31bf61c62a77cd7e62dd16d649ad54f34d3be9a6de58f8d4c912",
+      "bytes": 2062
+    },
+    {
+      "path": "experiments/results/http-search-load-v1/search-load-levels.csv",
+      "sha256": "b67b53dec7e3d3cd5668d744b4e405feb61b81bedb9798b9ba70ce092a21c429",
+      "bytes": 330
+    },
+    {
+      "path": "experiments/results/http-search-load-v1/searches.csv",
+      "sha256": "7e2e16dce31953010a48c09ac73d6893f08021f7b9efba6aadb3128c4f311c11",
+      "bytes": 1451
+    },
+    {
+      "path": "experiments/results/http-v1/database-before.tsv",
+      "sha256": "96924da9bce69f044a3e101137511792391b528980e982b84a1c888c4c890bae",
+      "bytes": 302
+    },
+    {
+      "path": "experiments/results/http-v1/explain.tsv",
+      "sha256": "3b70bc55bb02a0771c0ee717f460fda40e0f40b0753a00a10e33d72ad41414a8",
+      "bytes": 389
+    },
+    {
+      "path": "experiments/results/http-v1/http.csv",
+      "sha256": "73ee3be9ebfcdecfa8afe5f84b8fad2a90dc821d19c99cfc141be3d1888070b5",
+      "bytes": 2118
+    },
+    {
+      "path": "experiments/results/http-v1/integrity.csv",
+      "sha256": "192c78851e391d94eb03483f615aac04e10eaf248f81d9bf1152f8798ba9fb70",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/http-v1/resources.csv",
+      "sha256": "ddbfceb576f52e281e5846b361b5dae7af5ac698b86e01147116c554aec81f1b",
+      "bytes": 399
+    },
+    {
+      "path": "experiments/results/http-v1/run.json",
+      "sha256": "444a612c1cced99ab7ca0e7b481b9fc5cd7c88b6f71db0729b63d62f93f62db3",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/results/http-v1/seed-manifest.json",
+      "sha256": "a2d012faae9cd769e9b9708ef0e97a0a42b5b3527551ca95dad749ca36cedb30",
+      "bytes": 192
+    },
+    {
+      "path": "experiments/results/http-v2/ABORTED.json",
+      "sha256": "e3e2af08971a2096f8eb45dbdda74c2d89f09bbf4d6c8ef56265c9211d87d081",
+      "bytes": 416
+    },
+    {
+      "path": "experiments/results/http-v2/database-before.tsv",
+      "sha256": "96924da9bce69f044a3e101137511792391b528980e982b84a1c888c4c890bae",
+      "bytes": 302
+    },
+    {
+      "path": "experiments/results/http-v2/explain.tsv",
+      "sha256": "71c978ca7a10c298e9029dde7d7d982e31cb86c18b7506d19ad4c59ae33dae97",
+      "bytes": 390
+    },
+    {
+      "path": "experiments/results/http-v2/http.csv",
+      "sha256": "bd5702dd28f56a1ee1bf58bb58805b6e5879a6ae0458e5ff903a9ec2409313a5",
+      "bytes": 47657
+    },
+    {
+      "path": "experiments/results/http-v2/integrity.csv",
+      "sha256": "b7195901d0f4456077fb3802fa3bfb872dc192771503caaf671ff8875ec2b052",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/http-v2/provider.csv",
+      "sha256": "b80efe0b173f188cc76ac73cf73d01e6a9a89e3c6a508921316657a851c7cf16",
+      "bytes": 2512492
+    },
+    {
+      "path": "experiments/results/http-v2/resources.csv",
+      "sha256": "db97557e2b780fc39a6318161287f5b426f0cf1823e59ab76350a46c33bbc331",
+      "bytes": 17872
+    },
+    {
+      "path": "experiments/results/http-v2/run.json",
+      "sha256": "3db748418d55bb45b2cf56989dcf1ee880cde552fb47396750f8b60c88efdb6b",
+      "bytes": 2297
+    },
+    {
+      "path": "experiments/results/http-v2/searches.csv",
+      "sha256": "f2402955f443bcf6fae5b0ec9322dabb1f8fe5d7e9cd7c87c31a04495448fdc2",
+      "bytes": 36991
+    },
+    {
+      "path": "experiments/results/http-v2/seed-manifest.json",
+      "sha256": "a2d012faae9cd769e9b9708ef0e97a0a42b5b3527551ca95dad749ca36cedb30",
+      "bytes": 192
+    },
+    {
+      "path": "experiments/results/http-v3/database-before.tsv",
+      "sha256": "96924da9bce69f044a3e101137511792391b528980e982b84a1c888c4c890bae",
+      "bytes": 302
+    },
+    {
+      "path": "experiments/results/http-v3/explain.tsv",
+      "sha256": "71c978ca7a10c298e9029dde7d7d982e31cb86c18b7506d19ad4c59ae33dae97",
+      "bytes": 390
+    },
+    {
+      "path": "experiments/results/http-v3/http.csv",
+      "sha256": "27f33eeb01cfc6212faf49fa2a420052b5dda954b22b1b1cf9c9e4b012ca82d4",
+      "bytes": 63031
+    },
+    {
+      "path": "experiments/results/http-v3/integrity.csv",
+      "sha256": "59cc1ba7cab7d1b92f9a75d56317108f58af3c17715e86aea084cab1d23c9f61",
+      "bytes": 550
+    },
+    {
+      "path": "experiments/results/http-v3/provider.csv",
+      "sha256": "304fd68e32e1df474c80229ac8badf543ba648323c24aa3305034c80546206bb",
+      "bytes": 7618825
+    },
+    {
+      "path": "experiments/results/http-v3/resources.csv",
+      "sha256": "e6765b118064cef6c7eeb38567f5083fb1dfc0c3a772676ae838f17a405688dc",
+      "bytes": 37986
+    },
+    {
+      "path": "experiments/results/http-v3/run.json",
+      "sha256": "ba6496dce2743485381f8cd197b346254a6059e26ee340d15e627653397b7f18",
+      "bytes": 2465
+    },
+    {
+      "path": "experiments/results/http-v3/searches.csv",
+      "sha256": "24d525aedad316e86edd19b41e79f78a579aa4046a0dc80824ddd49b4e5ccf5b",
+      "bytes": 52708
+    },
+    {
+      "path": "experiments/results/http-v3/seed-manifest.json",
+      "sha256": "a2d012faae9cd769e9b9708ef0e97a0a42b5b3527551ca95dad749ca36cedb30",
+      "bytes": 192
+    },
+    {
+      "path": "experiments/results/http-v4/database-after.tsv",
+      "sha256": "5bd96704b5f7349b8c75a866ab11ed90d11da3b87faea38b6d3426f21cbe1539",
+      "bytes": 8751
+    },
+    {
+      "path": "experiments/results/http-v4/database-before.tsv",
+      "sha256": "96924da9bce69f044a3e101137511792391b528980e982b84a1c888c4c890bae",
+      "bytes": 302
+    },
+    {
+      "path": "experiments/results/http-v4/explain.tsv",
+      "sha256": "71c978ca7a10c298e9029dde7d7d982e31cb86c18b7506d19ad4c59ae33dae97",
+      "bytes": 390
+    },
+    {
+      "path": "experiments/results/http-v4/gc-heap.txt",
+      "sha256": "f02ffd2b30530a1360c5059defc03f7640c939cb995d1de7709e71cbd718ddf2",
+      "bytes": 292
+    },
+    {
+      "path": "experiments/results/http-v4/http.csv",
+      "sha256": "f6f43c2c7a2a7a0fbb47906d18a99f701b9ac9e0c77b92d1cfba6a1b7836fa5f",
+      "bytes": 248296
+    },
+    {
+      "path": "experiments/results/http-v4/integrity.csv",
+      "sha256": "d669f7ba4251c45a54d89a298ec1888e5db6462a43d091682f6401f4e2b36a2d",
+      "bytes": 5242
+    },
+    {
+      "path": "experiments/results/http-v4/load-levels.csv",
+      "sha256": "4814c16f9d8db85b635ae4e37c1bb31a1bb84a3823c9291c2514d57f0951a919",
+      "bytes": 212
+    },
+    {
+      "path": "experiments/results/http-v4/provider.csv",
+      "sha256": "9f0a783952bc0b790b52bba466515c0f929d6e43dc744efdd26f9aeec81fc6f4",
+      "bytes": 5666941
+    },
+    {
+      "path": "experiments/results/http-v4/resources.csv",
+      "sha256": "43964ee4000fc8f57ec0287384e96238f632c3922dc5f25d1b6c23bac46f1e2d",
+      "bytes": 32170
+    },
+    {
+      "path": "experiments/results/http-v4/run.json",
+      "sha256": "4a7536159c465c7fa429e9793aa2b1c0a1c9e21bf2209562e542661352662e43",
+      "bytes": 2503
+    },
+    {
+      "path": "experiments/results/http-v4/searches.csv",
+      "sha256": "e396f58095abc21fbc0dec1e53c141a8653c5c171bbbc7bf45afde2ccc73ebb3",
+      "bytes": 14845
+    },
+    {
+      "path": "experiments/results/http-v4/seed-manifest.json",
+      "sha256": "a2d012faae9cd769e9b9708ef0e97a0a42b5b3527551ca95dad749ca36cedb30",
+      "bytes": 192
+    },
+    {
+      "path": "experiments/results/routing-probe-v1/comparisons.csv",
+      "sha256": "1ddb9a1154d6ed8537293d41945c1b718b7b1337c8355f1aa6934faad757d225",
+      "bytes": 323924
+    },
+    {
+      "path": "experiments/results/routing-probe-v1/probe-summary.json",
+      "sha256": "bf2b032538326fd620c3e6614990326e75c60cb2ad07208c0191f4e9b8d58e05",
+      "bytes": 562
+    },
+    {
+      "path": "experiments/results/routing-probe-v1/provider.csv",
+      "sha256": "1160f59397d1f9ed2ba041a8fd39db9057c1378e5944dabe4eb1e5ab09bc1dda",
+      "bytes": 257050
+    },
+    {
+      "path": "experiments/results/routing-probe-v1/run.json",
+      "sha256": "334f6187762978588fbbfebd03e36f6e29974c9b4aefa4fb42ca5df0399b420d",
+      "bytes": 2551
+    }
+  ],
+  "scope": "immutable observations and realized input manifests, includes failed HTTP runs; no private credentials"
+}

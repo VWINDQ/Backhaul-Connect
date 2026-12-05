@@ -1,0 +1,85 @@
+[
+  {
+    "id": "NFR-01",
+    "status": "PASS",
+    "evidence": {
+      "per_endpoint_rows": 15,
+      "worst_p95_ms": 216.2184253,
+      "normal_load_endpoint_groups_with_n_below100": 48,
+      "threshold_ms": 1000
+    },
+    "limitations": "Declared primary general REST and profile PATCH100 observations each; normal-load lifecycle writes have lower per-endpoint N, reported separately. Local shared hardware only."
+  },
+  {
+    "id": "NFR-02",
+    "status": "PASS",
+    "evidence": {
+      "fork_strategy_groups": 12,
+      "worst_p95_ms": 3.8554060999999993,
+      "threshold_ms": 2000,
+      "entering_candidates": 500
+    },
+    "limitations": "3separate JVM forks;FF short-circuit explicit;precomputed synthetic metrics, no HTTP/DB. Warmups not replications; GC count recorded, GC-time not captured in primary harness."
+  },
+  {
+    "id": "NFR-03",
+    "status": "NOT_VERIFIED",
+    "evidence": {
+      "scenario_rows": 5,
+      "latency_target_status": "PASS",
+      "routing_unavailable_comparisons_in_v3_v4": 1,
+      "worst_p95_ms": 4966.42219345,
+      "threshold_ms": 10000
+    },
+    "limitations": "Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. Observed v3 partial999/1000 remains unresolved P8-001; latency target reported separately, completion/reliability gate NOT_VERIFIED until causal review. Completed v3 scenarios and v4 remaining work have separate run provenance. External LIVE NOT_VERIFIED; no production-capacity claim."
+  },
+  {
+    "id": "NFR-04",
+    "status": "PASS",
+    "evidence": {
+      "supplemental_full_search_workload": {
+        "actual_full_searches": 36,
+        "independent_sessions_max": 20,
+        "integrity_checks": 64,
+        "partial_searches": 0,
+        "http_failures": 0
+      },
+      "max_simultaneous_clients": 20,
+      "normal_http_operations": 705,
+      "normal_failures": 0,
+      "invariant_checks": 80,
+      "violations": 0
+    },
+    "limitations": "20independent clients with40role accounts/sessions; bounded arrival/think time, independent resources; no claim for arbitrary production load; intentional409/503 separate."
+  },
+  {
+    "id": "NFR-05",
+    "status": "PASS",
+    "evidence": {
+      "source": "SYNTHETIC_PHASE8",
+      "trips": 1000,
+      "requests": 2000,
+      "carriers": 20,
+      "shippers": 20,
+      "administrator_id": 41,
+      "departure_at": "2027-01-04T01:00:00Z",
+      "generated_at": "2026-12-05T01:23:15.951446Z"
+    },
+    "limitations": "Actual fresh MySQL counts plus pagination/matching/booking/tracking/impact/admin/EXPLAIN/storage. Initial allOPEN, status mix created through real lifecycle; local DB only."
+  },
+  {
+    "id": "NFR-20",
+    "status": "NOT_VERIFIED",
+    "evidence": {
+      "actual_participants": 0,
+      "owner_response": "No participants; prepare materials"
+    },
+    "limitations": "Thai protocol/consent/task sheets/custom7item questionnaire/private importer only. No AI/hypothetical participants."
+  },
+  {
+    "id": "NFR-25",
+    "status": "NOT_VERIFIED",
+    "evidence": {},
+    "limitations": "Final clean regression/coverage pending; historical coverage not current Phase8 evidence"
+  }
+]

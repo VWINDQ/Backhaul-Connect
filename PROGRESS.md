@@ -1,3 +1,11 @@
+# Phase8.5 automated observations complete / 8.7 analysis — 2026-12-05
+
+Actual1000/2000MySQLdataset verified. v4COMPLETE:1000candidate110searches(100measured)0partial/unavailable,RESTprimary100samples/endpoint,705normalHTTPoperationsat1/5/10/20clients0unexpectedfailures,80contemporaneousinvariants0violations. v3completed20/100/500each100samplesretained;onev3partial1000search999/unavailable1/causeUNCONFIRMEDstillopenP8-001 ไม่ลบfailure. finiteFIXTURE110searches/concurrentaccept200-409/exactrelease/selfsuspend409/pagination12scenariosPASS.50persistedbookingchains/ownership/coupledstates0mismatch
+
+SeparateactualroutingadapterJFRprobe5000comparisons/10000localHTTPcalls0unavailable ไม่reproduceP8-001;handledinternalexceptioncountsไม่ใช่confirmedcause. Supplementalactualfullsearch1/5/10/20distinctsessions36searches:measuredpeak20operations,64additionalinvariants0violations. No production/frontend/schema/security/rules/UML changes;ไม่มีpublicproviderload
+
+8.6Thai materialsพร้อม;actualhumans0/NFR20NOT_VERIFIEDตามownerresponse. 8.7export/seed-levelpairedanalysis/evidenceauditPASS:120runs/30datasets/52000requests/18979allocations;3forks1440measured384warmups;allinput/routehash/arithmetic/stateisolation/productiondiffchecksPASS. PreliminaryNFR01p95worst216.218ms,NFR02at500worstforkp953.855ms,NFR03observedlatencyworst4966.422ms(targetlatencyPASSแต่reliability/providerfindingยังNOT_VERIFIED);NFR04/05PASSscoped. Charts/finalregression/coverage/report8.8กำลังทำ;ไม่ประกาศPhase8approved
+
 # Phase8.5 instrumentation recovery / 8.6 materials — 2026-12-05
 
 Persisted fresh MySQL seed ผ่าน:1000trips/2000requests/20Carrier/20Shipper/Admin. HTTPv1FAILEDจากloginIPquota60/minute;แก้harnessarrivalpacing>=1.1sโดยไม่เปลี่ยนsecurity. HTTPv2ABORTEDอย่างเปิดเผยเพื่อแก้confirmeddiagnosticcolumns;20/100และpartial500observationsเก็บครบ. v3rerunทั้งแผนจากbusinessdataเดิม1000/2000ยังไม่ถูกแก้;correctedSQLและ8invariantsตรวจจริงผ่านก่อนรัน. v3ตอนนี้20/100/500scenariosครบ100measured+10warmupต่อscenario;1000/load/RESTยังรอexecution. ไม่มีhiddenretry/productionchange;ดูHTTP-WORKLOAD-DETAIL/PREFLIGHT-HISTORY/rawhistory

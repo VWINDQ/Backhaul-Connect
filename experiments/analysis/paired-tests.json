@@ -1,0 +1,1012 @@
+[
+  {
+    "scale": "SMALL",
+    "metric": "success_rate_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.5724067044708763,
+    "statistic": 2.000000000000017,
+    "warnings": []
+  },
+  {
+    "scale": "SMALL",
+    "metric": "detour_km",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.043350660594313056,
+    "statistic": 8.132530120481928,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.0234375,
+        "median_difference": 1.5245138888888887,
+        "mean_difference_ci95": [
+          0.886373650793651,
+          4.356667495039682
+        ],
+        "rank_biserial": 0.8888888888888888,
+        "warnings": [],
+        "p_holm": 0.140625
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.42578125,
+        "median_difference": 0.5471428571428576,
+        "mean_difference_ci95": [
+          -1.1957730109126983,
+          2.16617080952381
+        ],
+        "rank_biserial": 0.3333333333333333,
+        "warnings": [],
+        "p_holm": 0.8515625
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.09765625,
+        "median_difference": 1.2049305555555558,
+        "mean_difference_ci95": [
+          0.3259772767857144,
+          3.9964460565476156
+        ],
+        "rank_biserial": 0.6444444444444445,
+        "warnings": [],
+        "p_holm": 0.375
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.07421875,
+        "median_difference": -1.2749916666666665,
+        "mean_difference_ci95": [
+          -3.6453366547619046,
+          -0.5372405773809529
+        ],
+        "rank_biserial": -0.6888888888888889,
+        "warnings": [],
+        "p_holm": 0.37109375
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.625,
+        "median_difference": 0.0,
+        "mean_difference_ci95": [
+          -1.4252824999999998,
+          0.20615000000000006
+        ],
+        "rank_biserial": -0.4,
+        "warnings": [],
+        "p_holm": 0.8515625
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.09375,
+        "median_difference": 0.14219999999999988,
+        "mean_difference_ci95": [
+          0.13844654761904757,
+          3.2094408333333333
+        ],
+        "rank_biserial": 0.8095238095238095,
+        "warnings": [],
+        "p_holm": 0.375
+      }
+    ]
+  },
+  {
+    "scale": "SMALL",
+    "metric": "freight_thb",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.1368481373653934,
+    "statistic": 5.530120481927716,
+    "warnings": []
+  },
+  {
+    "scale": "SMALL",
+    "metric": "weight_share_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.19055321582693982,
+    "statistic": 4.756097560975617,
+    "warnings": []
+  },
+  {
+    "scale": "SMALL",
+    "metric": "volume_share_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.9095341337793761,
+    "statistic": 0.5421686746987815,
+    "warnings": []
+  },
+  {
+    "scale": "SMALL",
+    "metric": "weight_utilization_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.7202837737672001,
+    "statistic": 1.3373493975903437,
+    "warnings": []
+  },
+  {
+    "scale": "SMALL",
+    "metric": "volume_utilization_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.7672241788340132,
+    "statistic": 1.1408450704225386,
+    "warnings": []
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "success_rate_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.1671334565170793,
+    "statistic": 5.064516129032267,
+    "warnings": []
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "detour_km",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 3.4942815908612517e-06,
+    "statistic": 28.079999999999984,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 2.536102741865977,
+        "mean_difference_ci95": [
+          2.2317566284009662,
+          2.892900086076323
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 0.7998990887819901,
+        "mean_difference_ci95": [
+          0.6861946060320654,
+          1.4029335897182018
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 2.4893031554328657,
+        "mean_difference_ci95": [
+          2.0059690855794288,
+          2.952839405897356
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": -1.7502569775490548,
+        "mean_difference_ci95": [
+          -1.8039577553871988,
+          -1.3043799647892682
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.275390625,
+        "median_difference": -0.06380517404430097,
+        "mean_difference_ci95": [
+          -0.36732530823094134,
+          0.15288957801950753
+        ],
+        "rank_biserial": -0.41818181818181815,
+        "warnings": [],
+        "p_holm": 0.275390625
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 1.5419564098192793,
+        "mean_difference_ci95": [
+          1.1006757609231523,
+          1.8259016557061565
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      }
+    ]
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "freight_thb",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 5.282837184633661e-05,
+    "statistic": 22.439999999999998,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 44.85078479170079,
+        "mean_difference_ci95": [
+          31.54993584758563,
+          57.60402617266426
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 77.47542192980825,
+        "mean_difference_ci95": [
+          62.85012360847694,
+          91.07118727883442
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 72.90935423176404,
+        "mean_difference_ci95": [
+          59.91020977993486,
+          87.34930236111849
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.009765625,
+        "median_difference": 32.10284577227122,
+        "mean_difference_ci95": [
+          15.846686230606414,
+          49.35027671769806
+        ],
+        "rank_biserial": 0.8909090909090909,
+        "warnings": [],
+        "p_holm": 0.01953125
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.00390625,
+        "median_difference": 28.419195449573863,
+        "mean_difference_ci95": [
+          18.482935656173275,
+          41.318196172127564
+        ],
+        "rank_biserial": 0.9636363636363636,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.76953125,
+        "median_difference": -3.6210746934225426,
+        "mean_difference_ci95": [
+          -16.548840786720255,
+          10.46045251590125
+        ],
+        "rank_biserial": -0.12727272727272726,
+        "warnings": [],
+        "p_holm": 0.76953125
+      }
+    ]
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "weight_share_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.06236833987892688,
+    "statistic": 7.319999999999993,
+    "warnings": []
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "volume_share_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.06939114413465532,
+    "statistic": 7.079999999999984,
+    "warnings": []
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "weight_utilization_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.7819042243386349,
+    "statistic": 1.079999999999984,
+    "warnings": []
+  },
+  {
+    "scale": "MEDIUM",
+    "metric": "volume_utilization_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.35608120810907384,
+    "statistic": 3.2399999999999807,
+    "warnings": []
+  },
+  {
+    "scale": "LARGE",
+    "metric": "success_rate_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 4.524091011983632e-06,
+    "statistic": 27.54545454545453,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 1.0,
+        "mean_difference_ci95": [
+          0.9200000000000003,
+          1.5000000000000013
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 2.25,
+        "mean_difference_ci95": [
+          1.8999999999999986,
+          2.819999999999999
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 1.3999999999999986,
+        "mean_difference_ci95": [
+          1.079999999999997,
+          1.8700000000000017
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 0.9999999999999964,
+        "mean_difference_ci95": [
+          0.8199999999999996,
+          1.570249999999996
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.1328125,
+        "median_difference": 0.34999999999999787,
+        "mean_difference_ci95": [
+          -0.030000000000001137,
+          0.6499999999999971
+        ],
+        "rank_biserial": 0.5777777777777777,
+        "warnings": [],
+        "p_holm": 0.1328125
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": -0.8000000000000007,
+        "mean_difference_ci95": [
+          -1.0500000000000014,
+          -0.7100000000000009
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      }
+    ]
+  },
+  {
+    "scale": "LARGE",
+    "metric": "detour_km",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 4.6694098201657755e-06,
+    "statistic": 27.47999999999999,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 3.4528221482450245,
+        "mean_difference_ci95": [
+          3.2890370193936485,
+          3.7323816743779004
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 1.8008906359147827,
+        "mean_difference_ci95": [
+          1.6967638307078488,
+          2.1156718758633155
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 3.381288616810939,
+        "mean_difference_ci95": [
+          3.1912811155112433,
+          3.5907915626150477
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": -1.6085804591056063,
+        "mean_difference_ci95": [
+          -1.7110933902962757,
+          -1.487303340446738
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.16015625,
+        "median_difference": -0.10042452353463427,
+        "mean_difference_ci95": [
+          -0.23717636239308126,
+          0.011176119039755749
+        ],
+        "rank_biserial": -0.5272727272727272,
+        "warnings": [],
+        "p_holm": 0.16015625
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 1.4785672586367,
+        "mean_difference_ci95": [
+          1.3742110081426513,
+          1.6100971480862805
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      }
+    ]
+  },
+  {
+    "scale": "LARGE",
+    "metric": "freight_thb",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 5.887355583577666e-06,
+    "statistic": 27.0,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 62.24974354648714,
+        "mean_difference_ci95": [
+          58.39858213612578,
+          69.25316174444072
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 111.27865063332285,
+        "mean_difference_ci95": [
+          107.17311882342656,
+          117.79243469118941
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 111.87268908001232,
+        "mean_difference_ci95": [
+          108.58127686294699,
+          116.5200483383539
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": 45.85669598149366,
+        "mean_difference_ci95": [
+          44.53993527167554,
+          53.227749124210774
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": 50.52045127725455,
+        "mean_difference_ci95": [
+          45.341813984174145,
+          51.47680674043571
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.6953125,
+        "median_difference": -0.6355732588611431,
+        "mean_difference_ci95": [
+          -2.967642779466979,
+          2.830768849527404
+        ],
+        "rank_biserial": -0.16363636363636364,
+        "warnings": [],
+        "p_holm": 0.6953125
+      }
+    ]
+  },
+  {
+    "scale": "LARGE",
+    "metric": "weight_share_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 2.646320609242209e-05,
+    "statistic": 23.879999999999995,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 1.7868209785870661,
+        "mean_difference_ci95": [
+          1.2264036540834211,
+          2.4219340740721855
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.375,
+        "median_difference": -0.6840175616197257,
+        "mean_difference_ci95": [
+          -1.0388132484532422,
+          0.362555520318339
+        ],
+        "rank_biserial": -0.34545454545454546,
+        "warnings": [],
+        "p_holm": 0.375
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.00390625,
+        "median_difference": -1.5210409695801985,
+        "mean_difference_ci95": [
+          -1.8811377914738936,
+          -0.8117990692761671
+        ],
+        "rank_biserial": -0.9636363636363636,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": -2.480999134772418,
+        "mean_difference_ci95": [
+          -2.779296558896574,
+          -1.5644442625975221
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": -3.1051160128063486,
+        "mean_difference_ci95": [
+          -3.674366823780133,
+          -2.81663065599808
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.00390625,
+        "median_difference": -1.0958438748571666,
+        "mean_difference_ci95": [
+          -1.498505243855152,
+          -0.573600441120791
+        ],
+        "rank_biserial": -0.9636363636363636,
+        "warnings": [],
+        "p_holm": 0.01171875
+      }
+    ]
+  },
+  {
+    "scale": "LARGE",
+    "metric": "volume_share_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 8.862187827753161e-05,
+    "statistic": 21.359999999999985,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.001953125,
+        "median_difference": 1.7340191610532898,
+        "mean_difference_ci95": [
+          1.5611406866365194,
+          2.2302178450444523
+        ],
+        "rank_biserial": 1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.009765625,
+        "median_difference": -0.45848616669451303,
+        "mean_difference_ci95": [
+          -1.3107815267612,
+          -0.2957784719820498
+        ],
+        "rank_biserial": -0.8909090909090909,
+        "warnings": [],
+        "p_holm": 0.029296875
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.01953125,
+        "median_difference": -0.9172949160351749,
+        "mean_difference_ci95": [
+          -1.392228561708518,
+          -0.3721438569621741
+        ],
+        "rank_biserial": -0.8181818181818182,
+        "warnings": [],
+        "p_holm": 0.0390625
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.001953125,
+        "median_difference": -2.3046225234237667,
+        "mean_difference_ci95": [
+          -3.3061982304408515,
+          -2.0157247053768086
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.001953125,
+        "median_difference": -2.7359420487804087,
+        "mean_difference_ci95": [
+          -3.2898185405334948,
+          -2.2145020959939004
+        ],
+        "rank_biserial": -1.0,
+        "warnings": [],
+        "p_holm": 0.01171875
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.625,
+        "median_difference": -0.3720261826330429,
+        "mean_difference_ci95": [
+          -0.5098273198429,
+          0.3088686356002577
+        ],
+        "rank_biserial": -0.2,
+        "warnings": [],
+        "p_holm": 0.625
+      }
+    ]
+  },
+  {
+    "scale": "LARGE",
+    "metric": "weight_utilization_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.016940373522533955,
+    "statistic": 10.199999999999989,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.193359375,
+        "median_difference": 0.26174885894210576,
+        "mean_difference_ci95": [
+          -0.05045408275284197,
+          0.7420929458786861
+        ],
+        "rank_biserial": 0.4909090909090909,
+        "warnings": [],
+        "p_holm": 0.580078125
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.232421875,
+        "median_difference": -0.32328892461993064,
+        "mean_difference_ci95": [
+          -0.6626110065630351,
+          0.13522775701787745
+        ],
+        "rank_biserial": -0.45454545454545453,
+        "warnings": [],
+        "p_holm": 0.580078125
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.130859375,
+        "median_difference": -0.4221918502515116,
+        "mean_difference_ci95": [
+          -0.6886746075909266,
+          0.0360057044320418
+        ],
+        "rank_biserial": -0.5636363636363636,
+        "warnings": [],
+        "p_holm": 0.5234375
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.013671875,
+        "median_difference": -0.7168339998371067,
+        "mean_difference_ci95": [
+          -0.8772909470555766,
+          -0.25730860210982603
+        ],
+        "rank_biserial": -0.8545454545454545,
+        "warnings": [],
+        "p_holm": 0.08203125
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.013671875,
+        "median_difference": -0.7058605771207525,
+        "mean_difference_ci95": [
+          -0.9617332402296556,
+          -0.2975593273485469
+        ],
+        "rank_biserial": -0.8545454545454545,
+        "warnings": [],
+        "p_holm": 0.08203125
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.625,
+        "median_difference": -0.05951554932340386,
+        "mean_difference_ci95": [
+          -0.35004585548229783,
+          0.17666274088919365
+        ],
+        "rank_biserial": -0.2,
+        "warnings": [],
+        "p_holm": 0.625
+      }
+    ]
+  },
+  {
+    "scale": "LARGE",
+    "metric": "volume_utilization_pct",
+    "complete_seed_blocks": 10,
+    "method": "Friedman paired4",
+    "inference_limit": "n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes",
+    "p_value": 0.007383160505359777,
+    "statistic": 12.0,
+    "warnings": [],
+    "posthoc": [
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "DISTANCE",
+        "p_raw": 0.00390625,
+        "median_difference": 0.6699859241098878,
+        "mean_difference_ci95": [
+          0.38770628427918813,
+          0.952232663122949
+        ],
+        "rank_biserial": 0.9636363636363636,
+        "warnings": [],
+        "p_holm": 0.0234375
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "COST",
+        "p_raw": 0.921875,
+        "median_difference": 0.051968238387932075,
+        "mean_difference_ci95": [
+          -0.38817962640414094,
+          0.2691219506672974
+        ],
+        "rank_biserial": -0.05454545454545454,
+        "warnings": [],
+        "p_holm": 1
+      },
+      {
+        "a": "FIRST_FEASIBLE",
+        "b": "BALANCED",
+        "p_raw": 0.76953125,
+        "median_difference": 0.005193018075125622,
+        "mean_difference_ci95": [
+          -0.2932416346758893,
+          0.518731755012921
+        ],
+        "rank_biserial": 0.12727272727272726,
+        "warnings": [],
+        "p_holm": 1
+      },
+      {
+        "a": "DISTANCE",
+        "b": "COST",
+        "p_raw": 0.013671875,
+        "median_difference": -0.8683234189725013,
+        "mean_difference_ci95": [
+          -1.0557562659549575,
+          -0.34717103040660724
+        ],
+        "rank_biserial": -0.8545454545454545,
+        "warnings": [],
+        "p_holm": 0.068359375
+      },
+      {
+        "a": "DISTANCE",
+        "b": "BALANCED",
+        "p_raw": 0.013671875,
+        "median_difference": -0.6400958772224214,
+        "mean_difference_ci95": [
+          -0.853270703387254,
+          -0.2375999726392566
+        ],
+        "rank_biserial": -0.8545454545454545,
+        "warnings": [],
+        "p_holm": 0.068359375
+      },
+      {
+        "a": "COST",
+        "b": "BALANCED",
+        "p_raw": 0.375,
+        "median_difference": 0.2603860253995798,
+        "mean_difference_ci95": [
+          -0.1656393595934159,
+          0.4427090179935871
+        ],
+        "rank_biserial": 0.34545454545454546,
+        "warnings": [],
+        "p_holm": 1
+      }
+    ]
+  }
+]

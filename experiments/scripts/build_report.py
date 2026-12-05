@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[2];EXP=ROOT/'experiments';REPORT=ROOT/'tes
 
 def load(p):return json.loads(p.read_text())
 def table(headers,rows):return '\n'.join(['| '+' | '.join(headers)+' |','|'+'|'.join(['---']*len(headers))+'|',*['| '+' | '.join(str(x) for x in r)+' |' for r in rows]])
+def pnum(v):return 'N/A' if v is None else f'{v:.6g}'
 def num(v):return 'N/A' if v is None else f'{v:,.3f}'
 def main():
     import pandas as pd
@@ -31,7 +32,7 @@ def main():
         if resource.exists():
             x=pd.read_csv(resource);resources.append({'run':p.parent.name,'samples':len(x),'max_sampled_java_rss_mib':float(x.java_rss_kib.max()/1024),'max_ps_java_cpu_percent':float(x.java_cpu_percent.max())})
     loadtable=table(['Clients','Role accounts','HTTP ops','Elapsed s incl.pacing','Ops/s','Pooled p95 ms','Unexpected failures'],normal)
-    stat=load(A/'paired-tests.json');stat_table=table(['Scale','Outcome','Complete paired blocks','Friedman p (exploratory)'],[[x['scale'],x['metric'],x['complete_seed_blocks'],num(x.get('p_value'))] for x in stat if x['metric'] in ['success_rate_pct','detour_km','freight_thb']])
+    stat=load(A/'paired-tests.json');stat_table=table(['Scale','Outcome','Complete paired blocks','Friedman p (exploratory)'],[[x['scale'],x['metric'],x['complete_seed_blocks'],pnum(x.get('p_value'))] for x in stat if x['metric'] in ['success_rate_pct','detour_km','freight_thb']])
     plots='\n'.join(f'- [Figure {i:02d}](../experiments/charts/{name}.png)' for i,name in enumerate(['01-matching-success','02-computation-scaling','03-detour-distribution','04-cost-and-coverage','05-capacity-coverage','06-tradeoffs','07-modeled-savings','08-modeled-co2','09-api-latency','10-concurrency','11-full-search-evidence','12-nfr-status','13-usability-completion','14-usability-questionnaire','15-rejection-reasons'],1))
     # Figure names already have numeric prefixes; the enumeration is just a readable label.
     base='42de829c8b47567a5f317f235b9d1891902a2b29';head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
