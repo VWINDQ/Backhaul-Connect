@@ -81,9 +81,16 @@ class Provider(BaseHTTPRequestHandler):
         with self.lock:self.events.append({'status':200,'bytes':len(body),'elapsed_ms':(time.perf_counter_ns()-start)/1e6,'waypoints':count,'mode':self.mode})
 
 class Client:
+    auth_lock=threading.Lock()
+    next_auth=0.0
     def __init__(self,alias,password,records,lock):
         self.alias=alias;self.password=password;self.records=records;self.lock=lock;self.opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()));self.csrf=None;self.next_match=0
     def call(self,method,path,body=None,scenario='setup',level=1,expected=None,record=True):
+        if path=='/api/v1/auth/login':
+            with Client.auth_lock:
+                delay=Client.next_auth-time.monotonic()
+                if delay>0:time.sleep(delay)
+                Client.next_auth=time.monotonic()+1.1
         if '/matches' in path:
             wait=self.next_match-time.monotonic()
             if wait>0:time.sleep(wait)
@@ -144,7 +151,7 @@ def snapshot(c,label):
 def load(run_id):
     if not run_id:raise SystemExit('--run-id required')
     c=config();out,meta=runner.start_result('load',run_id);records=[];lock=threading.Lock();integrity=[];searches=[];backend=None;provider=None
-    meta.update(provider_delay_ms=1,provider_concurrency=4,provider_minimum_interval_ms=0,provider_retries=0,jvm_flags=['-Xms512m','-Xmx2048m'],arrival_policy='250ms think time; matching >=5.1s per actor between arrivals; no retries',http_limitations='client wall includes parsing; localhost shared hardware; external LIVE capacity not verified')
+    meta.update(replaces_failed_run='http-v1 (auth IP arrival pacing, preserved)',auth_interarrival_seconds=1.1,provider_delay_ms=1,provider_concurrency=4,provider_minimum_interval_ms=0,provider_retries=0,jvm_flags=['-Xms512m','-Xmx2048m'],arrival_policy='250ms think time; matching >=5.1s per actor between arrivals; no retries',http_limitations='client wall includes parsing; localhost shared hardware; external LIVE capacity not verified')
     try:
         shutil.copyfile(WORK/'seed-manifest.json',out/'seed-manifest.json')
         (out/'database-before.tsv').write_text(sql(c,"SELECT 'trips' metric,COUNT(*) n FROM backhaul_trips UNION ALL SELECT 'requests',COUNT(*) FROM shipment_requests; SELECT VERSION(); SELECT role,status,COUNT(*) FROM users GROUP BY role,status; SELECT status,COUNT(*) FROM backhaul_trips GROUP BY status; SELECT status,COUNT(*) FROM shipment_requests GROUP BY status; SELECT @@transaction_isolation,@@innodb_buffer_pool_size,@@max_connections; SELECT SUM(data_length+index_length) storage_bytes FROM information_schema.tables WHERE table_schema=DATABASE();"))
