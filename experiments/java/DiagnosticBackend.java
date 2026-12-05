@@ -151,13 +151,17 @@ public final class DiagnosticBackend {
         if(!"http://127.0.0.1:8096".equals(System.getenv("BACKHAUL_ROUTING_BASE_URL")))throw new IllegalArgumentException("Loopback provider required");
         snapshot=Path.of(args[0]);failures=Path.of(args[1]);
         try(var recording=new Recording()) {
+            recording.setDestination(Path.of(args[2]));
+            recording.setDumpOnExit(true);
             recording.enable("jdk.JavaExceptionThrow").withStackTrace();recording.start();
             var app=new SpringApplication(BackhaulConnectApplication.class,ObservationConfig.class);
             var context=app.run();
             var timer=Executors.newSingleThreadScheduledExecutor();
             Runnable save=()->{try {Path temp=snapshot.resolveSibling(snapshot.getFileName()+".tmp");Files.writeString(temp,JSON.writeValueAsString(COUNTERS.values()));Files.move(temp,snapshot,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}catch(IOException e){throw new IllegalStateException("Diagnostic snapshot failed",e);}};
             timer.scheduleAtFixedRate(save,0,200,TimeUnit.MILLISECONDS);
-            Runtime.getRuntime().addShutdownHook(new Thread(()->{timer.shutdown();try{timer.awaitTermination(2,TimeUnit.SECONDS);save.run();recording.stop();recording.dump(Path.of(args[2]));}catch(Exception e){System.err.println("Diagnostic shutdown failure: "+e.getClass().getName());}context.close();}));
+            // JFR's own JVM hook owns stop/dump. A second hook racing stop()/dump() can find a
+            // STOPPED/CLOSED recording and lose the export. Snapshot and context cleanup are separate.
+            Runtime.getRuntime().addShutdownHook(new Thread(()->{timer.shutdown();try{timer.awaitTermination(2,TimeUnit.SECONDS);save.run();}catch(Exception e){System.err.println("Diagnostic shutdown failure: "+e.getClass().getName());}context.close();}));
             // Spring's server keeps the process alive; recording is retained until the shutdown hook.
             new CountDownLatch(1).await();
         }

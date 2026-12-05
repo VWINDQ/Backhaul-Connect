@@ -46,6 +46,24 @@ final class DiagnosticSelfTest {
             if(DiagnosticBackend.COUNTERS.comparisons.get()!=4 || DiagnosticBackend.COUNTERS.unavailable.get()!=3)throw new AssertionError("Observer failed to retain fault outcomes");
             if(DiagnosticBackend.COUNTERS.completedBodies.get()<3 || DiagnosticBackend.COUNTERS.bodyErrors.get()<1)throw new AssertionError("Completion/error observation missing");
             System.out.println("Diagnostic observer self-tests PASS: normal/malformed/truncated/timeout; actual adapter and security-free local control only");
+            for(String lifecycleMode:java.util.List.of("legacy","fixed")) {
+                var folder=java.nio.file.Files.createTempDirectory("phase8-jfr-control-");
+                var output=folder.resolve("recording.jfr");var state=folder.resolve("state.json");
+                var child=new ProcessBuilder(System.getProperty("java.home")+"/bin/java","-cp",System.getProperty("java.class.path"),
+                    "evaluation.JfrShutdownControl",lifecycleMode,output.toString(),state.toString()).redirectErrorStream(true).start();
+                try {
+                    var reader=new java.io.BufferedReader(new java.io.InputStreamReader(child.getInputStream()));
+                    if(!"READY".equals(reader.readLine()))throw new AssertionError("Lifecycle control not ready");
+                    child.destroy();
+                    if(!child.waitFor(15,java.util.concurrent.TimeUnit.SECONDS))throw new AssertionError("Lifecycle control shutdown timeout");
+                    boolean retained=java.nio.file.Files.exists(output) && java.nio.file.Files.size(output)>0;int markers=0;
+                    if(retained)try(var recording=new jdk.jfr.consumer.RecordingFile(output)){
+                        while(recording.hasMoreEvents()){var event=recording.readEvent();if(event.getEventType().getName().equals("evaluation.ShutdownMarker") && event.getInt("value")==42)markers++;}
+                    }catch(java.io.IOException invalid){if(lifecycleMode.equals("fixed"))throw invalid;retained=false;}
+                    if(lifecycleMode.equals("fixed") && markers!=1)throw new AssertionError("Fixed JFR exit export missing marker");
+                    System.out.println("JFR shutdown control "+lifecycleMode+": retained="+retained+", markers="+markers+", state="+java.nio.file.Files.readString(state).strip());
+                }finally{if(child.isAlive())child.destroyForcibly();}
+            }
         }finally{server.stop(0);}
     }
 }

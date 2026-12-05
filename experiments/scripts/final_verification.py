@@ -209,8 +209,9 @@ def main():
             server.shutdown(); server.server_close()
         if args.diagnostic and raw_jfr.exists():
             subprocess.run([str(runner.JAVA_HOME/'bin/java'), '-cp', cp, 'evaluation.JfrSummary', str(raw_jfr), str(out/'jfr-summary.json')], check=True)
-            if diag.exists():
-                meta['observer_final'] = json.loads(diag.read_text())
+        if args.diagnostic:
+            meta['jfr_export_status']='RETAINED' if raw_jfr.exists() else 'MISSING'
+            if diag.exists():meta['observer_final'] = json.loads(diag.read_text())
         h.dump_csv(out/'http.csv', records)
         h.dump_csv(out/'resources.csv', monitor)
         h.dump_csv(out/'integrity.csv', integrity)

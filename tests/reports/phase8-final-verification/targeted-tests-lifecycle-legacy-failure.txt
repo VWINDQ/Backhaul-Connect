@@ -1,0 +1,44 @@
+test_missing_values_not_zero (test_analysis.AnalysisTest.test_missing_values_not_zero) ... ok
+test_no_observation_stays_missing (test_analysis.AnalysisTest.test_no_observation_stays_missing) ... ok
+test_seed_bootstrap_is_repeatable (test_analysis.AnalysisTest.test_seed_bootstrap_is_repeatable) ... ok
+test_observation_deltas_retain_errors_and_new_counter_keys (test_final_verification.FinalVerificationTest.test_observation_deltas_retain_errors_and_new_counter_keys) ... ok
+test_original_protocol_is_not_changed_to_keepalive (test_final_verification.FinalVerificationTest.test_original_protocol_is_not_changed_to_keepalive) ... ok
+test_provider_preserves_original_route_arithmetic_and_payload (test_final_verification.FinalVerificationTest.test_provider_preserves_original_route_arithmetic_and_payload) ... ok
+test_realizations_are_distinct_and_valid (test_generator.GeneratorTest.test_realizations_are_distinct_and_valid) ... ok
+test_refuses_overwrite (test_generator.GeneratorTest.test_refuses_overwrite) ... ok
+test_same_seed_identical_bytes (test_generator.GeneratorTest.test_same_seed_identical_bytes) ... ok
+test_login_initializes_csrf_after_session_rotation (test_http_safety.HttpSafetyTest.test_login_initializes_csrf_after_session_rotation) ... ok
+test_private_credential_file_is_exclusive (test_http_safety.HttpSafetyTest.test_private_credential_file_is_exclusive) ... ok
+test_refuses_existing_database_marker_without_touching_docker (test_http_safety.HttpSafetyTest.test_refuses_existing_database_marker_without_touching_docker) ... ok
+test_approved_mvp_waiver_preserves_no_validation_claim (test_mvp_waiver.MvpWaiverTest.test_approved_mvp_waiver_preserves_no_validation_claim) ... ok
+test_pass_or_non_mvp_policy_cannot_be_used_as_waiver (test_mvp_waiver.MvpWaiverTest.test_pass_or_non_mvp_policy_cannot_be_used_as_waiver) ... ok
+test_duplicate_participant_rejected (test_usability.UsabilityImporterTest.test_duplicate_participant_rejected) ... ok
+test_missing_mandatory_tasks_prevent_success (test_usability.UsabilityImporterTest.test_missing_mandatory_tasks_prevent_success) ... ok
+test_withdrawal_excludes_data_and_preserves_count (test_usability.UsabilityImporterTest.test_withdrawal_excludes_data_and_preserves_count) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.118s
+
+OK
+Evaluation self-tests PASS checks=22
+Trip-fixed sensitivity self-tests PASS: 196 pairs, invariant baseline/signed increment/detour/leg arithmetic + original negative control
+Diagnostic observer self-tests PASS: normal/malformed/truncated/timeout; actual adapter and security-free local control only
+Exception in thread "main" java.io.IOException: Not a valid Flight Recorder file. File length is only 0 bytes.
+	at jdk.jfr/jdk.jfr.internal.consumer.RecordingInput.initialize(RecordingInput.java:93)
+	at jdk.jfr/jdk.jfr.internal.consumer.RecordingInput.<init>(RecordingInput.java:82)
+	at jdk.jfr/jdk.jfr.internal.consumer.RecordingInput.<init>(RecordingInput.java:98)
+	at jdk.jfr/jdk.jfr.consumer.RecordingFile.<init>(RecordingFile.java:87)
+	at evaluation.DiagnosticSelfTest.run(DiagnosticSelfTest.java:60)
+	at evaluation.SelfTest.run(SelfTest.java:55)
+	at evaluation.Evaluation.main(Evaluation.java:171)
+Traceback (most recent call last):
+  File "<repo>/experiments/run.py", line 70, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "<repo>/experiments/run.py", line 52, in main
+    subprocess.run([sys.executable,'-m','unittest','discover','-s',str(EXP/'tests'),'-v'],check=True);java(compile_java(),'test');return
+                                                                                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/experiments/run.py", line 44, in java
+    if result.returncode: raise RuntimeError('Evaluation JVM failed; see sanitized diagnostic above')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Evaluation JVM failed; see sanitized diagnostic above

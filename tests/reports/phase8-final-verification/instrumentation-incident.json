@@ -1,0 +1,31 @@
+{
+  "id": "P8-DIAG-EXPORT-01",
+  "scope": "Evaluation-only JFR shutdown export; separate from P8-001 application observation",
+  "run": "closure-http-diagnostic",
+  "source_commit": "9076766",
+  "application_searches_complete": 110,
+  "routing_comparisons_complete": 110000,
+  "body_completions": 220000,
+  "jfr_retained": false,
+  "observed_shutdown_exception_class": "java.lang.IllegalStateException",
+  "exact_recording_state_at_original_shutdown": "NOT_RECORDED",
+  "hypothesis": "Custom recording.stop/dump hook races JFR JVM shutdown; lifecycle-only legacy/fixed controls added, no application cohort retry",
+  "final_counters_recovered": true,
+  "no_original_evidence_replaced": true,
+  "future_fix": "Use explicit destination + JFR dumpOnExit; separate counter recovery from JFR presence",
+  "missing_jfr_class_or_stack_results": null,
+  "lifecycle_control_evidence": {
+    "legacy": {
+      "state_before": "RUNNING",
+      "state_after": "STOPPED",
+      "exception_class": "java.lang.IllegalStateException",
+      "retained": false
+    },
+    "fixed": {
+      "retained": true,
+      "parsed_marker_count": 1,
+      "exception_class": ""
+    }
+  },
+  "instrumentation_findings": "Legacy custom stop/dump hook race reproduced in lifecycle-only control; fixed dumpOnExit+destination retained valid marker. Does not establish P8-001 cause."
+}

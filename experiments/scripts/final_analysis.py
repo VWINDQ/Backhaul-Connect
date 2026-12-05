@@ -46,8 +46,9 @@ def http_summary():
             result.append(d)
     primary=[r for r in result if not r['diagnostic'] and not r['warmup']]
     diagnostic=load(EXP/'results/closure-http-diagnostic/run.json')
-    jfr=load(EXP/'results/closure-http-diagnostic/jfr-summary.json')
-    observer=diagnostic.get('observer_final')
+    jfr_path=EXP/'results/closure-http-diagnostic/jfr-summary.json'
+    jfr=load(jfr_path) if jfr_path.exists() else None
+    observer=diagnostic.get('observer_final') or load(EXP/'results/closure-http-diagnostic/observer-final-supplement.json')['counters']
     if not observer or observer['completed_comparisons']!=110000:
         raise ValueError('Missing/incomplete actual diagnostic observation')
     summary={'cohorts':result,'quantile_method':'numpy linear interpolation; ms; per-cohort not independent road/provider replications',
@@ -58,8 +59,9 @@ def http_summary():
         'observer_final':observer,
         'diagnostic_surfaced_parsing_or_route_validation_failures':0 if observer['unavailable']==0 else None,
         'parsing_error_interpretation':'All successful actual compare returns completed production JSON/geometry/metric/dataset validation. Handled internal JFR throws are reported separately, not treated as failed parses. With any unavailable comparison, category requires per-failure review.',
-        'jfr_routing_stack_event_count':len(jfr['routing_stack_events']),
-        'jfr_routing_exception_classes':{k:int(v) for k,v in pd.Series([r['exception_class'] for r in jfr['routing_stack_events']],dtype='str').value_counts().items()},
+        'jfr_export_status':'RETAINED' if jfr else 'MISSING_DUE_DIAGNOSTIC_SHUTDOWN_FAILURE',
+        'jfr_routing_stack_event_count':len(jfr['routing_stack_events']) if jfr else None,
+        'jfr_routing_exception_classes':{k:int(v) for k,v in pd.Series([r['exception_class'] for r in jfr['routing_stack_events']],dtype='str').value_counts().items()} if jfr else None,
         'original_partial_retained':{'run':'http-v3','measured_1000_search':70,'eligible':999,'unavailable':1,'partial':True,'provider_attempts':2000},
         'residual_risk':'Non-reproduction in finite local cohorts cannot prove zero failure rate, original cause or external LIVE capacity. Requests are correlated; no independent-binomial confidence guarantee.'}
     dump(REPORT/'nfr03-follow-up.json',summary)
