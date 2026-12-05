@@ -154,20 +154,41 @@
   {
     "id": "NFR-20",
     "approved_target": ">=80%testers complete defined core tasks (participant-level frozen role tasks)",
-    "status": "NOT_VERIFIED",
-    "method": "Actualconsentinghumanstudy required;Thai protocol/importer prepared,ownerconfirmedunavailable",
+    "status": "WAIVED",
+    "method": "Owner-approved MVP waiver; no human usability measurement or substitute success claim",
     "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
     "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
     "evidence": {
       "actual_participants": 0,
-      "owner_response": "No participants; prepare materials"
+      "usability_validated": false,
+      "owner_approval": {
+        "id": "MVP-WAIVER-NFR-20-20261205",
+        "requirement_id": "NFR-20",
+        "status": "WAIVED",
+        "scope": "MVP",
+        "approved_by": "PROJECT_OWNER",
+        "approved_on": "2026-12-05",
+        "approval_text": "\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34\u0e22\u0e01\u0e40\u0e27\u0e49\u0e19 NFR-20 \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a MVP",
+        "original_target": ">=80% testers complete defined core tasks",
+        "reason": "Owner explicitly excludes actual-human usability evaluation from this MVP scope.",
+        "actual_participants": 0,
+        "usability_validated": false,
+        "effect": "NFR-20 is not a mandatory MVP exit gate; original ID/target/history retained; WAIVED is not PASS.",
+        "excluded_from_waiver": [
+          "NFR-03",
+          "P8-001",
+          "independent review",
+          "Phase9/10/deployment/merge authorization"
+        ]
+      }
     },
     "evidence_paths": [
-      "experiments/usability/PROTOCOL-TH.md",
+      "experiments/config/mvp-waivers.json",
+      "experiments/design/MVP-WAIVER.md",
       "docs/24-USABILITY-EVALUATION.md"
     ],
-    "limitations": "Thai protocol/consent/task sheets/custom7item questionnaire/private importer only. No AI/hypothetical participants.",
-    "follow_up": "Owner coordinates10\u201315realconsentingparticipants anddeidentifiedaggregate before NFR20 verification"
+    "limitations": "Owner explicitly waived NFR-20 for MVP only on2026-12-05. Original target/history retained; no human evidence, task success rate, questionnaire score or usability PASS. Other NFRs/P8-001/review remain unchanged.",
+    "follow_up": "No mandatory human study for this MVP; retain original target and optional study kit; waiver is not PASS"
   },
   {
     "id": "NFR-25",

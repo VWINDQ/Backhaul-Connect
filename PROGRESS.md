@@ -1,3 +1,11 @@
+# NFR-20 owner waiver for MVP — 2026-12-05
+
+ผู้ใช้อนุมัติชัดเจน “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. บันทึก MVP-WAIVER-NFR-20-20261205 และ separate machine-readable approval overlay;NFR20=WAIVED เฉพาะMVP ไม่ใช่PASS. คงID/เกณฑ์เดิม>=80%และfrozenexperimentconfig/rawdata/testhistory. Actualhumans0,ไม่มีcompletionrate/questionnairescore/usabilityvalidation. เก็บstudykitเป็นoptionalfuturework. Humanstudyไม่ใช่mandatoryMVPgateอีกต่อไป
+
+ปรับcurrentNFR/report/usabilityCLI/generator/figures12–14/README/PLAN/decisionoverlay/PRhandoffให้consistent;สำรองpre-waiverreportsและaffectedfiguresจากaf889ae9ใต้tests/reports/phase8/history. ไม่รันbenchmarkหรือbackend/frontendregressionซ้ำเพราะproduction/data/dependenciesไม่เปลี่ยน;ตรวจreportgeneration/waiverpolicy/JSON/hash consistencyแบบtargeted. Targetedexperimenttests14/14PASS;otherNFRrows/rawhashes/frozenconfig/applicationdiffunchanged;15figurepairsregeneratebyte-identically;affectedfigures12–14visuallyreviewed;linksPASS. ผลจริงในwaiver-validation.json
+
+ยังไม่ประกาศPhase8fullyapproved: P8-001/NFR03readinessและindependentreviewยังopen. ไม่ยกเว้นperformance/business/securityrequirementsอื่น;ไม่push/merge/deployหรือเริ่มPhase9/10จากwaiverนี้. บันทึกด้านล่างเป็นhistoricalpre-waiverstate
+
 # Phase8 automated evidence ready for independent review — 2026-12-05
 
 ดำเนิน8.0–8.8ส่วนautomatedครบตามscope;ยังไม่ประกาศPhase8fullyapproved.30datasets/120completeprimaryruns/52000requestobservations/18979allocations. All90inputfilesregeneratedbyte-identically. ActualJava FF/productionpolicy/strategies/ranking/state reused;3forks1440measured/384warmups. No seed/weight/rule tuning afterresults

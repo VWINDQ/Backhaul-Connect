@@ -1,5 +1,8 @@
 # Frozen NFR verification plan
 
+> Owner-approved current MVP overlay2026-12-05: NFR-20=WAIVED (notPASS);no mandatory human study for MVP. Original target/table below remain frozen historical criteria;currentgenerator reads separateconfig/mvp-waivers.json. OtherNFRs/P8-001 unaffected. See [MVP-WAIVER.md](MVP-WAIVER.md).
+
+
 | ID | Original target | Evidence required | Scope / insufficient evidence |
 |---|---|---|---|
 |NFR-01|General REST p95 <=1s|per-endpoint100 observations after10 warmups, statuses, wall latency|login separately; every measured primary endpoint independently assessed|

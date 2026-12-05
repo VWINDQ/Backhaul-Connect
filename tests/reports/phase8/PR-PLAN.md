@@ -1,5 +1,8 @@
 # Phase 8 focused pull request plan
 
+Current owner overlay2026-12-05: NFR-20 **WAIVED for MVP**, not PASS;actualhumanN0/no usabilityvalidation. Humanstudy is no longer a mandatory MVP exit gate. P8-001/NFR-03 and independent review remain open. Originalcriterion/history/studykit retained;no production/benchmarkdata changes.
+
+
 สถานะ: local branch `feature/phase8-evaluation`, target `main`. เตรียมแผนและ body แล้ว ยังไม่ได้ push/openPR/merge ในงานนี้. เจ้าของตัดสินใจ publication และ independent review ตาม phase gate
 
 ## Concrete scope
@@ -15,8 +18,8 @@
 2. Owner may publish with `git push -u origin feature/phase8-evaluation` then open a **Draft** PR targetingmain through GitHub or the connected GitHub tool. Suggested title: `test: add reproducible Phase 8 evaluation and evidence`.
 3. Review experiments/design/config first, then Java Evaluation/SelfTest/BenchmarkSeed and Python runners/safety tests; trace representative rawrows/manifests/sourcecommits through analysis/figurehashes and actualreport.
 4. Verify backend/frontend GitHub Actions on the exact publishedhead. Current Phase8 results are local; no new remoteCI result is claimed. Existing CI workflow/version/checksum/cache behavior unchanged. Do not compare CIhost timings as the same local experiment environment.
-5. Independently review P8-001partialresponse/provider-condition evidence and actualhumanN0/NFR20. Later5000comparisonprobe/v4successes do not erase the originalfailure. Owner may choose to merge evaluation evidence with documented opengates; such a merge does not approvePhase8/NFRs.
-6. Owner alone decides merge. If merged, inspect actual merged-main checks before reporting them. No automaticmerge/Phase9/10/deployment. Actual10–15humanstudy and causal/reliability review remain Phase8approvalactions.
+5. Independently review P8-001partialresponse/provider-condition evidence and the explicitNFR20MVPwaiver (actualhumans0,no validationclaim). Later5000comparisonprobe/v4successes do not erase the originalfailure. Owner may choose to merge evaluation evidence with documented opengates; such a merge does not approvePhase8/NFRs.
+6. Owner alone decides merge. If merged, inspect actual merged-main checks before reporting them. No automaticmerge/Phase9/10/deployment. Causal/reliability and independent review remain Phase8approvalactions;humanstudy is waived for MVP.
 
 ## Validation and limits
 

@@ -9,9 +9,9 @@
 | NFR-03 | NOT_VERIFIED | p95=4,966.422ms |
 | NFR-04 | PASS | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
 | NFR-05 | PASS | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
-| NFR-20 | NOT_VERIFIED | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
+| NFR-20 | WAIVED | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
 | NFR-25 | PASS | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
 
 Primary120runs/30datasets/52,000requests;ModeB3forks/1440samples/384warmups. ActualHTTP/rawfailurehistory/studyindex/resources/persistedcohortaudit/regressionlogsเก็บตรวจซ้ำได้. ไม่มีproduction/frontend/security/schemachangesหรือpublicproviderload
 
-Open: humanN0,NFR20NOT_VERIFIED;P8-001onepartialresponsecauseunconfirmed/full-searchreliabilityreview. Negativeobservationsไม่ลบหรือแทนที่. Ownerindependentreviewก่อนPhase8approval;noPhase9/10/deploy/automaticmerge
+MVP scope: NFR20WAIVED by explicitownerapproval2026-12-05,actualhumans0,no usabilityPASS. Open:P8-001onepartialresponsecauseunconfirmed/full-searchreliabilityreview. Negativeobservationsไม่ลบหรือแทนที่. Ownerindependentreviewก่อนPhase8approval;noPhase9/10/deploy/automaticmerge

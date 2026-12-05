@@ -1,5 +1,8 @@
 # Protocol การทดสอบ usability — Phase 8
 
+> Current scope2026-12-05: ownerอนุมัติNFR-20WAIVEDสำหรับMVP. Protocolนี้เป็นoptionalfuturestudyและhistoricalpreparedmaterial ไม่ใช่mandatoryMVPgate;ไม่มีhumanresultsหรือusabilityPASS. ดู ../design/MVP-WAIVER.md
+
+
 สถานะ 2026-12-05: owner ยืนยันว่ายังไม่มีผู้เข้าร่วม เตรียม materials เท่านั้น **ไม่มีผลผู้เข้าร่วมจริง; NFR-20 NOT_VERIFIED**. Agent ไม่ติดต่อหรือจำลองผู้เข้าร่วม ผู้ใช้เป็นผู้ประสานงาน วันเวลา/สถานที่/ผู้ดำเนินการบันทึกเมื่อจัดจริง
 
 ## เป้าหมายและการจัด session

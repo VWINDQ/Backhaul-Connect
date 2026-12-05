@@ -4,11 +4,11 @@ Actual evidence dated2026-12-05; synthetic/local scope, open gates explicit.
 
 ## 1. Scope and approved baseline
 
-Phase 8 จาก approved baseline `42de829c8b47567a5f317f235b9d1891902a2b29` บน `feature/phase8-evaluation` รายงานนี้เป็น performance evaluation ตามที่อนุมัติ ไม่ใช่ Phase 10 final report. Design freeze `5f8f037`; allocation harness `5031274`; แต่ละ raw run บันทึก exact source commit/config/hash/environment ของตน. Report generation parent `349db6945eb091efe8562f72a8e2153cd3ecab02`. ไม่มี application source/schema/security/frontend หรือ approved requirements เปลี่ยนเพื่อให้ผลดีขึ้น
+Phase 8 จาก approved baseline `42de829c8b47567a5f317f235b9d1891902a2b29` บน `feature/phase8-evaluation` รายงานนี้เป็น performance evaluation ตามที่อนุมัติ ไม่ใช่ Phase 10 final report. Design freeze `5f8f037`; allocation harness `5031274`; แต่ละ raw run บันทึก exact source commit/config/hash/environment ของตน. Report generation parent `af889ae9e90e81762cf5757d03537f2f37633369`. ไม่มี application source/schema/security/frontend หรือ approved requirements เปลี่ยนเพื่อให้ผลดีขึ้น
 
 ## 2. Research questions and hypotheses
 
-RQ1 allocation success; RQ2 detour/cost/utilization; RQ3 ready-route computation scaling; RQ4 full-stack/load/DB; RQ5 modeled impact; RQ6 actual-human usability. ตั้ง hypothesis แบบ non-directional ไม่บังคับ Balanced ชนะ ดู frozen design ใน docs22
+RQ1 allocation success; RQ2 detour/cost/utilization; RQ3 ready-route computation scaling; RQ4 full-stack/load/DB; RQ5 modeled impact; RQ6 actual-human usability (owner-waived for MVP). ตั้ง hypothesis แบบ non-directional ไม่บังคับ Balanced ชนะ ดู frozen design ใน docs22
 
 ## 3. Dataset design and quality
 
@@ -118,7 +118,7 @@ Seed คือ independentunit;Friedman4paired strategies จาก complete10bl
 
 ## 17. Usability evaluation
 
-เจ้าของยืนยันยังไม่มี participants. ActualN0;NFR20NOT_VERIFIED ไม่รายงาน 0%completion หรือคะแนนสมมติ. Thai protocol/consent/U1–U7/custom7Likert/header-onlytemplates/privateimporter พร้อม. Carrier mandatoryU1/U2/U6/U7;ShipperU3/U4/U5/U7;participant ต้องทุก coretaskINDEPENDENT จึง success. Assisted/failed/notattempted/missing ไม่นับ success;withdrawnconsent แยก count. ไม่ใช่ SUS;unit-testsyntheticrows ไม่ใช่ humanstudy. ดู docs24
+เจ้าของอนุมัติยกเว้น NFR-20 สำหรับ MVP วันที่ 2026-12-05: WAIVED ไม่ใช่ PASS และไม่ใช่ mandatory exit gate สำหรับ MVP. เก็บเกณฑ์เดิม>=80%/ID/history/study kit ไว้. ActualN0;ไม่มี human usability validation. ไม่รายงาน 0%completion หรือคะแนนสมมติ. Thai protocol/consent/U1–U7/custom7Likert/header-onlytemplates/privateimporter พร้อม. Carrier mandatoryU1/U2/U6/U7;ShipperU3/U4/U5/U7;participant ต้องทุก coretaskINDEPENDENT จึง success. Assisted/failed/notattempted/missing ไม่นับ success;withdrawnconsent แยก count. ไม่ใช่ SUS;unit-testsyntheticrows ไม่ใช่ humanstudy. ดู docs24
 
 ## 18. Interpretation
 
@@ -137,14 +137,14 @@ Syntheticrepresentativeness/placeholdergeography,route-recipeoverlapacrossscales
 | NFR-03 | NOT_VERIFIED | p95=4,966.422ms |
 | NFR-04 | PASS | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
 | NFR-05 | PASS | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
-| NFR-20 | NOT_VERIFIED | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
+| NFR-20 | WAIVED | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
 | NFR-25 | PASS | ดู nfr-evaluation.json; original target ไม่เปลี่ยน |
 
 P8-001: onev3search999/1000,unavailable1,partialtrue แม้ providerlogged200 ทุก call;causeUNCONFIRMED. ไม่ยืนยันว่าเป็น transport/parser/applicationdefect โดยไม่มี evidence. SeparateJFRprobe5000actualadaptercomparisons/10000localHTTPcalls ไม่พบ unavailability ซ้ำ;handledJDKexceptioncounts ไม่พิสูจน์ cause. Adapter ซ่อน underlyingruntimeexceptions ตาม safecontract จึงมี diagnosticgap. v1authquota เป็น harnessarrivalerror ที่แก้ pacing แล้ว;v2explicitabort แก้ SQLcolumnnames โดยเก็บ originalraw. P7-007palette docs ยังรอ owner;UI ไม่ redesign. Historicalreports ไม่ overwrite
 
 ## 21. Recommendations and owner actions
 
-Independentreview ผลและ P8-001 ก่อนปิด full-searchreliabilitygate;ใช้ separateJFRdiagnostic ซึ่งไม่ใช่ primarylatency และอย่าตีความ handledexceptioncounts เป็น cause. ขอ approval แยกก่อน materialproductionobservability/optimization/rulechange และ rerunaffectedworkload เดิมหากแก้ code. Owner จัด 10–15realconsentingparticipants และตรวจ deidentifiedaggregate. ExternalLIVEcapacity ต้อง permittedprovisionedinfra ก่อนทดลอง ไม่มี publicOSRMload/paidprovisioning ในงานนี้
+Independentreview ผลและ P8-001 ก่อนปิด full-searchreliabilitygate;ใช้ separateJFRdiagnostic ซึ่งไม่ใช่ primarylatency และอย่าตีความ handledexceptioncounts เป็น cause. ขอ approval แยกก่อน materialproductionobservability/optimization/rulechange และ rerunaffectedworkload เดิมหากแก้ code. Human study เป็น optional future work หลัง owner waiver;ไม่บังคับสำหรับ MVP นี้. ExternalLIVEcapacity ต้อง permittedprovisionedinfra ก่อนทดลอง ไม่มี publicOSRMload/paidprovisioning ในงานนี้
 
 ## 22. Reproducibility and artifacts
 
@@ -168,4 +168,4 @@ Independentreview ผลและ P8-001 ก่อนปิด full-searchreliab
 
 ## 23. Phase 8 exit decision
 
-Automatedevaluation พร้อมตรวจตาม actualevidence และ originalNFRmatrix; **ไม่ประกาศ unconditional Phase8complete/approved** เพราะ NFR20human evidence ไม่มี และ P8-001full-searchreliability ยัง open/ต้อง review. Finalregressionstatus=PASS. Production/frontend/schema/security/guard unchanged. Focusedcommit/PRplan targetmain พร้อม independentreview;ไม่มี automaticmerge/deploy/Phase9/10. Owner actions ระบุใน experiments/design/OWNER-ACTIONS.md
+Automatedevaluation พร้อมตรวจตาม actualevidence และ originalNFRmatrix; **ไม่ประกาศ unconditional Phase8complete/approved** เพราะ P8-001full-searchreliability ยัง open/ต้อง review. NFR20WAIVED สำหรับ MVP โดย owner ไม่ใช่ PASS และไม่เป็น blockinggate ใน scope นี้. Finalregressionstatus=PASS. Production/frontend/schema/security/guard unchanged. Focusedcommit/PRplan targetmain พร้อม independentreview;ไม่มี automaticmerge/deploy/Phase9/10. Owner actions ระบุใน experiments/design/OWNER-ACTIONS.md

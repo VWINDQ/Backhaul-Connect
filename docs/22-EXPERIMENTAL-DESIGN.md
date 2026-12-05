@@ -1,5 +1,8 @@
 # Phase 8 — Experimental Design
 
+> Current MVP overlay2026-12-05: owner explicitly waived NFR-20. RQ6/humanstudy is optional for this MVP, statusWAIVED rather thanPASS;actualhumans0. Frozen design/methods below are retained as pre-waiver history;only human-study exitgate is superseded. See [MVP waiver](../experiments/design/MVP-WAIVER.md). P8-001 and independent review remain open.
+
+
 เจ้าของโครงการอนุมัติ Phase0–7 และ Phase8 จาก merged main `42de829c8b47567a5f317f235b9d1891902a2b29` วันที่ 2026-12-05. Design freeze commit `5f8f037`;harness source `5031274`. ไม่แก้ approved FR/BR/AC/NFR/DR/DD/TC, application runtime, schema, dependency pins หรือ frontend source
 
 เอกสาร normative สำหรับการทดลอง:

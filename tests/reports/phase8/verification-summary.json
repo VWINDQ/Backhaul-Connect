@@ -1,7 +1,7 @@
 {
   "status": "AUTOMATED_EVIDENCE_READY_OPEN_GATES",
   "baseline_commit": "42de829c8b47567a5f317f235b9d1891902a2b29",
-  "report_generation_parent": "349db6945eb091efe8562f72a8e2153cd3ecab02",
+  "report_generation_parent": "af889ae9e90e81762cf5757d03537f2f37633369",
   "audit": {
     "status": "PASS",
     "primary_complete_runs": 120,
@@ -438,20 +438,41 @@
     {
       "id": "NFR-20",
       "approved_target": ">=80%testers complete defined core tasks (participant-level frozen role tasks)",
-      "status": "NOT_VERIFIED",
-      "method": "Actualconsentinghumanstudy required;Thai protocol/importer prepared,ownerconfirmedunavailable",
+      "status": "WAIVED",
+      "method": "Owner-approved MVP waiver; no human usability measurement or substitute success claim",
       "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
       "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
       "evidence": {
         "actual_participants": 0,
-        "owner_response": "No participants; prepare materials"
+        "usability_validated": false,
+        "owner_approval": {
+          "id": "MVP-WAIVER-NFR-20-20261205",
+          "requirement_id": "NFR-20",
+          "status": "WAIVED",
+          "scope": "MVP",
+          "approved_by": "PROJECT_OWNER",
+          "approved_on": "2026-12-05",
+          "approval_text": "อนุมัติยกเว้น NFR-20 สำหรับ MVP",
+          "original_target": ">=80% testers complete defined core tasks",
+          "reason": "Owner explicitly excludes actual-human usability evaluation from this MVP scope.",
+          "actual_participants": 0,
+          "usability_validated": false,
+          "effect": "NFR-20 is not a mandatory MVP exit gate; original ID/target/history retained; WAIVED is not PASS.",
+          "excluded_from_waiver": [
+            "NFR-03",
+            "P8-001",
+            "independent review",
+            "Phase9/10/deployment/merge authorization"
+          ]
+        }
       },
       "evidence_paths": [
-        "experiments/usability/PROTOCOL-TH.md",
+        "experiments/config/mvp-waivers.json",
+        "experiments/design/MVP-WAIVER.md",
         "docs/24-USABILITY-EVALUATION.md"
       ],
-      "limitations": "Thai protocol/consent/task sheets/custom7item questionnaire/private importer only. No AI/hypothetical participants.",
-      "follow_up": "Owner coordinates10\u201315realconsentingparticipants anddeidentifiedaggregate before NFR20 verification"
+      "limitations": "Owner explicitly waived NFR-20 for MVP only on2026-12-05. Original target/history retained; no human evidence, task success rate, questionnaire score or usability PASS. Other NFRs/P8-001/review remain unchanged.",
+      "follow_up": "No mandatory human study for this MVP; retain original target and optional study kit; waiver is not PASS"
     },
     {
       "id": "NFR-25",
@@ -734,8 +755,29 @@
     }
   ],
   "actual_human_participants": 0,
+  "scope_waivers": {
+    "NFR-20": {
+      "id": "MVP-WAIVER-NFR-20-20261205",
+      "requirement_id": "NFR-20",
+      "status": "WAIVED",
+      "scope": "MVP",
+      "approved_by": "PROJECT_OWNER",
+      "approved_on": "2026-12-05",
+      "approval_text": "อนุมัติยกเว้น NFR-20 สำหรับ MVP",
+      "original_target": ">=80% testers complete defined core tasks",
+      "reason": "Owner explicitly excludes actual-human usability evaluation from this MVP scope.",
+      "actual_participants": 0,
+      "usability_validated": false,
+      "effect": "NFR-20 is not a mandatory MVP exit gate; original ID/target/history retained; WAIVED is not PASS.",
+      "excluded_from_waiver": [
+        "NFR-03",
+        "P8-001",
+        "independent review",
+        "Phase9/10/deployment/merge authorization"
+      ]
+    }
+  },
   "open_gates": [
-    "NFR20 actual10\u201315participant evidence",
     "P8-001 routing partial response causal/reliability review",
     "Independent owner review; no automatic merge"
   ],
@@ -750,17 +792,6 @@
     "files_compared": 90,
     "byte_identical": true,
     "method": "Actual CLI regenerated all30datasets with frozenconfig intoexclusiveignoredoutput; compared every90TSV/manifest file against archivedinputs. No primary measurement rerun/replacement."
-  },
-  "chart_validation": {
-    "status": "PASS",
-    "figures": 15,
-    "png": 15,
-    "svg": 15,
-    "dpi": 300,
-    "byte_identical_regeneration": true,
-    "files_compared": 30,
-    "visual_review": "All15figures inspected in two contact sheets; fullsearch figure individually reviewed. Labels/units/N/CI/coverage/negative/null/evidence-gap captions visible. No overlapping duplicate run bars;fixedsourcewrapping,stableSVGhashsalt/noDate andlocalignoredfontcache.",
-    "observations_unchanged": true
   },
   "privacy_scope_audit": {
     "status": "PASS",
@@ -791,5 +822,51 @@
   },
   "evidence_source_commit": "349db6945eb091efe8562f72a8e2153cd3ecab02",
   "publication": "Local focusedcommits/PRplan only;no newremoteCI claimed",
-  "benchmark_resources": "ownedtemporarybackend/provider/MySQL stopped;benchmarkvolume/dataretained;existingdev/demo preserved"
+  "benchmark_resources": "ownedtemporarybackend/provider/MySQL stopped;benchmarkvolume/dataretained;existingdev/demo preserved",
+  "chart_validation": {
+    "status": "PASS",
+    "figures": 15,
+    "png": 15,
+    "svg": 15,
+    "dpi": 300,
+    "byte_identical_regeneration": true,
+    "files_compared": 30,
+    "visual_review": "All15figures inspected in two contact sheets; fullsearch figure individually reviewed. Labels/units/N/CI/coverage/negative/null/evidence-gap captions visible. No overlapping duplicate run bars;fixedsourcewrapping,stableSVGhashsalt/noDate andlocalignoredfontcache.",
+    "observations_unchanged": true,
+    "owner_waiver_overlay": "NFR20WAIVEDforMVP2026-12-05;onlyfigures12–14changed,15pairsregeneratebyteidentically"
+  },
+  "waiver_validation": {
+    "status": "PASS",
+    "decision_id": "MVP-WAIVER-NFR-20-20261205",
+    "scope": "MVP",
+    "nfr20_status": "WAIVED",
+    "original_target_retained": true,
+    "usability_validated": false,
+    "actual_participants": 0,
+    "python_experiment_tests": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    },
+    "other_nfr_rows_unchanged": true,
+    "p8_001_still_open": true,
+    "raw_measurement_hashes_unchanged": true,
+    "frozen_config_and_datasets_unchanged": true,
+    "application_frontend_dependencies_uml_unchanged": true,
+    "historical_pre_waiver_reports": "tests/reports/phase8/history/pre-nfr20-waiver-af889ae9",
+    "historical_regression_reports": "preserved;notrerun or relabeled",
+    "chart_regeneration": {
+      "png": 15,
+      "svg": 15,
+      "byte_identical": true,
+      "changed_figures": [
+        12,
+        13,
+        14
+      ],
+      "visual_review": "CurrentNFRtableWAIVED;humanfiguresstateMVPwaiver/zeroactualparticipants/nousabilityPASS"
+    },
+    "full_backend_frontend_regression_rerun": false,
+    "reason": "Only authorized MVP scope/reporting logic/docs changed; targeted14tests/status/hash/regeneration/linkchecks sufficient."
+  }
 }

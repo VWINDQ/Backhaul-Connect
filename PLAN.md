@@ -1,5 +1,10 @@
 # Milestone Plan — Backhaul Connect
 
+## Current MVP scope overlay — owner approval 2026-12-05
+
+NFR-20 is **WAIVED for MVP**, by explicit instruction “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. Human usability is not a mandatory MVP exit gate; original ID/target/history are retained. Actual participants remain0; no usability PASS, score or completion rate is claimed. P8-001/NFR-03 and independent review remain open; no Phase9/10/deployment/merge authorization. See [MVP waiver](experiments/design/MVP-WAIVER.md).
+
+
 ## Phase 8 exit for independent review — 2026-12-05
 
 Approved baseline42de829;branchfeature/phase8-evaluation. Phase0–7 approved. Actual results, failure history and limits: docs22–24 / tests/reports/phase8 / experiments. No application/frontend/schema/security/rule changes;no publicproviderload,Phase9/10,deployment or automaticmerge.
@@ -12,11 +17,11 @@ Approved baseline42de829;branchfeature/phase8-evaluation. Phase0–7 approved. A
 |8.3|3JVMforks/1440recorded/384warmup;20/100/500/1000enteringcandidates;scopes/GC-count/JITlimits|DONE|
 |8.4|120complete allocationruns/52000requests/18979allocations;paireddata/routehashes and raw observations preserved|PASS|
 |8.5|ActualMySQL1000/2000,REST100samples/primaryendpoint,fullsearch20/100/500/1000,20clients,705normalops+36fullsearches,144invariants0violations,fixture/concurrency/pagination/audit/JFR|Measured;P8-001partialresponsecauseUNCONFIRMED,NFR03readinessNOT_VERIFIED despitepassinglatency|
-|8.6|Thai protocol/consent/U1–7/custom7item/templates/privateimporter;ownerconfirmednohumans|PREPARED;actualhumanN0/NFR20NOT_VERIFIED|
+|8.6|Thai protocol/consent/U1–7/custom7item/templates/privateimporter;ownerconfirmednohumans|WAIVED for MVP by owner;actualhumanN0;no usabilityPASS|
 |8.7|Pairedseedstatistics/commonmatchedintersections/coverage/nullnegativeimpact;15PNG/SVGpairs/sourcehashes;byte-identicalregeneration|DONE|
 |8.8|172backend/11frontendunit/public4/full16/60contracts/Python3+9+12/22Java/18UML;coverage98.77%/96.22%;evidenceaudit/docs/PRplan|LocalPASS;independentreview/openphasegatesremain|
 
-Phase8 is not unconditionally complete/approved. Owner actions: causal/reliability reviewP8-001;actual10–15participantstudy;reviewknownlimits andfocusedPRplan targetingmain. Merging evaluation evidence is an owner decision and does not itself approve unresolvedNFRs. Priorplanning/status snapshots follow.
+Phase8 is not unconditionally complete/approved. Owner actions: causal/reliability reviewP8-001;NFR20humanstudywaivedforMVP;reviewknownlimits andfocusedPRplan targetingmain. Merging evaluation evidence is an owner decision and does not itself approve unresolvedNFRs. Priorplanning/status snapshots follow.
 
 ## Historical Phase7 CI recovery snapshot — 2026-12-05
 

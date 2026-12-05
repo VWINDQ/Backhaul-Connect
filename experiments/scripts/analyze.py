@@ -8,6 +8,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 ROOT=Path(__file__).resolve().parents[2];EXP=ROOT/'experiments';OUT=EXP/'analysis';CHARTS=EXP/'charts'
+import sys
+sys.path.insert(0,str(EXP))
+from mvp_waivers import nfr20_waiver
 ALG=['FIRST_FEASIBLE','DISTANCE','COST','BALANCED'];SCALES=['SMALL','MEDIUM','LARGE']
 COLORS=['#0072B2','#E69F00','#009E73','#CC79A7']
 METRICS=['detour_km','freight_thb','weight_share_pct','volume_share_pct','weight_utilization_pct','volume_utilization_pct','modeled_cost_saving_thb','modeled_co2_avoided_kg']
@@ -110,7 +113,10 @@ def nfr():
         paths={'NFR-01':['experiments/analysis/http-summary.csv','experiments/results/http-v4/http.csv'],'NFR-02':['experiments/analysis/computation-summary.csv','experiments/results/computation-v1'],'NFR-03':['experiments/results/http-v3/searches.csv','experiments/results/http-v4/searches.csv','experiments/results/STUDY-INDEX.json','tests/reports/phase8/BUG-REGISTER.md'],'NFR-04':['experiments/results/http-v4/load-levels.csv','experiments/results/http-v4/integrity.csv','experiments/results/http-search-load-v1/search-load-levels.csv','experiments/results/http-search-load-v1/integrity.csv','tests/reports/phase8/persisted-cohort-audit.json'],'NFR-05':['experiments/results/http-v4/database-before.tsv','experiments/results/http-v4/seed-manifest.json','experiments/results/http-v4/explain.tsv','experiments/results/fixture-v1/pagination-integrity.json'],'NFR-20':['experiments/usability/PROTOCOL-TH.md','docs/24-USABILITY-EVALUATION.md'],'NFR-25':['tests/reports/phase8/regression-summary.json']}
         followup='Owner independent review;localdeclaredscope only,no productioncapacity extrapolation'
         if id=='NFR-03':followup='Original latency target observed PASS;P8-001partialresponse causal/provider-condition evidence unresolved;no zero-failure/externalLIVEclaim or businessrulechange'
-        elif id=='NFR-20':followup='Owner coordinates10–15realconsentingparticipants anddeidentifiedaggregate before NFR20 verification'
+        elif id=='NFR-20':
+            methods[id]='Owner-approved MVP waiver; no human usability measurement or substitute success claim' if status=='WAIVED' else methods[id]
+            paths[id]=['experiments/config/mvp-waivers.json','experiments/design/MVP-WAIVER.md','docs/24-USABILITY-EVALUATION.md']
+            followup='No mandatory human study for this MVP; retain original target and optional study kit; waiver is not PASS' if status=='WAIVED' else 'Actual human evidence required absent an approved waiver'
         rows.append({'id':id,'approved_target':targets[id],'status':status,'method':methods[id],'environment_evidence':'tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata','dataset':'30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0','evidence':evidence,'evidence_paths':paths[id],'limitations':limits,'follow_up':followup})
     hs=OUT/'http-summary.csv'
     if hs.exists():
@@ -144,7 +150,8 @@ def nfr():
         seed=json.loads((p/'seed-manifest.json').read_text());ok=seed['trips']==1000 and seed['requests']==2000
         add('NFR-05','PASS' if ok else 'FAIL',seed,'Actual fresh MySQL counts plus pagination/matching/booking/tracking/impact/admin/EXPLAIN/storage. Initial allOPEN, status mix created through real lifecycle; local DB only.')
     else:add('NFR-04','NOT_VERIFIED',{},'No complete20client run');add('NFR-05','NOT_VERIFIED',{},'Persisted seed available but complete workflow verification missing')
-    add('NFR-20','NOT_VERIFIED',{'actual_participants':0,'owner_response':'No participants; prepare materials'},'Thai protocol/consent/task sheets/custom7item questionnaire/private importer only. No AI/hypothetical participants.')
+    waiver=nfr20_waiver()
+    add('NFR-20','WAIVED' if waiver else 'NOT_VERIFIED',{'actual_participants':0,'usability_validated':False,'owner_approval':waiver} if waiver else {'actual_participants':0},'Owner explicitly waived NFR-20 for MVP only on2026-12-05. Original target/history retained; no human evidence, task success rate, questionnaire score or usability PASS. Other NFRs/P8-001/review remain unchanged.' if waiver else 'No actual human participant evidence.')
     regression=ROOT/'tests/reports/phase8/regression-summary.json'
     if regression.exists():
         r=json.loads(regression.read_text());coverage=r.get('coverage',{});ok=r.get('status')=='PASS' and all(coverage.get(k,0)>=80 for k in ['domain','matching'])
@@ -215,8 +222,9 @@ def charts():
         d=http[http.scenario.str.fullmatch(r'matching-\d+-measured')].copy();d['candidate_count']=d.scenario.str.extract(r'matching-(\d+)')[0].astype(int);d=d.sort_values(['candidate_count','experiment_id']);fig,ax=plt.subplots();labels=d.experiment_id+'\n'+d.scenario.str.extract(r'matching-(\d+)')[0]+' candidates\nN='+d.n.astype(str);ax.bar(labels,d.p95_ms,color=COLORS[2]);ax.axhline(10000,color='red',ls='--');ax.tick_params(axis='x',rotation=20);ax.set(ylabel='Complete client HTTP p95 ms',title='Full-search HTTP latency (controlled local provider)');save(fig,'11-full-search-evidence','v3:100 searches at20/100/500 candidates;70 at1000(one partial). v4:100 at1000. Local1ms provider. Component spans/externalLIVEunverified.')
     else:
         for n,t in [('09-api-latency','REST latency'),('10-concurrency','Concurrent clients'),('11-full-search-evidence','Full search')]:notice(n,t,'No complete HTTP experiment; failed observations preserved.\nNo performance result is fabricated.')
-    nfrs=nfr();fig,ax=plt.subplots(figsize=(10,4));ax.axis('off');table=ax.table(cellText=[[x['id'],x['status']] for x in nfrs],colLabels=['Original NFR','Observed status'],loc='center',cellLoc='center');table.auto_set_font_size(False);table.set_fontsize(11);table.scale(1,1.6);ax.set_title('Phase8 evidence status;scope/limits in nfr-evaluation.json');save(fig,'12-nfr-status','Local declaredworkload only;no unconditionalPhase8approval;NFR20requiresactualhumans')
-    notice('13-usability-completion','Human task completion: NOT_VERIFIED','Owner confirmed no participants.\nThai protocol and header-only templates prepared.\nNo participant completion bars or simulated humans.');notice('14-usability-questionnaire','Custom questionnaire: NOT_VERIFIED','No actual human responses.\nSeven-item Likert questionnaire is not SUS.\nNo scores or comments invented.')
+    nfrs=nfr();fig,ax=plt.subplots(figsize=(10,4));ax.axis('off');table=ax.table(cellText=[[x['id'],x['status']] for x in nfrs],colLabels=['Original NFR','Observed status'],loc='center',cellLoc='center');table.auto_set_font_size(False);table.set_fontsize(11);table.scale(1,1.6);ax.set_title('Phase8 evidence status;scope/limits in nfr-evaluation.json');save(fig,'12-nfr-status','Local declared workload; NFR-20 WAIVED for MVP by owner, not PASS. P8-001 and independent review remain open.')
+    waived=nfr20_waiver() is not None
+    notice('13-usability-completion','Human task completion: WAIVED for MVP' if waived else 'Human task completion: NOT_VERIFIED','Owner approved MVP waiver on2026-12-05.\nActual participants:0; no usability PASS or completion rate.\nOriginal requirement and optional study kit retained.' if waived else 'No actual human participant evidence.');notice('14-usability-questionnaire','Custom questionnaire: WAIVED for MVP' if waived else 'Custom questionnaire: NOT_VERIFIED','No human study required for this MVP scope.\nNo actual responses, scores or comments.\nWaiver is not evidence of validated usability.' if waived else 'No actual human questionnaire responses.')
     rejects=pd.read_csv(OUT/'rejections.csv');g=rejects.groupby(['reason','strategy'])['count'].sum().unstack().fillna(0).reindex(columns=ALG);fig,ax=plt.subplots(figsize=(11,5));g.plot.bar(ax=ax,color=COLORS);ax.set(ylabel='Visited pair checks (log scale)',yscale='log',title='First rejection reason;FF visits fewer pairs and short-circuits');ax.tick_params(axis='x',rotation=20);save(fig,'15-rejection-reasons','PriorityUNAVAILABLE/CARGO/WEIGHT/VOLUME/DETOUR/BUDGET/TIME/ROUTING/OTHER;counts not request failure rates')
     dump(OUT/'chart-manifest.json',{'raw_manifest_sha256':sha(OUT/'raw-manifest.json'),'analysis_source_sha256':sha(Path(__file__)),'files':[{'path':str(p.relative_to(ROOT)),'sha256':sha(p)} for p in sorted(CHARTS.glob('*')) if p.is_file()]})
 

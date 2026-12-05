@@ -1,6 +1,9 @@
 Phase 8 lacked a reproducible evaluation package. This change adds 30 deterministic datasets, an evaluation-only First Feasible baseline using the production Java policies/strategies, 120 complete allocation runs, three JVM benchmark forks, isolated real-MySQL HTTP/load evidence, paired statistics, 15 PNG/SVG figures and Thai usability materials.
 
-Production/frontend source, API contracts, schema, security, write guard and business rules are unchanged. Raw failed/aborted HTTP runs remain in the evidence history. Full-search latency met the declared controlled-provider target, but one preserved 999/1000 partial response has an unconfirmed cause (P8-001); readiness is reported NOT_VERIFIED rather than claiming unconditional approval. The owner confirmed no human participants, so NFR-20 remains NOT_VERIFIED. No public routing/tile load or deployment occurred.
+Current owner overlay2026-12-05: NFR-20 **WAIVED for MVP**, not PASS;actualhumanN0/no usabilityvalidation. Humanstudy is no longer a mandatory MVP exit gate. P8-001/NFR-03 and independent review remain open. Originalcriterion/history/studykit retained;no production/benchmarkdata changes.
+
+
+Production/frontend source, API contracts, schema, security, write guard and business rules are unchanged. Raw failed/aborted HTTP runs remain in the evidence history. Full-search latency met the declared controlled-provider target, but one preserved 999/1000 partial response has an unconfirmed cause (P8-001); readiness is reported NOT_VERIFIED rather than claiming unconditional approval. The owner explicitly waived NFR-20 for MVP; no human usability PASS is claimed. No public routing/tile load or deployment occurred.
 
 Validation:
 

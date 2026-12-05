@@ -1,5 +1,8 @@
 # Phase 8 findings and failure history
 
+Current owner overlay2026-12-05: NFR-20 **WAIVED for MVP**, not PASS;actualhumanN0/no usabilityvalidation. Humanstudy is no longer a mandatory MVP exit gate. P8-001/NFR-03 and independent review remain open. Originalcriterion/history/studykit retained;no production/benchmarkdata changes.
+
+
 | ID | Severity / status | Actual evidence | Decision / remaining work |
 |---|---|---|---|
 |P8-001|P2 provisional verification blocker; cause UNCONFIRMED|http-v3 measured1000candidate search #70:HTTP200,999eligible,unavailable1,partialtrue,4972.349125ms,tracec1dfc0b6-21fe-49da-9354-c91925c38335;providerlogged200for2000calls. Previouscompleted20/100/500/login and all70measured1000 rows retained|No production change. v4new100measured1000+10warmup had0partial/unavailable; does not erase v3. Separateactual-adapterJFRprobe5000comparisons/10000providerHTTPcalls had0unavailable. Not reproduced within that probe; handledJDKexceptions do not prove cause. NFR03latency and completion/reliability reported separately; independent review/targeted causal diagnostics before closing gate|
@@ -13,4 +16,4 @@ JFRdiagnosticclasscounts include handled IOException/ClosedChannelException/NoSu
 
 For a future owner-approved targeted investigation: correlate comparison IDs, client-side transport/parse exceptiontype/cause, provider request/response length/hash and timestamps under isolatedconditions; keep tokens/session/password/quote payload out. A material production change requires approval and unchanged-workload rerun, retaining originalnegativeevidence. Do not solve by weakeningvalidation/timeouts/CSRF or retrying requests to hidefailure.
 
-Open nondefect evidence gaps:actualhumanN0/NFR20;externalLIVEcapacity/trucksuitability;unmeasuredretrieval/scoring/queue/pool/lockwaitspans;primarycomputationGCtime;smallper-endpointnormal-writeN. No unconditionalPhase8approval, Phase9/10/deploy/automaticmerge.
+Scope limitation:humanusabilityWAIVEDforMVP,actualN0(not a blockinggate). Other evidence gaps:externalLIVEcapacity/trucksuitability;unmeasuredretrieval/scoring/queue/pool/lockwaitspans;primarycomputationGCtime;smallper-endpointnormal-writeN. No unconditionalPhase8approval, Phase9/10/deploy/automaticmerge.

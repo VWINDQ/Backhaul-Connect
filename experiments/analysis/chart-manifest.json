@@ -1,6 +1,6 @@
 {
   "raw_manifest_sha256": "9c1c18ba6af9e93c348938025e7b34e46b5952540ccca29323074e7d7b16fbaa",
-  "analysis_source_sha256": "0f991da7492054e8cb103cbb1c91ed4b4fe4a9df2c70167b2e793626177b7e98",
+  "analysis_source_sha256": "05177ecc661fd847c881b81bb3bdb13ab0e53e53fd361c4b72e048a99fd58dac",
   "files": [
     {
       "path": "experiments/charts/01-matching-success.png",
@@ -92,27 +92,27 @@
     },
     {
       "path": "experiments/charts/12-nfr-status.png",
-      "sha256": "66ee0d59f35ac200308d755150da42a95abad7f9df3059cc564dc2f879b21e0e"
+      "sha256": "18fc4736d5aa7c3e5db7fc9171b191c2d3f4b1e87f391d5dd403e3d1e303f728"
     },
     {
       "path": "experiments/charts/12-nfr-status.svg",
-      "sha256": "da6218dfae6b04baf286180405f85f63a281d07cb4f16bc804650ef32c440e50"
+      "sha256": "2e4dacb770db3859cf068196a620bf25b6af1a9d38b0bb0817b18ea07cec48eb"
     },
     {
       "path": "experiments/charts/13-usability-completion.png",
-      "sha256": "c50b296ee21564444516108c7867858c8b97710c48be2a5389fc02ee7c50a914"
+      "sha256": "f810c7be8907721a0a39cfdf3ae399acc04b1c267cf244d9d6f1b9e8420ecdd1"
     },
     {
       "path": "experiments/charts/13-usability-completion.svg",
-      "sha256": "c6e1b8f17f9aad9c5b13329d06509dc8a3e201a99ec6f7d6367b2362f3213b21"
+      "sha256": "3f041653110ba941ad0d740de3054e4a06a491cf8163910a3935998009752882"
     },
     {
       "path": "experiments/charts/14-usability-questionnaire.png",
-      "sha256": "fe74087daed3eae95a612b38ba8b530635b411c35005cc67d48492a167b2a12d"
+      "sha256": "b350a625c4cdd38b140cba3147f90e80529f4d4a59dee23461617a9e3cc7caa5"
     },
     {
       "path": "experiments/charts/14-usability-questionnaire.svg",
-      "sha256": "2154390ba52d4323c1109fe9b20945207581d13bc11908f5007a70069233a8cc"
+      "sha256": "e998f672a6c01752f24a3af457525b5f9fd5ad0d14e825b69c79fd504aa92bb6"
     },
     {
       "path": "experiments/charts/15-rejection-reasons.png",

@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import re
 import statistics
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from mvp_waivers import nfr20_waiver
 CORE={'CARRIER':{'U1','U2','U6','U7'},'SHIPPER':{'U3','U4','U5','U7'}}
 
 def rows(path):
@@ -50,7 +53,9 @@ def analyze(path):
     return {'status':'NOT_VERIFIED' if n<10 else 'PASS' if rate>=80 else 'FAIL','participants':n,'successful_participants':successful,'participant_core_completion_percent':rate,'withdrawals':withdrawals,'proxies':sum(p['proxy'] for p in active),'roles':{r:sum(p['role']==r for p in active) for r in CORE},'denominator':'all consented nonwithdrawn humans; all mandatory role tasks independently completed','task_timing':[{'task':k[0],'status':k[1],'n':len(v),'median_seconds':statistics.median(v),'min_seconds':min(v),'max_seconds':max(v)} for k,v in timings.items()],'questionnaire':{k:{'n':len(v),'mean':statistics.mean(v) if v else None,'median':statistics.median(v) if v else None,'sd':statistics.stdev(v) if len(v)>1 else None,'missing':n-len(v)} for k,v in qvalues.items()},'questionnaire_type':'custom7item, not SUS','limitations':'Owner must confirm consent/provenance; software validation does not establish that supplied records are real humans.'}
 
 def main(path):
-    if path is None:print(json.dumps({'status':'NOT_VERIFIED','participants':0,'reason':'Owner confirmed no participants; protocol/templates prepared; no simulated results.'},indent=2));return
+    if path is None:
+        waiver=nfr20_waiver()
+        print(json.dumps({'status':'WAIVED' if waiver else 'NOT_VERIFIED','scope':'MVP','participants':0,'usability_validated':False,'owner_approval':waiver,'reason':'MVP human usability waived by owner; not a PASS or participant result.' if waiver else 'No human evidence.'},ensure_ascii=False,indent=2));return
     path=path.resolve()
     if 'private' not in path.parts:raise SystemExit('Use ignored private study directory; do not commit raw human data')
     result=analyze(path);output=path/'deidentified-aggregate.json'

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "waivers": [
+    {
+      "id": "MVP-WAIVER-NFR-20-20261205",
+      "requirement_id": "NFR-20",
+      "status": "WAIVED",
+      "scope": "MVP",
+      "approved_by": "PROJECT_OWNER",
+      "approved_on": "2026-12-05",
+      "approval_text": "อนุมัติยกเว้น NFR-20 สำหรับ MVP",
+      "original_target": ">=80% testers complete defined core tasks",
+      "reason": "Owner explicitly excludes actual-human usability evaluation from this MVP scope.",
+      "actual_participants": 0,
+      "usability_validated": false,
+      "effect": "NFR-20 is not a mandatory MVP exit gate; original ID/target/history retained; WAIVED is not PASS.",
+      "excluded_from_waiver": [
+        "NFR-03",
+        "P8-001",
+        "independent review",
+        "Phase9/10/deployment/merge authorization"
+      ]
+    }
+  ]
+}

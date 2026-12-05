@@ -1,5 +1,14 @@
 # Decision Log — Backhaul Connect
 
+## MVP-WAIVER-NFR-20-20261205 — approved owner scope exception
+
+วันที่2026-12-05 owner ยืนยัน **“อนุมัติยกเว้น NFR-20 สำหรับ MVP”**. สถานะcurrentMVPของNFR-20เป็น **WAIVED**, ไม่ใช่PASS. คงIDและapprovedbaselinecriterion `>=80% testers complete defined core tasks` และhistoricalevidenceทั้งหมด. Humanstudyไม่เป็นmandatoryMVP/Phase8exitgateในscopeนี้. ไม่มีactualparticipants/results และไม่อ้างว่าautomatedtests/expertreviewแทนhumanusabilityevidenceได้
+
+ผลเฉพาะscope:อนุญาตปิดhuman-studygateด้วยownerwaiver;protocol/templates/importerยังoptionalสำหรับfuturestudy. ไม่เปลี่ยนbusinessrules/thresholdsอื่น,ไม่ยกเว้นP8-001/NFR-03หรือindependentreview,ไม่อนุมัติPhase8ทั้งหมด/Phase9/10/deployment/merge. รายละเอียด [MVP-WAIVER](../experiments/design/MVP-WAIVER.md), [machine-readable approval](../experiments/config/mvp-waivers.json). Frozen experimentconfig/measurementsและpre-waiverreportsคงเดิม;currentreportgeneratorต้องรักษาWAIVEDโดยไม่แปลงเป็นPASS
+
+Historical decisions below preserve their original pre-waiver interpretation.
+
+
 ## Phase 8 measured findings and exit interpretation — 2026-12-05
 
 No approved requirement/threshold or application behavior changed. Frozen design5f8f037 executed:30datasets/120primaryruns,actual1000/2000MySQL,20independent full-searchsessions/peak20,fullpreservedregressionPASS and15reproduciblefigurepairs. Results do not requireBalancedtooutperformalternatives;LARGEFFsuccessmean40.90%,Distanceleastconditionaldetour/Costleastconditionalfreightunderthissyntheticmodel. Ratios0.4/0.4/0.5trips/requestconfoundcross-scalesuccesscomparisons;known/missingimpactcoverageandhypotheticalnegativeresultsmustremainvisible.

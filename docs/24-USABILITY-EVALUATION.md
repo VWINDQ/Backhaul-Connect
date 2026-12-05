@@ -1,5 +1,16 @@
 # Phase 8 — Usability Evaluation
 
+## Current MVP status — WAIVED (2026-12-05)
+
+เจ้าของอนุมัติ “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. จึงยกเว้น human usability study จาก mandatory MVP exit gate โดยใช้สถานะ **WAIVED ไม่ใช่ PASS**. Actualparticipants0 และ usability_validated=false;ไม่มีtaskcompletionrate/คะแนนที่วัดจริง ไม่ใช้automatedtestsหรือAIเป็นคนทดแทน
+
+เก็บเกณฑ์เดิม/ID/history และstudykitไว้เป็นoptionalfuturework. ขอบเขตใหม่มีผลเฉพาะMVP;ไม่ปิดP8-001/NFR-03หรือindependentreview และไม่ใช่อนุมัติPhase8ทั้งหมด. ดู [approval overlay](../experiments/design/MVP-WAIVER.md) และ [machine-readable decision](../experiments/config/mvp-waivers.json)
+
+## Historical pre-waiver report / optional study protocol
+
+เนื้อหาด้านล่างบันทึกก่อนownerwaiverและคงไว้เพื่อtraceability;ข้อความที่กำหนดhumanเป็นmandatorygateถูกsupersedeเฉพาะMVPโดยapprovalด้านบน
+
+
 สถานะ 2026-12-05: **NOT_VERIFIED / real participant evidence unavailable**. ผู้ใช้ยืนยันว่ายังไม่มีผู้เข้าร่วมและให้เตรียมชุดทดสอบไว้ก่อน จำนวนผู้เข้าร่วมจริง 0 คน;ไม่มี taskcompletionrate/คะแนน/คำพูดที่สังเกตจริง จึงไม่คำนวณเป็น 0%และไม่ claimNFR20 ผ่าน
 
 เตรียม materials ภาษาไทยแล้ว:
