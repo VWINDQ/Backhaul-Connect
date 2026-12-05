@@ -1,0 +1,13 @@
+
+> backhaul-connect-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/phattaraphon/Documents/Backhaul_Connect/frontend
+
+
+ Test Files  5 passed (5)
+      Tests  11 passed (11)
+   Start at  09:25:54
+   Duration  776ms (environment 59%, transform 14%, tests 10%, import 9%, setup 8%, worker 1%)
+

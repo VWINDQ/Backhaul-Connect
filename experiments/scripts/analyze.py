@@ -91,7 +91,7 @@ def analysis():
     paths=sorted([*(EXP/'results').glob('http-*/run.json'),*(EXP/'results').glob('fixture-*/run.json')]);httpframes=[];searchframes=[]
     for path in paths:
         if (path.parent/'http.csv').exists():
-            df=pd.read_csv(path.parent/'http.csv');df['experiment_id']=path.parent.name;metadata=json.loads(path.read_text());df['run_status']=metadata['status'];df['source_commit']=metadata['source_commit'];df['route_provenance']=metadata['route_provenance'];httpframes.append(df)
+            df=pd.read_csv(path.parent/'http.csv');df['experiment_id']=path.parent.name;metadata=json.loads(path.read_text());df['run_status_original']=metadata['status'];df['run_status']='ABORTED' if (path.parent/'ABORTED.json').exists() else metadata['status'];df['source_commit']=metadata['source_commit'];df['route_provenance']=metadata['route_provenance'];httpframes.append(df)
         if (path.parent/'searches.csv').exists():
             df=pd.read_csv(path.parent/'searches.csv');df['experiment_id']=path.parent.name;searchframes.append(df)
     if httpframes:
@@ -104,7 +104,14 @@ def analysis():
 
 def nfr():
     rows=[]
-    def add(id,status,evidence,limits):rows.append({'id':id,'status':status,'evidence':evidence,'limitations':limits})
+    def add(id,status,evidence,limits):
+        targets={'NFR-01':'General REST API p95 <=1 second','NFR-02':'Matching computation p95 <=2 seconds for500trips with route metrics ready','NFR-03':'Full matching results p95 <=10 seconds on defined test set when routing responds normally','NFR-04':'20concurrentusers without data errors or load-related failures','NFR-05':'Test1000persistedtrips and2000persistedrequests','NFR-20':'>=80%testers complete defined core tasks (participant-level frozen role tasks)','NFR-25':'>=80%linecoverage fordomainandmatchinglogic'}
+        methods={'NFR-01':'RealHTTP perendpoint10warmup+100measured plus separate normal-load endpoints/statuses','NFR-02':'ActualJava policy/strategies/ranking,3JVMforks x30measured at500entering;8warmups excluded;FFprefix explicit','NFR-03':'RealSpring/MySQL/session completecandidate search; controlledlocalHTTP1ms/concurrency4/0retries; v3/v4cohorts retained separately','NFR-04':'Independent sessions/readinessbarriers; mixedjourneys1/5/10/20clients and supplemental fullsearch36operations,peak20;per-levelintegrity','NFR-05':'ActualMySQL initialcounts/config/storage/EXPLAIN + realowned/adminpagination/filter and booking/tracking/impactworkflows','NFR-20':'Actualconsentinghumanstudy required;Thai protocol/importer prepared,ownerconfirmedunavailable','NFR-25':'Completebackendcleanverify/JaCoCo XML;domainandmatching independentlycomputed;allpreservedregressions'}
+        paths={'NFR-01':['experiments/analysis/http-summary.csv','experiments/results/http-v4/http.csv'],'NFR-02':['experiments/analysis/computation-summary.csv','experiments/results/computation-v1'],'NFR-03':['experiments/results/http-v3/searches.csv','experiments/results/http-v4/searches.csv','experiments/results/STUDY-INDEX.json','tests/reports/phase8/BUG-REGISTER.md'],'NFR-04':['experiments/results/http-v4/load-levels.csv','experiments/results/http-v4/integrity.csv','experiments/results/http-search-load-v1/search-load-levels.csv','experiments/results/http-search-load-v1/integrity.csv','tests/reports/phase8/persisted-cohort-audit.json'],'NFR-05':['experiments/results/http-v4/database-before.tsv','experiments/results/http-v4/seed-manifest.json','experiments/results/http-v4/explain.tsv','experiments/results/fixture-v1/pagination-integrity.json'],'NFR-20':['experiments/usability/PROTOCOL-TH.md','docs/24-USABILITY-EVALUATION.md'],'NFR-25':['tests/reports/phase8/regression-summary.json']}
+        followup='Owner independent review;localdeclaredscope only,no productioncapacity extrapolation'
+        if id=='NFR-03':followup='Original latency target observed PASS;P8-001partialresponse causal/provider-condition evidence unresolved;no zero-failure/externalLIVEclaim or businessrulechange'
+        elif id=='NFR-20':followup='Owner coordinates10–15realconsentingparticipants anddeidentifiedaggregate before NFR20 verification'
+        rows.append({'id':id,'approved_target':targets[id],'status':status,'method':methods[id],'environment_evidence':'tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata','dataset':'30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0','evidence':evidence,'evidence_paths':paths[id],'limitations':limits,'follow_up':followup})
     hs=OUT/'http-summary.csv'
     if hs.exists():
         http=pd.read_csv(hs);rest=http[http.scenario.isin(['rest','write'])]
@@ -119,7 +126,7 @@ def nfr():
             search=pd.read_csv(search_path);search=search[search.experiment_id.isin(['http-v3','http-v4'])]
             unavailable=int(pd.to_numeric(search.routing_unavailable_count,errors='coerce').fillna(0).sum())
         status='FAIL' if not latency_ok else 'NOT_VERIFIED' if unavailable else 'PASS'
-        add('NFR-03',status,{'scenario_rows':len(matching),'latency_target_status':'PASS' if latency_ok else 'FAIL','routing_unavailable_comparisons_in_v3_v4':unavailable,'worst_p95_ms':float(matching.p95_ms.max()) if len(matching) else None,'threshold_ms':10000},'Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. Observed v3 partial999/1000 remains unresolved P8-001; latency target reported separately, completion/reliability gate NOT_VERIFIED until causal review. Completed v3 scenarios and v4 remaining work have separate run provenance. External LIVE NOT_VERIFIED; no production-capacity claim.')
+        add('NFR-03',status,{'scenario_rows':len(matching),'measured_cohorts':matching[['experiment_id','scenario','n','p95_ms']].to_dict(orient='records'),'latency_target_status':'PASS' if latency_ok else 'FAIL','routing_unavailable_comparisons_in_v3_v4':unavailable,'worst_p95_ms':float(matching.p95_ms.max()) if len(matching) else None,'threshold_ms':10000},'Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. Observed v3 partial999/1000 remains unresolved P8-001; latency target reported separately, completion/reliability gate NOT_VERIFIED until causal review. Completed v3 scenarios and v4 remaining work have separate run provenance. External LIVE NOT_VERIFIED; no production-capacity claim.')
     else:
         add('NFR-01','NOT_VERIFIED',{},'No complete HTTP run');add('NFR-03','NOT_VERIFIED',{},'No complete HTTP run; failures preserved')
     timing=pd.read_csv(OUT/'computation-summary.csv');five=timing[timing.entering==500];ok=len(five)==12 and (five.p95<=2e9).all() and (five.n>=30).all()
@@ -149,19 +156,22 @@ def nfr():
 
 
 def charts():
+    import os, textwrap
+    (EXP/'.work/matplotlib').mkdir(parents=True,exist_ok=True);(EXP/'.work/cache').mkdir(parents=True,exist_ok=True)
+    os.environ.setdefault('MPLCONFIGDIR',str(EXP/'.work/matplotlib'));os.environ.setdefault('XDG_CACHE_HOME',str(EXP/'.work/cache'))
     import matplotlib;matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     CHARTS.mkdir(exist_ok=True);plt.rcParams['svg.hashsalt']='backhaul-phase8-v1';plt.rcParams.update({'font.size':10,'figure.figsize':(9,5),'axes.spines.top':False,'axes.spines.right':False})
     runs=pd.read_csv(OUT/'runs.csv');alloc=pd.read_csv(OUT/'allocations.csv');timing=pd.read_csv(OUT/'computation.csv');timing=timing[~timing.warmup]
     def save(fig,name,source):
-        fig.text(.01,.005,source,fontsize=7);fig.tight_layout(rect=[0,.04,1,1]);fig.savefig(CHARTS/f'{name}.png',dpi=300);fig.savefig(CHARTS/f'{name}.svg',metadata={'Date':None});plt.close(fig)
+        fig.text(.01,.015,textwrap.fill(source,125),fontsize=7,va='bottom');fig.tight_layout(rect=[0,.10,1,1]);fig.savefig(CHARTS/f'{name}.png',dpi=300);fig.savefig(CHARTS/f'{name}.svg',metadata={'Date':None});plt.close(fig)
     def notice(number,title,message):
         fig,ax=plt.subplots();ax.axis('off');ax.text(.5,.65,title,ha='center',fontsize=14);ax.text(.5,.42,message,ha='center',va='center',wrap=True,fontsize=11);save(fig,number,'Evidence gap; no fabricated observations')
     fig,axes=plt.subplots(1,3,figsize=(12,4),sharey=True)
     for ax,scale in zip(axes,SCALES):
         for j,a in enumerate(ALG):
             x=runs[(runs.scale==scale)&(runs.strategy==a)].success_rate_pct;bounds=ci(x);mean=x.mean();ax.bar(j,mean,color=COLORS[j]);ax.errorbar(j,mean,yerr=[[mean-bounds[0]],[bounds[1]-mean]],color='black',capsize=4)
-        ax.set_title(f'{scale}: n=10 paired seeds');ax.set_xticks(range(4),['FF','Distance','Cost','Balanced'],rotation=25);ax.set_ylabel('Allocated / all requests (%)')
+        ax.set_title(f'{scale}: n=10 paired seeds');ax.set_ylim(0,100);ax.axhline(50 if scale=='LARGE' else 40,color='gray',ls='--',lw=.8,label='Trip-count ceiling');ax.legend(fontsize=6,loc='upper right');ax.set_xticks(range(4),['FF','Distance','Cost','Balanced'],rotation=25);ax.set_ylabel('Allocated / all requests (%)')
     save(fig,'01-matching-success','Mode A;95% seed-bootstrap mean CI;30datasets/120complete runs;synthetic metrics')
     fig,ax=plt.subplots()
     for a,c in zip(ALG,COLORS):
@@ -191,7 +201,7 @@ def charts():
         ax.axhline(0,color='black',lw=.8);ax.set_xticks(range(4),['FF','Distance','Cost','Balanced']);ax.set(ylabel=f'{unit} per covered allocation',title=title);save(fig,number,'Production calculator;explicit hypothetical factors/cost reference;negatives/null retained;not real delivery/CO2 evidence')
     h=OUT/'http-summary.csv'
     if h.exists():
-        http=pd.read_csv(h);d=http[http.scenario.isin(['rest','write'])];fig,ax=plt.subplots(figsize=(12,6));labels=d.method+' '+d.endpoint;ax.barh(labels,d.p95_ms,color=COLORS[0]);ax.axvline(1000,color='red',ls='--',label='NFR01 p95<=1000ms');ax.set(xlabel='Client wall latency ms',title='Per-endpoint REST p95;100 observations each');ax.legend();save(fig,'09-api-latency','Mode C;isolated realMySQL/session;warmups excluded;login/BCrypt separate;see raw statuses')
+        http=pd.read_csv(h);d=http[http.scenario.isin(['rest','write'])];fig,ax=plt.subplots(figsize=(12,6));labels=d.method+' '+d.endpoint;ax.barh(labels,d.p95_ms,color=COLORS[0]);[ax.text(v+8,i,f'{v:.2f}ms',va='center',fontsize=7) for i,v in enumerate(d.p95_ms)];ax.axvline(1000,color='red',ls='--',label='NFR01 p95<=1000ms');ax.set(xlabel='Client wall latency ms',title='Per-endpoint REST p95;100 observations each');ax.legend();save(fig,'09-api-latency','Mode C;isolated realMySQL/session;warmups excluded;login/BCrypt separate;see raw statuses')
         normal=http[http.scenario=='normal-load'];fig,ax=plt.subplots()
         for level in sorted(normal.level.unique()):
             raw=[]
@@ -202,7 +212,7 @@ def charts():
         for path in (EXP/'results').glob('http-*/load-levels.csv'):
             d=pd.read_csv(path);raw=pd.read_csv(path.parent/'http.csv');d['ops']=[sum((raw.scenario=='normal-load')&(raw.level==v)) for v in d.level];ax2.plot(d.level,d.ops/d.elapsed_seconds,'s--',color=COLORS[1]);ax2.set_ylabel('HTTP operations/s including pacing')
         save(fig,'10-concurrency','Mode C controlledloopback;40roleaccounts at20clients;counts/pacing are part of workload;not arbitrarycapacity')
-        d=http[http.scenario.str.fullmatch(r'matching-\d+-measured')];fig,ax=plt.subplots();labels=d.experiment_id+'\n'+d.scenario.str.extract(r'matching-(\d+)')[0]+' candidates\nN='+d.n.astype(str);ax.bar(labels,d.p95_ms,color=COLORS[2]);ax.axhline(10000,color='red',ls='--');ax.tick_params(axis='x',rotation=20);ax.set(ylabel='Complete client HTTP p95 ms',title='Measured full-search latency;no invented component breakdown');save(fig,'11-full-search-evidence','v3 completed20/100/500 +70at1000(includespartial);v4 supplements1000;local1ms provider;component spans/externalLIVEunverified')
+        d=http[http.scenario.str.fullmatch(r'matching-\d+-measured')].copy();d['candidate_count']=d.scenario.str.extract(r'matching-(\d+)')[0].astype(int);d=d.sort_values(['candidate_count','experiment_id']);fig,ax=plt.subplots();labels=d.experiment_id+'\n'+d.scenario.str.extract(r'matching-(\d+)')[0]+' candidates\nN='+d.n.astype(str);ax.bar(labels,d.p95_ms,color=COLORS[2]);ax.axhline(10000,color='red',ls='--');ax.tick_params(axis='x',rotation=20);ax.set(ylabel='Complete client HTTP p95 ms',title='Full-search HTTP latency (controlled local provider)');save(fig,'11-full-search-evidence','v3:100 searches at20/100/500 candidates;70 at1000(one partial). v4:100 at1000. Local1ms provider. Component spans/externalLIVEunverified.')
     else:
         for n,t in [('09-api-latency','REST latency'),('10-concurrency','Concurrent clients'),('11-full-search-evidence','Full search')]:notice(n,t,'No complete HTTP experiment; failed observations preserved.\nNo performance result is fabricated.')
     nfrs=nfr();fig,ax=plt.subplots(figsize=(10,4));ax.axis('off');table=ax.table(cellText=[[x['id'],x['status']] for x in nfrs],colLabels=['Original NFR','Observed status'],loc='center',cellLoc='center');table.auto_set_font_size(False);table.set_fontsize(11);table.scale(1,1.6);ax.set_title('Phase8 evidence status;scope/limits in nfr-evaluation.json');save(fig,'12-nfr-status','Local declaredworkload only;no unconditionalPhase8approval;NFR20requiresactualhumans')

@@ -16,14 +16,14 @@ Use recorded Java21/Maven/Node/Python versions. `python3 -m venv experiments/.wo
 python3 experiments/run.py env
 python3 scripts/backend.py -DskipTests package dependency:build-classpath -Dmdep.outputFile=target/phase8-classpath.txt -DincludeScope=runtime
 python3 experiments/run.py test
-python3 experiments/run.py generate   # refuses existing dataset directories; use fresh checkout/output, never overwrite archived data
-python3 experiments/run.py validate
+python3 experiments/run.py generate --output experiments/.work/my-reproduction-inputs # new exclusive output
+python3 experiments/run.py validate --input experiments/.work/my-reproduction-inputs
 # Commit source/design first; use NEW run IDs for every actual measurement.
-python3 experiments/run.py algorithms --run-id allocation-v1
-python3 experiments/run.py benchmark --run-id computation-v1
+python3 experiments/run.py algorithms --input experiments/.work/my-reproduction-inputs --run-id my-allocation-repeat
+python3 experiments/run.py benchmark --run-id my-computation-repeat
 python3 experiments/run.py db         # explicit new local container/schema; refuses existing marker, no cleanup/reset
-python3 experiments/run.py load --run-id http-v3
-python3 experiments/run.py fixture --run-id fixture-v1
+python3 experiments/run.py load --run-id my-http-repeat
+python3 experiments/run.py fixture --run-id my-fixture-repeat
 python3 experiments/scripts/integrity_audit.py tests/reports/phase8
 python3 experiments/run.py export
 python3 experiments/run.py analyze
@@ -35,6 +35,8 @@ python3 experiments/run.py nfr        # incorporate current regression evidence
 python3 experiments/run.py charts
 ```
 
-Results IDs above describe archived runs; existing directories refuse overwrite. For an independent repeat use a clean checkout/worktree and new IDs; analysis currently selects archived primary allocation-v1/computation-v1 and complete HTTP histories, so adjust input paths explicitly/version the analyzer for a different study, never silently overwrite primary evidence. After full `clean verify`, regenerate only the runtime classpath before invoking Java harness again (clean removes target/phase8-classpath.txt).
+Archived measurements are allocation-v1/computation-v1/http-v1–v4/fixture-v1/http-search-load-v1/routing-probe-v1. The my-... command examples use new IDs; existing directories refuse overwrite. For an independent repeat use a clean checkout/worktree and new IDs; analysis currently selects archived primary allocation-v1/computation-v1 and complete HTTP histories, so adjust input paths explicitly/version the analyzer for a different study, never silently overwrite primary evidence. After full `clean verify`, regenerate only the runtime classpath before invoking Java harness again (clean removes target/phase8-classpath.txt).
 
 Resource planning: primary raw allocation~5.8MB plus realized TSV/manifests, separate derived CSV/figures. HTTP provider raw log can have356400+rows for the declared plan and reach tens ofMB; failed runs retained additionally. Java heap512MiBinitial/2GiBmax, largest precomputed matrix500x1000objects; Docker Desktop memorylimit~7.75GiB on a16GiBhost. Actual disk/time/resource observations belong in finalreport, not promised runtime. DB data retained in dedicatedvolume. No automatic destructive command or publicnetworkrouting call exists in the runner.
+
+Frozenv1configSHA is checked before measurement; Java study constants and JSONdesign must be versioned together. New output directories refuse overwrite. All30archivedinputdatasets were actually regenerated intoignoredreproduced-data and compared90/90filesbyteidentically;see tests/reports/phase8/dataset-reproduction.json. Repeating measurements requires newrunIDs and explicitanalyzerinputselection;never replace archivedobservations.

@@ -1,3 +1,17 @@
+# Phase8 automated evidence ready for independent review — 2026-12-05
+
+ดำเนิน8.0–8.8ส่วนautomatedครบตามscope;ยังไม่ประกาศPhase8fullyapproved.30datasets/120completeprimaryruns/52000requestobservations/18979allocations. All90inputfilesregeneratedbyte-identically. ActualJava FF/productionpolicy/strategies/ranking/state reused;3forks1440measured/384warmups. No seed/weight/rule tuning afterresults
+
+ActualownedMySQL1000trips/2000requests;fullsearch20/100/500each100samples(v3),1000v3N70includingonepartial+v4N100;allnegativeevidencepreserved.705normalmixedHTTPops+36supplementalfullsearches,20actualindependentShippersessions/observedpeak20,144contemporaneousintegritychecks0violations. FiniteFIXTURE110searches,concurrentaccept200/409/exactrelease/adminself409,pagination12scenarios,50persistedbookingstate/auditchain/ownershipchecksPASS. SeparateJFR5000comparisons0unavailabledoesnotresolvev3P8-001;no confirmedrootcauseorproductionfix
+
+Complete `python3 experiments/run.py regression` PASS:backendcleanverify172(0failure/error/skip),contracts60,Python demo3/bootstrap9/experiment12,Javaevaluation22,UML18,frontendnpmci/lint/typecheck/unit11/build/generatedtypes/public4/fullrealbackend16(0unexpected/flaky/skip). Domain482/488=98.7705%,matching280/291=96.2199%. LatesttargetedexperimenttestsagainPASSafterreport/CLIvalidationupdates;noapplicationchangesrequiringanotherfullapplicationrun
+
+`export`,`analyze`,`audit`,`nfr`,`charts`executedจริง.15PNG300dpi+15SVG inspected;all30figurefilesregeneratebyte-identically. Charts/reportretainconditionalcoverage/commonmatchedcomparisons,negativehypotheticalCO2,nullbaselines,smallN/JIT/placeholdergeography/controlledproviderlimits. Source/raw/chart/manifesthashes and23-sectionactualreportcreated. Privatecredentials/humanrawnotcommitted;no publicOSRM/tileload
+
+NFR01/02/04/05/25PASSscoped;NFR03observedlatencytargetPASS(worstp954966.422ms)butfull-searchreadinessNOT_VERIFIEDpendingP8-001causal/providerreview;NFR20NOT_VERIFIED(actualhumans0,owneraskedpreparematerials). Thai studykitready. P7-007paletteownerdecision/externalLIVEcapacityremainlimits. No frontend/production/schema/security/guard/rule/UMLchanges;Phase9/10/deployment/mergeยังไม่ทำ. Focusedcommits/PRplanprepared;publicationrequiresownerdecision;Phase8approvalstillindependentreview/opengates
+
+Actualevidence:docs22–24,tests/reports/phase8/REPORT.md/verification-summary.json/regression-summary.json/evidence-audit.json/chart-validation.json/dataset-reproduction.json/BUG-REGISTER.md andexperiments/results/analysis/charts. Historicalreports/snapshotsbelowpreserved
+
 # Phase8.5 automated observations complete / 8.7 analysis — 2026-12-05
 
 Actual1000/2000MySQLdataset verified. v4COMPLETE:1000candidate110searches(100measured)0partial/unavailable,RESTprimary100samples/endpoint,705normalHTTPoperationsat1/5/10/20clients0unexpectedfailures,80contemporaneousinvariants0violations. v3completed20/100/500each100samplesretained;onev3partial1000search999/unavailable1/causeUNCONFIRMEDstillopenP8-001 ไม่ลบfailure. finiteFIXTURE110searches/concurrentaccept200-409/exactrelease/selfsuspend409/pagination12scenariosPASS.50persistedbookingchains/ownership/coupledstates0mismatch

@@ -1,5 +1,14 @@
 # Decision Log — Backhaul Connect
 
+## Phase 8 measured findings and exit interpretation — 2026-12-05
+
+No approved requirement/threshold or application behavior changed. Frozen design5f8f037 executed:30datasets/120primaryruns,actual1000/2000MySQL,20independent full-searchsessions/peak20,fullpreservedregressionPASS and15reproduciblefigurepairs. Results do not requireBalancedtooutperformalternatives;LARGEFFsuccessmean40.90%,Distanceleastconditionaldetour/Costleastconditionalfreightunderthissyntheticmodel. Ratios0.4/0.4/0.5trips/requestconfoundcross-scalesuccesscomparisons;known/missingimpactcoverageandhypotheticalnegativeresultsmustremainvisible.
+
+P8-001 retainsone1000candidateHTTP200partial999/unavailable1 withproviderHTTP200logs;causenotconfirmed. Later100searchesandseparate5000comparisonJFRprobedidnotreproduce;handledexceptioncountsarenotcausalproof. OriginalNFR03latencythresholdobservedPASS;full-search/provider-conditionreadinessreportedNOT_VERIFIEDpendingcausalreview,withoutchangingvalidpartialAPIsemanticsorintroducingzero-failurebusinessrules. No productionfix/automaticretry/versiondowngrade. Failed/abortedv1/v2/v3rawhistorypreserved;v4remaining-workcohortsseparate.
+
+Ownerconfirmednohumanparticipants:materials/importerprepared,actualN0/NFR20NOT_VERIFIED. Local/synthetic/controlledHTTPresultsarenotexternalLIVE/truck/physicaldelivery/emissionevidence. Phase8notunconditionallyapproved;ownerindependentreviewandactualhumanevidencestillrequired. Mergingevaluationevidence,ifownerchooses,isnotanapprovalofunresolvedNFRs. No Phase9/10/deployment/automaticmerge. See docs22–24/tests/reports/phase8;historicaldecisionsbelowunchanged.
+
+
 ## Phase 8 authorization and measurement overlay — 2026-12-05
 
 Owner approves Phase0–7 at42de829 and explicitly authorizes sequential8.0–8.8 evaluation. No approved FR/BR/AC/NFR/DR/DD/TC ID or threshold changes. FIRST_FEASIBLE exists only in experiments. Synthetic metrics and hypothetical impact factors must be labeled; no measured delivery/environmental claims. Existing Java policy/strategies, security/write guard and schema stay unchanged. Local controlled routing is separate from external LIVE capacity. Human usability requires actual consenting participants; unavailable means NOT_VERIFIED, not AI substitution. Freeze experiments/design/config before final observations. No Phase9/10/deployment/automatic merge. Historical phase gates below are snapshots superseded only within this authorization.

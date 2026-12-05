@@ -1,6 +1,6 @@
 # Phase 8 — Experimental Design
 
-เจ้าของโครงการอนุมัติ Phase0–7 และ Phase8 จาก merged main `42de829c8b47567a5f317f235b9d1891902a2b29` วันที่2026-12-05. Design freeze commit `5f8f037`;harness source `5031274`. ไม่แก้ approved FR/BR/AC/NFR/DR/DD/TC, application runtime, schema, dependency pins หรือ frontend source
+เจ้าของโครงการอนุมัติ Phase0–7 และ Phase8 จาก merged main `42de829c8b47567a5f317f235b9d1891902a2b29` วันที่ 2026-12-05. Design freeze commit `5f8f037`;harness source `5031274`. ไม่แก้ approved FR/BR/AC/NFR/DR/DD/TC, application runtime, schema, dependency pins หรือ frontend source
 
 เอกสาร normative สำหรับการทดลอง:
 
@@ -11,12 +11,12 @@
 - [Data dictionary](../experiments/design/DATA-DICTIONARY.md),[reproducibility](../experiments/design/REPRODUCIBILITY.md),[actual-source complexity/limitations](../experiments/design/COMPLEXITY-AND-LIMITATIONS.md)
 - [Environment](../experiments/config/environment.json),[realized manifests](../experiments/data)
 
-RQ1วัดallocation successต่อคำขอทั้งหมด;RQ2detour/cost/utilizationและcoverage;RQ3ready-route computation;RQ4actualHTTP/concurrency/DB;RQ5modeledimpactพร้อมnull/negative;RQ6actualhumanusability. ไม่มีสมมติฐานบังคับให้Balancedชนะ
+RQ1 วัด allocation success ต่อคำขอทั้งหมด;RQ2detour/cost/utilization และ coverage;RQ3ready-route computation;RQ4actualHTTP/concurrency/DB;RQ5modeledimpact พร้อม null/negative;RQ6actualhumanusability. ไม่มีสมมติฐานบังคับให้ Balanced ชนะ
 
-การเปรียบเทียบใช้ข้อมูล/routehashเดียวกันทุกstrategyและเริ่มstateใหม่;numericrequest/tripIDascending;FIRST_FEASIBLEหยุดที่firsteligibleโดยไม่score/sort. อีก3strategyเรียกproductionJavaจริง:EligibilityPolicy/TimeWindowEvaluator/CostCalculator/MatchMetrics/Distance/Cost/Balanced/MatchResult.RANKING. จำลองimmediateacceptแล้วreserveทั้งtripและrequestตามdomainmethods;ไม่ใช่งานส่งจริงหรือgloballyoptimalassignment
+การเปรียบเทียบใช้ข้อมูล/routehash เดียวกันทุก strategy และเริ่ม state ใหม่;numericrequest/tripIDascending;FIRST_FEASIBLE หยุดที่ firsteligible โดยไม่ score/sort. อีก 3strategy เรียก productionJava จริง:EligibilityPolicy/TimeWindowEvaluator/CostCalculator/MatchMetrics/Distance/Cost/Balanced/MatchResult.RANKING. จำลอง immediateaccept แล้ว reserve ทั้ง trip และ request ตาม domainmethods;ไม่ใช่งานส่งจริงหรือ globallyoptimalassignment
 
-Synthetic route matrixใช้explicitFIXTUREdomainadapterเพราะapprovedRouteSourceมีLIVE/FIXTUREเท่านั้น แต่ทุกexperimentoutputติดป้ายSYNTHETIC_ROUTE_METRICSแยกจากfiniteapplicationFIXTURE. ControlledHTTPใช้actualOSRMprotocoladapterบนloopbackโดยติดป้ายCONTROLLED_LOOPBACK_HTTP_NOT_EXTERNAL_LIVE;ไม่ทดสอบloadpublicOSRM/tile. Impactใช้productioncalculatorกับhypotheticalinputsไม่ใช่ค่าประเมินวิทยาศาสตร์/การลดจริง. Missingไม่แปลงเป็น0
+Synthetic route matrix ใช้ explicitFIXTUREdomainadapter เพราะ approvedRouteSource มี LIVE/FIXTURE เท่านั้น แต่ทุก experimentoutput ติดป้าย SYNTHETIC_ROUTE_METRICS แยกจาก finiteapplicationFIXTURE. ControlledHTTP ใช้ actualOSRMprotocoladapter บน loopback โดยติดป้าย CONTROLLED_LOOPBACK_HTTP_NOT_EXTERNAL_LIVE;ไม่ทดสอบ loadpublicOSRM/tile. Impact ใช้ productioncalculator กับ hypotheticalinputs ไม่ใช่ค่าประเมินวิทยาศาสตร์/การลดจริง. Missing ไม่แปลงเป็น 0
 
-Independentunitคือ10seeds/scale;warmups/forks/HTTPrequestsไม่ใช่independentdatasets. รายงานseedbootstrapCI,FriedmanและposthocWilcoxon/Holmเมื่อเหมาะสม พร้อมties/smallN/asymptotic/exploratorylimitations. Cost/detourมีconditionalcoverage,totalและcommonmatched-requestintersections. Empiricalquantilesใช้linearinterpolation(pandas/numpydefaults);n100ไม่ได้รับประกันtailpopulationaccuracy
+Independentunit คือ 10seeds/scale;warmups/forks/HTTPrequests ไม่ใช่ independentdatasets. รายงาน seedbootstrapCI,Friedman และ posthocWilcoxon/Holm เมื่อเหมาะสม พร้อม ties/smallN/asymptotic/exploratorylimitations. Cost/detour มี conditionalcoverage,total และ commonmatched-requestintersections. Empiricalquantiles ใช้ linearinterpolation(pandas/numpydefaults);n100 ไม่ได้รับประกัน tailpopulationaccuracy
 
-Humanstudyต้อง10–15consentinghumans;ownerยืนยันว่ายังไม่มีผู้เข้าร่วม. เตรียมprotocolและimporterโดยไม่สร้างผล;NFR20NOT_VERIFIED. รายงานผลจริงและexitdecisionที่docs23/24/tests/reports/phase8 เมื่อverificationจบ. Phase9/10/deployment/automaticmergeยังไม่อนุญาต
+Humanstudy ต้อง 10–15consentinghumans;owner ยืนยันว่ายังไม่มีผู้เข้าร่วม. เตรียม protocol และ importer โดยไม่สร้างผล;NFR20NOT_VERIFIED. รายงานผลจริงและ exitdecision ที่ docs23/24/tests/reports/phase8 เมื่อ verification จบ. Phase9/10/deployment/automaticmerge ยังไม่อนุญาต

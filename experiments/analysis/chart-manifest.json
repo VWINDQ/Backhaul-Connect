@@ -1,0 +1,126 @@
+{
+  "raw_manifest_sha256": "9c1c18ba6af9e93c348938025e7b34e46b5952540ccca29323074e7d7b16fbaa",
+  "analysis_source_sha256": "0f991da7492054e8cb103cbb1c91ed4b4fe4a9df2c70167b2e793626177b7e98",
+  "files": [
+    {
+      "path": "experiments/charts/01-matching-success.png",
+      "sha256": "9b2d0a434d0b74bd8c3964a7cbf920b8d69a0cd6608f6bd0058f9b35d24de353"
+    },
+    {
+      "path": "experiments/charts/01-matching-success.svg",
+      "sha256": "bd146129455cc2d1a9a7e65dd419df80e535212272c7d952b4d4d6f2dd8cae3a"
+    },
+    {
+      "path": "experiments/charts/02-computation-scaling.png",
+      "sha256": "f6d879019516f6c90ddaacd7a0d4928405486b6e6276dc36d521d2aaf59ff70f"
+    },
+    {
+      "path": "experiments/charts/02-computation-scaling.svg",
+      "sha256": "8e88d157b2ce231531e0f161e5a0130b981ef56705aa00336041328826d1d1fb"
+    },
+    {
+      "path": "experiments/charts/03-detour-distribution.png",
+      "sha256": "7e3e10d6f1e32343d8a4db8a4c1189f6f42825c49870c714494659fbe5fdd526"
+    },
+    {
+      "path": "experiments/charts/03-detour-distribution.svg",
+      "sha256": "8a1b9beb966af0a2c8d7e82d4bbf4f61bed5c526d131872d4a81990ad55072f1"
+    },
+    {
+      "path": "experiments/charts/04-cost-and-coverage.png",
+      "sha256": "be87b91c0c246c1b42600544bc6ec3537bda36d84e0dc49a34f985d156235cd3"
+    },
+    {
+      "path": "experiments/charts/04-cost-and-coverage.svg",
+      "sha256": "cecc3e9f8118088e9c608b92ee29465265cd5094b02a4a5fd2c6f80218e901b3"
+    },
+    {
+      "path": "experiments/charts/05-capacity-coverage.png",
+      "sha256": "9a3c34e086d81b264c2992d860bcb8efbe5fe5e32f88215d03b06184514603fa"
+    },
+    {
+      "path": "experiments/charts/05-capacity-coverage.svg",
+      "sha256": "11cbb54138653e77b64eb98449dca0c9ac0d5b03d0629f44013c15cf549653dc"
+    },
+    {
+      "path": "experiments/charts/06-tradeoffs.png",
+      "sha256": "209712ac7d6d27e115bc23b73f98c5b00879a20e82c64333ccb0efb3d350f5df"
+    },
+    {
+      "path": "experiments/charts/06-tradeoffs.svg",
+      "sha256": "68e9af96a722015e9d2b4aa448b00fd01cc1385b748e4f4b64550b086d9840e6"
+    },
+    {
+      "path": "experiments/charts/07-modeled-savings.png",
+      "sha256": "3294f11360a7e09074faf9e29b60d332547559b46b2d9cb1a74796e1548761b6"
+    },
+    {
+      "path": "experiments/charts/07-modeled-savings.svg",
+      "sha256": "1e2b4c941ab19c72fc3a72ec9d6c7dabb1a3d34b32cd8cc0303bf3c9f8a312c0"
+    },
+    {
+      "path": "experiments/charts/08-modeled-co2.png",
+      "sha256": "79d646b04fad6ab6a94dc6e74269bf67685b175d6540dfc91e373c518d8116a1"
+    },
+    {
+      "path": "experiments/charts/08-modeled-co2.svg",
+      "sha256": "bc668f5073adf7ae57f3830034dcb6a71e8dd7b700bfbac5a0be53484aba11a3"
+    },
+    {
+      "path": "experiments/charts/09-api-latency.png",
+      "sha256": "719edeeeb542b1abf20e29d6a5e0db939c1800ff0b81a3bf9d95500539adfe52"
+    },
+    {
+      "path": "experiments/charts/09-api-latency.svg",
+      "sha256": "0f8e428c9c2d2c545ed1beb3f25aa9f712df24974f7c5ad63dea8c08ea039192"
+    },
+    {
+      "path": "experiments/charts/10-concurrency.png",
+      "sha256": "1765dfdfecc1c27b351ac6dfd8b39a8817c1ee18daf58804cbb0a2b097fe607d"
+    },
+    {
+      "path": "experiments/charts/10-concurrency.svg",
+      "sha256": "426dc630b5fd46f249e30df28b2b100044d7ae10b9f8acabb73d2de00b31b03a"
+    },
+    {
+      "path": "experiments/charts/11-full-search-evidence.png",
+      "sha256": "00f86ddc276a7f5fb11e3f1afcdacf88f697fbabb16eb65646913f8d5ef948a1"
+    },
+    {
+      "path": "experiments/charts/11-full-search-evidence.svg",
+      "sha256": "bcc38e398e25f344220cd126ed46978c42b87095c27a8cfb86fa8d5ecefa85ee"
+    },
+    {
+      "path": "experiments/charts/12-nfr-status.png",
+      "sha256": "66ee0d59f35ac200308d755150da42a95abad7f9df3059cc564dc2f879b21e0e"
+    },
+    {
+      "path": "experiments/charts/12-nfr-status.svg",
+      "sha256": "da6218dfae6b04baf286180405f85f63a281d07cb4f16bc804650ef32c440e50"
+    },
+    {
+      "path": "experiments/charts/13-usability-completion.png",
+      "sha256": "c50b296ee21564444516108c7867858c8b97710c48be2a5389fc02ee7c50a914"
+    },
+    {
+      "path": "experiments/charts/13-usability-completion.svg",
+      "sha256": "c6e1b8f17f9aad9c5b13329d06509dc8a3e201a99ec6f7d6367b2362f3213b21"
+    },
+    {
+      "path": "experiments/charts/14-usability-questionnaire.png",
+      "sha256": "fe74087daed3eae95a612b38ba8b530635b411c35005cc67d48492a167b2a12d"
+    },
+    {
+      "path": "experiments/charts/14-usability-questionnaire.svg",
+      "sha256": "2154390ba52d4323c1109fe9b20945207581d13bc11908f5007a70069233a8cc"
+    },
+    {
+      "path": "experiments/charts/15-rejection-reasons.png",
+      "sha256": "89e1b1a247499463d5c3549b7e996a7f6878d61413591796dfcad376240adc88"
+    },
+    {
+      "path": "experiments/charts/15-rejection-reasons.svg",
+      "sha256": "ce204d120188302a8ac7af0acb322f28707f62d8350c5b051cf565b71ee73b25"
+    }
+  ]
+}

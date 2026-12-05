@@ -1,0 +1,266 @@
+{
+  "status": "PASS",
+  "started_at": "2026-12-05T02:24:37.011180+00:00",
+  "steps": [
+    {
+      "name": "backend-clean-verify",
+      "command": [
+        "python3",
+        "scripts/backend.py",
+        "clean",
+        "verify"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:24:37.011184+00:00",
+      "ended_at": "2026-12-05T02:25:39.508851+00:00"
+    },
+    {
+      "name": "python-demo",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_demo_scripts.py",
+        "-v"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:39.508908+00:00",
+      "ended_at": "2026-12-05T02:25:39.626538+00:00"
+    },
+    {
+      "name": "python-bootstrap",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_maven_bootstrap.py",
+        "-v"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:39.626564+00:00",
+      "ended_at": "2026-12-05T02:25:42.454115+00:00"
+    },
+    {
+      "name": "uml-syntax",
+      "command": [
+        "/Users/phattaraphon/Documents/Backhaul_Connect/.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "-Djava.awt.headless=true",
+        "-jar",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/.local-tools/downloads/plantuml.jar",
+        "-checkonly",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/01-use-case.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/02-domain-model.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/03-domain-class.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/04-matching-class.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/05-application-class.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/06-seq-matching.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/07-seq-submit-booking.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/08-seq-accept-booking.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/09-seq-cancel-booking.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/10-seq-tracking.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/11-activity-matching.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/12-activity-booking.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/13-state-booking.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/14-state-trip.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/15-state-request.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/16-component.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/17-deployment.puml",
+        "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/18-erd.puml"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:42.454157+00:00",
+      "ended_at": "2026-12-05T02:25:43.553135+00:00"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "python3",
+        "scripts/validate-contract-artifacts.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:43.553165+00:00",
+      "ended_at": "2026-12-05T02:25:43.681761+00:00"
+    },
+    {
+      "name": "backend-runtime-classpath",
+      "command": [
+        "python3",
+        "scripts/backend.py",
+        "dependency:build-classpath",
+        "-Dmdep.outputFile=target/phase8-classpath.txt",
+        "-DincludeScope=runtime"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:43.681785+00:00",
+      "ended_at": "2026-12-05T02:25:44.822664+00:00"
+    },
+    {
+      "name": "experiment-tests",
+      "command": [
+        "python3",
+        "experiments/run.py",
+        "test"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:44.822692+00:00",
+      "ended_at": "2026-12-05T02:25:46.482977+00:00"
+    },
+    {
+      "name": "frontend-install",
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:46.483001+00:00",
+      "ended_at": "2026-12-05T02:25:50.899964+00:00"
+    },
+    {
+      "name": "frontend-lint",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:50.900021+00:00",
+      "ended_at": "2026-12-05T02:25:51.794041+00:00"
+    },
+    {
+      "name": "frontend-typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:51.794064+00:00",
+      "ended_at": "2026-12-05T02:25:53.473655+00:00"
+    },
+    {
+      "name": "frontend-unit",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:53.473685+00:00",
+      "ended_at": "2026-12-05T02:25:54.957978+00:00"
+    },
+    {
+      "name": "frontend-build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:54.958003+00:00",
+      "ended_at": "2026-12-05T02:25:58.162376+00:00"
+    },
+    {
+      "name": "frontend-types",
+      "command": [
+        "node",
+        "node_modules/openapi-typescript/bin/cli.js",
+        "../backend/src/main/resources/openapi/phase5.json",
+        "-o",
+        "src/api/generated/phase5.ts",
+        "--check"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:58.162399+00:00",
+      "ended_at": "2026-12-05T02:25:58.459907+00:00"
+    },
+    {
+      "name": "browser-public",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "e2e/public.spec.ts",
+        "--workers=1",
+        "--reporter=json"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:25:58.459931+00:00",
+      "ended_at": "2026-12-05T02:26:02.904261+00:00"
+    },
+    {
+      "name": "browser-real-backend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "--workers=1",
+        "--reporter=json"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "started_at": "2026-12-05T02:26:02.904288+00:00",
+      "ended_at": "2026-12-05T02:26:29.506463+00:00"
+    }
+  ],
+  "retry_count": 0,
+  "backend": {
+    "tests": 172,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "domain": 98.77049180327869,
+    "domain_lines": {
+      "covered": 482,
+      "missed": 6
+    },
+    "matching": 96.21993127147766,
+    "matching_lines": {
+      "covered": 280,
+      "missed": 11
+    }
+  },
+  "contract_checks": 60,
+  "uml_diagrams": 18,
+  "frontend_unit_tests": 11,
+  "browser_reports": {
+    "browser-public": {
+      "expected": 4,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "browser-real-backend": {
+      "expected": 16,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "evidence_folder": "tests/reports/phase8/regression-20261205T022437",
+  "ended_at": "2026-12-05T02:26:29.524370+00:00"
+}

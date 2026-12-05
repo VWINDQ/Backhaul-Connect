@@ -1,0 +1,1084 @@
+
+> backhaul-connect-frontend@0.1.0 test:e2e
+> playwright test --workers=1 --reporter=json
+
+(node:34623) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{
+  "config": {
+    "configFile": "/Users/phattaraphon/Documents/Backhaul_Connect/frontend/playwright.config.ts",
+    "rootDir": "/Users/phattaraphon/Documents/Backhaul_Connect/frontend/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/phattaraphon/Documents/Backhaul_Connect/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/phattaraphon/Documents/Backhaul_Connect/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node node_modules/vite/bin/vite.js --port 5174 --strictPort",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": false,
+      "env": {
+        "BACKHAUL_API_ORIGIN": "http://127.0.0.1:8081"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "phase7-accessibility.spec.ts",
+      "file": "phase7-accessibility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard focus, accessible form errors, 200-percent CSS zoom reflow and map resizing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeLessThan\"",
+                      "duration": 8
+                    },
+                    {
+                      "title": "Expect \"poll toBeLessThan\"",
+                      "duration": 3
+                    },
+                    {
+                      "title": "Expect \"poll toBeLessThan\"",
+                      "duration": 6
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:04.056Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "91152a3679e9da9d0327-3d1e98470548435e7c70",
+          "file": "phase7-accessibility.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase7-booking.spec.ts",
+      "file": "phase7-booking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UI-created shipment completes lifecycle and accepted cancellation restores capacity exactly once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3421,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T02:26:05.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1aa1a4d3842a95e41d0c-3e15bb343c0a3701c1dd",
+          "file": "phase7-booking.spec.ts",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "phase7-security.spec.ts",
+      "file": "phase7-security.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "P7 security: cross-tab token becomes stale, fails closed once, and reload recovers current identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T02:26:08.883Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b5a514829af7d07482-ddda1721ede52c274b9a",
+          "file": "phase7-security.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "P7 security: delayed real old-session response is discarded after logout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 623,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 109
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:09.828Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b5a514829af7d07482-cbe298ca67dfdf8c7e22",
+          "file": "phase7-security.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "P7 security: stored synthetic HTML-looking names render as text in privileged user management",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T02:26:10.458Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b5a514829af7d07482-036cccb019d20dc6e217",
+          "file": "phase7-security.spec.ts",
+          "line": 166,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "public.spec.ts",
+      "file": "public.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "public frontend at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 575,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:11.010Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-d62904209fbfc114b779",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "public frontend at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:11.590Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-6691eb5b13f9d630f037",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "public frontend at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:12.179Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-2b8acdc84b1d992c5263",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "public frontend at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 594,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:12.789Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-52555d10ae4f8fb84f20",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "real-demo-auth.spec.ts",
+      "file": "real-demo-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real session rotates CSRF and accepts concurrent authorized writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 723,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-03 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-03 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-03 must fit at 1440px",
+                      "duration": 7
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:13.392Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "567eba215ece364a7a80-d35479df82cc6a535020",
+          "file": "real-demo-auth.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "registers a synthetic Shipper and rejects an incorrect password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T02:26:14.119Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "567eba215ece364a7a80-b14623ab68a54f388bb2",
+          "file": "real-demo-auth.spec.ts",
+          "line": 91,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "real-demo-booking.spec.ts",
+      "file": "real-demo-booking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "two actors submit a fresh fixture quote and complete shipment tracking",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-12 must fit at 375px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-12 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-12 must fit at 1440px",
+                      "duration": 5
+                    },
+                    {
+                      "title": "PG-13 detail must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-13 detail must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-13 detail must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-13 list must fit at 375px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-13 list must fit at 768px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-13 list must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-14 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-14 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-14 must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:14.706Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cbb94503cf89b3282a57-604a0a8021aa550d4f19",
+          "file": "real-demo-booking.spec.ts",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "real-demo-carrier.spec.ts",
+      "file": "real-demo-carrier.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Carrier creates and edits a vehicle and trip, then rejects and accepts fixture bookings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3829,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-04 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-04 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-04 must fit at 1440px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-05 list must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-05 list must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-05 list must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-05 detail must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-05 detail must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-05 detail must fit at 1440px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-06 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-06 must fit at 768px",
+                      "duration": 9
+                    },
+                    {
+                      "title": "PG-06 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-07 list must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-07 list must fit at 768px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-07 list must fit at 1440px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-07 detail must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-07 detail must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-07 detail must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-08 list must fit at 375px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-08 list must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-08 list must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-08 detail must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-08 detail must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-08 detail must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:19.668Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40e88fab675f6be079e8-a05249d2684e8d39164e",
+          "file": "real-demo-carrier.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "real-demo-impact-admin.spec.ts",
+      "file": "real-demo-impact-admin.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "scoped Impact displays null and zero distinctly and rejects invalid dates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-15 personal must fit at 375px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-15 personal must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-15 personal must fit at 1440px",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:23.510Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3e3c0c78ceec44097d8c-540ff3fdd8ab26246bc2",
+          "file": "real-demo-impact-admin.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "Admin monitors safe records and suspends and reactivates an idle synthetic member",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2510,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "PHASE7_IMPACT_WINDOW={\"defaultFrom\":\"2026-11-05T02:25:00.000000Z\",\"defaultTo\":\"2026-12-05T02:25:00.000000Z\",\"asOf\":\"2026-12-05T02:26:25.270426Z\",\"completedShipments\":18,\"sourceKinds\":[\"FIXTURE\"],\"oldestSyntheticDeliveredAt\":\"2026-12-04T09:07:11.949Z\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-16 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-16 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-16 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-15 system must fit at 375px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-15 system must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-15 system must fit at 1440px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-17 must fit at 375px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-17 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-17 must fit at 1440px",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:24.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3e3c0c78ceec44097d8c-2c886a918d05f045f637",
+          "file": "real-demo-impact-admin.spec.ts",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "real-demo-shipper.spec.ts",
+      "file": "real-demo-shipper.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Shipper creates and edits a request and sees rankings in server order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2651,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-09 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-09 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-09 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-10 must fit at 375px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-10 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-10 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-09 list must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-09 list must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-09 list must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-11 must fit at 375px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-11 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-11 must fit at 1440px",
+                      "duration": 2
+                    }
+                  ],
+                  "startTime": "2026-12-05T02:26:26.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2bd65cf1098823854929-e7092db3103e566f3af1",
+          "file": "real-demo-shipper.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T02:26:03.346Z",
+    "duration": 26143.623,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

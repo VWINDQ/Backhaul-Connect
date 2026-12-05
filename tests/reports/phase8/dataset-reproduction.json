@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "datasets": 30,
+  "files_compared": 90,
+  "byte_identical": true,
+  "method": "Actual CLI regenerated all30datasets with frozenconfig intoexclusiveignoredoutput; compared every90TSV/manifest file against archivedinputs. No primary measurement rerun/replacement."
+}

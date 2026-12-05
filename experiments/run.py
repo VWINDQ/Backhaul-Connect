@@ -28,7 +28,11 @@ def compile_java():
     subprocess.run([str(JAVA_HOME/'bin/javac'),'-cp',cp,'-d',str(target),*map(str,sorted((EXP/'java').glob('*.java')))],check=True,cwd=ROOT)
     return os.pathsep.join([str(target),cp])
 
+FROZEN_V1_CONFIG_SHA256='e9acab05ecbfb85521d01c32dc051709984d0047c82e966e17febd7bf577d288'
+
 def start_result(kind,name):
+    if sha(EXP/'config/experiment-config.json')!=FROZEN_V1_CONFIG_SHA256:
+        raise SystemExit('Frozen v1 configuration changed: version design and Java harness together before measurements')
     if git('status','--porcelain','--untracked-files=normal'):
         raise SystemExit('Commit experiment source/design before final observations; working tree must be clean')
     out=EXP/'results'/name;out.mkdir(parents=True,exist_ok=False)
@@ -40,17 +44,17 @@ def java(cp,*args):
     if result.returncode: raise RuntimeError('Evaluation JVM failed; see sanitized diagnostic above')
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=['env','generate','validate','test','algorithms','benchmark','db','load','fixture','export','analyze','charts','nfr','regression','usability']);p.add_argument('--run-id');p.add_argument('--scenario-set',choices=['all','remaining-after-http-v3'],default='all');p.add_argument('--input',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=['env','generate','validate','test','algorithms','benchmark','db','load','fixture','export','analyze','charts','nfr','regression','usability']);p.add_argument('--run-id');p.add_argument('--scenario-set',choices=['all','remaining-after-http-v3'],default='all');p.add_argument('--input',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
     if a.command=='env': print((EXP/'config/environment.json').read_text());return
-    if a.command=='generate': print(json.dumps({'generated':len(module('generate').generate(EXP/'data'))}));return
-    if a.command=='validate': print(json.dumps(module('generate').validate(EXP/'data'),indent=2));return
+    if a.command=='generate': print(json.dumps({'generated':len(module('generate').generate(a.output or EXP/'data'))}));return
+    if a.command=='validate': print(json.dumps(module('generate').validate(a.input or EXP/'data'),indent=2));return
     if a.command=='test':
         subprocess.run([sys.executable,'-m','unittest','discover','-s',str(EXP/'tests'),'-v'],check=True);java(compile_java(),'test');return
     if a.command in ['algorithms','benchmark']:
         if not a.run_id: raise SystemExit('--run-id required; existing output refused')
         cp=compile_java();out,meta=start_result(a.command,a.run_id)
         try:
-            if a.command=='algorithms': java(cp,'allocate',EXP/'data',out)
+            if a.command=='algorithms': java(cp,'allocate',a.input or EXP/'data',out)
             else:
                 for fork in range(1,4): java(cp,'benchmark',fork,out/f'fork-{fork}.csv')
             meta['status']='COMPLETE'

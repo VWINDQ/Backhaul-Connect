@@ -1,11 +1,18 @@
 # Backhaul Connect
 
-## Current status — Phase 8 evaluation (2026-12-05)
+## Current status — Phase 8 automated evidence ready (2026-12-05)
 
-Owner approved Phase7 and authorized Phase8 from merged main `42de829c8b47567a5f317f235b9d1891902a2b29` (PR8 merged). Merged-main backend Actions47395096343 PASS172 tests/60 contracts; frontend47395096317 PASS on attempt2, including11 unit/4 public/16 real-backend browser cases. Initial frontend browser build encountered Central429 before tests; one manual job rerun restored the backend dependency cache. This history is preserved, not a test retry. No Phase9/10/deployment or automatic merge.
+Phase 0–7 approved baseline: `42de829c8b47567a5f317f235b9d1891902a2b29` (PR8 merged). At that baseline backend main Actions47395096343 and frontend47395096317(attempt2) passed; the initial frontend build Central429/manual recovery remains historical evidence. Current evaluation branch: `feature/phase8-evaluation`.
 
-Evaluation branch: `feature/phase8-evaluation`. Frozen design: [experiments/design/EXPERIMENTAL-DESIGN.md](experiments/design/EXPERIMENTAL-DESIGN.md). Phase8 results will be recorded only after execution; real-human usability and external LIVE capacity cannot be inferred from synthetic/local tests. P7-007 palette documentation discrepancy remains for owner approval; UI unchanged. Older current-status sections below are historical snapshots.
+Phase8 actual results: **30 reproducible datasets /120 complete allocation runs /52,000 request observations**;3JVMforks with1,440 recorded samples;actual isolated MySQL1,000trips/2,000requests;705 mixed-workload HTTP operations plus36 concurrent full searches with20independent sessions/observedpeak20. Normal workloads had0unexpectedfailures;144contemporaneous integritychecks plus supplementary audits found0violations.15PNG/SVG figure pairs regenerate byte-identically.
 
+Final local regression:172backend,11frontendunit,4public/16fullreal-backendbrowser,60contracts,Python demo3/bootstrap9/experiment12,22Javaevaluationassertions,18UMLchecks PASS;domain98.77%/matching96.22%coverage. No production/frontend/schema/security/rules changes or publicproviderload.
+
+**Phase8 is not unconditionally approved.** NFR01/02/04/05/25 PASS within the declared local scope. NFR03 latency target was observed passing (worstp95~4.97s), but a preserved999/1000partial response has an unconfirmed cause (P8-001), so full-search readiness remains NOT_VERIFIED. NFR20 NOT_VERIFIED:owner confirmed no actual participants;Thai study materials are ready. ExternalLIVEcapacity andP7-007palette documentation approval remain explicit limitations.
+
+See [actual report](docs/23-PERFORMANCE-EVALUATION.md),[NFR matrix](tests/reports/phase8/nfr-evaluation.json),[design](docs/22-EXPERIMENTAL-DESIGN.md),[usability materials](docs/24-USABILITY-EVALUATION.md),[reproduction commands](experiments/design/REPRODUCIBILITY.md) and [PR plan](tests/reports/phase8/PR-PLAN.md). Independent owner review required;no automaticmerge/Phase9/10/deployment. Older status sections below are historical snapshots.
+
+## Historical Phase7 snapshot before PR8 merge (preserved)
 
 สถานะล่าสุด 2026-12-05: main `b8ab33558f7eadb39029040cfc00e4777098347a` รวม Phase7 Backend PR#6 และ Frontend PR#7 แล้ว [Frontend main CI47379833563](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833563) ผ่าน รวม16 real-backend browser cases แต่ [Backend main CI47379833621](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833621) ล้มก่อน compilation/tests เพราะ Maven Central HTTP429 ขณะโหลด parent POM ไม่ใช่ observed application test failure. กำลังแก้เฉพาะ cache/CI บน `fix/phase7-ci-reliability`; **Phase7 ยังไม่ fully approved** จน owner merge fix และตรวจทั้ง backend/frontend checks บน merged main ผ่าน ดู [CI recovery report](tests/reports/phase7-ci-reliability/REPORT.md)
 

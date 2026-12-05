@@ -1,20 +1,20 @@
 # Phase 8 — Usability Evaluation
 
-สถานะ2026-12-05: **NOT_VERIFIED / real participant evidence unavailable**. ผู้ใช้ยืนยันว่ายังไม่มีผู้เข้าร่วมและให้เตรียมชุดทดสอบไว้ก่อน จำนวนผู้เข้าร่วมจริง0คน;ไม่มีtaskcompletionrate/คะแนน/คำพูดที่สังเกตจริง จึงไม่คำนวณเป็น0%และไม่claimNFR20ผ่าน
+สถานะ 2026-12-05: **NOT_VERIFIED / real participant evidence unavailable**. ผู้ใช้ยืนยันว่ายังไม่มีผู้เข้าร่วมและให้เตรียมชุดทดสอบไว้ก่อน จำนวนผู้เข้าร่วมจริง 0 คน;ไม่มี taskcompletionrate/คะแนน/คำพูดที่สังเกตจริง จึงไม่คำนวณเป็น 0%และไม่ claimNFR20 ผ่าน
 
-เตรียม materialsภาษาไทยแล้ว:
+เตรียม materials ภาษาไทยแล้ว:
 
 - [Protocol](../experiments/usability/PROTOCOL-TH.md):target10–15,roleassignment,session/setup,privacy,assistance,timing,withdrawalrules
 - [Information/consent](../experiments/usability/INFORMATION-CONSENT-TH.md)
 - [U1–U7 task sheets](../experiments/usability/TASKS-TH.md)
-- [Custom7item questionnaire](../experiments/usability/QUESTIONNAIRE-TH.md) ไม่ใช่SUS
-- [Header-only templates](../experiments/usability/templates) สำหรับparticipants/observations/questionnaire/studymetadata
-- [Private importer/analyzer](../experiments/scripts/usability.py) และunit-testfixturesซึ่งไม่ใช่ผู้เข้าร่วมจริง
+- [Custom7item questionnaire](../experiments/usability/QUESTIONNAIRE-TH.md) ไม่ใช่ SUS
+- [Header-only templates](../experiments/usability/templates) สำหรับ participants/observations/questionnaire/studymetadata
+- [Private importer/analyzer](../experiments/scripts/usability.py) และ unit-testfixtures ซึ่งไม่ใช่ผู้เข้าร่วมจริง
 
-NFR20เดิม>=80%testersทำdefinedcoretasksสำเร็จ. Carrierต้องU1/U2/U6/U7;ShipperU3/U4/U5/U7. นับsuccessเฉพาะคนที่ทุกmandatorytaskเป็นINDEPENDENTทั้งหมด;ASSISTED/FAILED/NOT_ATTEMPTED/ขาดobservationไม่ใช่success. Denominator=consentednonwithdrawnparticipantsทั้งหมด;ถอนconsentแยกcountและไม่นำข้อมูลมาวิเคราะห์. ไม่ใช้ค่าเฉลี่ยtaskง่ายแทนparticipant-levelrate
+NFR20 เดิม>=80%testers ทำ definedcoretasks สำเร็จ. Carrier ต้อง U1/U2/U6/U7;ShipperU3/U4/U5/U7. นับ success เฉพาะคนที่ทุก mandatorytask เป็น INDEPENDENT ทั้งหมด;ASSISTED/FAILED/NOT_ATTEMPTED/ขาด observation ไม่ใช่ success. Denominator=consentednonwithdrawnparticipants ทั้งหมด;ถอน consent แยก count และไม่นำข้อมูลมาวิเคราะห์. ไม่ใช้ค่าเฉลี่ย task ง่ายแทน participant-levelrate
 
-Unit testsตรวจmissingmandatoryไม่ผ่าน,duplicateIDปฏิเสธ,withdrawnไม่รวมaggregate;syntheticunittestrowsแยกจากstudydataและไม่exportเป็นhumanresult. Validationsoftwareไม่สามารถยืนยันว่าข้อมูลที่กรอกเป็นคนจริง;ownerต้องยืนยันprovenance/consentก่อนreview. Privatefilesignoredและexclusiveexportไม่overwrite. Publicreportใช้เพียงdeidentifiedaggregateที่ownerตรวจแล้ว
+Unit tests ตรวจ missingmandatory ไม่ผ่าน,duplicateID ปฏิเสธ,withdrawn ไม่รวม aggregate;syntheticunittestrows แยกจาก studydata และไม่ export เป็น humanresult. Validationsoftware ไม่สามารถยืนยันว่าข้อมูลที่กรอกเป็นคนจริง;owner ต้องยืนยัน provenance/consent ก่อน review. Privatefilesignored และ exclusiveexport ไม่ overwrite. Publicreport ใช้เพียง deidentifiedaggregate ที่ owner ตรวจแล้ว
 
-ขั้นตอนowner:จัด10–15คนโดยสมัครใจ,ระบุstudentproxyหากใช้งานแทนผู้ใช้จริง,เตรียมisolatedfuturevalidFIXTURE/resourcesเฉพาะแต่ละคน,อ่านconsent,เก็บข้อมูลตามtaskพร้อมassistance/error/time,กรอกCSVในignoredprivatefolderแล้วรัน `python3 experiments/run.py usability --input experiments/usability/private/<study-id>`. ส่งเฉพาะaggregateที่ตรวจPIIแล้วเพื่อ independentreview ห้ามส่งcredentials/rawcontactmapping
+ขั้นตอน owner:จัด 10–15 คนโดยสมัครใจ,ระบุ studentproxy หากใช้งานแทนผู้ใช้จริง,เตรียม isolatedfuturevalidFIXTURE/resources เฉพาะแต่ละคน,อ่าน consent,เก็บข้อมูลตาม task พร้อม assistance/error/time,กรอก CSV ใน ignoredprivatefolder แล้วรัน `python3 experiments/run.py usability --input experiments/usability/private/<study-id>`. ส่งเฉพาะ aggregate ที่ตรวจ PII แล้วเพื่อ independentreview ห้ามส่ง credentials/rawcontactmapping
 
-เมื่อมีข้อมูลจริงจึงรายงานparticipant/role/proxy/withdrawalN,corecompletion,tasktimes/errors/assistance,customitemN/mean/median/SD/missing และissuesจริง. N<10เป็นtargetไม่ครบ;small/proxysampleไม่ใช่ตัวแทนผู้ใช้logisticsทั้งหมด. ขณะนี้ไม่มีusabilityfindingsหรือข้ออ้างผลสำเร็จ. การไม่มีhumanไม่หยุดautomatedexperiments แต่เป็นopenPhase8approvalgate
+เมื่อมีข้อมูลจริงจึงรายงาน participant/role/proxy/withdrawalN,corecompletion,tasktimes/errors/assistance,customitemN/mean/median/SD/missing และ issues จริง. N<10 เป็น target ไม่ครบ;small/proxysample ไม่ใช่ตัวแทนผู้ใช้ logistics ทั้งหมด. ขณะนี้ไม่มี usabilityfindings หรือข้ออ้างผลสำเร็จ. การไม่มี human ไม่หยุด automatedexperiments แต่เป็น openPhase8approvalgate

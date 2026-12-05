@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scales": [
+    {
+      "scale": "SMALL",
+      "datasets": 10,
+      "trips": 200,
+      "requests": 500,
+      "distinct_dataset_hashes": 10,
+      "cargo_trip_counts": {
+        "GENERAL": 145,
+        "AGRICULTURAL": 55
+      },
+      "valid_deliberate_overweight_requests": 20,
+      "tight_window_requests": 70,
+      "missing_impact_baselines": 100
+    },
+    {
+      "scale": "MEDIUM",
+      "datasets": 10,
+      "trips": 1000,
+      "requests": 2500,
+      "distinct_dataset_hashes": 10,
+      "cargo_trip_counts": {
+        "GENERAL": 777,
+        "AGRICULTURAL": 223
+      },
+      "valid_deliberate_overweight_requests": 140,
+      "tight_window_requests": 350,
+      "missing_impact_baselines": 500
+    },
+    {
+      "scale": "LARGE",
+      "datasets": 10,
+      "trips": 5000,
+      "requests": 10000,
+      "distinct_dataset_hashes": 10,
+      "cargo_trip_counts": {
+        "GENERAL": 3688,
+        "AGRICULTURAL": 1312
+      },
+      "valid_deliberate_overweight_requests": 580,
+      "tight_window_requests": 1420,
+      "missing_impact_baselines": 2000
+    }
+  ],
+  "validation": "RealizedTSV/manifestsvalidated;all30regeneratedbyteidentically;JavaRouteMetricsconstructorsvalidatedcanonicalnonnegative3legs;productionpolicycheckedselectedpairs;routeformulaensureslegsum=newdistance*60s/km",
+  "limitations": "Controlledartificialmetrics/placeholdergeography;allinitialaccounts/vehiclesactive;differentT/Rratios;no scientificemissionoractualdeliveryclaims"
+}
