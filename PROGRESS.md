@@ -1,3 +1,11 @@
+# Phase 8 independent-review follow-up — 2026-12-06 (in progress)
+
+PR9 merged into main `610d0496562c41f07895f02b23e6c12c85a12f94`; independently checked Backend Actions47551045034 completed/success on that exact head. Owner conditionally accepts Phase8 pending P8-001/NFR03. Focused branch `fix/phase8-final-verification`. Original120runs/30datasets/52000observations/18979allocations and all v3/v4/probe/regression history preserved. NFR20 WAIVEDforMVP, actualhumans0.
+
+Frozen follow-up design: experiments/design/PHASE8-FINAL-VERIFICATION.md. Evaluation-only response-completion/exception observer and separate S1 trip-fixed sensitivity prepared; production/frontend/algorithms/security/workflows/UML unchanged. Premeasurement checks:17Python experimenttests, original22Java assertions,196sensitivity invariant pairs and normal/malformed/truncated/timeout observer controls PASS. Actual measurement and full regression pending; do not interpret readiness as incident closure. No Phase9/10/deploy/automaticmerge.
+
+Older dated snapshots follow.
+
 # NFR-20 owner waiver for MVP — 2026-12-05
 
 ผู้ใช้อนุมัติชัดเจน “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. บันทึก MVP-WAIVER-NFR-20-20261205 และ separate machine-readable approval overlay;NFR20=WAIVED เฉพาะMVP ไม่ใช่PASS. คงID/เกณฑ์เดิม>=80%และfrozenexperimentconfig/rawdata/testhistory. Actualhumans0,ไม่มีcompletionrate/questionnairescore/usabilityvalidation. เก็บstudykitเป็นoptionalfuturework. Humanstudyไม่ใช่mandatoryMVPgateอีกต่อไป

@@ -1,5 +1,9 @@
 # AGENTS.md — Backhaul Connect
 
+## Phase 8 final verification authorization — 2026-12-06
+
+Owner conditionally accepts merged PR9/main `610d0496562c41f07895f02b23e6c12c85a12f94` and authorizes focused `fix/phase8-final-verification`: investigate P8-001, separately verify NFR03 latency/reliability, additional trip-fixed synthetic sensitivity, documentation/privacy review and full regression. Preserve all historical evidence and production/frontend/workflow/UML/dependency/rule/security behavior. Evaluation-only diagnostics/local infrastructure; no public provider load, hidden retries, fabricated cause, automatic incident closure, merge, Phase9/10 or deployment. NFR20 remains WAIVED for MVP, actual humans0. See experiments/design/PHASE8-FINAL-VERIFICATION.md. This supersedes older branch restrictions only for this task.
+
 ## Current MVP scope overlay — owner approval 2026-12-05
 
 NFR-20 is **WAIVED for MVP**, by explicit instruction “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. Human usability is not a mandatory MVP exit gate; original ID/target/history are retained. Actual participants remain0; no usability PASS, score or completion rate is claimed. P8-001/NFR-03 and independent review remain open; no Phase9/10/deployment/merge authorization. See [MVP waiver](experiments/design/MVP-WAIVER.md).

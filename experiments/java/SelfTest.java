@@ -51,5 +51,7 @@ final class SelfTest {
         check(route(1001,2,3).equals(route(1001,2,3)),"immutable deterministic route");
         check(route(1001,2,3).legDurationsSeconds().stream().reduce(n("0"),java.math.BigDecimal::add).compareTo(route(1001,2,3).newDistanceKm().multiply(n("60")))==0,"leg duration consistency");
         System.out.println("Evaluation self-tests PASS checks="+checks);
+        TripFixedSensitivity.selfTest();
+        DiagnosticSelfTest.run();
     }
 }
