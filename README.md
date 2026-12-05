@@ -1,5 +1,12 @@
 # Backhaul Connect
 
+## Current status — Phase 8 evaluation (2026-12-05)
+
+Owner approved Phase7 and authorized Phase8 from merged main `42de829c8b47567a5f317f235b9d1891902a2b29` (PR8 merged). Merged-main backend Actions47395096343 PASS172 tests/60 contracts; frontend47395096317 PASS on attempt2, including11 unit/4 public/16 real-backend browser cases. Initial frontend browser build encountered Central429 before tests; one manual job rerun restored the backend dependency cache. This history is preserved, not a test retry. No Phase9/10/deployment or automatic merge.
+
+Evaluation branch: `feature/phase8-evaluation`. Frozen design: [experiments/design/EXPERIMENTAL-DESIGN.md](experiments/design/EXPERIMENTAL-DESIGN.md). Phase8 results will be recorded only after execution; real-human usability and external LIVE capacity cannot be inferred from synthetic/local tests. P7-007 palette documentation discrepancy remains for owner approval; UI unchanged. Older current-status sections below are historical snapshots.
+
+
 สถานะล่าสุด 2026-12-05: main `b8ab33558f7eadb39029040cfc00e4777098347a` รวม Phase7 Backend PR#6 และ Frontend PR#7 แล้ว [Frontend main CI47379833563](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833563) ผ่าน รวม16 real-backend browser cases แต่ [Backend main CI47379833621](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833621) ล้มก่อน compilation/tests เพราะ Maven Central HTTP429 ขณะโหลด parent POM ไม่ใช่ observed application test failure. กำลังแก้เฉพาะ cache/CI บน `fix/phase7-ci-reliability`; **Phase7 ยังไม่ fully approved** จน owner merge fix และตรวจทั้ง backend/frontend checks บน merged main ผ่าน ดู [CI recovery report](tests/reports/phase7-ci-reliability/REPORT.md)
 
 Local Phase7: backend172/172 (171เดิม+AC40เพิ่ม1),contracts60/60,domain98.77%/matching96.22%,frontend11unit tests/build/lint/types ผ่าน ActualChrome/Chromium/WebKit full16/16 ก่อน Impact follow-up;เฉพาะ Impact ที่เปลี่ยนผ่าน Chrome/WebKit2/2 และ latest remote Chromium16/16 ผ่านทั้งPush/PR ไม่มีskip/retry. API42operations,realMySQL concurrency/rollback และ boundedLIVE geometry6callsผ่าน;ไม่ใช่ performance/capacity/real-world savings evidence ดู [System integration](docs/20-SYSTEM-INTEGRATION.md),[AC01–76 matrix](docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md),[actual report](tests/reports/phase7/REPORT.md)

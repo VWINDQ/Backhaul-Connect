@@ -1,5 +1,24 @@
 # Milestone Plan — Backhaul Connect
 
+## Authorized Phase 8 — 2026-12-05
+
+Owner approved Phase0–7 at merged main42de829, backend main47395096343 and frontend main47395096317(attempt2) verified PASS. Phase8 sequential8.0–8.8 is explicitly authorized on feature/phase8-evaluation; older unauthorized/pending-merge statements below are historical. No Phase9/10/deploy/automatic merge.
+
+| Milestone | Deliverables / acceptance | State |
+|---|---|---|
+|8.0|Freeze RQ/hypotheses/30 datasets/120 runs/measurement scopes/NFR/stats/environment/safety before results|Design prepared; freeze commit required|
+|8.1|Deterministic valid generator,30 manifests, immutable synthetic route metrics, repeatability/invariant tests|Pending|
+|8.2|Evaluation-only FIRST_FEASIBLE plus actual Java strategies/policies and isolated allocation state/tests|Pending|
+|8.3|Separate allocation/computation/HTTP modes;3 JVM forks/warmup/rotated order/GC scope|Pending|
+|8.4|>=120 complete primary allocation runs, immutable raw per-run/request/allocation/timing/failure evidence|Pending|
+|8.5|Isolated MySQL1000/2000, per-endpoint latency,500 entering candidates,20 sessions and invariant diagnostics|Pending|
+|8.6|Thai real-human protocol/materials/importer; real10–15 participants or explicit NFR20 evidence gap|Pending; owner coordinates people|
+|8.7|Paired seed-level statistics, fair common-match comparisons, reproducible PNG/SVG charts and raw hashes|Pending|
+|8.8|All baseline regressions/coverage, evidence audit, docs22–24/report/NFR matrix, focused PR plan|Pending; independent review exit|
+
+Preserve failed NFR outcomes; do not optimize application rules to pass. Actual source/commands/counts/limitations recorded each milestone in PROGRESS. No public routing/tile load or AI usability simulation.
+
+
 ## Current Phase7 CI recovery — 2026-12-05
 
 Merged baseline `b8ab33558f7eadb39029040cfc00e4777098347a` includes PR6/7. Frontend main47379833563 PASS;backend main47379833621 blocked by Central429 before compilation. Work on `fix/phase7-ci-reliability`;user approves dependency caching and current-status reconciliation only. No frontend redesign/Phase8/deployment/automaticmerge

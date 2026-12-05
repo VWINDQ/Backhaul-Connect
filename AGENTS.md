@@ -1,5 +1,10 @@
 # AGENTS.md — Backhaul Connect
 
+## Current authority overlay — Phase 8 (2026-12-05)
+
+Owner explicitly approves Phase0–7 baseline `42de829c8b47567a5f317f235b9d1891902a2b29` and authorizes sequential8.0–8.8 on `feature/phase8-evaluation`. This supersedes older phase/branch restrictions below only for this approved scope. Follow frozen experiments/design and original NFR thresholds. Evaluation infrastructure only; preserve production rules/security/schema/frontend and all tests. No public OSRM/tile load, fabricated humans/results, automatic merge, Phase9/10 or deployment. Material runtime/rule changes need separate approval. Real-human unavailability must not block other automated work; NFR20 remains NOT_VERIFIED. Historical approval statements below remain historical.
+
+
 ## Phase7 final CI recovery authorization — 2026-12-05
 
 User authorizes focused fix/phase7-ci-reliability from mergedmainb8ab335:dependency caching at actual .local-tools/m2,full172/11/16/60 regression,current-state/incident documentation,focusedPR/exactheadCI and owner-controlled merge followed by mainbackend/frontendCI verification.No automatic merge,testretries,versiondowngrade,untrustedmirror,frontendredesign,Phase8or deployment.Phase7 fullapproval remains pending until merged main checks pass. This supersedes earlier branch/gate snapshots below.

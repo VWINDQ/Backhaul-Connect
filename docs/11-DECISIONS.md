@@ -1,5 +1,10 @@
 # Decision Log — Backhaul Connect
 
+## Phase 8 authorization and measurement overlay — 2026-12-05
+
+Owner approves Phase0–7 at42de829 and explicitly authorizes sequential8.0–8.8 evaluation. No approved FR/BR/AC/NFR/DR/DD/TC ID or threshold changes. FIRST_FEASIBLE exists only in experiments. Synthetic metrics and hypothetical impact factors must be labeled; no measured delivery/environmental claims. Existing Java policy/strategies, security/write guard and schema stay unchanged. Local controlled routing is separate from external LIVE capacity. Human usability requires actual consenting participants; unavailable means NOT_VERIFIED, not AI substitution. Freeze experiments/design/config before final observations. No Phase9/10/deployment/automatic merge. Historical phase gates below are snapshots superseded only within this authorization.
+
+
 ## 2026-12-04 Backend CI / AC-71 contract correction
 
 Owner authorizes the focused backend patch, regression, commit and push on feature/matching-engine after PR#4 investigation. Approved docs08 already requires409 ACCOUNT_HAS_OPEN_WORK for an OPEN trip OR Pending/Active booking blocking suspension. Returning INVALID_STATE in requireNoOutstandingWork was an implementation defect, not a newly approved contract. Restore ACCOUNT_HAS_OPEN_WORK and assert exact code/no-write with real MySQL. Self/last-active Administrator safety continues409 INVALID_STATE under the existing write guard. No FR/BR/AC/DR/DD/TC renumbering, changed business blocker, DTO/schema field change or frontend source edit.

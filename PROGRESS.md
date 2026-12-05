@@ -1,3 +1,9 @@
+# Phase8.0 design freeze preparation — 2026-12-05
+
+ผู้ใช้อนุมัติ Phase7 และเปิด Phase8.0–8.8 จาก exact merged main42de829c8b47567a5f317f235b9d1891902a2b29. Backend main47395096343 PASS172/60; frontend47395096317 attempt2 PASS11unit/public4/real16 หลัง manual rerun build job1ครั้งเนื่องจาก Central429ก่อนtests (ไม่ใช่testretry). PR8 mergeแล้ว;เก็บ historical evidence เดิมทั้งหมด
+
+สร้าง feature/phase8-evaluation จากbaselineตรงตัว. ใช้6 local skills. เตรียม frozen design/config/seeds/environment/NFR/reproducibility/data dictionary ก่อน final measurement. เครื่องMac16,12 AppleM4 10cores RAM16GiB;Python numpy2.3.3/pandas2.3.3/scipy1.16.3/matplotlib3.10.7;Java/Maven/Boot pinsเดิม. ตอนนี้ยังไม่มีผลPhase8และยังไม่ประกาศNFRผ่าน. Phase9/10/deployment/mergeไม่อนุญาต;P3paletteรอowner. ขั้นต่อไป freezecommit แล้ว8.1–8.8ต่อเนื่อง;humanunavailableไม่หยุดautomatedwork
+
 # Phase7 CI recovery branch verified — 2026-12-05
 
 PR8(fix/phase7-ci-reliability)sourceheadbd1ff4aผ่านPush/PRbackendและfrontendCI. Backend172/60,frontend11unit/public4/realbackend16passed. ColdbrowserPushjobก่อนtestsพบCentral429;หลังbackendverifycacheถูกsaveสั่งmanualrerunเฉพาะfailedbuildjob1ครั้งอย่างเปิดเผย.Actualjob145226308620restoreverifykeyจากbackendและผ่าน16casesแล้วsavebrowserkey.No automatic test retries or source/test/version changes
