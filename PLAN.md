@@ -6,10 +6,10 @@ Owner approved Phase0–7 at merged main42de829, backend main47395096343 and fro
 
 | Milestone | Deliverables / acceptance | State |
 |---|---|---|
-|8.0|Freeze RQ/hypotheses/30 datasets/120 runs/measurement scopes/NFR/stats/environment/safety before results|Design prepared; freeze commit required|
-|8.1|Deterministic valid generator,30 manifests, immutable synthetic route metrics, repeatability/invariant tests|Pending|
-|8.2|Evaluation-only FIRST_FEASIBLE plus actual Java strategies/policies and isolated allocation state/tests|Pending|
-|8.3|Separate allocation/computation/HTTP modes;3 JVM forks/warmup/rotated order/GC scope|Pending|
+|8.0|Freeze RQ/hypotheses/30 datasets/120 runs/measurement scopes/NFR/stats/environment/safety before results|Frozen5f8f037|
+|8.1|Deterministic valid generator,30 manifests, immutable synthetic route metrics, repeatability/invariant tests|PASS30distinct manifests/3Python tests|
+|8.2|Evaluation-only FIRST_FEASIBLE plus actual Java strategies/policies and isolated allocation state/tests|PASS22Java checks|
+|8.3|Separate allocation/computation/HTTP modes;3 JVM forks/warmup/rotated order/GC scope|Harness ready; actual fork execution next|
 |8.4|>=120 complete primary allocation runs, immutable raw per-run/request/allocation/timing/failure evidence|Pending|
 |8.5|Isolated MySQL1000/2000, per-endpoint latency,500 entering candidates,20 sessions and invariant diagnostics|Pending|
 |8.6|Thai real-human protocol/materials/importer; real10–15 participants or explicit NFR20 evidence gap|Pending; owner coordinates people|

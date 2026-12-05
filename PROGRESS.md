@@ -1,3 +1,9 @@
+# Phase8.1–8.3 harness ready — 2026-12-05
+
+8.0 frozen commit5f8f037. Generator สร้าง30datasets/30distincthashes (รวม6200trips/13000requests) พร้อม canonical TSV/manifest/route recipe. Repeatability/invariants/no-overwrite3Python tests PASS; actual Java policy/strategy/ranking/state harness22 checks PASS (empty/ineligible/firsteligible/numericID/reserved/exactboundaries/A-B-C-D/DR07/independence). Impact ใช้ production ImpactCalculator โดยติดป้ายhypothetical allocation model ไม่ใช่งานส่งจริง. ModeB3forks/8warmups/30iterations/20-100-500-1000 candidates พร้อม GC counts/rotatedorder/volatileconsumer. ไม่มี application source/dependency changes. Preflight test-math error และ ResourceWarnings เก็บใน phase8/PREFLIGHT-HISTORY.md
+
+ยังไม่เก็บ final measurements. ขั้นต่อไป commit harness แล้วรัน120primaryrunsและ3fork computation ตาม design โดยแยก output directories ไม่ overwrite. 8.5–8.8ยังรอ execution;NFR20/actualexternalLIVEยังNOT_VERIFIED
+
 # Phase8.0 design freeze preparation — 2026-12-05
 
 ผู้ใช้อนุมัติ Phase7 และเปิด Phase8.0–8.8 จาก exact merged main42de829c8b47567a5f317f235b9d1891902a2b29. Backend main47395096343 PASS172/60; frontend47395096317 attempt2 PASS11unit/public4/real16 หลัง manual rerun build job1ครั้งเนื่องจาก Central429ก่อนtests (ไม่ใช่testretry). PR8 mergeแล้ว;เก็บ historical evidence เดิมทั้งหมด

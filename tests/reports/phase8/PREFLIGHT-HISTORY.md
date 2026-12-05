@@ -1,0 +1,3 @@
+# Preflight history (not primary observations)
+
+2026-12-05: initial config-generation helper had a Python brace syntax error, fixed before design freeze. Initial generator validation emitted unclosed-file ResourceWarnings; use a context manager, validation passed. First two Java self-test invocations failed `pickup/delivery equality accepted`: hand-calculated test expected75min, but approved600s travel +900s handling +3000s travel +900s unloading =5400s=90min. Corrected the new test's boundary to90min; production policy unchanged. These were harness-preflight failures, not measured primary dataset runs; no automatic retries, deleted baseline tests or rule changes.
