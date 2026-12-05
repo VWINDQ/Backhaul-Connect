@@ -728,6 +728,8 @@ experiments/usability/templates/questionnaire.csv
 experiments/usability/templates/study.json
 tests/reports/phase8/BUG-REGISTER.md
 tests/reports/phase8/ENVIRONMENT-RUNTIME.json
+tests/reports/phase8/PR-BODY.md
+tests/reports/phase8/PR-PLAN.md
 tests/reports/phase8/PREFLIGHT-HISTORY.md
 tests/reports/phase8/REPORT.md
 tests/reports/phase8/chart-validation.json
@@ -737,6 +739,7 @@ tests/reports/phase8/modified-files.txt
 tests/reports/phase8/nfr-evaluation.json
 tests/reports/phase8/persisted-cohort-audit.csv
 tests/reports/phase8/persisted-cohort-audit.json
+tests/reports/phase8/privacy-scope-audit.json
 tests/reports/phase8/regression-20261205T022437/backend-clean-verify.txt
 tests/reports/phase8/regression-20261205T022437/backend-runtime-classpath.txt
 tests/reports/phase8/regression-20261205T022437/browser-public.txt

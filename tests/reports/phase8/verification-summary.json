@@ -1,7 +1,7 @@
 {
   "status": "AUTOMATED_EVIDENCE_READY_OPEN_GATES",
   "baseline_commit": "42de829c8b47567a5f317f235b9d1891902a2b29",
-  "report_generation_parent": "f33fd39cc13089888fae69a2d33f2de4babe9a17",
+  "report_generation_parent": "349db6945eb091efe8562f72a8e2153cd3ecab02",
   "audit": {
     "status": "PASS",
     "primary_complete_runs": 120,
@@ -743,5 +743,53 @@
   "frontend_source_modified": false,
   "schema_security_guard_or_business_rules_modified": false,
   "public_provider_load_tested": false,
-  "limitations": "Local synthetic data/controlled provider;no unconditionalPhase8approval;see docs23/24 and preserved failure history"
+  "limitations": "Local synthetic data/controlled provider;no unconditionalPhase8approval;see docs23/24 and preserved failure history",
+  "dataset_reproduction": {
+    "status": "PASS",
+    "datasets": 30,
+    "files_compared": 90,
+    "byte_identical": true,
+    "method": "Actual CLI regenerated all30datasets with frozenconfig intoexclusiveignoredoutput; compared every90TSV/manifest file against archivedinputs. No primary measurement rerun/replacement."
+  },
+  "chart_validation": {
+    "status": "PASS",
+    "figures": 15,
+    "png": 15,
+    "svg": 15,
+    "dpi": 300,
+    "byte_identical_regeneration": true,
+    "files_compared": 30,
+    "visual_review": "All15figures inspected in two contact sheets; fullsearch figure individually reviewed. Labels/units/N/CI/coverage/negative/null/evidence-gap captions visible. No overlapping duplicate run bars;fixedsourcewrapping,stableSVGhashsalt/noDate andlocalignoredfontcache.",
+    "observations_unchanged": true
+  },
+  "privacy_scope_audit": {
+    "status": "PASS",
+    "private_credential_values_checked": 13,
+    "exact_credential_matches": 0,
+    "files_scanned": 1464,
+    "participant_templates": "header-only",
+    "private_runtime_and_human_folders": "ignored",
+    "production_diff_empty": true,
+    "source_whitespace_check": "PASS",
+    "owned_benchmark_mysql": "stopped;volume/data retained;existingdev/demo unchanged",
+    "approved_scope_paths_only": true,
+    "final_audit_at_utc": "2026-12-05T03:57:28.247777+00:00"
+  },
+  "routing_diagnostic": {
+    "comparisons": 5000,
+    "unavailable": 0,
+    "exception_class_counts": {
+      "java.io.IOException": 10001,
+      "java.lang.NoSuchMethodError": 14,
+      "java.nio.channels.CancelledKeyException": 1,
+      "java.nio.channels.ClosedChannelException": 20005
+    },
+    "transport_exception_class_counts": {
+      "java.io.IOException": 10000
+    },
+    "limitations": "Separate JFR-instrumented diagnostic, not NFR latency evidence. Internal exception events may be handled normally; class counts alone do not establish the cause of http-v3 partial response. No retries or production changes; no auth/session/password/quote values."
+  },
+  "evidence_source_commit": "349db6945eb091efe8562f72a8e2153cd3ecab02",
+  "publication": "Local focusedcommits/PRplan only;no newremoteCI claimed",
+  "benchmark_resources": "ownedtemporarybackend/provider/MySQL stopped;benchmarkvolume/dataretained;existingdev/demo preserved"
 }

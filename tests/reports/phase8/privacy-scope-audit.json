@@ -2,10 +2,12 @@
   "status": "PASS",
   "private_credential_values_checked": 13,
   "exact_credential_matches": 0,
-  "files_scanned": 1461,
+  "files_scanned": 1464,
   "participant_templates": "header-only",
   "private_runtime_and_human_folders": "ignored",
   "production_diff_empty": true,
   "source_whitespace_check": "PASS",
-  "owned_benchmark_mysql": "stopped;volume/data retained;existingdev/demo unchanged"
+  "owned_benchmark_mysql": "stopped;volume/data retained;existingdev/demo unchanged",
+  "approved_scope_paths_only": true,
+  "final_audit_at_utc": "2026-12-05T03:57:28.247777+00:00"
 }

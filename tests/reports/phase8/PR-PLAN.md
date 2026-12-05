@@ -24,7 +24,7 @@ Backend172/60contracts,Python3+9+12/22Javaassertions/UML18,frontend11unit/public
 
 ## Exact commits already recorded
 
-Report/source parent at plan generation: `f33fd39cc13089888fae69a2d33f2de4babe9a17`. The final documentation/evidence handoff commit will be appended to this history; inspect `git log --oneline 42de829c8b47567a5f317f235b9d1891902a2b29..HEAD` and `git rev-parse HEAD` for the final local head. Individual raw run.json files retain their original exact execution sourcecommit, even when later evidence/docs commits differ.
+Verified source/evidence commit: `349db6945eb091efe8562f72a8e2153cd3ecab02`. This commit contains the complete experimental tooling, measured rawresults, pairedanalysis,charts andfullregression evidence. Finalfollowup only refreshes report/source references and handoff metadata;no application changes or new measurements.
 
 ```text
 5f8f037f25085e18cbb0c38d1ee02ed1a932736c docs: freeze Phase 8 evaluation design and authorization
@@ -39,6 +39,7 @@ d7c40ccd4004a96d9486ae4a6fcd01d33362169f test: preserve full-stack load results 
 38743ce0f499e2e990481c993d57c474ed00d4db test: preserve routing probe and cover concurrent full-search workload
 229f8028e263e4068a782383443c4e20831afb52 test: align concurrent search arrivals after admission pacing
 f33fd39cc13089888fae69a2d33f2de4babe9a17 test: record concurrent search coverage and paired evidence audit
+349db6945eb091efe8562f72a8e2153cd3ecab02 test: finalize Phase 8 analysis charts and verified regression evidence
 ```
 
-The final clean head is reported in the handoff message. No history rewriting or favorable-result replacement is planned.
+Final clean handoff HEAD is reported in the owner message; `git rev-parse HEAD` and `git log --oneline 42de829c8b47567a5f317f235b9d1891902a2b29..HEAD` reproduce it. Preserve experimental sourcecommit references when deciding merge/squash/branchretention; do not rewrite archived run metadata to a newer commit. No history rewriting/result replacement is planned.

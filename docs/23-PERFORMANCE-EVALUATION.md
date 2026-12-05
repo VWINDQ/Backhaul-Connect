@@ -4,7 +4,7 @@ Actual evidence dated2026-12-05; synthetic/local scope, open gates explicit.
 
 ## 1. Scope and approved baseline
 
-Phase 8 จาก approved baseline `42de829c8b47567a5f317f235b9d1891902a2b29` บน `feature/phase8-evaluation` รายงานนี้เป็น performance evaluation ตามที่อนุมัติ ไม่ใช่ Phase 10 final report. Design freeze `5f8f037`; allocation harness `5031274`; แต่ละ raw run บันทึก exact source commit/config/hash/environment ของตน. Report generation parent `f33fd39cc13089888fae69a2d33f2de4babe9a17`. ไม่มี application source/schema/security/frontend หรือ approved requirements เปลี่ยนเพื่อให้ผลดีขึ้น
+Phase 8 จาก approved baseline `42de829c8b47567a5f317f235b9d1891902a2b29` บน `feature/phase8-evaluation` รายงานนี้เป็น performance evaluation ตามที่อนุมัติ ไม่ใช่ Phase 10 final report. Design freeze `5f8f037`; allocation harness `5031274`; แต่ละ raw run บันทึก exact source commit/config/hash/environment ของตน. Report generation parent `349db6945eb091efe8562f72a8e2153cd3ecab02`. ไม่มี application source/schema/security/frontend หรือ approved requirements เปลี่ยนเพื่อให้ผลดีขึ้น
 
 ## 2. Research questions and hypotheses
 
