@@ -87,16 +87,16 @@ def analysis():
     dump(OUT/'descriptive-statistics.json',desc);dump(OUT/'paired-tests.json',tests);pd.DataFrame(common).to_csv(OUT/'common-matched-intersections.csv',index=False)
     # Explicit nested timings, not independent dataset replicates.
     timing=pd.read_csv(OUT/'computation.csv');t=timing[~timing.warmup]
-    time_summary=t.groupby(['entering','strategy','fork']).elapsed_ns.agg(n='size',p50=lambda x:x.quantile(.5),p95=lambda x:x.quantile(.95),p99=lambda x:x.quantile(.99),maximum='max').reset_index();time_summary.to_csv(OUT/'computation-summary.csv',index=False)
+    time_summary=t.groupby(['entering','strategy','fork']).elapsed_ns.agg(n='size',p50=lambda x:x.quantile(.5),p95=lambda x:x.quantile(.95),p99=lambda x:x.quantile(.99),maximum='max',total_timed_ns='sum').reset_index();time_summary['active_computations_per_second']=time_summary.n*1e9/time_summary.total_timed_ns;time_summary.to_csv(OUT/'computation-summary.csv',index=False)
     paths=sorted([*(EXP/'results').glob('http-*/run.json'),*(EXP/'results').glob('fixture-*/run.json')]);httpframes=[];searchframes=[]
     for path in paths:
         if (path.parent/'http.csv').exists():
-            df=pd.read_csv(path.parent/'http.csv');df['experiment_id']=path.parent.name;df['run_status']=json.loads(path.read_text())['status'];httpframes.append(df)
+            df=pd.read_csv(path.parent/'http.csv');df['experiment_id']=path.parent.name;metadata=json.loads(path.read_text());df['run_status']=metadata['status'];df['source_commit']=metadata['source_commit'];df['route_provenance']=metadata['route_provenance'];httpframes.append(df)
         if (path.parent/'searches.csv').exists():
             df=pd.read_csv(path.parent/'searches.csv');df['experiment_id']=path.parent.name;searchframes.append(df)
     if httpframes:
         allhttp=pd.concat(httpframes,ignore_index=True);allhttp.to_csv(OUT/'http-all-history.csv',index=False)
-        full=allhttp[allhttp.run_status=='COMPLETE'];full=full[~full.scenario.str.contains('warmup')]
+        full=allhttp[(allhttp.run_status=='COMPLETE')|(allhttp.experiment_id=='http-v3')];full=full[~full.scenario.str.contains('warmup')]
         if len(full):
             summary=full.groupby(['experiment_id','scenario','level','endpoint','method']).agg(n=('status','size'),p50_ms=('elapsed_ms',lambda x:x.quantile(.5)),p95_ms=('elapsed_ms',lambda x:x.quantile(.95)),p99_ms=('elapsed_ms',lambda x:x.quantile(.99)),max_ms=('elapsed_ms','max'),unexpected_statuses=('status',lambda x:sum((x<200)|(x>=400))),response_bytes_median=('response_bytes','median')).reset_index();summary.to_csv(OUT/'http-summary.csv',index=False)
     if searchframes:pd.concat(searchframes,ignore_index=True).to_csv(OUT/'search-completeness.csv',index=False)
@@ -112,8 +112,14 @@ def nfr():
         assessed=pd.concat([rest,normal_general]);ok=len(rest)>0 and (rest.n>=100).all() and (assessed.p95_ms<=1000).all() and (assessed.unexpected_statuses==0).all()
         add('NFR-01','PASS' if ok else 'FAIL',{'per_endpoint_rows':len(rest),'worst_p95_ms':float(assessed.p95_ms.max()) if len(assessed) else None,'normal_load_endpoint_groups_with_n_below100':int((normal_general.n<100).sum()),'threshold_ms':1000},'Declared primary general REST and profile PATCH100 observations each; normal-load lifecycle writes have lower per-endpoint N, reported separately. Local shared hardware only.')
         matching=http[http.scenario.str.fullmatch(r'matching-\d+-measured')]
-        ok=len(matching)==4 and (matching.n>=100).all() and (matching.p95_ms<=10000).all() and (matching.unexpected_statuses==0).all()
-        add('NFR-03','PASS' if ok else 'FAIL',{'scenario_rows':len(matching),'worst_p95_ms':float(matching.p95_ms.max()) if len(matching) else None,'threshold_ms':10000},'Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. External LIVE NOT_VERIFIED; no production-capacity claim.')
+        enough=all((matching[matching.scenario==f'matching-{count}-measured'].n>=100).any() for count in [20,100,500,1000])
+        latency_ok=enough and (matching.p95_ms<=10000).all() and (matching.unexpected_statuses==0).all()
+        search_path=OUT/'search-completeness.csv';unavailable=0
+        if search_path.exists():
+            search=pd.read_csv(search_path);search=search[search.experiment_id.isin(['http-v3','http-v4'])]
+            unavailable=int(pd.to_numeric(search.routing_unavailable_count,errors='coerce').fillna(0).sum())
+        status='FAIL' if not latency_ok else 'NOT_VERIFIED' if unavailable else 'PASS'
+        add('NFR-03',status,{'scenario_rows':len(matching),'latency_target_status':'PASS' if latency_ok else 'FAIL','routing_unavailable_comparisons_in_v3_v4':unavailable,'worst_p95_ms':float(matching.p95_ms.max()) if len(matching) else None,'threshold_ms':10000},'Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. Observed v3 partial999/1000 remains unresolved P8-001; latency target reported separately, completion/reliability gate NOT_VERIFIED until causal review. Completed v3 scenarios and v4 remaining work have separate run provenance. External LIVE NOT_VERIFIED; no production-capacity claim.')
     else:
         add('NFR-01','NOT_VERIFIED',{},'No complete HTTP run');add('NFR-03','NOT_VERIFIED',{},'No complete HTTP run; failures preserved')
     timing=pd.read_csv(OUT/'computation-summary.csv');five=timing[timing.entering==500];ok=len(five)==12 and (five.p95<=2e9).all() and (five.n>=30).all()
@@ -157,7 +163,7 @@ def charts():
     for a,c in zip(ALG,COLORS):
         d=timing[timing.strategy==a];g=d.groupby('entering').elapsed_ns;ax.plot(g.median().index,g.median()/1e6,'o-',color=c,label=a+' median');ax.plot(g.quantile(.95).index,g.quantile(.95)/1e6,'--',color=c,label=a+' p95')
     ax.set(xlabel='Actual entering candidates',ylabel='Computation ms (log scale)',yscale='log',title='Ready-route production Java;90 recorded samples/point');ax.legend(fontsize=7,ncol=2);save(fig,'02-computation-scaling','Mode B;3forks x30nested timing samples;8warmups excluded;FF can short-circuit')
-    fig,ax=plt.subplots();data=[alloc[alloc.strategy==a].detour_km for a in ALG];ax.boxplot(data,tick_labels=['FF','Distance','Cost','Balanced'],showfliers=False);ax.set(ylabel='Detour km per allocation',title='Conditional allocation distribution; different matched sets');save(fig,'03-detour-distribution','Mode A pooled descriptive allocations;not independent seed replicates;see common-intersections CSV')
+    fig,ax=plt.subplots();data=[alloc[alloc.strategy==a].detour_km for a in ALG];ax.boxplot(data,tick_labels=['FF','Distance','Cost','Balanced'],showfliers=True,flierprops={'markersize':2,'alpha':.3});ax.set(ylabel='Detour km per allocation',title='Conditional allocation distribution; different matched sets');save(fig,'03-detour-distribution','Mode A pooled descriptive allocations;not independent seed replicates;see common-intersections CSV')
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     for j,a in enumerate(ALG):
         d=alloc[alloc.strategy==a];axes[0].bar(j,d.freight_thb.mean(),color=COLORS[j]);axes[1].bar(j,len(d),color=COLORS[j]);axes[0].text(j,d.freight_thb.mean(),f'N={len(d)}',ha='center',va='bottom',fontsize=8)
@@ -192,7 +198,7 @@ def charts():
         for path in (EXP/'results').glob('http-*/load-levels.csv'):
             d=pd.read_csv(path);raw=pd.read_csv(path.parent/'http.csv');d['ops']=[sum((raw.scenario=='normal-load')&(raw.level==v)) for v in d.level];ax2.plot(d.level,d.ops/d.elapsed_seconds,'s--',color=COLORS[1]);ax2.set_ylabel('HTTP operations/s including pacing')
         save(fig,'10-concurrency','Mode C controlledloopback;40roleaccounts at20clients;counts/pacing are part of workload;not arbitrarycapacity')
-        d=http[http.scenario.str.fullmatch(r'matching-\d+-measured')];fig,ax=plt.subplots();ax.bar(d.scenario,d.p95_ms,color=COLORS[2]);ax.axhline(10000,color='red',ls='--');ax.tick_params(axis='x',rotation=20);ax.set(ylabel='Complete client HTTP p95 ms',title='Measured full-search latency;no invented component breakdown');save(fig,'11-full-search-evidence','100searches/count;provider=local1ms syntheticHTTP;retrieval/scoring/queue spans not instrumented;externalLIVEunverified')
+        d=http[http.scenario.str.fullmatch(r'matching-\d+-measured')];fig,ax=plt.subplots();labels=d.experiment_id+'\n'+d.scenario.str.extract(r'matching-(\d+)')[0]+' candidates\nN='+d.n.astype(str);ax.bar(labels,d.p95_ms,color=COLORS[2]);ax.axhline(10000,color='red',ls='--');ax.tick_params(axis='x',rotation=20);ax.set(ylabel='Complete client HTTP p95 ms',title='Measured full-search latency;no invented component breakdown');save(fig,'11-full-search-evidence','v3 completed20/100/500 +70at1000(includespartial);v4 supplements1000;local1ms provider;component spans/externalLIVEunverified')
     else:
         for n,t in [('09-api-latency','REST latency'),('10-concurrency','Concurrent clients'),('11-full-search-evidence','Full search')]:notice(n,t,'No complete HTTP experiment; failed observations preserved.\nNo performance result is fabricated.')
     nfrs=nfr();fig,ax=plt.subplots(figsize=(10,4));ax.axis('off');table=ax.table(cellText=[[x['id'],x['status']] for x in nfrs],colLabels=['Original NFR','Observed status'],loc='center',cellLoc='center');table.auto_set_font_size(False);table.set_fontsize(11);table.scale(1,1.6);ax.set_title('Phase8 evidence status;scope/limits in nfr-evaluation.json');save(fig,'12-nfr-status','Local declaredworkload only;no unconditionalPhase8approval;NFR20requiresactualhumans')

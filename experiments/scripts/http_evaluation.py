@@ -304,6 +304,10 @@ def fixture(run_id):
         admin_id=json.loads((WORK/'seed-manifest.json').read_text())['administrator_id']
         administrator.call('POST',f'/api/v1/admin/users/{admin_id}/suspend',{},scenario='admin-safety',expected=409)
         dump_csv(out/'integrity.csv',snapshot(c,'after-explicit-contention'))
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('pagination_audit',EXP/'scripts/pagination_audit.py');pagination=importlib.util.module_from_spec(spec);spec.loader.exec_module(pagination)
+        from types import SimpleNamespace
+        pagination.verify(SimpleNamespace(sql=sql),c,carrier_a,clients[0],administrator,out)
         meta['explicit_contention']={'accept_statuses':statuses,'exact_capacity_restoration':True,'repeat_cancel_status':409,'self_suspension_status':409,'auth':'two independently initialized real sessions for authorized carrier; real Spring filters/write guard'}
         meta['status']='COMPLETE'
     except BaseException as error:meta['status']='ABORTED' if isinstance(error,KeyboardInterrupt) else 'FAILED';meta['exception_type']=type(error).__name__;meta['sanitized_error']=str(error)[:300];raise
