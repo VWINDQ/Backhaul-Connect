@@ -29,15 +29,24 @@ def main():
         clients=[h.Client('shipper'+str(i),c['password'],records,lock) for i in range(20)]
         for client in clients:client.login(record=False)
         for level in [1,5,10,20]:
-            integrity+=h.snapshot(c,f'search-before-{level}');barrier=threading.Barrier(level)
+            integrity+=h.snapshot(c,f'search-before-{level}')
+            # Align arrivals after all actors' admission pacing; barrier must release actual operations together.
+            delay=max(cl.next_match for cl in clients[:level])-time.monotonic()
+            if delay>0:threading.Event().wait(delay)
+            barrier=threading.Barrier(level);active=0;peak=0
             def worker(i):
-                barrier.wait();answer=clients[i].matching(i+1,'concurrent-full-search',level)
+                nonlocal active,peak
+                barrier.wait()
+                with lock:active+=1;peak=max(peak,active)
+                try:answer=clients[i].matching(i+1,'concurrent-full-search',level)
+                finally:
+                    with lock:active-=1
                 row={'level':level,'user_alias':clients[i].alias,'request_id':i+1,'expected_postfilter_candidates':20,'evaluated_count':answer['evaluatedCount'],'eligible_count':answer['eligibleCount'],'routing_unavailable_count':answer['routingUnavailableCount'],'partial':answer['partial'],'returned_items':len(answer['items'])}
                 with lock:searches.append(row)
                 # Preserve partial outcomes; do not retry, replace, or pretend full results.
             start=time.perf_counter()
             with ThreadPoolExecutor(max_workers=level) as pool:list(pool.map(worker,range(level)))
-            elapsed=time.perf_counter()-start;levels.append({'level':level,'independent_accounts_and_sessions':level,'searches':level,'elapsed_seconds_including_pacing':elapsed,'searches_per_second':level/elapsed})
+            elapsed=time.perf_counter()-start;levels.append({'level':level,'max_simultaneous_client_operations':peak,'independent_accounts_and_sessions':level,'searches':level,'elapsed_seconds_including_pacing':elapsed,'searches_per_second':level/elapsed})
             integrity+=h.snapshot(c,f'search-after-{level}');print(f'Concurrent actual fullsearch level{level} complete',flush=True)
         meta['status']='COMPLETE'
     except BaseException as error:meta['status']='ABORTED' if isinstance(error,KeyboardInterrupt) else 'FAILED';meta['exception_type']=type(error).__name__;meta['sanitized_error']=str(error)[:300];raise
