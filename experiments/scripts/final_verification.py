@@ -88,7 +88,7 @@ def diagnostics(path, expected):
     while time.monotonic() < deadline:
         if path.exists():
             data = json.loads(path.read_text())
-            if data['comparisons'] >= expected:
+            if data['completed_comparisons'] >= expected:
                 return data
         threading.Event().wait(.02)
     raise RuntimeError('Evaluation diagnostic snapshot did not reach expected comparison count')

@@ -1,0 +1,17 @@
+phase,check,violations,expected,timestamp
+before,nonnegative_capacity,0,0,2026-12-05T18:14:52.563894+00:00
+before,duplicate_active_request,0,0,2026-12-05T18:14:52.605468+00:00
+before,duplicate_confirmed_trip,0,0,2026-12-05T18:14:52.641438+00:00
+before,open_capacity_restored,0,0,2026-12-05T18:14:52.676783+00:00
+before,active_admin,0,0,2026-12-05T18:14:52.717659+00:00
+before,fk_orphans,0,0,2026-12-05T18:14:52.755447+00:00
+before,missing_audit,0,0,2026-12-05T18:14:52.792413+00:00
+before,reserved_state_capacity,0,0,2026-12-05T18:14:52.828952+00:00
+after,nonnegative_capacity,0,0,2026-12-05T18:23:43.325419+00:00
+after,duplicate_active_request,0,0,2026-12-05T18:23:43.369864+00:00
+after,duplicate_confirmed_trip,0,0,2026-12-05T18:23:43.409865+00:00
+after,open_capacity_restored,0,0,2026-12-05T18:23:43.448187+00:00
+after,active_admin,0,0,2026-12-05T18:23:43.491577+00:00
+after,fk_orphans,0,0,2026-12-05T18:23:43.530296+00:00
+after,missing_audit,0,0,2026-12-05T18:23:43.568612+00:00
+after,reserved_state_capacity,0,0,2026-12-05T18:23:43.611562+00:00

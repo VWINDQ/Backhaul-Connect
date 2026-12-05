@@ -37,6 +37,7 @@ def main():
         quality=list(csv.DictReader((out/'route-consistency.csv').open()))
         meta.update(status='COMPLETE',complete_runs=len(summaries),datasets=len(grouped),
             request_observations=sum(r['requests'] for r in summaries),allocations=sum(r['matched'] for r in summaries),
+            route_pairs_audited=sum(r['requests']*r['trips'] for r in summaries if r['strategy']=='FIRST_FEASIBLE'),
             original_inconsistent_trips=sum(int(q['v1_distinct_original_distances'])>1 for q in quality),
             trips_assessed=len(quality))
     except BaseException as e:

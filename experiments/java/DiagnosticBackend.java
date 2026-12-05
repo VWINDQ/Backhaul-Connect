@@ -36,13 +36,13 @@ public final class DiagnosticBackend {
     static final ThreadLocal<List<Attempt>> CURRENT = new ThreadLocal<>();
 
     static final class Counters {
-        final AtomicLong comparisons = new AtomicLong(), unavailable = new AtomicLong(), requests = new AtomicLong();
+        final AtomicLong comparisons = new AtomicLong(), completedComparisons = new AtomicLong(), unavailable = new AtomicLong(), requests = new AtomicLong();
         final AtomicLong httpErrors = new AtomicLong(), completedBodies = new AtomicLong(), bodyErrors = new AtomicLong();
         final AtomicLong lengthMismatches = new AtomicLong(), receivedBytes = new AtomicLong(), successfulFutures = new AtomicLong();
         final ConcurrentMap<String, AtomicLong> exceptions = new ConcurrentHashMap<>();
         Map<String, Object> values() {
             var m = new TreeMap<String, Object>();
-            m.put("comparisons", comparisons.get()); m.put("unavailable", unavailable.get()); m.put("requests", requests.get());
+            m.put("comparisons", comparisons.get()); m.put("completed_comparisons",completedComparisons.get()); m.put("unavailable", unavailable.get()); m.put("requests", requests.get());
             m.put("http_errors", httpErrors.get()); m.put("completed_bodies", completedBodies.get()); m.put("body_errors", bodyErrors.get());
             m.put("length_mismatches", lengthMismatches.get()); m.put("received_bytes", receivedBytes.get()); m.put("successful_futures", successfulFutures.get());
             var types = new TreeMap<String, Long>(); exceptions.forEach((k,v) -> types.put(k,v.get())); m.put("exception_classes",types);
@@ -132,7 +132,7 @@ public final class DiagnosticBackend {
                 // No messages, coordinates, request URI, headers, body, users, traces, sessions or quote data.
                 synchronized(COUNTERS) {if(failures!=null) try {Files.writeString(failures,JSON.writeValueAsString(row)+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);}catch(IOException io){throw new IllegalStateException("Diagnostic failure output unavailable",io);}}
                 throw e;
-            } finally {CURRENT.remove();}
+            } finally {CURRENT.remove();COUNTERS.completedComparisons.incrementAndGet();}
         };
     }
     @Configuration(proxyBeanMethods=false)

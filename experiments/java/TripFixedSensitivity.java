@@ -42,6 +42,9 @@ public final class TripFixedSensitivity {
                 var digest=MessageDigest.getInstance("SHA-256");
                 for(int r=0;r<d.requests().size();r++) for(int t=0;t<d.trips().size();t++) {
                     var m=fixedRoute(d.seed(),Long.parseLong(d.trips().get(t)[0]),Long.parseLong(d.requests().get(r)[0]));routes[r][t]=m;
+                    if(r>0 && (!m.originalDistanceKm().equals(routes[0][t].originalDistanceKm()) || !m.originalDurationSeconds().equals(routes[0][t].originalDurationSeconds())))throw new AssertionError("S1 baseline consistency failure");
+                    var old=d.routes()[r][t];
+                    if(old.newDistanceKm().subtract(old.originalDistanceKm()).compareTo(m.newDistanceKm().subtract(m.originalDistanceKm()))!=0 || old.detourKm().compareTo(m.detourKm())!=0)throw new AssertionError("S1 signed-increment/detour preservation failure");
                     digest.update((d.requests().get(r)[0]+"\t"+d.trips().get(t)[0]+"\t"+m.originalDistanceKm()+"\t"+m.newDistanceKm()+"\t"+m.originalDurationSeconds()+"\t"+m.legDurationsSeconds()+"\n").getBytes(StandardCharsets.UTF_8));
                 }
                 for(int t=0;t<d.trips().size();t++) {
