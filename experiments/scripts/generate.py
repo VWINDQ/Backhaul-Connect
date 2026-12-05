@@ -51,6 +51,8 @@ def validate(output):
     manifests=[]
     for path in sorted(output.glob('*/manifest.json')):
         m=json.loads(path.read_text()); d=path.parent
+        body={k:v for k,v in m.items() if k!='dataset_sha256'}
+        assert hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':')).encode()).hexdigest()==m['dataset_sha256']
         assert digest(d/'trips.tsv')==m['trip_sha256']
         assert digest(d/'requests.tsv')==m['request_sha256']
         for name, count in [('trips',m['trips']),('requests',m['requests'])]:

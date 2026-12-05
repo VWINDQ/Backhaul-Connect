@@ -8,10 +8,12 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 EXP=ROOT/'experiments'
-JAVA_HOME=ROOT/'.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home'
+LOCAL_JDK=ROOT/'.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home'
+JAVA_HOME=Path(os.environ['JAVA_HOME']) if os.environ.get('JAVA_HOME') else LOCAL_JDK if LOCAL_JDK.exists() else Path(shutil.which('java') or '/JAVA21_REQUIRED/bin/java').resolve().parent.parent
 
 def module(name):
     spec=importlib.util.spec_from_file_location(name,EXP/'scripts'/f'{name}.py'); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -38,7 +40,7 @@ def java(cp,*args):
     if result.returncode: raise RuntimeError('Evaluation JVM failed; see sanitized diagnostic above')
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=['env','generate','validate','test','algorithms','benchmark','db','load','export','analyze','charts','nfr','regression','usability']);p.add_argument('--run-id');p.add_argument('--input',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=['env','generate','validate','test','algorithms','benchmark','db','load','fixture','export','analyze','charts','nfr','regression','usability']);p.add_argument('--run-id');p.add_argument('--scenario-set',choices=['all','remaining-after-http-v3'],default='all');p.add_argument('--input',type=Path);a=p.parse_args()
     if a.command=='env': print((EXP/'config/environment.json').read_text());return
     if a.command=='generate': print(json.dumps({'generated':len(module('generate').generate(EXP/'data'))}));return
     if a.command=='validate': print(json.dumps(module('generate').validate(EXP/'data'),indent=2));return
@@ -57,7 +59,7 @@ def main():
         finally:
             meta['ended_at']=dt.datetime.now(dt.timezone.utc).isoformat();(out/'run.json').write_text(json.dumps(meta,indent=2)+'\n')
         return
-    if a.command in ['db','load']: return module('http_evaluation').main(a.command,a.run_id)
+    if a.command in ['db','load','fixture']: return module('http_evaluation').main(a.command,a.run_id,a.scenario_set)
     if a.command in ['export','analyze','charts','nfr']: return module('analyze').main(a.command)
     if a.command=='usability': return module('usability').main(a.input)
     if a.command=='regression': return module('regression').main()

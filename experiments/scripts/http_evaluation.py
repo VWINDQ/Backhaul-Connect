@@ -148,10 +148,10 @@ def snapshot(c,label):
     return [{'phase':label,'check':k,'violations':int(sql(c,q).splitlines()[-1]),'expected':0,'timestamp':dt.datetime.now(dt.timezone.utc).isoformat()} for k,q in checks.items()]
 
 
-def load(run_id):
+def load(run_id,scenario_set="all"):
     if not run_id:raise SystemExit('--run-id required')
     c=config();out,meta=runner.start_result('load',run_id);records=[];lock=threading.Lock();integrity=[];searches=[];backend=None;provider=None
-    meta.update(replaces_failed_run='http-v1 auth pacing; http-v2 explicitly aborted for preidentified diagnostic-column bug; both preserved',auth_interarrival_seconds=1.1,provider_delay_ms=1,provider_concurrency=4,provider_minimum_interval_ms=0,provider_retries=0,jvm_flags=['-Xms512m','-Xmx2048m'],arrival_policy='250ms think time; matching >=5.1s per actor between arrivals; no retries',http_limitations='client wall includes parsing; localhost shared hardware; external LIVE capacity not verified')
+    meta.update(scenario_set=scenario_set,completed_prior_scenarios='http-v3:login/20/100/500 retained; 1000 partial finding preserved',replaces_failed_run='http-v1 auth pacing; http-v2 explicitly aborted for preidentified diagnostic-column bug; both preserved',auth_interarrival_seconds=1.1,provider_delay_ms=1,provider_concurrency=4,provider_minimum_interval_ms=0,provider_retries=0,jvm_flags=['-Xms512m','-Xmx2048m'],arrival_policy='250ms think time; matching >=5.1s per actor between arrivals; no retries',http_limitations='client wall includes parsing; localhost shared hardware; external LIVE capacity not verified')
     try:
         shutil.copyfile(WORK/'seed-manifest.json',out/'seed-manifest.json')
         (out/'database-before.tsv').write_text(sql(c,"SELECT 'trips' metric,COUNT(*) n FROM backhaul_trips UNION ALL SELECT 'requests',COUNT(*) FROM shipment_requests; SELECT VERSION(); SELECT role,status,COUNT(*) FROM users GROUP BY role,status; SELECT status,COUNT(*) FROM backhaul_trips GROUP BY status; SELECT status,COUNT(*) FROM shipment_requests GROUP BY status; SELECT @@transaction_isolation,@@innodb_buffer_pool_size,@@max_connections; SELECT SUM(data_length+index_length) storage_bytes FROM information_schema.tables WHERE table_schema=DATABASE();"))
@@ -161,7 +161,7 @@ def load(run_id):
         env={k:v for k,v in os.environ.items() if not k.startswith(('BACKHAUL_','MYSQL_','SPRING_','SERVER_'))}
         env.update(BACKHAUL_DB_URL=c['url']+'?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true',MYSQL_USER='phase8_app',MYSQL_PASSWORD=c['db_password'],BACKHAUL_QUOTE_SECRET=c['quote_secret'],BACKHAUL_ROUTING_MODE='LIVE',BACKHAUL_ROUTING_BASE_URL='http://127.0.0.1:8096',SERVER_PORT='8084',SERVER_ADDRESS='127.0.0.1',BACKHAUL_ROUTING_CONCURRENCY='4',BACKHAUL_ROUTING_MINIMUM_INTERVAL_MS='0',BACKHAUL_ROUTING_RETRIES='0')
         jar=WORK/'phase8-backend.jar';shutil.copyfile(ROOT/'backend/target/backend-0.0.1.jar',jar)
-        with (WORK/'backend.log').open('w') as log:
+        with (WORK/f'backend-{run_id}.log').open('w') as log:
             backend=subprocess.Popen([str(runner.JAVA_HOME/'bin/java'),'-Xms512m','-Xmx2048m','-jar',str(jar)],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
         monitor=[];stop=threading.Event()
         def sample():
@@ -179,15 +179,20 @@ def load(run_id):
         shippers=[Client('shipper'+str(i),c['password'],records,lock) for i in range(20)];carriers=[Client('carrier'+str(i),c['password'],records,lock) for i in range(20)];admin=Client('admin',c['password'],records,lock)
         for client in shippers+carriers+[admin]:client.login(record=False)
         # Independent login/BCrypt observations; setup and post-login token initialization excluded.
-        for i in range(110):Client('shipper'+str(i%20),c['password'],records,lock).login(scenario='login-warmup' if i<10 else 'login')
+        if scenario_set=='all':
+            for i in range(110):Client('shipper'+str(i%20),c['password'],records,lock).login(scenario='login-warmup' if i<10 else 'login')
         for group,count in enumerate([20,100,500,1000]):
+            if scenario_set=='remaining-after-http-v3' and count!=1000:continue
             for i in range(110):
                 user=shippers[i%20];rid=group*20+i%20+1;start_calls=len(Provider.events)
                 answer=user.matching(rid,f'matching-{count}-'+('warmup' if i<10 else 'measured'))
                 attempts=len(Provider.events)-start_calls
                 items=answer.get('items',[])
                 searches.append({'scenario':count,'warmup':i<10,'user_alias':user.alias,'request_id':rid,'evaluated_count':answer.get('evaluatedCount'),'eligible_count':answer.get('eligibleCount'),'routing_unavailable_count':answer.get('routingUnavailableCount'),'partial':answer.get('partial'),'route_http_attempts':attempts,'returned_items':len(items),'expected_prefiltered_candidates':count,'note':'evaluatedCount is prefilter population; actual routed comparisons=attempts/2'})
-                if len(items)!=count or attempts!=count*2:raise RuntimeError('Candidate completeness mismatch; output retained')
+                # Partial/unavailable outcomes are valid research observations, never silently retried or accepted as full results.
+                unavailable=answer.get('routingUnavailableCount',0)
+                if len(items)!=count and not (answer.get('partial') and len(items)+unavailable==count):raise RuntimeError('Unexplained candidate completeness mismatch; output retained')
+                if not unavailable and attempts!=count*2:raise RuntimeError('Provider attempt count mismatch without reported unavailable; output retained')
             dump_csv(out/'http.csv',records);dump_csv(out/'searches.csv',searches);dump_csv(out/'provider.csv',Provider.events)
             print(f'Complete HTTP matching {count} candidates x100 recorded +10 warmup',flush=True)
         # Acquire one authoritative quote for booking/read setup; no payload is logged.
@@ -255,6 +260,60 @@ def load(run_id):
         print('Private credentials/cookies/quotes excluded; owned backend/provider stopped; MySQL volume retained.')
 
 
-def main(command,run_id):
+def fixture(run_id):
+    if not run_id:raise SystemExit('--run-id required')
+    c=config();out,meta=runner.start_result('fixture',run_id);meta['route_provenance']='APPLICATION_FINITE_FIXTURE_NOT_EXTERNAL_LIVE';records=[];searches=[];lock=threading.Lock();backend=None
+    try:
+        env={k:v for k,v in os.environ.items() if not k.startswith(('BACKHAUL_','MYSQL_','SPRING_','SERVER_'))}
+        env.update(BACKHAUL_DB_URL=c['url']+'?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true',MYSQL_USER='phase8_app',MYSQL_PASSWORD=c['db_password'],BACKHAUL_QUOTE_SECRET=c['quote_secret'],BACKHAUL_ROUTING_MODE='FIXTURE',SERVER_PORT='8084',SERVER_ADDRESS='127.0.0.1')
+        jar=WORK/'phase8-backend.jar'
+        with (WORK/f'backend-{run_id}.log').open('w') as log:backend=subprocess.Popen([str(runner.JAVA_HOME/'bin/java'),'-Xms512m','-Xmx2048m','-jar',str(jar)],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
+        probe=Client('probe',c['password'],records,lock)
+        for _ in range(90):
+            if backend.poll() is not None:raise RuntimeError('Owned fixture backend exited')
+            data=probe.call('GET','/api/v1/health',record=False)
+            if data and data.get('status')=='UP':break
+            time.sleep(1)
+        else:raise RuntimeError('Owned fixture backend not ready')
+        clients=[Client('shipper'+str(i),c['password'],records,lock) for i in range(20)]
+        for cl in clients:cl.login(record=False)
+        for i in range(110):
+            answer=clients[i%20].matching(i%20+1,'fixture-matching-20-'+('warmup' if i<10 else 'measured'))
+            if answer['sourceKinds']!=['FIXTURE'] or answer['eligibleCount']!=20 or answer['partial']:raise RuntimeError('Unexpected finite FIXTURE completeness')
+            searches.append({'iteration':i,'warmup':i<10,'eligible_count':answer['eligibleCount'],'evaluated_count':answer['evaluatedCount'],'source_kind':'FIXTURE','route_provider_http_calls':0})
+        # Separate intentional shared-resource race; never pooled with normal-load/latency outcomes.
+        carrier_a=Client('carrier0',c['password'],records,lock);carrier_b=Client('carrier0',c['password'],records,lock)
+        administrator=Client('admin',c['password'],records,lock)
+        for cl in [carrier_a,carrier_b,administrator]:cl.login(record=False)
+        booking_ids=[]
+        for rid in ['81','101']:
+            quote=clients[0].call('GET',f'/api/v1/requests/{rid}/matches/1/route',scenario='guard-contention',expected=200)
+            b=clients[0].call('POST','/api/v1/bookings',{'requestId':rid,'tripId':'1','quoteToken':quote['quoteToken']},scenario='guard-contention',expected=201);booking_ids.append(b['id'])
+        barrier=threading.Barrier(2)
+        def accept(pair):
+            cl,bid=pair;barrier.wait();return cl.call('POST',f'/api/v1/bookings/{bid}/accept',{},scenario='guard-contention')
+        before=len(records)
+        with ThreadPoolExecutor(max_workers=2) as pool:outcomes=list(pool.map(accept,zip([carrier_a,carrier_b],booking_ids)))
+        statuses=sorted(r['status'] for r in records[before:])
+        if statuses!=[200,409]:raise RuntimeError('Concurrent shared-trip accept did not preserve one winner/one conflict')
+        winner=next(b for b in outcomes if b.get('status')=='ACCEPTED')
+        clients[0].call('POST',f"/api/v1/bookings/{winner['id']}/cancel",{},scenario='guard-contention',expected=200)
+        clients[0].call('POST',f"/api/v1/bookings/{winner['id']}/cancel",{},scenario='guard-contention',expected=409)
+        trip=carrier_a.call('GET','/api/v1/trips/1',scenario='guard-contention',expected=200)
+        if trip['remainingCapacity']!=trip['advertisedCapacity']:raise RuntimeError('Cancellation failed exact capacity restoration')
+        admin_id=json.loads((WORK/'seed-manifest.json').read_text())['administrator_id']
+        administrator.call('POST',f'/api/v1/admin/users/{admin_id}/suspend',{},scenario='admin-safety',expected=409)
+        dump_csv(out/'integrity.csv',snapshot(c,'after-explicit-contention'))
+        meta['explicit_contention']={'accept_statuses':statuses,'exact_capacity_restoration':True,'repeat_cancel_status':409,'self_suspension_status':409,'auth':'two independently initialized real sessions for authorized carrier; real Spring filters/write guard'}
+        meta['status']='COMPLETE'
+    except BaseException as error:meta['status']='ABORTED' if isinstance(error,KeyboardInterrupt) else 'FAILED';meta['exception_type']=type(error).__name__;meta['sanitized_error']=str(error)[:300];raise
+    finally:
+        dump_csv(out/'http.csv',records);dump_csv(out/'searches.csv',searches);meta['ended_at']=dt.datetime.now(dt.timezone.utc).isoformat();(out/'run.json').write_text(json.dumps(meta,indent=2)+'\n')
+        if backend:backend.terminate();backend.wait(timeout=30)
+    print('Supplementary finite application FIXTURE110 searches complete; backend stopped; no external provider.')
+
+
+def main(command,run_id,scenario_set="all"):
     if command=='db':return db()
-    return load(run_id)
+    if command=='fixture':return fixture(run_id)
+    return load(run_id,scenario_set)

@@ -1,3 +1,9 @@
+# Phase8.5 instrumentation recovery / 8.6 materials — 2026-12-05
+
+Persisted fresh MySQL seed ผ่าน:1000trips/2000requests/20Carrier/20Shipper/Admin. HTTPv1FAILEDจากloginIPquota60/minute;แก้harnessarrivalpacing>=1.1sโดยไม่เปลี่ยนsecurity. HTTPv2ABORTEDอย่างเปิดเผยเพื่อแก้confirmeddiagnosticcolumns;20/100และpartial500observationsเก็บครบ. v3rerunทั้งแผนจากbusinessdataเดิม1000/2000ยังไม่ถูกแก้;correctedSQLและ8invariantsตรวจจริงผ่านก่อนรัน. v3ตอนนี้20/100/500scenariosครบ100measured+10warmupต่อscenario;1000/load/RESTยังรอexecution. ไม่มีhiddenretry/productionchange;ดูHTTP-WORKLOAD-DETAIL/PREFLIGHT-HISTORY/rawhistory
+
+ผู้ใช้ยืนยันยังไม่มีhumanparticipants. 8.6เตรียมThai protocol/consent/U1–U7/custom7items/header-onlytemplates/privateimporterพร้อม. NFR20NOT_VERIFIED,actualparticipants0,ไม่มีfabricatedscore/rate/comment. Experimenttests12Python+22JavachecksPASSก่อนv3;analysis/export/charts/NFRยังไม่เรียกเก็บผลสุดท้ายจนv3จบ. ExistingPhase7acceptanceJARมี251productionclasses/resourcesSHA256ตรงbaselineปัจจุบัน. Fullregressionรอให้performancemeasurementจบก่อนเพื่อไม่ให้testloadรบกวนผล
+
 # Phase8.4 primary runs complete — 2026-12-05
 
 120/120 complete allocationruns,30distinctdatasets,52,000request observations;ทุก4strategies/datasetมีrouteSHA256เดียวกัน. Immutable raw results experiments/results/allocation-v1 (~5.8MB),source5031274,preserved95df961. ModeB3forks COMPLETE:1440measured+384warmups;20/100/500/1000enteringcandidates. ยังไม่สรุปผู้ชนะก่อน paired seed-level analysis. ไม่มี failed primary run หรือ hiddenretry

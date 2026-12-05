@@ -19,15 +19,15 @@ def ci(values,seed=802024):
     if not len(v):return [None,None]
     rng=np.random.default_rng(seed);sample=rng.choice(v,(10000,len(v)),replace=True).mean(axis=1)
     return [float(x) for x in np.quantile(sample,[.025,.975])]
-def describe(v):
+def describe(v,independent=True):
     v=np.asarray(v,dtype=float);v=v[np.isfinite(v)]
-    return {'n':len(v),'mean':float(v.mean()) if len(v) else None,'median':float(np.median(v)) if len(v) else None,'sd':float(v.std(ddof=1)) if len(v)>1 else None,'min':float(v.min()) if len(v) else None,'max':float(v.max()) if len(v) else None,'iqr':float(np.quantile(v,.75)-np.quantile(v,.25)) if len(v) else None,'p50':float(np.quantile(v,.5)) if len(v) else None,'p95':float(np.quantile(v,.95)) if len(v) else None,'seed_mean_ci95':ci(v)}
+    return {'n':len(v),'mean':float(v.mean()) if len(v) else None,'median':float(np.median(v)) if len(v) else None,'sd':float(v.std(ddof=1)) if len(v)>1 else None,'min':float(v.min()) if len(v) else None,'max':float(v.max()) if len(v) else None,'iqr':float(np.quantile(v,.75)-np.quantile(v,.25)) if len(v) else None,'p50':float(np.quantile(v,.5)) if len(v) else None,'p95':float(np.quantile(v,.95)) if len(v) else None,'seed_mean_ci95':ci(v) if independent else None}
 
 def export():
     OUT.mkdir(exist_ok=True);summaries=[];allocations=[];requests=[];rejected=[]
     base=EXP/'results/allocation-v1';meta=json.loads((base/'run.json').read_text())
     for path in sorted(base.glob('*/summary.json')):
-        s=json.loads(path.read_text());m=json.loads((EXP/'data'/s['dataset_id']/'manifest.json').read_text());s.update(scale=m['scale'],seed=m['seed'],source_commit=meta['source_commit'],dataset_sha256=m['dataset_sha256'],success_rate_pct=100*s['matched']/s['requests']);summaries.append(s)
+        s=json.loads(path.read_text());m=json.loads((EXP/'data'/s['dataset_id']/'manifest.json').read_text());s.update(sum_timed_search_and_transition_ns=s['total_ns'],scale=m['scale'],seed=m['seed'],source_commit=meta['source_commit'],dataset_sha256=m['dataset_sha256'],success_rate_pct=100*s['matched']/s['requests']);summaries.append(s)
         for file,container in [('allocations.csv',allocations),('requests.csv',requests),('rejections.csv',rejected)]:
             df=pd.read_csv(path.parent/file);df['scale']=m['scale'];df['seed']=m['seed'];df['strategy']=s['strategy'];df['dataset_sha256']=m['dataset_sha256'];df['source_commit']=meta['source_commit'];container.append(df)
     pd.DataFrame(summaries).to_csv(OUT/'runs.csv',index=False)
@@ -51,7 +51,7 @@ def analysis():
         for metric in ['success_rate_pct',*METRICS[:6]]:
             source=d if metric=='success_rate_pct' else perseed[perseed.scale==scale]
             table=source.pivot(index='seed',columns='strategy',values=metric).reindex(columns=ALG).dropna()
-            row={'scale':scale,'metric':metric,'complete_seed_blocks':len(table),'method':'Friedman paired4'}
+            row={'scale':scale,'metric':metric,'complete_seed_blocks':len(table),'method':'Friedman paired4','inference_limit':'n10/k4;chi-square asymptotic p-values exploratory;tie/small-sample limitations;Holm within6posthocpairs only,not across all outcomes'}
             if len(table)<3 or all(np.allclose(table[a],table[ALG[0]]) for a in ALG):row.update(p_value=None,statistic=None,note='Insufficient blocks or all tied; not applicable')
             else:
                 with warnings.catch_warnings(record=True) as ws:
@@ -78,11 +78,17 @@ def analysis():
                 for metric in ['detour_km','freight_thb']:
                     r[metric+'_a_mean']=float(ab[metric+'_a'].mean()) if len(ab) else None;r[metric+'_b_mean']=float(ab[metric+'_b'].mean()) if len(ab) else None;r[metric+'_paired_mean_difference']=float((ab[metric+'_a']-ab[metric+'_b']).mean()) if len(ab) else None
                 common.append(r)
+    pooled=[]
+    for (scale,algorithm),group in alloc.groupby(['scale','strategy']):
+        for metric in [*METRICS,'original_km','new_km']:
+            pooled.append({'scale':scale,'strategy':algorithm,'metric':metric,'replication':'nested allocations, descriptive distribution only; CI not calculated',**describe(group[metric],False),'total_known':float(group[metric].sum()) if group[metric].notna().any() else None,'missing':int(group[metric].isna().sum())})
+    dump(OUT/'conditional-allocation-distributions.json',pooled)
+    agg=alloc.groupby(['scale','seed','strategy'])[[*METRICS,'original_km','new_km']].sum(min_count=1).reset_index();agg.to_csv(OUT/'per-seed-totals.csv',index=False)
     dump(OUT/'descriptive-statistics.json',desc);dump(OUT/'paired-tests.json',tests);pd.DataFrame(common).to_csv(OUT/'common-matched-intersections.csv',index=False)
     # Explicit nested timings, not independent dataset replicates.
     timing=pd.read_csv(OUT/'computation.csv');t=timing[~timing.warmup]
     time_summary=t.groupby(['entering','strategy','fork']).elapsed_ns.agg(n='size',p50=lambda x:x.quantile(.5),p95=lambda x:x.quantile(.95),p99=lambda x:x.quantile(.99),maximum='max').reset_index();time_summary.to_csv(OUT/'computation-summary.csv',index=False)
-    paths=list((EXP/'results').glob('http-*/run.json'));httpframes=[];searchframes=[]
+    paths=sorted([*(EXP/'results').glob('http-*/run.json'),*(EXP/'results').glob('fixture-*/run.json')]);httpframes=[];searchframes=[]
     for path in paths:
         if (path.parent/'http.csv').exists():
             df=pd.read_csv(path.parent/'http.csv');df['experiment_id']=path.parent.name;df['run_status']=json.loads(path.read_text())['status'];httpframes.append(df)
@@ -102,8 +108,9 @@ def nfr():
     hs=OUT/'http-summary.csv'
     if hs.exists():
         http=pd.read_csv(hs);rest=http[http.scenario.isin(['rest','write'])]
-        ok=len(rest)>0 and (rest.n>=100).all() and (rest.p95_ms<=1000).all() and (rest.unexpected_statuses==0).all()
-        add('NFR-01','PASS' if ok else 'FAIL',{'per_endpoint_rows':len(rest),'worst_p95_ms':float(rest.p95_ms.max()) if len(rest) else None,'threshold_ms':1000},'Declared primary general REST and profile PATCH100 observations each; normal-load lifecycle writes have lower per-endpoint N, reported separately. Local shared hardware only.')
+        normal_general=http[(http.scenario=='normal-load')&~http.endpoint.str.contains('/matches')]
+        assessed=pd.concat([rest,normal_general]);ok=len(rest)>0 and (rest.n>=100).all() and (assessed.p95_ms<=1000).all() and (assessed.unexpected_statuses==0).all()
+        add('NFR-01','PASS' if ok else 'FAIL',{'per_endpoint_rows':len(rest),'worst_p95_ms':float(assessed.p95_ms.max()) if len(assessed) else None,'normal_load_endpoint_groups_with_n_below100':int((normal_general.n<100).sum()),'threshold_ms':1000},'Declared primary general REST and profile PATCH100 observations each; normal-load lifecycle writes have lower per-endpoint N, reported separately. Local shared hardware only.')
         matching=http[http.scenario.str.fullmatch(r'matching-\d+-measured')]
         ok=len(matching)==4 and (matching.n>=100).all() and (matching.p95_ms<=10000).all() and (matching.unexpected_statuses==0).all()
         add('NFR-03','PASS' if ok else 'FAIL',{'scenario_rows':len(matching),'worst_p95_ms':float(matching.p95_ms.max()) if len(matching) else None,'threshold_ms':10000},'Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. External LIVE NOT_VERIFIED; no production-capacity claim.')
