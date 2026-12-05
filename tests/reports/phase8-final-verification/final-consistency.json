@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "validated_at_utc": "2026-12-05T18:57:21.643682+00:00",
+  "checks": [
+    {
+      "check": "330searches:30warmups+300measured",
+      "status": "PASS"
+    },
+    {
+      "check": "660000actualproviderattempts;all1000eligible;no partial/unavailable/HTTPerror",
+      "status": "PASS"
+    },
+    {
+      "check": "latencyPASSseparatefromNOT_VERIFIEDreliability",
+      "status": "PASS"
+    },
+    {
+      "check": "110000completedcomparisons/220000completedbodies/matching80960000bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "missingJFRreportedNULLnotinventedzero",
+      "status": "PASS"
+    },
+    {
+      "check": "S1distinct120/30/52000/18955;6200trips/5260000pairs",
+      "status": "PASS"
+    },
+    {
+      "check": "345protected+651immutableevidenceunchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "fullregression172/60/11/public4/real16zeroerrorsskipsflaky",
+      "status": "PASS"
+    },
+    {
+      "check": "experiments/analysis/nfr-evaluation.jsonNFR20WAIVED/NFR03NOT_VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "check": "tests/reports/phase8/nfr-evaluation.jsonNFR20WAIVED/NFR03NOT_VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "check": "zero actual humans",
+      "status": "PASS"
+    }
+  ]
+}

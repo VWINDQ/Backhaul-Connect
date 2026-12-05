@@ -26,3 +26,13 @@ Original provider logs record a successful `wfile.write`/status and service elap
 Actual adapter exercised against normal, malformed JSON, truncated Content-Length and delayed response controls: normal succeeds; all3faults retain ROUTING_UNAVAILABLE. Observer sees successful body completion and transport onError; no response substitution or retries. Fault controls are not included in normal latency/reliability denominators and do not identify the old incident cause.
 
 Normal complete-search cohorts and a separate diagnostic cohort use the unchanged conditions frozen in `experiments/design/PHASE8-FINAL-VERIFICATION.md`. Observer decorates existing HttpClient callbacks/futures and preserves original limits/handlers; private JFR and backend logs stay ignored. Public export excludes arbitrary messages, URI, headers, bodies, coordinates, credentials, sessions, CSRF and signed quotes. Diagnostic overhead excluded from NFR03 latency decision. Actual results and owner recommendation are in REPORT.md/nfr03-follow-up.json after execution.
+
+## Final follow-up observations — 2026-12-06
+
+A/B fresh uninstrumented JVM cohorts: each10warmups+100measured complete1000-candidate searches, measuredp95=4689.93725445/4714.54726040ms. Diagnostic cohort:10+100complete searches;110000actualadaptercomparisons/220000clientfutures and completedbodies/80960000receivedbytes; providercompletedwrites220000/bytes80960000. No bodyerror/HTTPerror/lengthmismatch/unavailablecomparison. Across all3cohorts330searches/660000providerattempts,0partials; originalv3failure preserved.
+
+New diagnostic JFR export was not retained: shutdown IllegalStateException. Final counter snapshot recovered intact and hash-recorded in observer-final-supplement.json. Class/stack values are unavailable, not0. Lifecycle-only legacy control reproduced stop/dump race; destination+dumpOnExit control exported one valid parsed marker. No application search cohort was retried or replaced to recover JFR. See instrumentation-incident.json and fullregressionexperiment log. Historical5000-comparisonprobe unchanged.
+
+All172backend/60contract/11frontendunit/16realbrowser+4public/18UML checks passed in new fullregression; domain98.7705%/matching96.2199% coverage. Protected345files and651immutableevidencefiles unchanged. These checks support observed functional/integrity correctness, not the old routing failure cause.
+
+P8-001 cause remains **UNCONFIRMED**;NFR03latencytargetPASSunderdeclaredlocalconditions;complete-searchreliabilitygate **NOT_VERIFIED_PENDING_OWNER_DECISION**. Proposed decision is explicit scoped residual-risk acceptance forMVP or further targeted investigation, not a claim fixed/zero-failure/productioncapacity. No material production change justified from current evidence.

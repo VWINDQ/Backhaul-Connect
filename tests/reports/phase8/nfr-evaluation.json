@@ -83,16 +83,217 @@
       "latency_target_status": "PASS",
       "routing_unavailable_comparisons_in_v3_v4": 1,
       "worst_p95_ms": 4966.42219345,
-      "threshold_ms": 10000
+      "threshold_ms": 10000,
+      "independent_review_follow_up": {
+        "cohorts": [
+          {
+            "run_id": "closure-http-a",
+            "diagnostic": false,
+            "warmup": true,
+            "n": 10,
+            "expected_candidates_per_search": 1000,
+            "evaluated_count_values": [
+              1000
+            ],
+            "eligible_count_values": [
+              1000
+            ],
+            "unavailable_comparisons": 0,
+            "partial_responses": 0,
+            "provider_calls": 20000,
+            "provider_calls_per_search_values": [
+              2000
+            ],
+            "provider_completed_writes": 20000,
+            "provider_write_errors": 0,
+            "http_errors": 0,
+            "latency_ms": {
+              "p50": 4391.670688,
+              "p95": 4518.5540269,
+              "p99": 4540.64127178
+            }
+          },
+          {
+            "run_id": "closure-http-a",
+            "diagnostic": false,
+            "warmup": false,
+            "n": 100,
+            "expected_candidates_per_search": 1000,
+            "evaluated_count_values": [
+              1000
+            ],
+            "eligible_count_values": [
+              1000
+            ],
+            "unavailable_comparisons": 0,
+            "partial_responses": 0,
+            "provider_calls": 200000,
+            "provider_calls_per_search_values": [
+              2000
+            ],
+            "provider_completed_writes": 200000,
+            "provider_write_errors": 0,
+            "http_errors": 0,
+            "latency_ms": {
+              "p50": 4622.9866665,
+              "p95": 4689.93725445,
+              "p99": 4720.70868033
+            }
+          },
+          {
+            "run_id": "closure-http-b",
+            "diagnostic": false,
+            "warmup": true,
+            "n": 10,
+            "expected_candidates_per_search": 1000,
+            "evaluated_count_values": [
+              1000
+            ],
+            "eligible_count_values": [
+              1000
+            ],
+            "unavailable_comparisons": 0,
+            "partial_responses": 0,
+            "provider_calls": 20000,
+            "provider_calls_per_search_values": [
+              2000
+            ],
+            "provider_completed_writes": 20000,
+            "provider_write_errors": 0,
+            "http_errors": 0,
+            "latency_ms": {
+              "p50": 3787.4541875,
+              "p95": 4087.23311685,
+              "p99": 4103.25245697
+            }
+          },
+          {
+            "run_id": "closure-http-b",
+            "diagnostic": false,
+            "warmup": false,
+            "n": 100,
+            "expected_candidates_per_search": 1000,
+            "evaluated_count_values": [
+              1000
+            ],
+            "eligible_count_values": [
+              1000
+            ],
+            "unavailable_comparisons": 0,
+            "partial_responses": 0,
+            "provider_calls": 200000,
+            "provider_calls_per_search_values": [
+              2000
+            ],
+            "provider_completed_writes": 200000,
+            "provider_write_errors": 0,
+            "http_errors": 0,
+            "latency_ms": {
+              "p50": 4039.2586245,
+              "p95": 4714.547260400001,
+              "p99": 4803.312773250001
+            }
+          },
+          {
+            "run_id": "closure-http-diagnostic",
+            "diagnostic": true,
+            "warmup": true,
+            "n": 10,
+            "expected_candidates_per_search": 1000,
+            "evaluated_count_values": [
+              1000
+            ],
+            "eligible_count_values": [
+              1000
+            ],
+            "unavailable_comparisons": 0,
+            "partial_responses": 0,
+            "provider_calls": 20000,
+            "provider_calls_per_search_values": [
+              2000
+            ],
+            "provider_completed_writes": 20000,
+            "provider_write_errors": 0,
+            "http_errors": 0,
+            "latency_ms": {
+              "p50": 3826.22225,
+              "p95": 3951.7732124999998,
+              "p99": 3997.0177425
+            }
+          },
+          {
+            "run_id": "closure-http-diagnostic",
+            "diagnostic": true,
+            "warmup": false,
+            "n": 100,
+            "expected_candidates_per_search": 1000,
+            "evaluated_count_values": [
+              1000
+            ],
+            "eligible_count_values": [
+              1000
+            ],
+            "unavailable_comparisons": 0,
+            "partial_responses": 0,
+            "provider_calls": 200000,
+            "provider_calls_per_search_values": [
+              2000
+            ],
+            "provider_completed_writes": 200000,
+            "provider_write_errors": 0,
+            "http_errors": 0,
+            "latency_ms": {
+              "p50": 4164.474042,
+              "p95": 4740.19974375,
+              "p99": 4779.72770792
+            }
+          }
+        ],
+        "quantile_method": "numpy linear interpolation; ms; per-cohort not independent road/provider replications",
+        "latency_target_ms": 10000,
+        "latency_target_status": "PASS",
+        "worst_uninstrumented_measured_p95_ms": 4714.547260400001,
+        "complete_search_reliability_status": "NOT_VERIFIED_PENDING_OWNER_DECISION",
+        "causal_status": "UNCONFIRMED",
+        "incident_status": "OPEN_PENDING_OWNER_RISK_ACCEPTANCE_OR_FURTHER_INVESTIGATION",
+        "observer_final": {
+          "body_errors": 0,
+          "comparisons": 110000,
+          "completed_bodies": 220000,
+          "completed_comparisons": 110000,
+          "exception_classes": {},
+          "http_errors": 0,
+          "length_mismatches": 0,
+          "received_bytes": 80960000,
+          "requests": 220000,
+          "successful_futures": 220000,
+          "unavailable": 0
+        },
+        "diagnostic_surfaced_parsing_or_route_validation_failures": 0,
+        "parsing_error_interpretation": "All successful actual compare returns completed production JSON/geometry/metric/dataset validation. Handled internal JFR throws are reported separately, not treated as failed parses. With any unavailable comparison, category requires per-failure review.",
+        "jfr_export_status": "MISSING_DUE_DIAGNOSTIC_SHUTDOWN_FAILURE",
+        "jfr_routing_stack_event_count": null,
+        "jfr_routing_exception_classes": null,
+        "original_partial_retained": {
+          "run": "http-v3",
+          "measured_1000_search": 70,
+          "eligible": 999,
+          "unavailable": 1,
+          "partial": true,
+          "provider_attempts": 2000
+        },
+        "residual_risk": "Non-reproduction in finite local cohorts cannot prove zero failure rate, original cause or external LIVE capacity. Requests are correlated; no independent-binomial confidence guarantee."
+      }
     },
     "evidence_paths": [
       "experiments/results/http-v3/searches.csv",
       "experiments/results/http-v4/searches.csv",
       "experiments/results/STUDY-INDEX.json",
-      "tests/reports/phase8/BUG-REGISTER.md"
+      "tests/reports/phase8/BUG-REGISTER.md",
+      "tests/reports/phase8-final-verification/REPORT.md"
     ],
     "limitations": "Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. Observed v3 partial999/1000 remains unresolved P8-001; latency target reported separately, completion/reliability gate NOT_VERIFIED until causal review. Completed v3 scenarios and v4 remaining work have separate run provenance. External LIVE NOT_VERIFIED; no production-capacity claim.",
-    "follow_up": "Original latency target observed PASS;P8-001partialresponse causal/provider-condition evidence unresolved;no zero-failure/externalLIVEclaim or businessrulechange"
+    "follow_up": "MergedPR9/main610d049 conditionally accepted; follow-up finite cohorts do not self-close P8-001. Owner residual-risk decision required; cause UNCONFIRMED."
   },
   {
     "id": "NFR-04",
@@ -199,7 +400,7 @@
     "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
     "evidence": {
       "status": "PASS",
-      "started_at": "2026-12-05T02:24:37.011180+00:00",
+      "started_at": "2026-12-05T18:50:33.668930+00:00",
       "steps": [
         {
           "name": "backend-clean-verify",
@@ -211,8 +412,8 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:24:37.011184+00:00",
-          "ended_at": "2026-12-05T02:25:39.508851+00:00"
+          "started_at": "2026-12-05T18:50:33.668933+00:00",
+          "ended_at": "2026-12-05T18:51:35.103109+00:00"
         },
         {
           "name": "python-demo",
@@ -229,8 +430,8 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:39.508908+00:00",
-          "ended_at": "2026-12-05T02:25:39.626538+00:00"
+          "started_at": "2026-12-05T18:51:35.103167+00:00",
+          "ended_at": "2026-12-05T18:51:35.214753+00:00"
         },
         {
           "name": "python-bootstrap",
@@ -247,40 +448,40 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:39.626564+00:00",
-          "ended_at": "2026-12-05T02:25:42.454115+00:00"
+          "started_at": "2026-12-05T18:51:35.214777+00:00",
+          "ended_at": "2026-12-05T18:51:38.110557+00:00"
         },
         {
           "name": "uml-syntax",
           "command": [
-            "/Users/phattaraphon/Documents/Backhaul_Connect/.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home/bin/java",
+            "<repo>/.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home/bin/java",
             "-Djava.awt.headless=true",
             "-jar",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/.local-tools/downloads/plantuml.jar",
+            "<repo>/.local-tools/downloads/plantuml.jar",
             "-checkonly",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/01-use-case.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/02-domain-model.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/03-domain-class.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/04-matching-class.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/05-application-class.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/06-seq-matching.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/07-seq-submit-booking.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/08-seq-accept-booking.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/09-seq-cancel-booking.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/10-seq-tracking.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/11-activity-matching.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/12-activity-booking.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/13-state-booking.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/14-state-trip.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/15-state-request.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/16-component.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/17-deployment.puml",
-            "/Users/phattaraphon/Documents/Backhaul_Connect/docs/uml/18-erd.puml"
+            "<repo>/docs/uml/01-use-case.puml",
+            "<repo>/docs/uml/02-domain-model.puml",
+            "<repo>/docs/uml/03-domain-class.puml",
+            "<repo>/docs/uml/04-matching-class.puml",
+            "<repo>/docs/uml/05-application-class.puml",
+            "<repo>/docs/uml/06-seq-matching.puml",
+            "<repo>/docs/uml/07-seq-submit-booking.puml",
+            "<repo>/docs/uml/08-seq-accept-booking.puml",
+            "<repo>/docs/uml/09-seq-cancel-booking.puml",
+            "<repo>/docs/uml/10-seq-tracking.puml",
+            "<repo>/docs/uml/11-activity-matching.puml",
+            "<repo>/docs/uml/12-activity-booking.puml",
+            "<repo>/docs/uml/13-state-booking.puml",
+            "<repo>/docs/uml/14-state-trip.puml",
+            "<repo>/docs/uml/15-state-request.puml",
+            "<repo>/docs/uml/16-component.puml",
+            "<repo>/docs/uml/17-deployment.puml",
+            "<repo>/docs/uml/18-erd.puml"
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:42.454157+00:00",
-          "ended_at": "2026-12-05T02:25:43.553135+00:00"
+          "started_at": "2026-12-05T18:51:38.110614+00:00",
+          "ended_at": "2026-12-05T18:51:39.223919+00:00"
         },
         {
           "name": "contracts",
@@ -290,8 +491,8 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:43.553165+00:00",
-          "ended_at": "2026-12-05T02:25:43.681761+00:00"
+          "started_at": "2026-12-05T18:51:39.223956+00:00",
+          "ended_at": "2026-12-05T18:51:39.331588+00:00"
         },
         {
           "name": "backend-runtime-classpath",
@@ -304,8 +505,8 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:43.681785+00:00",
-          "ended_at": "2026-12-05T02:25:44.822664+00:00"
+          "started_at": "2026-12-05T18:51:39.331611+00:00",
+          "ended_at": "2026-12-05T18:51:40.453492+00:00"
         },
         {
           "name": "experiment-tests",
@@ -316,8 +517,8 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:44.822692+00:00",
-          "ended_at": "2026-12-05T02:25:46.482977+00:00"
+          "started_at": "2026-12-05T18:51:40.453516+00:00",
+          "ended_at": "2026-12-05T18:51:42.931059+00:00"
         },
         {
           "name": "frontend-install",
@@ -327,8 +528,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:46.483001+00:00",
-          "ended_at": "2026-12-05T02:25:50.899964+00:00"
+          "started_at": "2026-12-05T18:51:42.931086+00:00",
+          "ended_at": "2026-12-05T18:51:47.425817+00:00"
         },
         {
           "name": "frontend-lint",
@@ -339,8 +540,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:50.900021+00:00",
-          "ended_at": "2026-12-05T02:25:51.794041+00:00"
+          "started_at": "2026-12-05T18:51:47.425869+00:00",
+          "ended_at": "2026-12-05T18:51:48.219676+00:00"
         },
         {
           "name": "frontend-typecheck",
@@ -351,8 +552,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:51.794064+00:00",
-          "ended_at": "2026-12-05T02:25:53.473655+00:00"
+          "started_at": "2026-12-05T18:51:48.219699+00:00",
+          "ended_at": "2026-12-05T18:51:49.846114+00:00"
         },
         {
           "name": "frontend-unit",
@@ -362,8 +563,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:53.473685+00:00",
-          "ended_at": "2026-12-05T02:25:54.957978+00:00"
+          "started_at": "2026-12-05T18:51:49.846146+00:00",
+          "ended_at": "2026-12-05T18:51:51.282909+00:00"
         },
         {
           "name": "frontend-build",
@@ -374,8 +575,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:54.958003+00:00",
-          "ended_at": "2026-12-05T02:25:58.162376+00:00"
+          "started_at": "2026-12-05T18:51:51.282934+00:00",
+          "ended_at": "2026-12-05T18:51:54.380192+00:00"
         },
         {
           "name": "frontend-types",
@@ -389,8 +590,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:58.162399+00:00",
-          "ended_at": "2026-12-05T02:25:58.459907+00:00"
+          "started_at": "2026-12-05T18:51:54.380216+00:00",
+          "ended_at": "2026-12-05T18:51:54.676300+00:00"
         },
         {
           "name": "browser-public",
@@ -405,8 +606,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:25:58.459931+00:00",
-          "ended_at": "2026-12-05T02:26:02.904261+00:00"
+          "started_at": "2026-12-05T18:51:54.676326+00:00",
+          "ended_at": "2026-12-05T18:52:05.650453+00:00"
         },
         {
           "name": "browser-real-backend",
@@ -420,8 +621,8 @@
           ],
           "cwd": "frontend",
           "exit_code": 0,
-          "started_at": "2026-12-05T02:26:02.904288+00:00",
-          "ended_at": "2026-12-05T02:26:29.506463+00:00"
+          "started_at": "2026-12-05T18:52:05.650528+00:00",
+          "ended_at": "2026-12-05T18:52:53.215353+00:00"
         }
       ],
       "retry_count": 0,
@@ -460,8 +661,8 @@
           "skipped": 0
         }
       },
-      "evidence_folder": "tests/reports/phase8/regression-20261205T022437",
-      "ended_at": "2026-12-05T02:26:29.524370+00:00"
+      "evidence_folder": "tests/reports/phase8-final-verification/regression-20261205T185033",
+      "ended_at": "2026-12-05T18:52:53.236031+00:00"
     },
     "evidence_paths": [
       "tests/reports/phase8/regression-summary.json"

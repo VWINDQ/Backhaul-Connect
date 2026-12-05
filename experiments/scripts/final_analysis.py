@@ -122,14 +122,15 @@ def sensitivity_summary():
 
 
 def preservation():
-    paths=subprocess.check_output(['git','ls-tree','-r','--name-only',BASELINE],cwd=ROOT,text=True).splitlines()
+    tree=subprocess.check_output(['git','ls-tree','-r','-z',BASELINE],cwd=ROOT).decode().rstrip('\0').split('\0')
+    blobs={entry.split('\t',1)[1]:entry.split('\t',1)[0].split()[2] for entry in tree}
+    paths=list(blobs)
     protected=[p for p in paths if p.startswith(('backend/','frontend/','.github/workflows/','docs/uml/'))]
     evidence=[p for p in paths if p.startswith(('experiments/results/','experiments/data/')) or (p.startswith('tests/reports/phase8/regression-') and '/regression-' in p and p.count('/')>3) or p in ['experiments/config/experiment-config.json','experiments/config/seeds.json','experiments/java/Evaluation.java','experiments/java/BenchmarkSeed.java','experiments/scripts/generate.py','experiments/scripts/http_evaluation.py']]
-    changed=[]
-    for p in protected+evidence:
-        blob=subprocess.check_output(['git','rev-parse',BASELINE+':'+p],cwd=ROOT,text=True).strip()
-        actual=subprocess.check_output(['git','hash-object',p],cwd=ROOT,text=True).strip()
-        if actual!=blob:changed.append(p)
+    selected=protected+evidence
+    actual=subprocess.check_output(['git','hash-object','--stdin-paths'],cwd=ROOT,text=True,input='\n'.join(selected)+'\n').splitlines()
+    if len(actual)!=len(selected):raise ValueError('Incomplete evidence hash inventory')
+    changed=[p for p,h in zip(selected,actual) if h!=blobs[p]]
     result={'baseline':BASELINE,'protected_application_workflow_uml_files':len(protected),'immutable_evidence_files':len(evidence),'changed_paths':changed,'status':'PASS' if not changed else 'FAIL'}
     dump(REPORT/'preservation-audit.json',result)
     if changed:raise ValueError('Protected source or immutable evidence changed')

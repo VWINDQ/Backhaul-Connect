@@ -12,7 +12,7 @@ import regression
 def sanitize(text):
     # Public copies retain command/results; remove unnecessary workstation identity and home paths.
     text=text.replace(str(ROOT),'<repo>').replace(str(Path.home()),'<user-home>')
-    return re.sub(r'/private/var/folders/[^\s"\x1b<>]+','<temporary-path>',text)
+    return re.sub(r'/(?:private/)?var/folders/[^\s"\x1b<>]+','<temporary-path>',text)
 
 
 def main():

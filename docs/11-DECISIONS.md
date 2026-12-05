@@ -1,5 +1,21 @@
 # Decision Log — Backhaul Connect
 
+<!-- PHASE8-FINAL-VERIFICATION -->
+## Current Phase 8 independent-review follow-up — 2026-12-06
+
+PR #9 merge เข้า main `610d0496562c41f07895f02b23e6c12c85a12f94` แล้ว ตรวจ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) ว่า PASS บน exact merged head จริง ผู้ใช้ยอมรับ Phase 8 แบบ conditional โดยยังรอ P8-001/NFR-03.
+
+วัดเพิ่ม 330 searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม 660,000 provider calls พบ 0 partial responses. Worst measured p95 ของสอง uninstrumented cohorts = 4714.547 ms; NFR-03 latency target **PASS**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ reliability/exit ยัง **NOT_VERIFIED รอ owner ตัดสิน residual risk** ไม่ปิด incident อัตโนมัติ.
+
+S1 sensitivity แยกเพิ่ม 120 runs / 30 datasets / 52,000 requests / 18,955 simulated allocations เก็บ primary 120 runs / 30 datasets / 52,000 requests / 18,979 allocations เดิมครบ พบ v1 baseline แปรตาม request ใน 6,200/6,200 trips. ตรวจ S1 ครบ 5,260,000 pairs ว่าตรึง original distance/duration ต่อ trip และคง signed increments/detours ทั้งสอง model ยังไม่ยืนยัน geographic/road validity.
+
+Full regression รอบใหม่ PASS: Backend 172, Frontend unit 11, real-backend browser 16 + public browser 4, contracts 60, UML 18 ไม่มี failures/errors/skips หรือ hidden retries ในรอบนี้ Coverage: domain 98.77% / matching 96.22%. ตรวจ protected files 345 รายการและ original raw evidence ว่าคงเดิม.
+
+NFR-20 คง **WAIVED for MVP** ผู้เข้าร่วมจริง 0 คน ไม่มี usability PASS. JFR ของ diagnostic cohort ใหม่ export ไม่สำเร็จตอน shutdown จึงไม่มี class/stack evidence ส่วนนั้น แต่เก็บ callback counter snapshot ครบ แก้ future dumpOnExit และตรวจผ่าน lifecycle controls โดยไม่รัน cohort ซ้ำ External LIVE capacity/truck suitability และ P7-007 palette documentation ยังเป็นข้อจำกัด ไม่เริ่ม Phase 9/10, deploy หรือ automatic merge. Current public exports ใช้ symbolic paths; ระบุ paths ใน archive เก่าโดยคง historical evidence เดิม.
+
+Actual report: [final verification](../tests/reports/phase8-final-verification/REPORT.md)
+<!-- /PHASE8-FINAL-VERIFICATION -->
+
 ## MVP-WAIVER-NFR-20-20261205 — approved owner scope exception
 
 วันที่2026-12-05 owner ยืนยัน **“อนุมัติยกเว้น NFR-20 สำหรับ MVP”**. สถานะcurrentMVPของNFR-20เป็น **WAIVED**, ไม่ใช่PASS. คงIDและapprovedbaselinecriterion `>=80% testers complete defined core tasks` และhistoricalevidenceทั้งหมด. Humanstudyไม่เป็นmandatoryMVP/Phase8exitgateในscopeนี้. ไม่มีactualparticipants/results และไม่อ้างว่าautomatedtests/expertreviewแทนhumanusabilityevidenceได้

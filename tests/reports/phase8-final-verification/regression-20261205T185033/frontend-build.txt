@@ -1,0 +1,31 @@
+
+> backhaul-connect-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+(node:50399) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+transforming...
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 1896 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.45 kB │ gzip:   0.29 kB
+dist/assets/leaflet-CIGW-MKW.css   15.61 kB │ gzip:   6.46 kB
+dist/assets/index-hkLjXZ7v.css     17.24 kB │ gzip:   4.71 kB
+dist/assets/PointMap-DMWBFEj_.js    1.02 kB │ gzip:   0.64 kB
+dist/assets/RouteMap-BRi7Bdwi.js    2.31 kB │ gzip:   1.17 kB
+dist/assets/leaflet-C_NEzuRE.js   153.90 kB │ gzip:  44.94 kB
+dist/assets/index-nnsbTz6G.js     466.75 kB │ gzip: 139.60 kB
+✓ built in 1.11s

@@ -1,0 +1,208 @@
+{
+  "model_id": "S1_TRIP_FIXED_ORIGINAL_V1_SIGNED_INCREMENT",
+  "complete_runs": 120,
+  "datasets": 30,
+  "request_observations": 52000,
+  "simulated_allocations": 18955,
+  "original_simulated_allocations": 18979,
+  "route_baselines": {
+    "original_inconsistent_trips": 6200,
+    "trips_assessed": 6200,
+    "route_pairs_audited": 5260000
+  },
+  "per_scale_strategy": [
+    {
+      "scale": "LARGE",
+      "strategy": "BALANCED",
+      "seed_count": 10,
+      "original_mean_success_pct": 39.42,
+      "s1_mean_success_pct": 39.39,
+      "mean_matched_difference": -0.3,
+      "min_matched_difference": -2,
+      "max_matched_difference": 2,
+      "paired_success_difference_pp": -0.030000000000001137,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.10999999999999943,
+        0.049999999999997866
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "LARGE",
+      "strategy": "COST",
+      "seed_count": 10,
+      "original_mean_success_pct": 38.54,
+      "s1_mean_success_pct": 38.51,
+      "mean_matched_difference": -0.3,
+      "min_matched_difference": -2,
+      "max_matched_difference": 3,
+      "paired_success_difference_pp": -0.030000000000000426,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.1200000000000017,
+        0.07000000000000028
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "LARGE",
+      "strategy": "DISTANCE",
+      "seed_count": 10,
+      "original_mean_success_pct": 39.730000000000004,
+      "s1_mean_success_pct": 39.589999999999996,
+      "mean_matched_difference": -1.4,
+      "min_matched_difference": -5,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": -0.1400000000000027,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.25000000000000283,
+        -0.03000000000000398
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "LARGE",
+      "strategy": "FIRST_FEASIBLE",
+      "seed_count": 10,
+      "original_mean_success_pct": 40.89999999999999,
+      "s1_mean_success_pct": 40.8,
+      "mean_matched_difference": -1.0,
+      "min_matched_difference": -3,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": -0.1,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.18000000000000044,
+        -0.019999999999998862
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "MEDIUM",
+      "strategy": "BALANCED",
+      "seed_count": 10,
+      "original_mean_success_pct": 28.32,
+      "s1_mean_success_pct": 28.359999999999996,
+      "mean_matched_difference": 0.1,
+      "min_matched_difference": -1,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": 0.04000000000000057,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.11999999999999993,
+        0.20000000000000107
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "MEDIUM",
+      "strategy": "COST",
+      "seed_count": 10,
+      "original_mean_success_pct": 27.639999999999997,
+      "s1_mean_success_pct": 27.68,
+      "mean_matched_difference": 0.1,
+      "min_matched_difference": -1,
+      "max_matched_difference": 2,
+      "paired_success_difference_pp": 0.04000000000000128,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.15999999999999942,
+        0.28000000000000114
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "MEDIUM",
+      "strategy": "DISTANCE",
+      "seed_count": 10,
+      "original_mean_success_pct": 28.28,
+      "s1_mean_success_pct": 28.28,
+      "mean_matched_difference": 0.0,
+      "min_matched_difference": -1,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": -3.552713678800501e-16,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.19999999999999965,
+        0.19999999999999857
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "MEDIUM",
+      "strategy": "FIRST_FEASIBLE",
+      "seed_count": 10,
+      "original_mean_success_pct": 28.119999999999997,
+      "s1_mean_success_pct": 28.119999999999997,
+      "mean_matched_difference": 0.0,
+      "min_matched_difference": -2,
+      "max_matched_difference": 2,
+      "paired_success_difference_pp": 0.0,
+      "paired_seed_mean_difference_ci95_pp": [
+        -0.2400000000000002,
+        0.2400000000000002
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "SMALL",
+      "strategy": "BALANCED",
+      "seed_count": 10,
+      "original_mean_success_pct": 15.4,
+      "s1_mean_success_pct": 15.6,
+      "mean_matched_difference": 0.1,
+      "min_matched_difference": 0,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": 0.2,
+      "paired_seed_mean_difference_ci95_pp": [
+        0.0,
+        0.6
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "SMALL",
+      "strategy": "COST",
+      "seed_count": 10,
+      "original_mean_success_pct": 15.2,
+      "s1_mean_success_pct": 15.4,
+      "mean_matched_difference": 0.1,
+      "min_matched_difference": 0,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": 0.19999999999999982,
+      "paired_seed_mean_difference_ci95_pp": [
+        0.0,
+        0.5999999999999994
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "SMALL",
+      "strategy": "DISTANCE",
+      "seed_count": 10,
+      "original_mean_success_pct": 15.8,
+      "s1_mean_success_pct": 16.0,
+      "mean_matched_difference": 0.1,
+      "min_matched_difference": 0,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": 0.2,
+      "paired_seed_mean_difference_ci95_pp": [
+        0.0,
+        0.6
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    },
+    {
+      "scale": "SMALL",
+      "strategy": "FIRST_FEASIBLE",
+      "seed_count": 10,
+      "original_mean_success_pct": 15.8,
+      "s1_mean_success_pct": 16.0,
+      "mean_matched_difference": 0.1,
+      "min_matched_difference": 0,
+      "max_matched_difference": 1,
+      "paired_success_difference_pp": 0.19999999999999982,
+      "paired_seed_mean_difference_ci95_pp": [
+        0.0,
+        0.5999999999999994
+      ],
+      "ci_method": "10000pairedseed bootstrap; seed7301; n10 within-scale datasets, not requests/allocations"
+    }
+  ],
+  "interpretation": "S1 fixes per-trip original distance/duration and retains signed increments; changed new total durations affect time feasibility and allocations. This is synthetic sensitivity, not geographic validation or a replacement for120primary runs. Conditional means retain known/null/negative counts and common-request intersections; not independent allocation-level inference."
+}

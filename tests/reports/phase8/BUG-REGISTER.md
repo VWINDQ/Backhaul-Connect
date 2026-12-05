@@ -1,5 +1,13 @@
 # Phase 8 findings and failure history
 
+<!-- PHASE8-FINAL-VERIFICATION -->
+## P8-001 follow-up — 2026-12-06
+
+วัดเพิ่ม 330 searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม 660,000 provider calls พบ 0 partial responses. Worst measured p95 ของสอง uninstrumented cohorts = 4714.547 ms; NFR-03 latency target **PASS**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ reliability/exit ยัง **NOT_VERIFIED รอ owner ตัดสิน residual risk** ไม่ปิด incident อัตโนมัติ.
+
+[Hypothesis/evidence review](../phase8-final-verification/CAUSAL-REVIEW.md). Material production observability/behavior changes require a separate justified decision. Original incident row below is preserved.
+<!-- /PHASE8-FINAL-VERIFICATION -->
+
 Current owner overlay2026-12-05: NFR-20 **WAIVED for MVP**, not PASS;actualhumanN0/no usabilityvalidation. Humanstudy is no longer a mandatory MVP exit gate. P8-001/NFR-03 and independent review remain open. Originalcriterion/history/studykit retained;no production/benchmarkdata changes.
 
 
