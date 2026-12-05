@@ -1,0 +1,13 @@
+# Final evidence audit
+
+Run after HTTP timing completes so regression/analysis CPU does not contaminate measurements. Preserve all actual failed/aborted runs with explicit successors. No application test retries/removal/skip, no publicroutingload.
+
+- Count120COMPLETE dataset/strategy summaries,30differentdatasetchecksums/10seeds/scale,4strategies/dataset,identicalpairroutehash/acrossstrategies,requests=matched+initialNo+consumed,oneallocation/trip/request,allrequestobservationspresent,no negativeallocationcapacity,FFprefixscans<=entering,initially-ineligible cannotallocate.
+- Recompute allmanifestself/TSVhashes. Recorddatasetindex pointingconfig/generator/source/routehashes withoutrewritingfrozeninputmanifests. Same-seedbytecomparisoninunittests;distinctnamespaces/mixedvalidincompatibilities. Preservepairrecipe andexplicitnotgeographicalprovenance.
+- Computation3forks/1440recorded/384warmups;20/100/500/1000enter,500rankedscans500,FFshortcircuitexplicit,GCcounts/flags/units. No warmupsorindividualrequests counted asindependentseedreplicates.
+- FullHTTPcomplete counts100/scenario20/100/500/1000,2providerHTTPcalls/candidate,partialfalse/unavailable0in normal condition;finiteFIXTUREseparate;malformed/intentional409/failed429separate. No publicOSRM/tile requests. TraceIDs only, noauth/session/quotecontents.
+-20actualindependentclients/40roleaccountsattopload;per-level8contemporaneousintegrityqueries plus read-onlystate/auditchain/ownershipcohortaudit;exact1000/2000persistedinitialcounts/storage/EXPLAIN/querydiagnostics. Databasecounterscumulativefromseed/priorruns explicitlylimited;noinventedper-requestpool/lockwaittimings.
+- Descriptives/inferenceatseedlevel;differentcoverage/commonmatchedintersections;null/negativeimpact preserved;customLikertnotSUS;realhumansunavailable=NOT_VERIFIED. GraphsPNG300dpi/SVG,stableSVGrenderhashsalt/Date,source/hashmanifest andregenerationcheck.
+- Existing172backend/11frontendunit/public4/fullrealbackend16/60contracts;Python demo3/bootstrap9,experimenttestsand22Javaassertions;zero failures/errors/skips;domain/matching>=80%;18UMLsyntaxchecksapproveddiagramsunchanged.
+- `git diff baseline -- backend/src backend/pom.xml frontend/src frontend/package* docs/uml` must be empty. RuntimeJar251classes/resources equalbaseline. No runtimeexperimentdependency,security/schema/guard/rulechanges;sourceanalysisandactualchecksconsistent.
+- RecordNFR01–05/20/25individuallyPASS/FAIL/NOT_VERIFIEDwithoriginalthresholds,sample/environment/provenance/limitations. Missingmandatoryhumanorfailedperformanceprevents unconditionalPhase8approval. Preparefocusedcommit/PRplan,ownerindependentreview,nomerge/Phase9/10.

@@ -1,0 +1,4 @@
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	backhaul_trips	NULL	ALL	ix_trip_open_departure	NULL	NULL	NULL	1000	11.11	Using where
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	shipment_requests	NULL	ref	ix_request_shipper_status	ix_request_shipper_status	8	const	100	100.00	Using filesort

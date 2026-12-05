@@ -1,0 +1,18 @@
+test_missing_values_not_zero (test_analysis.AnalysisTest.test_missing_values_not_zero) ... ok
+test_no_observation_stays_missing (test_analysis.AnalysisTest.test_no_observation_stays_missing) ... ok
+test_seed_bootstrap_is_repeatable (test_analysis.AnalysisTest.test_seed_bootstrap_is_repeatable) ... ok
+test_realizations_are_distinct_and_valid (test_generator.GeneratorTest.test_realizations_are_distinct_and_valid) ... ok
+test_refuses_overwrite (test_generator.GeneratorTest.test_refuses_overwrite) ... ok
+test_same_seed_identical_bytes (test_generator.GeneratorTest.test_same_seed_identical_bytes) ... ok
+test_login_initializes_csrf_after_session_rotation (test_http_safety.HttpSafetyTest.test_login_initializes_csrf_after_session_rotation) ... ok
+test_private_credential_file_is_exclusive (test_http_safety.HttpSafetyTest.test_private_credential_file_is_exclusive) ... ok
+test_refuses_existing_database_marker_without_touching_docker (test_http_safety.HttpSafetyTest.test_refuses_existing_database_marker_without_touching_docker) ... ok
+test_duplicate_participant_rejected (test_usability.UsabilityImporterTest.test_duplicate_participant_rejected) ... ok
+test_missing_mandatory_tasks_prevent_success (test_usability.UsabilityImporterTest.test_missing_mandatory_tasks_prevent_success) ... ok
+test_withdrawal_excludes_data_and_preserves_count (test_usability.UsabilityImporterTest.test_withdrawal_excludes_data_and_preserves_count) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.126s
+
+OK
+Evaluation self-tests PASS checks=22

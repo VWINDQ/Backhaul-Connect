@@ -1,0 +1,9 @@
+phase,check,violations,expected,timestamp
+before,nonnegative_capacity,0,0,2026-12-05T01:23:24.926070+00:00
+before,duplicate_active_request,0,0,2026-12-05T01:23:24.967328+00:00
+before,duplicate_confirmed_trip,0,0,2026-12-05T01:23:25.006159+00:00
+before,open_capacity_restored,0,0,2026-12-05T01:23:25.046972+00:00
+before,active_admin,0,0,2026-12-05T01:23:25.087479+00:00
+before,fk_orphans,0,0,2026-12-05T01:23:25.125238+00:00
+before,missing_audit,0,0,2026-12-05T01:23:25.168985+00:00
+before,reserved_state_capacity,0,0,2026-12-05T01:23:25.209457+00:00

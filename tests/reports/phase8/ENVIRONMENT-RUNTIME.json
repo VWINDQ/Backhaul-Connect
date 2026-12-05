@@ -1,0 +1,10 @@
+{
+  "captured_date": "2026-12-05",
+  "host": {"model":"Mac16,12","cpu":"Apple M4","logical_cores":10,"ram_bytes":17179869184,"os":"macOS27.2.1 ARM64","power":"AC configuration lowpowermode0; thermal/energy not measured"},
+  "docker": {"server_version":"29.7.2","logical_cpus":10,"memory_limit_bytes":8319504384,"storage_driver":"overlayfs","os":"linux","architecture":"aarch64"},
+  "java": {"version":"21.0.13.1","runtime":"Temurin21.0.13.1+2-LTS","architecture":"ARM64","experiment_flags":["-Xms512m","-Xmx2048m"]},
+  "mysql": {"image":"mysql:8.4.13.1@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00","server_version":"captured by SQL in final HTTP run","storage":"fresh dedicated named Docker volume; no existing database reset","configuration":"UTC/utf8mb4_bin;performance_schemaON;slowquerythreshold0.05s;read_committed app writes;globalwriteguard unchanged"},
+  "measurement_conditions": "Shared local development machine. Existing Phase7 FIXTURE backend/Docker retained; no concurrent regression or statistical plotting during HTTP measurements. Per-second ps CPU/RSS sampled for owned JVM; sampled maxima are not guaranteed true peaks. Database diagnostic counters include seed/prior benchmark runs and are not exclusive per-request spans.",
+  "acceptance_runtime_integrity": {"retained_fixture_jar_classes_and_resources_equal_baseline":true,"compared_entries":251,"comparison":"SHA256 per BOOT-INF/classes entry;performed before final clean regression"},
+  "privacy": "No credentials/session/CSRF/quote contents in this inventory. Private config under ignored .work, mode0600. No public routing/tile load."
+}

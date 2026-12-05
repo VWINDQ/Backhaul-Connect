@@ -1,0 +1,40 @@
+{
+  "namespaces": {
+    "SMALL": [
+      "SMALL:1001",
+      "SMALL:1002",
+      "SMALL:1003",
+      "SMALL:1004",
+      "SMALL:1005",
+      "SMALL:1006",
+      "SMALL:1007",
+      "SMALL:1008",
+      "SMALL:1009",
+      "SMALL:1010"
+    ],
+    "MEDIUM": [
+      "MEDIUM:1001",
+      "MEDIUM:1002",
+      "MEDIUM:1003",
+      "MEDIUM:1004",
+      "MEDIUM:1005",
+      "MEDIUM:1006",
+      "MEDIUM:1007",
+      "MEDIUM:1008",
+      "MEDIUM:1009",
+      "MEDIUM:1010"
+    ],
+    "LARGE": [
+      "LARGE:1001",
+      "LARGE:1002",
+      "LARGE:1003",
+      "LARGE:1004",
+      "LARGE:1005",
+      "LARGE:1006",
+      "LARGE:1007",
+      "LARGE:1008",
+      "LARGE:1009",
+      "LARGE:1010"
+    ]
+  }
+}

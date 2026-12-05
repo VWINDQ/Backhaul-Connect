@@ -1,0 +1,134 @@
+[
+  {
+    "user_alias": "carrier0",
+    "path": "/api/v1/vehicles",
+    "pages": 1,
+    "actual_items": 61,
+    "mysql_expected_items": 61,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "carrier0",
+    "path": "/api/v1/trips",
+    "pages": 1,
+    "actual_items": 61,
+    "mysql_expected_items": 61,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "carrier0",
+    "path": "/api/v1/trips?status=OPEN",
+    "pages": 1,
+    "actual_items": 50,
+    "mysql_expected_items": 50,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "shipper0",
+    "path": "/api/v1/requests",
+    "pages": 2,
+    "actual_items": 111,
+    "mysql_expected_items": 111,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "shipper0",
+    "path": "/api/v1/requests?status=OPEN",
+    "pages": 1,
+    "actual_items": 100,
+    "mysql_expected_items": 100,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "shipper0",
+    "path": "/api/v1/bookings",
+    "pages": 1,
+    "actual_items": 14,
+    "mysql_expected_items": 14,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "admin",
+    "path": "/api/v1/admin/users",
+    "pages": 1,
+    "actual_items": 41,
+    "mysql_expected_items": 41,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "admin",
+    "path": "/api/v1/admin/trips",
+    "pages": 11,
+    "actual_items": 1047,
+    "mysql_expected_items": 1047,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "admin",
+    "path": "/api/v1/admin/trips?status=COMPLETED",
+    "pages": 1,
+    "actual_items": 47,
+    "mysql_expected_items": 47,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "admin",
+    "path": "/api/v1/admin/requests",
+    "pages": 21,
+    "actual_items": 2047,
+    "mysql_expected_items": 2047,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "admin",
+    "path": "/api/v1/admin/requests?status=COMPLETED",
+    "pages": 1,
+    "actual_items": 47,
+    "mysql_expected_items": 47,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  },
+  {
+    "user_alias": "admin",
+    "path": "/api/v1/admin/bookings",
+    "pages": 1,
+    "actual_items": 50,
+    "mysql_expected_items": 50,
+    "duplicates": 0,
+    "omissions": 0,
+    "wrong_owner_or_filter": 0,
+    "status": "PASS"
+  }
+]

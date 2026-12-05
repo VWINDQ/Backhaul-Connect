@@ -1,5 +1,19 @@
 # Backhaul Connect
 
+## Current status — Phase 8 automated evidence ready (2026-12-05)
+
+Phase 0–7 approved baseline: `42de829c8b47567a5f317f235b9d1891902a2b29` (PR8 merged). At that baseline backend main Actions47395096343 and frontend47395096317(attempt2) passed; the initial frontend build Central429/manual recovery remains historical evidence. Current evaluation branch: `feature/phase8-evaluation`.
+
+Phase8 actual results: **30 reproducible datasets /120 complete allocation runs /52,000 request observations**;3JVMforks with1,440 recorded samples;actual isolated MySQL1,000trips/2,000requests;705 mixed-workload HTTP operations plus36 concurrent full searches with20independent sessions/observedpeak20. Normal workloads had0unexpectedfailures;144contemporaneous integritychecks plus supplementary audits found0violations.15PNG/SVG figure pairs regenerate byte-identically.
+
+Final local regression:172backend,11frontendunit,4public/16fullreal-backendbrowser,60contracts,Python demo3/bootstrap9/experiment12,22Javaevaluationassertions,18UMLchecks PASS;domain98.77%/matching96.22%coverage. No production/frontend/schema/security/rules changes or publicproviderload. Owner-waiver reporting update:targetedexperimenttests14PASS;originalfullregressionreports retained,not rerun.
+
+**Phase8 is not unconditionally approved.** NFR01/02/04/05/25 PASS within the declared local scope. NFR03 latency target was observed passing (worstp95~4.97s), but a preserved999/1000partial response has an unconfirmed cause (P8-001), so full-search readiness remains NOT_VERIFIED. NFR20 **WAIVED for MVP** by explicit owner approval2026-12-05;actualparticipants0,no usabilityPASS. Humanstudy is no longer a mandatory MVP exit gate;optional studykit/history retained. ExternalLIVEcapacity andP7-007palette documentation approval remain explicit limitations.
+
+See [actual report](docs/23-PERFORMANCE-EVALUATION.md),[NFR matrix](tests/reports/phase8/nfr-evaluation.json),[design](docs/22-EXPERIMENTAL-DESIGN.md),[usability materials](docs/24-USABILITY-EVALUATION.md),[reproduction commands](experiments/design/REPRODUCIBILITY.md) and [PR plan](tests/reports/phase8/PR-PLAN.md). Independent owner review required;no automaticmerge/Phase9/10/deployment. Older status sections below are historical snapshots.
+
+## Historical Phase7 snapshot before PR8 merge (preserved)
+
 สถานะล่าสุด 2026-12-05: main `b8ab33558f7eadb39029040cfc00e4777098347a` รวม Phase7 Backend PR#6 และ Frontend PR#7 แล้ว [Frontend main CI47379833563](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833563) ผ่าน รวม16 real-backend browser cases แต่ [Backend main CI47379833621](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47379833621) ล้มก่อน compilation/tests เพราะ Maven Central HTTP429 ขณะโหลด parent POM ไม่ใช่ observed application test failure. กำลังแก้เฉพาะ cache/CI บน `fix/phase7-ci-reliability`; **Phase7 ยังไม่ fully approved** จน owner merge fix และตรวจทั้ง backend/frontend checks บน merged main ผ่าน ดู [CI recovery report](tests/reports/phase7-ci-reliability/REPORT.md)
 
 Local Phase7: backend172/172 (171เดิม+AC40เพิ่ม1),contracts60/60,domain98.77%/matching96.22%,frontend11unit tests/build/lint/types ผ่าน ActualChrome/Chromium/WebKit full16/16 ก่อน Impact follow-up;เฉพาะ Impact ที่เปลี่ยนผ่าน Chrome/WebKit2/2 และ latest remote Chromium16/16 ผ่านทั้งPush/PR ไม่มีskip/retry. API42operations,realMySQL concurrency/rollback และ boundedLIVE geometry6callsผ่าน;ไม่ใช่ performance/capacity/real-world savings evidence ดู [System integration](docs/20-SYSTEM-INTEGRATION.md),[AC01–76 matrix](docs/21-SYSTEM-ACCEPTANCE-TRACEABILITY.md),[actual report](tests/reports/phase7/REPORT.md)

@@ -1,0 +1,15 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.backhaulconnect:backend >---------------------
+[INFO] Building backend 0.0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.10.0:build-classpath (default-cli) @ backend ---
+[INFO] Wrote classpath file '/Users/phattaraphon/Documents/Backhaul_Connect/backend/target/phase8-classpath.txt'.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.573 s
+[INFO] Finished at: 2026-12-05T02:25:44Z
+[INFO] ------------------------------------------------------------------------

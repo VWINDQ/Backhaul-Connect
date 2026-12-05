@@ -1,0 +1,26 @@
+{
+  "clock": "2030-01-01T00:00:00Z",
+  "dataset_id": "SMALL-1002",
+  "dataset_sha256": "3b0535213a952a7516875b5fd3d90aee814885fcd1f3ef740c1d10922ebdb7a3",
+  "distribution": {
+    "cargo": {
+      "AGRICULTURAL": 1,
+      "GENERAL": 19
+    },
+    "deliberate_overweight_requests": 2,
+    "missing_baselines": 10,
+    "tight_windows": 7
+  },
+  "generator_version": "1.0.0",
+  "request_sha256": "21a80b10de1114ae51ec7cb9a1e367759981b77d41cab819a90f7d0e164cb608",
+  "requests": 50,
+  "route_provenance": "SYNTHETIC_ROUTE_METRICS",
+  "route_recipe": "v1: mix64(seed*1000003+tripId*10007+requestId*97); unsigned-shift xor/multiply SplitMix64; floorMod; original=100+floorMod(h,200000)/1000; new=original+floorMod(mix64(h),70000)/1000-5; travel=new*60sec; legs=10%,50%,40%; no road claim",
+  "scale": "SMALL",
+  "schedule": "2030-01-08T00:00:00Z",
+  "seed": 1002,
+  "synthetic_only": true,
+  "trip_sha256": "64de78b64a283e6eabc46649c61cb9430155ae577c0984cb893073e9ae2531ae",
+  "trips": 20,
+  "unique_vehicle_per_trip": true
+}

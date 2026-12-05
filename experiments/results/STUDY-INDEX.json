@@ -1,0 +1,18 @@
+{
+  "primary_allocation": "allocation-v1",
+  "primary_computation": "computation-v1",
+  "http_completed_scenarios": {
+    "login": "http-v3",
+    "matching-20-measured": "http-v3",
+    "matching-100-measured": "http-v3",
+    "matching-500-measured": "http-v3"
+  },
+  "http_remaining_run": "http-v4",
+  "http_remaining_scenario_set": "remaining-after-http-v3",
+  "retained_failures": [
+    {"run":"http-v1","reason":"Shared-IP auth quota exhausted; explicit corrected pacing"},
+    {"run":"http-v2","reason":"Explicitly interrupted to correct independently confirmed diagnostic SQL column bug; partial observations preserved"},
+    {"run":"http-v3","reason":"1000candidate response999eligible/1routingUnavailable/partialtrue; provider logged200 for2000calls; cause UNCONFIRMED; trace418df21e-6f2b-4aaa-a3ee-9904ab1a22a7 is preceding success, failed-partial trace c1dfc0b6-21fe-49da-9354-c91925c38335"}
+  ],
+  "interpretation": "Completed v3 scenarios remain valid declared observations; v3 partial1000 rows remain failure evidence and in latency/reliability summaries. v4 supplements remaining scenarios, never replaces or hides v3 partial response. No application source/config safety/rules changes; NFR03 completion/reliability gate remains open pending investigation."
+}

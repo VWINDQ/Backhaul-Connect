@@ -1,0 +1,48 @@
+status	COUNT(*)
+COMPLETED	47
+OPEN	1000
+status	COUNT(*)
+COMPLETED	47
+OPEN	2000
+status	COUNT(*)
+CANCELLED	1
+DELIVERED	47
+event_name	COUNT_STAR	SUM_TIMER_WAIT
+wait/lock/table/sql/handler	71569	30124360860
+wait/lock/metadata/sql/mdl	1	2929288395
+wait/synch/mutex/pfs/LOCK_pfs_share_list	0	0
+wait/synch/mutex/pfs/LOCK_pfs_logging_callback	0	0
+wait/synch/mutex/pfs/LOCK_pfs_tracing_callback	0	0
+wait/synch/mutex/sql/TC_LOG_MMAP::LOCK_tc	0	0
+wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit	0	0
+wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue	0	0
+wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done	0	0
+wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue	0	0
+DIGEST_TEXT	COUNT_STAR	SUM_TIMER_WAIT	SUM_ROWS_EXAMINED	SUM_ROWS_SENT
+SELECT `id` FROM `business_write_guard` WHERE `id` = ? FOR UPDATE	4674	10439633009000	4674	4674
+SELECT `candidate` . * FROM `backhaul_trips` `candidate` JOIN `vehicles` `vehicle` ON `vehicle` . `id` = `candidate` . `vehicle_id` JOIN `users` `carrier` ON `carrier` . `id` = `vehicle` . `owner_id` WHERE `candidate` . `status` = ? AND `candidate` . `departure_at` > ? AND `vehicle` . `active` = TRUE AND `carrier` . `status` = ? AND `carrier` . `role` = ? AND NOT EXISTS ( SELECT ? FROM `bookings` `booking` WHERE `booking` . `trip_id` = `candidate` . `id` AND `booking` . `status` IN (...) ) AND NOT EXISTS ( SELECT ? FROM `backhaul_trips` `busy` WHERE `busy` . `vehicle_id` = `candidate` . `vehicle_id` AND ( `candidate` . `id` IS NULL OR `busy` . `id` != `candidate` . `id` ) AND ( ( `busy` . `status` IN (...) AND `busy` . `departure_at` < `candidate` . `latest_arrival_at` AND `busy` . `latest_arrival_at` > `candidate` . `departure_at` AND ( `busy` . `status` != ? OR `busy` . `departure_at` > ? ) ) OR ( `busy` . `status` IN (...) AND `busy` . `latest_arrival_at` <= ? ) ) ) AND `candidate` . `remaining_weight_kg` >= ? AND `candidate` . `remaining_volume_m3` >= ? AND EXISTS (	1624	8842868515000	5158984	614800
+SELECT COUNT ( * ) FROM `backhaul_trips` `candidate` JOIN `vehicles` `vehicle` ON `vehicle` . `id` = `candidate` . `vehicle_id` JOIN `users` `carrier` ON `carrier` . `id` = `vehicle` . `owner_id` WHERE `candidate` . `status` = ? AND `candidate` . `departure_at` > ? AND `vehicle` . `active` = TRUE AND `carrier` . `status` = ? AND `carrier` . `role` = ? AND NOT EXISTS ( SELECT ? FROM `bookings` `booking` WHERE `booking` . `trip_id` = `candidate` . `id` AND `booking` . `status` IN (...) ) AND NOT EXISTS ( SELECT ? FROM `backhaul_trips` `busy` WHERE `busy` . `vehicle_id` = `candidate` . `vehicle_id` AND ( `candidate` . `id` IS NULL OR `busy` . `id` != `candidate` . `id` ) AND ( ( `busy` . `status` IN (...) AND `busy` . `departure_at` < `candidate` . `latest_arrival_at` AND `busy` . `latest_arrival_at` > `candidate` . `departure_at` AND ( `busy` . `status` != ? OR `busy` . `departure_at` > ? ) ) OR ( `busy` . `status` IN (...) AND `busy` . `latest_arrival_at` <= ? ) ) )	1624	5370764638000	4938584	1624
+SELECT DISTINCTROW `vje1_0` . `id` , `vje1_0` . `active` , `c1_0` . `vehicle_id` , `c1_0` . `category` , `vje1_0` . `content_revision` , `vje1_0` . `created_at` , `vje1_0` . `license_plate` , `vje1_0` . `max_volume_m3` , `vje1_0` . `max_weight_kg` , `vje1_0` . `owner_id` , `vje1_0` . `row_version` , `vje1_0` . `updated_at` , `vje1_0` . `vehicle_type` FROM `vehicles` `vje1_0` LEFT JOIN `vehicle_cargo_categories` `c1_0` ON `vje1_0` . `id` = `c1_0` . `vehicle_id` WHERE `vje1_0` . `id` IN (...)	2288	3198607190000	2406688	1229888
+COMMIT	10825	2635771040000	0	0
+SELECT `uje1_0` . `id` , `uje1_0` . `created_at` , `uje1_0` . `email` , `uje1_0` . `name` , `uje1_0` . `password_hash` , `uje1_0` . `phone` , `uje1_0` . `role` , `uje1_0` . `row_version` , `uje1_0` . `status` , `uje1_0` . `updated_at` FROM `users` `uje1_0` WHERE `uje1_0` . `email` = ?	13822	1664354135000	13786	13787
+SET `autocommit` = ?	21684	586132708000	0	0
+SELECT `rje1_0` . `id` , `rje1_0` . `budget_thb` , `rje1_0` . `cargo_category` , `rje1_0` . `cargo_name` , `rje1_0` . `cargo_volume_m3` , `rje1_0` . `cargo_weight_kg` , `rje1_0` . `content_revision` , `rje1_0` . `created_at` , `rje1_0` . `delivery_deadline_at` , `rje1_0` . `dropoff_label` , `rje1_0` . `dropoff_lat` , `rje1_0` . `dropoff_lon` , `rje1_0` . `earliest_pickup_at` , `rje1_0` . `latest_pickup_at` , `rje1_0` . `max_detour_km` , `rje1_0` . `pickup_label` , `rje1_0` . `pickup_lat` , `rje1_0` . `pickup_lon` , `rje1_0` . `row_version` , `rje1_0` . `shipper_id` , `rje1_0` . `status` , `rje1_0` . `updated_at` FROM `shipment_requests` `rje1_0` WHERE `rje1_0` . `id` = ?	3345	556659521000	3352	3353
+SELECT COUNT ( * ) FROM `bookings` WHERE `request_id` = ? AND STATUS IN (...)	1946	464780098000	70	1954
+SELECT `uje1_0` . `id` , `uje1_0` . `created_at` , `uje1_0` . `email` , `uje1_0` . `name` , `uje1_0` . `password_hash` , `uje1_0` . `phone` , `uje1_0` . `role` , `uje1_0` . `row_version` , `uje1_0` . `status` , `uje1_0` . `updated_at` FROM `users` `uje1_0` WHERE `uje1_0` . `id` IN (...)	1909	295799642000	66869	32765
+SET SESSION TRANSACTION READ ONLY	6125	287144261000	0	0
+SELECT @@SESSION . `transaction_isolation`	6965	222427281000	6969	6969
+SELECT `candidate` . * FROM `backhaul_trips` `candidate` JOIN `vehicles` `vehicle` ON `vehicle` . `id` = `candidate` . `vehicle_id` JOIN `users` `carrier` ON `carrier` . `id` = `vehicle` . `owner_id` WHERE `candidate` . `status` = ? AND `candidate` . `departure_at` > ? AND `vehicle` . `active` = TRUE AND `carrier` . `status` = ? AND `carrier` . `role` = ? AND NOT EXISTS ( SELECT ? FROM `bookings` `booking` WHERE `booking` . `trip_id` = `candidate` . `id` AND `booking` . `status` IN (...) ) AND NOT EXISTS ( SELECT ? FROM `backhaul_trips` `busy` WHERE `busy` . `vehicle_id` = `candidate` . `vehicle_id` AND ( `candidate` . `id` IS NULL OR `busy` . `id` != `candidate` . `id` ) AND ( ( `busy` . `status` IN (...) AND `busy` . `departure_at` < `candidate` . `latest_arrival_at` AND `busy` . `latest_arrival_at` > `candidate` . `departure_at` AND ( `busy` . `status` != ? OR `busy` . `departure_at` > ? ) ) OR ( `busy` . `status` IN (...) AND `busy` . `latest_arrival_at` <= ? ) ) ) AND `candidate` . `id` = ? AND `candidate` . `remaining_weight_kg` >= ? AND `candidate` .	284	187409383000	319	284
+SET SESSION TRANSACTION READ WRITE	6124	180828092000	0	0
+SELECT COUNT ( * ) FROM `backhaul_trips` `busy` CROSS JOIN ( SELECT ? AS `vehicle_id` , ? AS `departure_at` , ? AS `latest_arrival_at` , CAST ( ? AS SIGNED ) AS `id` ) `candidate` WHERE `busy` . `vehicle_id` = `candidate` . `vehicle_id` AND ( `candidate` . `id` IS NULL OR `busy` . `id` != `candidate` . `id` ) AND ( ( `busy` . `status` IN (...) AND `busy` . `departure_at` < `candidate` . `latest_arrival_at` AND `busy` . `latest_arrival_at` > `candidate` . `departure_at` AND ( `busy` . `status` != ? OR `busy` . `departure_at` > ? ) ) OR ( `busy` . `status` IN (...) AND `busy` . `latest_arrival_at` <= ? ) )	1240	143573669000	1433	1240
+INSERT INTO `shipment_requests` ( `budget_thb` , `cargo_category` , `cargo_name` , `cargo_volume_m3` , `cargo_weight_kg` , `content_revision` , `created_at` , `delivery_deadline_at` , `dropoff_label` , `dropoff_lat` , `dropoff_lon` , `earliest_pickup_at` , `latest_pickup_at` , `max_detour_km` , `pickup_label` , `pickup_lat` , `pickup_lon` , `row_version` , `shipper_id` , STATUS , `updated_at` ) VALUES (...)	2047	127174132000	0	0
+SELECT `vje1_0` . `id` , `vje1_0` . `active` , `c1_0` . `vehicle_id` , `c1_0` . `category` , `vje1_0` . `content_revision` , `vje1_0` . `created_at` , `vje1_0` . `license_plate` , `vje1_0` . `max_volume_m3` , `vje1_0` . `max_weight_kg` , `vje1_0` . `owner_id` , `vje1_0` . `row_version` , `vje1_0` . `updated_at` , `vje1_0` . `vehicle_type` FROM `vehicles` `vje1_0` LEFT JOIN `vehicle_cargo_categories` `c1_0` ON `vje1_0` . `id` = `c1_0` . `vehicle_id` WHERE `vje1_0` . `id` = ?	1461	93302172000	2687	2687
+INSERT INTO `backhaul_trips` ( `advertised_volume_m3` , `advertised_weight_kg` , `base_price_thb` , `content_revision` , `created_at` , `departure_at` , `destination_label` , `destination_lat` , `destination_lon` , `detour_rate_thb_per_km` , `latest_arrival_at` , `max_detour_km` , `origin_label` , `origin_lat` , `origin_lon` , `original_load_volume_m3` , `original_load_weight_kg` , `remaining_volume_m3` , `remaining_weight_kg` , `row_version` , STATUS , `updated_at` , `vehicle_id` , `vehicle_max_volume_snapshot` , `vehicle_max_weight_snapshot` ) VALUES (...)	1047	92165195000	0	0
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ	2281	80076513000	0	0
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED	2332	74665209000	0	0
+Variable_name	Value
+Innodb_row_lock_time	10278
+Innodb_row_lock_waits	401
+Questions	105527
+Slow_queries	16
+Threads_connected	11
+Threads_running	2

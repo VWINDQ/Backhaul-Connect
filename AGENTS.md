@@ -1,5 +1,15 @@
 # AGENTS.md — Backhaul Connect
 
+## Current MVP scope overlay — owner approval 2026-12-05
+
+NFR-20 is **WAIVED for MVP**, by explicit instruction “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. Human usability is not a mandatory MVP exit gate; original ID/target/history are retained. Actual participants remain0; no usability PASS, score or completion rate is claimed. P8-001/NFR-03 and independent review remain open; no Phase9/10/deployment/merge authorization. See [MVP waiver](experiments/design/MVP-WAIVER.md).
+
+
+## Current authority overlay — Phase 8 (2026-12-05)
+
+Owner explicitly approves Phase0–7 baseline `42de829c8b47567a5f317f235b9d1891902a2b29` and authorizes sequential8.0–8.8 on `feature/phase8-evaluation`. This supersedes older phase/branch restrictions below only for this approved scope. Follow frozen experiments/design and original NFR thresholds. Evaluation infrastructure only; preserve production rules/security/schema/frontend and all tests. No public OSRM/tile load, fabricated humans/results, automatic merge, Phase9/10 or deployment. Material runtime/rule changes need separate approval. NFR20 is owner-waived for MVP only; retain zero-participant evidence and original requirement. Other NFRs/P8-001/review unchanged. Historical approval statements below remain historical.
+
+
 ## Phase7 final CI recovery authorization — 2026-12-05
 
 User authorizes focused fix/phase7-ci-reliability from mergedmainb8ab335:dependency caching at actual .local-tools/m2,full172/11/16/60 regression,current-state/incident documentation,focusedPR/exactheadCI and owner-controlled merge followed by mainbackend/frontendCI verification.No automatic merge,testretries,versiondowngrade,untrustedmirror,frontendredesign,Phase8or deployment.Phase7 fullapproval remains pending until merged main checks pass. This supersedes earlier branch/gate snapshots below.

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "decision_id": "MVP-WAIVER-NFR-20-20261205",
+  "scope": "MVP",
+  "nfr20_status": "WAIVED",
+  "original_target_retained": true,
+  "usability_validated": false,
+  "actual_participants": 0,
+  "python_experiment_tests": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0
+  },
+  "other_nfr_rows_unchanged": true,
+  "p8_001_still_open": true,
+  "raw_measurement_hashes_unchanged": true,
+  "frozen_config_and_datasets_unchanged": true,
+  "application_frontend_dependencies_uml_unchanged": true,
+  "historical_pre_waiver_reports": "tests/reports/phase8/history/pre-nfr20-waiver-af889ae9",
+  "historical_regression_reports": "preserved;notrerun or relabeled",
+  "chart_regeneration": {
+    "png": 15,
+    "svg": 15,
+    "byte_identical": true,
+    "changed_figures": [
+      12,
+      13,
+      14
+    ],
+    "visual_review": "CurrentNFRtableWAIVED;humanfiguresstateMVPwaiver/zeroactualparticipants/nousabilityPASS"
+  },
+  "full_backend_frontend_regression_rerun": false,
+  "reason": "Only authorized MVP scope/reporting logic/docs changed; targeted14tests/status/hash/regeneration/linkchecks sufficient."
+}

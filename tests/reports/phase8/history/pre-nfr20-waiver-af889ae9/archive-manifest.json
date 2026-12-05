@@ -1,0 +1,63 @@
+{
+  "source_commit": "af889ae9e90e81762cf5757d03537f2f37633369",
+  "purpose": "Historical pre-waiver reporting; no measured evidence changed",
+  "files": [
+    {
+      "path": "docs/23-PERFORMANCE-EVALUATION.md",
+      "sha256": "5dbeff44bfdb3c6b37ce5a31de9f72e557c49417ebcb821a5f3cbe521fa01297"
+    },
+    {
+      "path": "docs/24-USABILITY-EVALUATION.md",
+      "sha256": "5d25c9763b33ce3d396b9845008b584fe29df029550b12c7cf33735d3a0f7975"
+    },
+    {
+      "path": "experiments/analysis/nfr-evaluation.json",
+      "sha256": "bd5a79cd58ddd1873969f25f2a2569dbb1ca42253dfd01b12f0d30f213f493dc"
+    },
+    {
+      "path": "experiments/analysis/chart-manifest.json",
+      "sha256": "da3c3d57d2dab044fd8429c96f7ecf80a3e6d3418d13cf667eb0287baa6bd157"
+    },
+    {
+      "path": "tests/reports/phase8/nfr-evaluation.json",
+      "sha256": "bd5a79cd58ddd1873969f25f2a2569dbb1ca42253dfd01b12f0d30f213f493dc"
+    },
+    {
+      "path": "tests/reports/phase8/verification-summary.json",
+      "sha256": "d5385acd0f0e029151eaff610d9fe6f639c1ed93b4be10be545be14ca6de9e70"
+    },
+    {
+      "path": "tests/reports/phase8/REPORT.md",
+      "sha256": "5cec699a692f6de71529c8c7e5ed819767c5af148350c969740b5f4f72e9c658"
+    },
+    {
+      "path": "tests/reports/phase8/chart-validation.json",
+      "sha256": "e1376d7118b758755ede17b8cb780a622ab3fc08c689a201e197c67d34fa8a6b"
+    },
+    {
+      "path": "experiments/charts/12-nfr-status.png",
+      "sha256": "66ee0d59f35ac200308d755150da42a95abad7f9df3059cc564dc2f879b21e0e"
+    },
+    {
+      "path": "experiments/charts/12-nfr-status.svg",
+      "sha256": "da6218dfae6b04baf286180405f85f63a281d07cb4f16bc804650ef32c440e50"
+    },
+    {
+      "path": "experiments/charts/13-usability-completion.png",
+      "sha256": "c50b296ee21564444516108c7867858c8b97710c48be2a5389fc02ee7c50a914"
+    },
+    {
+      "path": "experiments/charts/13-usability-completion.svg",
+      "sha256": "c6e1b8f17f9aad9c5b13329d06509dc8a3e201a99ec6f7d6367b2362f3213b21"
+    },
+    {
+      "path": "experiments/charts/14-usability-questionnaire.png",
+      "sha256": "fe74087daed3eae95a612b38ba8b530635b411c35005cc67d48492a167b2a12d"
+    },
+    {
+      "path": "experiments/charts/14-usability-questionnaire.svg",
+      "sha256": "2154390ba52d4323c1109fe9b20945207581d13bc11908f5007a70069233a8cc"
+    }
+  ],
+  "link_resolution": "Byte-preserved historical Markdown snapshots retain original relative links;resolve in source_commit checkout. This archive is not a standalone copy of every linked repository artifact."
+}

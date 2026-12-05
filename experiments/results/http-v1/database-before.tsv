@@ -1,0 +1,17 @@
+metric	n
+trips	1000
+requests	2000
+VERSION()
+8.4.13
+role	status	COUNT(*)
+CARRIER	ACTIVE	20
+SHIPPER	ACTIVE	20
+ADMINISTRATOR	ACTIVE	1
+status	COUNT(*)
+OPEN	1000
+status	COUNT(*)
+OPEN	2000
+@@transaction_isolation	@@innodb_buffer_pool_size	@@max_connections
+REPEATABLE-READ	134217728	151
+storage_bytes
+901120

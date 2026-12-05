@@ -1,4 +1,7 @@
 # Test & Evaluation Plan
+
+> Owner-approved MVP exception2026-12-05: only NFR-20 human usability is WAIVED for MVP, not PASS. Original rows/targets below remain for historical traceability. NFR-18/19/21, functional/security/browser tests and all other criteria remain unchanged. See [waiver decision](11-DECISIONS.md) and [MVP scope overlay](../experiments/design/MVP-WAIVER.md).
+
 Phase 3 approved verification design; no tests executed. AC-01–76 in 04 remain authoritative. Each milestone maps test files/results to AC IDs; record environment, dates, commands, pass/fail, coverage and known gaps.
 
 | Suite | Coverage | Method |

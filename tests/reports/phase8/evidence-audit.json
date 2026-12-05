@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "primary_complete_runs": 120,
+  "distinct_datasets": 30,
+  "request_observations": 52000,
+  "allocations": 18979,
+  "recorded_computation_samples": 1440,
+  "warmup_computation_samples": 384,
+  "production_source_and_uml_diff": "EMPTY",
+  "allocation_price_capacity_detour_null_invariants": "PASS",
+  "route_hash_identical_across_four_strategies": "PASS",
+  "manifest_and_tsv_checksums": "PASS",
+  "scope": "Arithmetic/provenance/count/scope audit. Actual policy/scoring executed in Java; no Python reimplementation used for algorithm outcomes."
+}

@@ -1,5 +1,8 @@
 # Backhaul Connect — Software Requirements Specification (SRS)
 
+> MVP scope exception approved2026-12-05: **NFR-20 WAIVED for MVP**, per owner “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. Original requirement row/ID/target below remain unchanged for traceability; no human usability PASS is claimed. See [Decision Log](11-DECISIONS.md) and [waiver](../experiments/design/MVP-WAIVER.md). All other requirements remain applicable.
+
+
 **Phase 1 | Approved | Version 1.0 | MVP requirements baseline**
 
 ถอดและจัดระเบียบจาก Phase 1 ที่ได้รับอนุมัติ: 50 FR, 26 NFR, 22 US, 6 actors, 17 page requirements. Business Rules และ Acceptance Criteria แยกไว้ใน `03-BUSINESS-RULES.md` และ `04-ACCEPTANCE-CRITERIA.md`. Phase 2 DR-07–12 และ Phase 3 DD-01–09 อนุมัติแล้ว; ดู 11-DECISIONS.md และ technical clarifications ใน 12-PHASE4-CONTRACTS.md. ไม่ใช่ implementation หรือผลทดสอบ.

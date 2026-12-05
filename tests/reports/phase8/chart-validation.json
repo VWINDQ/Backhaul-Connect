@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "figures": 15,
+  "png": 15,
+  "svg": 15,
+  "dpi": 300,
+  "byte_identical_regeneration": true,
+  "files_compared": 30,
+  "visual_review": "All15figures inspected in two contact sheets; fullsearch figure individually reviewed. Labels/units/N/CI/coverage/negative/null/evidence-gap captions visible. No overlapping duplicate run bars;fixedsourcewrapping,stableSVGhashsalt/noDate andlocalignoredfontcache.",
+  "observations_unchanged": true,
+  "owner_waiver_overlay": "NFR20WAIVEDforMVP2026-12-05;onlyfigures12\u201314changed,15pairsregeneratebyteidentically"
+}

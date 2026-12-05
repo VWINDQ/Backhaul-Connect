@@ -1,3 +1,57 @@
+# NFR-20 owner waiver for MVP — 2026-12-05
+
+ผู้ใช้อนุมัติชัดเจน “อนุมัติยกเว้น NFR-20 สำหรับ MVP”. บันทึก MVP-WAIVER-NFR-20-20261205 และ separate machine-readable approval overlay;NFR20=WAIVED เฉพาะMVP ไม่ใช่PASS. คงID/เกณฑ์เดิม>=80%และfrozenexperimentconfig/rawdata/testhistory. Actualhumans0,ไม่มีcompletionrate/questionnairescore/usabilityvalidation. เก็บstudykitเป็นoptionalfuturework. Humanstudyไม่ใช่mandatoryMVPgateอีกต่อไป
+
+ปรับcurrentNFR/report/usabilityCLI/generator/figures12–14/README/PLAN/decisionoverlay/PRhandoffให้consistent;สำรองpre-waiverreportsและaffectedfiguresจากaf889ae9ใต้tests/reports/phase8/history. ไม่รันbenchmarkหรือbackend/frontendregressionซ้ำเพราะproduction/data/dependenciesไม่เปลี่ยน;ตรวจreportgeneration/waiverpolicy/JSON/hash consistencyแบบtargeted. Targetedexperimenttests14/14PASS;otherNFRrows/rawhashes/frozenconfig/applicationdiffunchanged;15figurepairsregeneratebyte-identically;affectedfigures12–14visuallyreviewed;linksPASS. ผลจริงในwaiver-validation.json
+
+ยังไม่ประกาศPhase8fullyapproved: P8-001/NFR03readinessและindependentreviewยังopen. ไม่ยกเว้นperformance/business/securityrequirementsอื่น;ไม่push/merge/deployหรือเริ่มPhase9/10จากwaiverนี้. บันทึกด้านล่างเป็นhistoricalpre-waiverstate
+
+# Phase8 automated evidence ready for independent review — 2026-12-05
+
+ดำเนิน8.0–8.8ส่วนautomatedครบตามscope;ยังไม่ประกาศPhase8fullyapproved.30datasets/120completeprimaryruns/52000requestobservations/18979allocations. All90inputfilesregeneratedbyte-identically. ActualJava FF/productionpolicy/strategies/ranking/state reused;3forks1440measured/384warmups. No seed/weight/rule tuning afterresults
+
+ActualownedMySQL1000trips/2000requests;fullsearch20/100/500each100samples(v3),1000v3N70includingonepartial+v4N100;allnegativeevidencepreserved.705normalmixedHTTPops+36supplementalfullsearches,20actualindependentShippersessions/observedpeak20,144contemporaneousintegritychecks0violations. FiniteFIXTURE110searches,concurrentaccept200/409/exactrelease/adminself409,pagination12scenarios,50persistedbookingstate/auditchain/ownershipchecksPASS. SeparateJFR5000comparisons0unavailabledoesnotresolvev3P8-001;no confirmedrootcauseorproductionfix
+
+Complete `python3 experiments/run.py regression` PASS:backendcleanverify172(0failure/error/skip),contracts60,Python demo3/bootstrap9/experiment12,Javaevaluation22,UML18,frontendnpmci/lint/typecheck/unit11/build/generatedtypes/public4/fullrealbackend16(0unexpected/flaky/skip). Domain482/488=98.7705%,matching280/291=96.2199%. LatesttargetedexperimenttestsagainPASSafterreport/CLIvalidationupdates;noapplicationchangesrequiringanotherfullapplicationrun
+
+`export`,`analyze`,`audit`,`nfr`,`charts`executedจริง.15PNG300dpi+15SVG inspected;all30figurefilesregeneratebyte-identically. Charts/reportretainconditionalcoverage/commonmatchedcomparisons,negativehypotheticalCO2,nullbaselines,smallN/JIT/placeholdergeography/controlledproviderlimits. Source/raw/chart/manifesthashes and23-sectionactualreportcreated. Privatecredentials/humanrawnotcommitted;no publicOSRM/tileload
+
+NFR01/02/04/05/25PASSscoped;NFR03observedlatencytargetPASS(worstp954966.422ms)butfull-searchreadinessNOT_VERIFIEDpendingP8-001causal/providerreview;NFR20NOT_VERIFIED(actualhumans0,owneraskedpreparematerials). Thai studykitready. P7-007paletteownerdecision/externalLIVEcapacityremainlimits. No frontend/production/schema/security/guard/rule/UMLchanges;Phase9/10/deployment/mergeยังไม่ทำ. Focusedcommits/PRplanprepared;publicationrequiresownerdecision;Phase8approvalstillindependentreview/opengates
+
+Actualevidence:docs22–24,tests/reports/phase8/REPORT.md/verification-summary.json/regression-summary.json/evidence-audit.json/chart-validation.json/dataset-reproduction.json/BUG-REGISTER.md andexperiments/results/analysis/charts. Historicalreports/snapshotsbelowpreserved
+
+# Phase8.5 automated observations complete / 8.7 analysis — 2026-12-05
+
+Actual1000/2000MySQLdataset verified. v4COMPLETE:1000candidate110searches(100measured)0partial/unavailable,RESTprimary100samples/endpoint,705normalHTTPoperationsat1/5/10/20clients0unexpectedfailures,80contemporaneousinvariants0violations. v3completed20/100/500each100samplesretained;onev3partial1000search999/unavailable1/causeUNCONFIRMEDstillopenP8-001 ไม่ลบfailure. finiteFIXTURE110searches/concurrentaccept200-409/exactrelease/selfsuspend409/pagination12scenariosPASS.50persistedbookingchains/ownership/coupledstates0mismatch
+
+SeparateactualroutingadapterJFRprobe5000comparisons/10000localHTTPcalls0unavailable ไม่reproduceP8-001;handledinternalexceptioncountsไม่ใช่confirmedcause. Supplementalactualfullsearch1/5/10/20distinctsessions36searches:measuredpeak20operations,64additionalinvariants0violations. No production/frontend/schema/security/rules/UML changes;ไม่มีpublicproviderload
+
+8.6Thai materialsพร้อม;actualhumans0/NFR20NOT_VERIFIEDตามownerresponse. 8.7export/seed-levelpairedanalysis/evidenceauditPASS:120runs/30datasets/52000requests/18979allocations;3forks1440measured384warmups;allinput/routehash/arithmetic/stateisolation/productiondiffchecksPASS. PreliminaryNFR01p95worst216.218ms,NFR02at500worstforkp953.855ms,NFR03observedlatencyworst4966.422ms(targetlatencyPASSแต่reliability/providerfindingยังNOT_VERIFIED);NFR04/05PASSscoped. Charts/finalregression/coverage/report8.8กำลังทำ;ไม่ประกาศPhase8approved
+
+# Phase8.5 instrumentation recovery / 8.6 materials — 2026-12-05
+
+Persisted fresh MySQL seed ผ่าน:1000trips/2000requests/20Carrier/20Shipper/Admin. HTTPv1FAILEDจากloginIPquota60/minute;แก้harnessarrivalpacing>=1.1sโดยไม่เปลี่ยนsecurity. HTTPv2ABORTEDอย่างเปิดเผยเพื่อแก้confirmeddiagnosticcolumns;20/100และpartial500observationsเก็บครบ. v3rerunทั้งแผนจากbusinessdataเดิม1000/2000ยังไม่ถูกแก้;correctedSQLและ8invariantsตรวจจริงผ่านก่อนรัน. v3ตอนนี้20/100/500scenariosครบ100measured+10warmupต่อscenario;1000/load/RESTยังรอexecution. ไม่มีhiddenretry/productionchange;ดูHTTP-WORKLOAD-DETAIL/PREFLIGHT-HISTORY/rawhistory
+
+ผู้ใช้ยืนยันยังไม่มีhumanparticipants. 8.6เตรียมThai protocol/consent/U1–U7/custom7items/header-onlytemplates/privateimporterพร้อม. NFR20NOT_VERIFIED,actualparticipants0,ไม่มีfabricatedscore/rate/comment. Experimenttests12Python+22JavachecksPASSก่อนv3;analysis/export/charts/NFRยังไม่เรียกเก็บผลสุดท้ายจนv3จบ. ExistingPhase7acceptanceJARมี251productionclasses/resourcesSHA256ตรงbaselineปัจจุบัน. Fullregressionรอให้performancemeasurementจบก่อนเพื่อไม่ให้testloadรบกวนผล
+
+# Phase8.4 primary runs complete — 2026-12-05
+
+120/120 complete allocationruns,30distinctdatasets,52,000request observations;ทุก4strategies/datasetมีrouteSHA256เดียวกัน. Immutable raw results experiments/results/allocation-v1 (~5.8MB),source5031274,preserved95df961. ModeB3forks COMPLETE:1440measured+384warmups;20/100/500/1000enteringcandidates. ยังไม่สรุปผู้ชนะก่อน paired seed-level analysis. ไม่มี failed primary run หรือ hiddenretry
+
+8.5เตรียม isolated MySQL/real services seed1000trips2000requests, controlledloopbackHTTP1ms/4concurrency/0retries,sessionCSRF/pacing/fullsearchcounts,load1/5/10/20 และpersistedinvariants. HTTP detail frozenก่อนวัด,ยังไม่เก็บfinalHTTP. ผู้ใช้ยืนยันยังไม่มีhumanparticipants:เตรียมprotocol/templates,NFR20NOT_VERIFIED;ไม่รอจนหยุดautomatedwork. ExternalLIVEcapacityไม่verified
+
+# Phase8.1–8.3 harness ready — 2026-12-05
+
+8.0 frozen commit5f8f037. Generator สร้าง30datasets/30distincthashes (รวม6200trips/13000requests) พร้อม canonical TSV/manifest/route recipe. Repeatability/invariants/no-overwrite3Python tests PASS; actual Java policy/strategy/ranking/state harness22 checks PASS (empty/ineligible/firsteligible/numericID/reserved/exactboundaries/A-B-C-D/DR07/independence). Impact ใช้ production ImpactCalculator โดยติดป้ายhypothetical allocation model ไม่ใช่งานส่งจริง. ModeB3forks/8warmups/30iterations/20-100-500-1000 candidates พร้อม GC counts/rotatedorder/volatileconsumer. ไม่มี application source/dependency changes. Preflight test-math error และ ResourceWarnings เก็บใน phase8/PREFLIGHT-HISTORY.md
+
+ยังไม่เก็บ final measurements. ขั้นต่อไป commit harness แล้วรัน120primaryrunsและ3fork computation ตาม design โดยแยก output directories ไม่ overwrite. 8.5–8.8ยังรอ execution;NFR20/actualexternalLIVEยังNOT_VERIFIED
+
+# Phase8.0 design freeze preparation — 2026-12-05
+
+ผู้ใช้อนุมัติ Phase7 และเปิด Phase8.0–8.8 จาก exact merged main42de829c8b47567a5f317f235b9d1891902a2b29. Backend main47395096343 PASS172/60; frontend47395096317 attempt2 PASS11unit/public4/real16 หลัง manual rerun build job1ครั้งเนื่องจาก Central429ก่อนtests (ไม่ใช่testretry). PR8 mergeแล้ว;เก็บ historical evidence เดิมทั้งหมด
+
+สร้าง feature/phase8-evaluation จากbaselineตรงตัว. ใช้6 local skills. เตรียม frozen design/config/seeds/environment/NFR/reproducibility/data dictionary ก่อน final measurement. เครื่องMac16,12 AppleM4 10cores RAM16GiB;Python numpy2.3.3/pandas2.3.3/scipy1.16.3/matplotlib3.10.7;Java/Maven/Boot pinsเดิม. ตอนนี้ยังไม่มีผลPhase8และยังไม่ประกาศNFRผ่าน. Phase9/10/deployment/mergeไม่อนุญาต;P3paletteรอowner. ขั้นต่อไป freezecommit แล้ว8.1–8.8ต่อเนื่อง;humanunavailableไม่หยุดautomatedwork
+
 # Phase7 CI recovery branch verified — 2026-12-05
 
 PR8(fix/phase7-ci-reliability)sourceheadbd1ff4aผ่านPush/PRbackendและfrontendCI. Backend172/60,frontend11unit/public4/realbackend16passed. ColdbrowserPushjobก่อนtestsพบCentral429;หลังbackendverifycacheถูกsaveสั่งmanualrerunเฉพาะfailedbuildjob1ครั้งอย่างเปิดเผย.Actualjob145226308620restoreverifykeyจากbackendและผ่าน16casesแล้วsavebrowserkey.No automatic test retries or source/test/version changes

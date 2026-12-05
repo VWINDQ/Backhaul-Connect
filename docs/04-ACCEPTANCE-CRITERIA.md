@@ -1,5 +1,8 @@
 # Backhaul Connect — Acceptance Criteria & Traceability
 
+> Owner-approved MVP exception2026-12-05: only NFR-20 human usability is WAIVED for MVP, not PASS. Original rows/targets below remain for historical traceability. NFR-18/19/21, functional/security/browser tests and all other criteria remain unchanged. See [waiver decision](11-DECISIONS.md) and [MVP scope overlay](../experiments/design/MVP-WAIVER.md).
+
+
 **Phase 1 | Approved | Version 1.0 | 76 Acceptance Criteria**
 
 Given–When–Then criteria จาก Phase 1 ที่ได้รับอนุมัติ. เป็น expected behaviors สำหรับทดสอบในอนาคต ไม่ใช่ผลการทดสอบที่ผ่านแล้ว. ใช้คู่กับ FR/NFR/US ใน `02-REQUIREMENTS.md` และ BR ใน `03-BUSINESS-RULES.md`. ตัวเลขทั้งหมดใน fixtures เป็นข้อมูลสมมติ.
