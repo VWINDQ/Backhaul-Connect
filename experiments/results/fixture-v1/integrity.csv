@@ -1,0 +1,9 @@
+phase,check,violations,expected,timestamp
+after-explicit-contention,nonnegative_capacity,0,0,2026-12-05T02:13:15.740608+00:00
+after-explicit-contention,duplicate_active_request,0,0,2026-12-05T02:13:15.778093+00:00
+after-explicit-contention,duplicate_confirmed_trip,0,0,2026-12-05T02:13:15.813216+00:00
+after-explicit-contention,open_capacity_restored,0,0,2026-12-05T02:13:15.849280+00:00
+after-explicit-contention,active_admin,0,0,2026-12-05T02:13:15.889326+00:00
+after-explicit-contention,fk_orphans,0,0,2026-12-05T02:13:15.924440+00:00
+after-explicit-contention,missing_audit,0,0,2026-12-05T02:13:15.963921+00:00
+after-explicit-contention,reserved_state_capacity,0,0,2026-12-05T02:13:16.002023+00:00

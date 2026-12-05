@@ -1,0 +1,7 @@
+{
+  "bookings": 50,
+  "illegal_audit_chains": 0,
+  "ownership_mismatches": 0,
+  "coupled_state_mismatches": 0,
+  "source": "Actual owned MySQL, read-only post-run audit. Per-level resource cohorts identifiable in synthetic vehicle aliases; not continuous monitoring."
+}
