@@ -1,3 +1,9 @@
+# Phase8.4 primary runs complete — 2026-12-05
+
+120/120 complete allocationruns,30distinctdatasets,52,000request observations;ทุก4strategies/datasetมีrouteSHA256เดียวกัน. Immutable raw results experiments/results/allocation-v1 (~5.8MB),source5031274,preserved95df961. ModeB3forks COMPLETE:1440measured+384warmups;20/100/500/1000enteringcandidates. ยังไม่สรุปผู้ชนะก่อน paired seed-level analysis. ไม่มี failed primary run หรือ hiddenretry
+
+8.5เตรียม isolated MySQL/real services seed1000trips2000requests, controlledloopbackHTTP1ms/4concurrency/0retries,sessionCSRF/pacing/fullsearchcounts,load1/5/10/20 และpersistedinvariants. HTTP detail frozenก่อนวัด,ยังไม่เก็บfinalHTTP. ผู้ใช้ยืนยันยังไม่มีhumanparticipants:เตรียมprotocol/templates,NFR20NOT_VERIFIED;ไม่รอจนหยุดautomatedwork. ExternalLIVEcapacityไม่verified
+
 # Phase8.1–8.3 harness ready — 2026-12-05
 
 8.0 frozen commit5f8f037. Generator สร้าง30datasets/30distincthashes (รวม6200trips/13000requests) พร้อม canonical TSV/manifest/route recipe. Repeatability/invariants/no-overwrite3Python tests PASS; actual Java policy/strategy/ranking/state harness22 checks PASS (empty/ineligible/firsteligible/numericID/reserved/exactboundaries/A-B-C-D/DR07/independence). Impact ใช้ production ImpactCalculator โดยติดป้ายhypothetical allocation model ไม่ใช่งานส่งจริง. ModeB3forks/8warmups/30iterations/20-100-500-1000 candidates พร้อม GC counts/rotatedorder/volatileconsumer. ไม่มี application source/dependency changes. Preflight test-math error และ ResourceWarnings เก็บใน phase8/PREFLIGHT-HISTORY.md
