@@ -52,7 +52,16 @@ public final class TripFixedSensitivity {
                     row(quality,d.id(),d.trips().get(t)[0],d.requests().size(),originals.size(),originals.first(),originals.last(),routes[0][t].originalDistanceKm());
                 }
                 var fixed=new Data(d.id(),d.seed(),d.trips(),d.requests(),routes,HexFormat.of().formatHex(digest.digest()));
-                for(String a:ALGORITHMS){allocate(fixed,a,output);System.out.println("S1 "+d.id()+" "+a+" COMPLETE");}
+                for(String a:ALGORITHMS){
+                    allocate(fixed,a,output);
+                    Path summary=output.resolve(d.id()+"-"+a).resolve("summary.json");
+                    var mapper=new tools.jackson.databind.ObjectMapper();
+                    var node=(tools.jackson.databind.node.ObjectNode)mapper.readTree(Files.readString(summary));
+                    node.put("model_id","S1_TRIP_FIXED_ORIGINAL_V1_SIGNED_INCREMENT");
+                    node.put("primary_run_replaced",false);
+                    Files.writeString(summary,mapper.writeValueAsString(node)+"\n");
+                    System.out.println("S1 "+d.id()+" "+a+" COMPLETE");
+                }
             }
         }
     }

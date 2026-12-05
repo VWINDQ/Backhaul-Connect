@@ -126,7 +126,7 @@ def preservation():
 def main():
     REPORT.mkdir(parents=True,exist_ok=True)
     http=http_summary();sensitivity=sensitivity_summary();audit=preservation()
-    dump(REPORT/'verification-summary.json',{'generated_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
+    dump(REPORT/'verification-summary.json',{'status':'CONDITIONALLY_ACCEPTED_PENDING_P8_001_OWNER_DECISION','generated_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
         'merged_baseline':BASELINE,'main_backend_ci':{'run_id':47551045034,'head_sha':BASELINE,'conclusion':'success'},
         'owner_review':'CONDITIONAL_ACCEPTANCE_PENDING_P8_001_NFR03','nfr03':http,'route_sensitivity':sensitivity,
         'preservation':audit,'nfr20':{'status':'WAIVED','scope':'MVP','actual_human_participants':0,'usability_validated':False},

@@ -157,6 +157,14 @@ def nfr():
         r=json.loads(regression.read_text());coverage=r.get('coverage',{});ok=r.get('status')=='PASS' and all(coverage.get(k,0)>=80 for k in ['domain','matching'])
         add('NFR-25','PASS' if ok else 'NOT_VERIFIED',r,'Full baseline tests unchanged; experiment harness excluded from production coverage.')
     else:add('NFR-25','NOT_VERIFIED',{},'Final clean regression/coverage pending; historical coverage not current Phase8 evidence')
+    closure=ROOT/'tests/reports/phase8-final-verification/nfr03-follow-up.json'
+    if closure.exists():
+        followup=json.loads(closure.read_text())
+        item=next(r for r in rows if r['id']=='NFR-03')
+        item['evidence']['independent_review_follow_up']=followup
+        item['evidence_paths'].append('tests/reports/phase8-final-verification/REPORT.md')
+        item['status']='FAIL' if followup['latency_target_status']=='FAIL' else 'NOT_VERIFIED'
+        item['follow_up']='MergedPR9/main610d049 conditionally accepted; follow-up finite cohorts do not self-close P8-001. Owner residual-risk decision required; cause UNCONFIRMED.'
     rows.sort(key=lambda x:int(x['id'].split('-')[1]));dump(OUT/'nfr-evaluation.json',rows)
     (ROOT/'tests/reports/phase8/nfr-evaluation.json').write_text((OUT/'nfr-evaluation.json').read_text())
     return rows
