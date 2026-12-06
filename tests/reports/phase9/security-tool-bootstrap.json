@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "tools": [
+    {
+      "name": "trivy",
+      "version": "v0.77.0",
+      "source": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz",
+      "archive_sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+      "binary_sha256": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+      "platform": "darwin",
+      "checksum_verified": true
+    },
+    {
+      "name": "gitleaks",
+      "version": "v8.30.1",
+      "source": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz",
+      "archive_sha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+      "binary_sha256": "ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f",
+      "platform": "darwin",
+      "checksum_verified": true
+    }
+  ],
+  "signature_verification": "GitHub official release archive SHA-256 checked; no independent Sigstore verification claimed"
+}

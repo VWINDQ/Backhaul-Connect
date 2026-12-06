@@ -1,0 +1,34 @@
+{
+  "trivy": {
+    "repository": "aquasecurity/trivy",
+    "version": "v0.77.0",
+    "assets": [
+      {
+        "name": "trivy_0.77.0_Linux-64bit.tar.gz",
+        "digest": "sha256:c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+        "browser_download_url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz"
+      },
+      {
+        "name": "trivy_0.77.0_macOS-ARM64.tar.gz",
+        "digest": "sha256:83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+        "browser_download_url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz"
+      }
+    ]
+  },
+  "gitleaks": {
+    "repository": "gitleaks/gitleaks",
+    "version": "v8.30.1",
+    "assets": [
+      {
+        "name": "gitleaks_8.30.1_darwin_arm64.tar.gz",
+        "digest": "sha256:b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+        "browser_download_url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz"
+      },
+      {
+        "name": "gitleaks_8.30.1_linux_x64.tar.gz",
+        "digest": "sha256:551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+        "browser_download_url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+      }
+    ]
+  }
+}

@@ -32,6 +32,8 @@ def main():
             return
         if STATE.exists():raise ValueError('Tunnel state already exists; inspect before starting another connector')
         if not BINARY.is_file():raise ValueError('Install checksum-verified official recorded cloudflared first')
+        tool=json.loads((ROOT/'tests/reports/phase9/tunnel-tool.json').read_text())
+        if hashlib.sha256(BINARY.read_bytes()).hexdigest()!=tool['binary_sha256']:raise ValueError('Pinned connector binary checksum differs')
         # Verify local application/TLS before exposing only this explicitly approved synthetic origin.
         context=ssl.create_default_context(cafile=str(WORK/'local-ca.crt'))
         with urllib.request.urlopen('https://localhost:9443/api/v1/health',context=context,timeout=5) as response:assert response.status==200
