@@ -15,7 +15,7 @@ handle @sensitive {
 @api path /api /api/* /v3/* /swagger-ui* /swagger-ui/*
 handle @api {
     header Cache-Control "no-store"
-    reverse_proxy backend:8080 {
+    reverse_proxy backend-private:8080 {
         header_up -Forwarded
         header_up X-Forwarded-For {remote_host}
         header_up X-Forwarded-Proto {scheme}

@@ -69,20 +69,26 @@ def main():
         carrier=clients['CARRIER'];shipper=clients['SHIPPER'];admin=clients['ADMIN']
         assert carrier.call('/api/v1/admin/users')[0]==403
         assert shipper.call('/api/v1/vehicles','POST',{'licensePlate':'SYNTHETIC-DENIED'})[0]==403
-        assert shipper.call('/api/v1/vehicles/1')[0]==404
+        assert shipper.call('/api/v1/vehicles/1')[0]==403
+        import secrets
+        identity={'name':'SYNTHETIC ownership probe','email':secrets.token_hex(8)+'@example.invalid','password':secrets.token_urlsafe(24),'phone':'+66812345678','role':'CARRIER'}
+        anonymous.initialize()
+        assert anonymous.call('/api/v1/auth/register','POST',identity)[0]==201
+        unrelated=Client();unrelated.login(identity['email'],identity['password'])
+        assert unrelated.call('/api/v1/vehicles/1')[0]==404
         checks['role_and_ownership']=True
         # A sequential authenticated CSRF acquisition above precedes two real concurrent writes.
         def vehicle(number):return carrier.call('/api/v1/vehicles','POST',{'licensePlate':'P9-'+str(time.time_ns())+'-'+str(number),'vehicleType':'TRUCK','maximumCapacity':{'weightKg':'1000','volumeM3':'5'},'supportedCargo':['GENERAL']})[0]
         with concurrent.futures.ThreadPoolExecutor(2) as pool:codes=list(pool.map(vehicle,[1,2]))
         assert codes==[201,201];checks['concurrent_csrf_initialized_writes']=codes
         _,me,_,_=admin.call('/api/v1/me')
-        code,body,_,_=admin.call('/api/v1/admin/users/'+me['id']+'/suspend','POST',{'reason':'Synthetic self-suspension probe'})
+        code,body,_,_=admin.call('/api/v1/admin/users/'+me['id']+'/suspend','POST',{'rowVersion':me['rowVersion']})
         assert code==409
         checks['administrator_self_suspension']=code
         code,_,headers,_=shipper.call('/api/v1/bookings')
         assert code==200 and headers.get('Cache-Control')=='no-store';checks['private_api_no_store']=True
         code,_,_,_=anonymous.call('/api/v1/auth/register','POST',{'name':'SYNTHETIC ADMIN DENIED','email':'denied@example.invalid','password':'not-used-private-probe','phone':'+66812345678','role':'ADMINISTRATOR'})
-        assert code in [400,403];checks['public_admin_registration_denied']=code
+        assert code==400;checks['public_admin_registration_denied']=code
         report('security-smoke.json',{'status':'PASS','scope':'Local production containers; explicit local CA trust; no publicly trusted/external HTTPS claim','checks':checks,'bounded_http_timings':latencies,'secret_values_logged':False})
         print('Local HTTPS/security smoke PASS; sanitized report written')
     except Exception as error:

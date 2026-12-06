@@ -28,7 +28,7 @@ server:
       max: 40
       min-spare: 4
     remoteip:
-      internal-proxies: '172\.30\.90\.10'
+      internal-proxies: '172.30.90.10/32'
       trusted-proxies: ''
       remote-ip-header: X-Forwarded-For
       protocol-header: X-Forwarded-Proto

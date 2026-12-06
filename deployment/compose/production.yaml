@@ -62,7 +62,7 @@ services:
     depends_on:
       mysql: {condition: service_healthy}
     networks:
-      application: {ipv4_address: 172.30.90.20}
+      application: {ipv4_address: 172.30.90.20, aliases: [backend-private]}
       data: {ipv4_address: 172.30.91.20}
       egress: {}
   proxy:
