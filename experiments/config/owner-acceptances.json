@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "phase8": {
+    "decision_id": "P8-OWNER-ACCEPTANCE-20261206",
+    "approved_by": "PROJECT_OWNER",
+    "approved_on": "2026-12-06",
+    "reviewed_commit": "7cc020c2ed1a9262b616b333026464230c9e3731",
+    "approval_text": "I approve the scoped residual risk acceptance for P8-001 at the MVP level, based on the reported additional verification evidence.",
+    "scope": "MVP",
+    "incident_id": "P8-001",
+    "incident_status": "ACCEPTED_RESIDUAL_RISK",
+    "root_cause": "UNCONFIRMED",
+    "underlying_incident_fixed": false,
+    "nfr03_latency_target_status": "PASS",
+    "routing_environment": "CONTROLLED_LOCAL_ROUTING_ONLY",
+    "nfr03_reliability_gate": "OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK",
+    "external_live_routing_scalability": "NOT_VERIFIED",
+    "nfr20_status": "WAIVED",
+    "actual_human_participants": 0,
+    "usability_validated": false,
+    "jfr_shutdown_export": "UNSUCCESSFUL",
+    "tooling_correction_validation": "LIFECYCLE_CONTROLS_ONLY",
+    "diagnostic_cohort_rerun_after_tooling_correction": false,
+    "publication_authorized": true,
+    "pull_request_target": "main",
+    "independent_github_review_required": true,
+    "final_merge_approval_required": true,
+    "automatic_merge_authorized": false,
+    "phase9_authorized": false,
+    "phase10_authorized": false,
+    "deployment_authorized": false
+  }
+}

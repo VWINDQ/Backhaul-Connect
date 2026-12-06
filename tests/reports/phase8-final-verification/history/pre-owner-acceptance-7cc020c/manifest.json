@@ -1,0 +1,61 @@
+{
+  "source_commit": "7cc020c2ed1a9262b616b333026464230c9e3731",
+  "purpose": "Byte-identical pre-owner-acceptance derived-report snapshots; relative links reflect original paths",
+  "files": [
+    {
+      "original_path": "tests/reports/phase8-final-verification/REPORT.md",
+      "sha256": "9184190bb2d3b3d82af698c3394efd9b5daf0561f5edb5ee86da6d87108adffb",
+      "bytes": 14052
+    },
+    {
+      "original_path": "tests/reports/phase8-final-verification/verification-summary.json",
+      "sha256": "5ac477c2ef66c0d5b0ea926792b6b8cb7c510184f1a0227b24f1e693921afacf",
+      "bytes": 22110
+    },
+    {
+      "original_path": "tests/reports/phase8-final-verification/nfr03-follow-up.json",
+      "sha256": "6bb2a73d069e4c21cf70c561c16b98155c8ec408e19cb9d159f2eb53433fe125",
+      "bytes": 5617
+    },
+    {
+      "original_path": "tests/reports/phase8-final-verification/CAUSAL-REVIEW.md",
+      "sha256": "3b3479a3c3a7dba1b4a23035945bdb58480daad2e19aeb2d3442bf38c5e2c666",
+      "bytes": 6996
+    },
+    {
+      "original_path": "tests/reports/phase8-final-verification/PR-PLAN.md",
+      "sha256": "b442544efcdf5492cc128979da34ee1b1aa12ac0d172bb972575d4a8c3956285",
+      "bytes": 1004
+    },
+    {
+      "original_path": "tests/reports/phase8/REPORT.md",
+      "sha256": "c7058e6f638490a6dc6594bc578f2b07b95097f59dd3f8ff103a2516cd45316c",
+      "bytes": 4533
+    },
+    {
+      "original_path": "tests/reports/phase8/BUG-REGISTER.md",
+      "sha256": "aabf85cc7622d3e5442e534485170b40f4248a1a07b34b18c3bd9af9814811c5",
+      "bytes": 4580
+    },
+    {
+      "original_path": "tests/reports/phase8/verification-summary.json",
+      "sha256": "55db6d573aabf981f6eeaf9d28b0610f8816c3c5ae4b7c7e8452de0cde641419",
+      "bytes": 40422
+    },
+    {
+      "original_path": "tests/reports/phase8/nfr-evaluation.json",
+      "sha256": "7fa2b4fa9a281f1915c261d7f2a346c7c5746ee42d1d66d6aaa8be1e697ba0b7",
+      "bytes": 24889
+    },
+    {
+      "original_path": "experiments/analysis/nfr-evaluation.json",
+      "sha256": "7fa2b4fa9a281f1915c261d7f2a346c7c5746ee42d1d66d6aaa8be1e697ba0b7",
+      "bytes": 24889
+    },
+    {
+      "original_path": "experiments/design/OWNER-ACTIONS.md",
+      "sha256": "9f81c62d0a893cd53ad73a7f75d41f5dd8cd674938ca273c81015db9aa811da7",
+      "bytes": 3110
+    }
+  ]
+}

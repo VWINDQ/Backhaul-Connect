@@ -14,6 +14,8 @@ REPORT=ROOT/'tests/reports/phase8-final-verification'
 BASELINE='610d0496562c41f07895f02b23e6c12c85a12f94'
 COHORTS=['closure-http-a','closure-http-b','closure-http-diagnostic']
 SENSITIVITY='sensitivity-trip-fixed-v1'
+sys.path.insert(0,str(EXP))
+from owner_acceptances import phase8_acceptance
 
 
 def load(p):return json.loads(p.read_text())
@@ -23,6 +25,7 @@ def quantiles(values):
 
 
 def http_summary():
+    acceptance=phase8_acceptance()
     result=[]
     for name in COHORTS:
         folder=EXP/'results'/name
@@ -54,8 +57,10 @@ def http_summary():
     summary={'cohorts':result,'quantile_method':'numpy linear interpolation; ms; per-cohort not independent road/provider replications',
         'latency_target_ms':10000,'latency_target_status':'PASS' if all(r['latency_ms']['p95']<=10000 for r in primary) else 'FAIL',
         'worst_uninstrumented_measured_p95_ms':max(r['latency_ms']['p95'] for r in primary),
-        'complete_search_reliability_status':'NOT_VERIFIED_PENDING_OWNER_DECISION',
-        'causal_status':'UNCONFIRMED','incident_status':'OPEN_PENDING_OWNER_RISK_ACCEPTANCE_OR_FURTHER_INVESTIGATION',
+        'complete_search_reliability_status':acceptance['nfr03_reliability_gate'] if acceptance else 'NOT_VERIFIED_PENDING_OWNER_DECISION',
+        'causal_status':'UNCONFIRMED','incident_status':acceptance['incident_status'] if acceptance else 'OPEN_PENDING_OWNER_RISK_ACCEPTANCE_OR_FURTHER_INVESTIGATION',
+        'underlying_incident_fixed':False,'external_live_routing_scalability':'NOT_VERIFIED',
+        'owner_acceptance':acceptance,
         'observer_final':observer,
         'diagnostic_surfaced_parsing_or_route_validation_failures':0 if observer['unavailable']==0 else None,
         'parsing_error_interpretation':'All successful actual compare returns completed production JSON/geometry/metric/dataset validation. Handled internal JFR throws are reported separately, not treated as failed parses. With any unavailable comparison, category requires per-failure review.',
@@ -140,12 +145,13 @@ def preservation():
 def main():
     REPORT.mkdir(parents=True,exist_ok=True)
     http=http_summary();sensitivity=sensitivity_summary();audit=preservation()
-    dump(REPORT/'verification-summary.json',{'status':'CONDITIONALLY_ACCEPTED_PENDING_P8_001_OWNER_DECISION','generated_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
+    acceptance=phase8_acceptance()
+    dump(REPORT/'verification-summary.json',{'status':'OWNER_ACCEPTED_MVP_PENDING_INDEPENDENT_GITHUB_REVIEW' if acceptance else 'CONDITIONALLY_ACCEPTED_PENDING_P8_001_OWNER_DECISION','generated_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
         'merged_baseline':BASELINE,'main_backend_ci':{'run_id':47551045034,'head_sha':BASELINE,'conclusion':'success'},
-        'owner_review':'CONDITIONAL_ACCEPTANCE_PENDING_P8_001_NFR03','nfr03':http,'route_sensitivity':sensitivity,
+        'owner_review':'OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK' if acceptance else 'CONDITIONAL_ACCEPTANCE_PENDING_P8_001_NFR03','owner_acceptance':acceptance,'nfr03':http,'route_sensitivity':sensitivity,
         'preservation':audit,'nfr20':{'status':'WAIVED','scope':'MVP','actual_human_participants':0,'usability_validated':False},
         'regression':load(REPORT/'regression-summary.json') if (REPORT/'regression-summary.json').exists() else {'status':'PENDING'},
-        'phase8_exit_recommendation':'Owner decision required on unconfirmed P8-001 residual risk; no automatic closure/merge/Phase9/10/deploy.'})
+        'phase8_exit_recommendation':'Owner accepted scoped MVP residual risk; stop for independent GitHub review and final merge approval. Root cause UNCONFIRMED, not FIXED; no Phase9/10/deploy.' if acceptance else 'Owner decision required on unconfirmed P8-001 residual risk; no automatic closure/merge/Phase9/10/deploy.'})
 
 
 if __name__=='__main__':main()

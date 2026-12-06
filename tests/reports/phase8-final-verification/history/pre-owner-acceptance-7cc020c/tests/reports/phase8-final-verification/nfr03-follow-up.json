@@ -1,0 +1,200 @@
+{
+  "cohorts": [
+    {
+      "run_id": "closure-http-a",
+      "diagnostic": false,
+      "warmup": true,
+      "n": 10,
+      "expected_candidates_per_search": 1000,
+      "evaluated_count_values": [
+        1000
+      ],
+      "eligible_count_values": [
+        1000
+      ],
+      "unavailable_comparisons": 0,
+      "partial_responses": 0,
+      "provider_calls": 20000,
+      "provider_calls_per_search_values": [
+        2000
+      ],
+      "provider_completed_writes": 20000,
+      "provider_write_errors": 0,
+      "http_errors": 0,
+      "latency_ms": {
+        "p50": 4391.670688,
+        "p95": 4518.5540269,
+        "p99": 4540.64127178
+      }
+    },
+    {
+      "run_id": "closure-http-a",
+      "diagnostic": false,
+      "warmup": false,
+      "n": 100,
+      "expected_candidates_per_search": 1000,
+      "evaluated_count_values": [
+        1000
+      ],
+      "eligible_count_values": [
+        1000
+      ],
+      "unavailable_comparisons": 0,
+      "partial_responses": 0,
+      "provider_calls": 200000,
+      "provider_calls_per_search_values": [
+        2000
+      ],
+      "provider_completed_writes": 200000,
+      "provider_write_errors": 0,
+      "http_errors": 0,
+      "latency_ms": {
+        "p50": 4622.9866665,
+        "p95": 4689.93725445,
+        "p99": 4720.70868033
+      }
+    },
+    {
+      "run_id": "closure-http-b",
+      "diagnostic": false,
+      "warmup": true,
+      "n": 10,
+      "expected_candidates_per_search": 1000,
+      "evaluated_count_values": [
+        1000
+      ],
+      "eligible_count_values": [
+        1000
+      ],
+      "unavailable_comparisons": 0,
+      "partial_responses": 0,
+      "provider_calls": 20000,
+      "provider_calls_per_search_values": [
+        2000
+      ],
+      "provider_completed_writes": 20000,
+      "provider_write_errors": 0,
+      "http_errors": 0,
+      "latency_ms": {
+        "p50": 3787.4541875,
+        "p95": 4087.23311685,
+        "p99": 4103.25245697
+      }
+    },
+    {
+      "run_id": "closure-http-b",
+      "diagnostic": false,
+      "warmup": false,
+      "n": 100,
+      "expected_candidates_per_search": 1000,
+      "evaluated_count_values": [
+        1000
+      ],
+      "eligible_count_values": [
+        1000
+      ],
+      "unavailable_comparisons": 0,
+      "partial_responses": 0,
+      "provider_calls": 200000,
+      "provider_calls_per_search_values": [
+        2000
+      ],
+      "provider_completed_writes": 200000,
+      "provider_write_errors": 0,
+      "http_errors": 0,
+      "latency_ms": {
+        "p50": 4039.2586245,
+        "p95": 4714.547260400001,
+        "p99": 4803.312773250001
+      }
+    },
+    {
+      "run_id": "closure-http-diagnostic",
+      "diagnostic": true,
+      "warmup": true,
+      "n": 10,
+      "expected_candidates_per_search": 1000,
+      "evaluated_count_values": [
+        1000
+      ],
+      "eligible_count_values": [
+        1000
+      ],
+      "unavailable_comparisons": 0,
+      "partial_responses": 0,
+      "provider_calls": 20000,
+      "provider_calls_per_search_values": [
+        2000
+      ],
+      "provider_completed_writes": 20000,
+      "provider_write_errors": 0,
+      "http_errors": 0,
+      "latency_ms": {
+        "p50": 3826.22225,
+        "p95": 3951.7732124999998,
+        "p99": 3997.0177425
+      }
+    },
+    {
+      "run_id": "closure-http-diagnostic",
+      "diagnostic": true,
+      "warmup": false,
+      "n": 100,
+      "expected_candidates_per_search": 1000,
+      "evaluated_count_values": [
+        1000
+      ],
+      "eligible_count_values": [
+        1000
+      ],
+      "unavailable_comparisons": 0,
+      "partial_responses": 0,
+      "provider_calls": 200000,
+      "provider_calls_per_search_values": [
+        2000
+      ],
+      "provider_completed_writes": 200000,
+      "provider_write_errors": 0,
+      "http_errors": 0,
+      "latency_ms": {
+        "p50": 4164.474042,
+        "p95": 4740.19974375,
+        "p99": 4779.72770792
+      }
+    }
+  ],
+  "quantile_method": "numpy linear interpolation; ms; per-cohort not independent road/provider replications",
+  "latency_target_ms": 10000,
+  "latency_target_status": "PASS",
+  "worst_uninstrumented_measured_p95_ms": 4714.547260400001,
+  "complete_search_reliability_status": "NOT_VERIFIED_PENDING_OWNER_DECISION",
+  "causal_status": "UNCONFIRMED",
+  "incident_status": "OPEN_PENDING_OWNER_RISK_ACCEPTANCE_OR_FURTHER_INVESTIGATION",
+  "observer_final": {
+    "body_errors": 0,
+    "comparisons": 110000,
+    "completed_bodies": 220000,
+    "completed_comparisons": 110000,
+    "exception_classes": {},
+    "http_errors": 0,
+    "length_mismatches": 0,
+    "received_bytes": 80960000,
+    "requests": 220000,
+    "successful_futures": 220000,
+    "unavailable": 0
+  },
+  "diagnostic_surfaced_parsing_or_route_validation_failures": 0,
+  "parsing_error_interpretation": "All successful actual compare returns completed production JSON/geometry/metric/dataset validation. Handled internal JFR throws are reported separately, not treated as failed parses. With any unavailable comparison, category requires per-failure review.",
+  "jfr_export_status": "MISSING_DUE_DIAGNOSTIC_SHUTDOWN_FAILURE",
+  "jfr_routing_stack_event_count": null,
+  "jfr_routing_exception_classes": null,
+  "original_partial_retained": {
+    "run": "http-v3",
+    "measured_1000_search": 70,
+    "eligible": 999,
+    "unavailable": 1,
+    "partial": true,
+    "provider_attempts": 2000
+  },
+  "residual_risk": "Non-reproduction in finite local cohorts cannot prove zero failure rate, original cause or external LIVE capacity. Requests are correlated; no independent-binomial confidence guarantee."
+}

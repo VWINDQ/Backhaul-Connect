@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[2];EXP=ROOT/'experiments';OUT=EXP/'analysi
 import sys
 sys.path.insert(0,str(EXP))
 from mvp_waivers import nfr20_waiver
+from owner_acceptances import phase8_acceptance
 ALG=['FIRST_FEASIBLE','DISTANCE','COST','BALANCED'];SCALES=['SMALL','MEDIUM','LARGE']
 COLORS=['#0072B2','#E69F00','#009E73','#CC79A7']
 METRICS=['detour_km','freight_thb','weight_share_pct','volume_share_pct','weight_utilization_pct','volume_utilization_pct','modeled_cost_saving_thb','modeled_co2_avoided_kg']
@@ -163,8 +164,16 @@ def nfr():
         item=next(r for r in rows if r['id']=='NFR-03')
         item['evidence']['independent_review_follow_up']=followup
         item['evidence_paths'].append('tests/reports/phase8-final-verification/REPORT.md')
-        item['status']='FAIL' if followup['latency_target_status']=='FAIL' else 'NOT_VERIFIED'
-        item['follow_up']='MergedPR9/main610d049 conditionally accepted; follow-up finite cohorts do not self-close P8-001. Owner residual-risk decision required; cause UNCONFIRMED.'
+        acceptance=phase8_acceptance()
+        failed=followup['latency_target_status']=='FAIL' or item['evidence'].get('latency_target_status')=='FAIL'
+        item['status']='FAIL' if failed else acceptance['nfr03_reliability_gate'] if acceptance else 'NOT_VERIFIED'
+        item['latency_target_status']=followup['latency_target_status']
+        item['reliability_gate']=acceptance['nfr03_reliability_gate'] if acceptance else 'NOT_VERIFIED_PENDING_OWNER_DECISION'
+        item['external_live_routing_scalability']='NOT_VERIFIED'
+        item['follow_up']='Owner explicitly accepted scoped MVP residual risk; P8-001 ACCEPTED_RESIDUAL_RISK, root UNCONFIRMED, not FIXED. Independent GitHub review/final merge approval remain.' if acceptance else 'MergedPR9/main610d049 conditionally accepted; follow-up finite cohorts do not self-close P8-001. Owner residual-risk decision required; cause UNCONFIRMED.'
+        if acceptance:
+            item['owner_acceptance']=acceptance
+            item['limitations']='Local controlled routing latency target PASS; owner-accepted reliability residual risk for MVP only. Original v3 negative observation retained; root cause UNCONFIRMED, underlying incident not FIXED. External LIVE routing scalability NOT_VERIFIED. JFR shutdown export unsuccessful; tooling correction verified in lifecycle controls, diagnostic cohort not rerun. Independent GitHub review/final merge approval required.'
     rows.sort(key=lambda x:int(x['id'].split('-')[1]));dump(OUT/'nfr-evaluation.json',rows)
     (ROOT/'tests/reports/phase8/nfr-evaluation.json').write_text((OUT/'nfr-evaluation.json').read_text())
     return rows

@@ -28,6 +28,9 @@ def table(headers,rows):
 
 def main():
     summary=load(REPORT/'verification-summary.json');http=summary['nfr03'];s1=summary['route_sensitivity'];reg=summary['regression']
+    sys.path.insert(0,str(EXP))
+    from owner_acceptances import phase8_acceptance
+    acceptance=phase8_acceptance()
     if reg['status']!='PASS':raise ValueError('Full regression PASS required before final handoff')
     measured=[r for r in http['cohorts'] if not r['warmup']]
     all_rows=http['cohorts']
@@ -36,10 +39,14 @@ def main():
     p95=http['worst_uninstrumented_measured_p95_ms']
     status=f'PR #9 merge เข้า main `610d0496562c41f07895f02b23e6c12c85a12f94` แล้ว ตรวจ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) ว่า PASS บน exact merged head จริง ผู้ใช้ยอมรับ Phase 8 แบบ conditional โดยยังรอ P8-001/NFR-03.'
     outcome=f'วัดเพิ่ม {searches} searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม {calls:,} provider calls พบ {partials} partial responses. Worst measured p95 ของสอง uninstrumented cohorts = {p95:.3f} ms; NFR-03 latency target **{http["latency_target_status"]}**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ reliability/exit ยัง **NOT_VERIFIED รอ owner ตัดสิน residual risk** ไม่ปิด incident อัตโนมัติ.'
+    if acceptance:
+        status='ผู้ใช้อนุมัติ Phase 8 scoped residual risk สำหรับ MVP เมื่อ 2026-12-06 จาก reviewed commit `7cc020c2ed1a9262b616b333026464230c9e3731`. P8-001 = **ACCEPTED_RESIDUAL_RISK**, root cause = **UNCONFIRMED**, underlying incident **ไม่ใช่ FIXED**. Baseline main `610d049` / PR #9 และ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) PASS คงเดิม รอ independent GitHub review และ final merge approval สำหรับ branch นี้.'
+        outcome=outcome.replace('และ reliability/exit ยัง **NOT_VERIFIED รอ owner ตัดสิน residual risk** ไม่ปิด incident อัตโนมัติ.','และ NFR-03 reliability gate = **OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK** ตาม owner decision เฉพาะ MVP. External LIVE routing scalability = **NOT_VERIFIED**. ไม่มีการอ้างว่า incident ถูกแก้หรือทดสอบ production scalability แล้ว.')
     sensitivity=f'S1 sensitivity แยกเพิ่ม {s1["complete_runs"]} runs / {s1["datasets"]} datasets / {s1["request_observations"]:,} requests / {s1["simulated_allocations"]:,} simulated allocations เก็บ primary 120 runs / 30 datasets / 52,000 requests / 18,979 allocations เดิมครบ พบ v1 baseline แปรตาม request ใน {s1["route_baselines"]["original_inconsistent_trips"]:,}/{s1["route_baselines"]["trips_assessed"]:,} trips. ตรวจ S1 ครบ {s1["route_baselines"]["route_pairs_audited"]:,} pairs ว่าตรึง original distance/duration ต่อ trip และคง signed increments/detours ทั้งสอง model ยังไม่ยืนยัน geographic/road validity.'
     checks=f'Full regression รอบใหม่ PASS: Backend {reg["backend"]["tests"]}, Frontend unit {reg["frontend_unit_tests"]}, real-backend browser 16 + public browser 4, contracts {reg["contract_checks"]}, UML 18 ไม่มี failures/errors/skips หรือ hidden retries ในรอบนี้ Coverage: domain {reg["coverage"]["domain"]:.2f}% / matching {reg["coverage"]["matching"]:.2f}%. ตรวจ protected files {summary["preservation"]["protected_application_workflow_uml_files"]} รายการและ original raw evidence ว่าคงเดิม.'
+    if acceptance:checks=checks.replace('Full regression รอบใหม่ PASS:','ผล full regression ที่เก็บไว้ก่อน owner acceptance (dated logs) PASS:')
     limits='NFR-20 คง **WAIVED for MVP** ผู้เข้าร่วมจริง 0 คน ไม่มี usability PASS. JFR ของ diagnostic cohort ใหม่ export ไม่สำเร็จตอน shutdown จึงไม่มี class/stack evidence ส่วนนั้น แต่เก็บ callback counter snapshot ครบ แก้ future dumpOnExit และตรวจผ่าน lifecycle controls โดยไม่รัน cohort ซ้ำ External LIVE capacity/truck suitability และ P7-007 palette documentation ยังเป็นข้อจำกัด ไม่เริ่ม Phase 9/10, deploy หรือ automatic merge. Current public exports ใช้ symbolic paths; ระบุ paths ใน archive เก่าโดยคง historical evidence เดิม.'
-    block='## Current Phase 8 independent-review follow-up — 2026-12-06\n\n'+status+'\n\n'+outcome+'\n\n'+sensitivity+'\n\n'+checks+'\n\n'+limits
+    block=('## Current Phase 8 owner acceptance — 2026-12-06' if acceptance else '## Current Phase 8 independent-review follow-up — 2026-12-06')+'\n\n'+status+'\n\n'+outcome+'\n\n'+sensitivity+'\n\n'+checks+'\n\n'+limits
     for name in ['README.md','PLAN.md','PROGRESS.md','docs/11-DECISIONS.md']:
         path=ROOT/name
         if name=='README.md':path.write_text(path.read_text().replace('## Current status — Phase 8 automated evidence ready','## Historical snapshot — Phase 8 automated evidence ready'))
@@ -63,6 +70,15 @@ def main():
         phase8_final_verification={'nfr03_latency_target_status':http['latency_target_status'],'nfr03_reliability':'NOT_VERIFIED_PENDING_OWNER_DECISION','causal_status':'UNCONFIRMED','sensitivity_model':s1['model_id']})
     current['publication']={'primary_phase8':{'pull_request':9,'merged':True,'main_commit':summary['merged_baseline'],'main_backend_ci_run':47551045034,'main_backend_ci':'PASS'},
         'focused_follow_up':{'branch':'fix/phase8-final-verification','published':False,'new_head_remote_ci':'NOT_RUN','automatic_merge':False}}
+    if acceptance:
+        current.update(status=summary['status'],owner_acceptance=acceptance,
+            open_gates=['Independent GitHub review and final owner merge approval; no automatic merge'],
+            phase8_final_verification={'nfr03_latency_target_status':http['latency_target_status'],'nfr03_reliability':acceptance['nfr03_reliability_gate'],
+                'p8_001_status':acceptance['incident_status'],'causal_status':'UNCONFIRMED','underlying_incident_fixed':False,
+                'external_live_routing_scalability':'NOT_VERIFIED','sensitivity_model':s1['model_id']})
+        current['publication']['focused_follow_up']={'branch':'fix/phase8-final-verification','publication_authorized':True,
+            'exact_head_ci_evidence_location':'GitHub pull request and final handoff, verified after push; no unpublished CI result inferred',
+            'independent_review_and_final_merge_approval_required':True,'automatic_merge':False}
     current['primary_report_generation_parent']=current.get('report_generation_parent')
     current['follow_up_report_generation_parent']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     sanitized=json.dumps(current,indent=2,ensure_ascii=False).replace(str(ROOT),'<repo>').replace(str(Path.home()),'<user-home>')
@@ -71,6 +87,17 @@ def main():
     overlay(ROOT/'tests/reports/phase8/REPORT.md',block+'\n\n[Detailed follow-up report](../phase8-final-verification/REPORT.md). Original primary results below.')
     overlay(ROOT/'tests/reports/phase8/BUG-REGISTER.md','## P8-001 follow-up — 2026-12-06\n\n'+outcome+'\n\n[Hypothesis/evidence review](../phase8-final-verification/CAUSAL-REVIEW.md). Material production observability/behavior changes require a separate justified decision. Original incident row below is preserved.')
     overlay(EXP/'design/OWNER-ACTIONS.md','## Proposed owner decision — Phase 8 final verification\n\n'+outcome+'\n\nหากยอมรับ residual risk สำหรับ MVP ให้บันทึกคำอนุมัติชัดเจนว่า **ยอมรับ P8-001 เป็น known intermittent routing-unavailability risk ภายใต้ controlled local evaluation; root cause ยัง UNCONFIRMED; ยืนยัน NFR03 latency PASS เฉพาะ workload ที่วัด และอนุมัติ Phase8 exit พร้อม accepted risk**. ข้อความนี้เป็นข้อเสนอ ยังไม่ใช่ owner approval. อีกทางเลือกคือเก็บ gate ไว้แล้วอนุมัติ targeted diagnostics เพิ่ม; ไม่มี requirement/phase/deployment เปลี่ยนอัตโนมัติ. NFR20 waiver ไม่ต้องอนุมัติซ้ำ.')
+    if acceptance:
+        overlay(EXP/'design/OWNER-ACTIONS.md','## Recorded owner acceptance — 2026-12-06\n\n'+status+'\n\n'+outcome+'\n\nOwner อนุมัติ commit/push และ focused PR ไป main แล้ว ขั้นต่อไปคือ independent GitHub review กับ final merge approval โดยไม่ auto-merge, deploy หรือเริ่ม Phase 9/10. Machine-readable decision: experiments/config/owner-acceptances.json. NFR-20 WAIVED สำหรับ MVP; actual human participants 0.')
+        bug=ROOT/'tests/reports/phase8/BUG-REGISTER.md'
+        text=bug.read_text().replace('|P8-001|P2 provisional verification blocker; cause UNCONFIRMED|','|P8-001|ACCEPTED_RESIDUAL_RISK for MVP; root UNCONFIRMED; underlying incident not FIXED|')
+        text=text.replace('Original incident row below is preserved.','Original negative observations are preserved; current incident status records explicit owner acceptance. Pre-acceptance report is archived unchanged.')
+        text=text.replace('Current owner overlay2026-12-05:','Historical waiver overlay2026-12-05 (superseded only by current scoped owner decision above):')
+        text=text.replace('Scope limitation:humanusability','Historical pre-acceptance scope limitation:humanusability')
+        bug.write_text(text)
+        overlay(REPORT/'CAUSAL-REVIEW.md','## Recorded owner acceptance — 2026-12-06\n\n'+status+'\n\n'+outcome+'\n\n[Owner decision](OWNER-ACCEPTANCE.md). Historical causal evidence below remains unchanged; acceptance does not confirm a cause or fix.')
+        causal=REPORT/'CAUSAL-REVIEW.md'
+        causal.write_text(causal.read_text().replace('## Final follow-up observations — 2026-12-06','## Historical pre-acceptance follow-up observations — 2026-12-06'))
 
     latency=table(['Cohort','MeasuredN','p50 ms','p95 ms','p99 ms','Partial / all110','Providercalls / all110','NFRtiming'],[
         [r['run_id'],r['n'],f'{r["latency_ms"]["p50"]:.3f}',f'{r["latency_ms"]["p95"]:.3f}',f'{r["latency_ms"]["p99"]:.3f}',
@@ -141,6 +168,12 @@ Performancecohortsรันก่อนsensitivity/fullregression ไม่ร�
 
 เสนอให้ owner ตรวจผลและตัดสิน **accept scoped residual risk for MVP** หรือคงP8-001/NFR03readinessgateเพื่อเก็บtargeteddiagnosticsเพิ่ม. การไม่reproduceในfinitecorrelatedsearchesไม่พิสูจน์zerofailureprobabilityหรือrootcause;ยังไม่ตั้งP8-001เป็นFIXED/CLOSEDและยังไม่เปลี่ยนNFR03เป็นunqualifiedPASS. หากownerยอมรับต้องบันทึกacceptedriskแยกจากlatencytargetPASS. No automaticmerge/Phase9/10/deployment. [Review/PRplan](PR-PLAN.md).
 '''
+    if acceptance:
+        report=report.replace('งานตรวจตามขอบเขตที่อนุมัติเสร็จแล้ว ผลไม่ใช่การประกาศ incident fixed หรือ unconditional Phase8 approval.','บันทึก owner acceptance สำหรับ MVP แล้ว โดยยังคง original root cause UNCONFIRMED และไม่จัด underlying incident เป็น FIXED. Independent GitHub review และ final merge approval ยังจำเป็น.')
+        report=report.replace('ยังไม่มี remote CI ของ focused branch ที่ยังไม่ push.','owner อนุมัติ publication แล้ว ตรวจ exact pushed commit CI และบันทึกผลใน GitHub PR/ final handoff โดยไม่อนุมานผลจาก local tests.')
+        report=report.replace('## 7. Remaining limits and proposed Phase 8 exit decision','## 7. Remaining limits and recorded Phase 8 owner acceptance')
+        start=report.index('เสนอให้ owner ตรวจผลและตัดสิน **accept scoped residual risk for MVP**')
+        report=report[:start]+status+'\n\n'+outcome+'\n\nการไม่ reproduce ใน finite correlated searches ไม่พิสูจน์ zero-failure probability หรือ root cause. Owner ยอมรับ residual risk เฉพาะ MVP และอนุญาต publication/PR แล้ว ยังต้อง independent GitHub review กับ final merge approval. No automatic merge/Phase 9/10/deployment. [Owner acceptance](OWNER-ACCEPTANCE.md), [review/PR plan](PR-PLAN.md).\n'
     (REPORT/'REPORT.md').write_text(report)
     (REPORT/'PR-PLAN.md').write_text('''# Focused review/PR plan
 
@@ -150,9 +183,20 @@ Review evaluation observer delegates exact requests/handlers/futures and remains
 
 Source/design committed before eachmeasurement; evidence commits remain separate because rawrunmetadata references exact sourcecommits. No squash/rewrite assumed. Owner reviews/authorizes publication and checks exactnewhead CI before merge; agent does not automaticallymerge. After owner merge verify mergedmainchecks separately. No claim currentlocalregression equals unpublishedremoteCI. P8-001/NFR03residualrisk requires explicitownerdecision; PRmerge alone is not incidentclosure.
 ''')
+    if acceptance:
+        (REPORT/'PR-PLAN.md').write_text('''# Focused review/PR plan — owner acceptance recorded
+
+Branch `fix/phase8-final-verification` → `main`; merged baseline610d049/PR9; owner-reviewed verification head7cc020c. Owner acceptance authorizes commit/push and a focused PR.
+
+Review [OWNER-ACCEPTANCE.md](OWNER-ACCEPTANCE.md), [REPORT.md](REPORT.md), policy overlay and current NFR matrix. P8-001 ACCEPTED_RESIDUAL_RISK for MVP; root UNCONFIRMED, underlying incident not FIXED. NFR03 latency PASS in controlled local routing only; reliability OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK. External LIVE scalability NOT_VERIFIED, NFR20 WAIVED, humans0. Unsuccessful JFR export preserved; tooling correction verified only by lifecycle controls, diagnostic cohort not rerun.
+
+Preserve source/evidence commits because raw run metadata references exact source SHAs; retain120primary+120S1+330searches and all negative/historical evidence. Verify protected345files and all7cc020c immutable observations by hash. No production/frontend/workflow/UML/schema/security/algorithm changes.
+
+Verify actual push and PR GitHub Actions on the exact new SHA and report URLs/results in PR and final handoff. Frontend workflow has path filters; absence of a frontend run is not a new frontend test PASS. Full local172/60/11/16+4/18 results remain separately dated evidence. Stop for independent GitHub review and final owner merge approval; no automatic merge, Phase9/10 or deployment. After any later owner merge, main checks need separate verification.
+''')
     changed=subprocess.check_output(['git','diff','--name-only',summary['merged_baseline']],cwd=ROOT,text=True).splitlines()+subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=ROOT,text=True).splitlines()
     (REPORT/'modified-files.txt').write_text('\n'.join(sorted(set(changed)))+'\n')
-    print('Updated current status, decision/NFR overlays and focused report; causal/owner gate remains open')
+    print('Updated current status/decision/NFR/report; owner acceptance recorded, independent GitHub review/final merge approval pending' if acceptance else 'Updated current status, decision/NFR overlays and focused report; causal/owner gate remains open')
 
 
 if __name__=='__main__':main()

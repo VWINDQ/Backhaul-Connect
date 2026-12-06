@@ -1,7 +1,9 @@
-# Focused review/PR plan
+# Focused review/PR plan — owner acceptance recorded
 
-Branch `fix/phase8-final-verification` → `main`; baseline610d049/PR9. Suggested title: `test: verify Phase 8 complete-search reliability and route sensitivity`.
+Branch `fix/phase8-final-verification` → `main`; merged baseline610d049/PR9; owner-reviewed verification head7cc020c. Owner acceptance authorizes commit/push and a focused PR.
 
-Review evaluation observer delegates exact requests/handlers/futures and remains outside production JAR; diagnostic timings excluded; originalrawhistory preserved; source/hash boundaries and actualregression evidence; syntheticS1 pair consistency/externalvalidity; currentdocs/NFR20waiver. See REPORT.md and modified-files.txt.
+Review [OWNER-ACCEPTANCE.md](OWNER-ACCEPTANCE.md), [REPORT.md](REPORT.md), policy overlay and current NFR matrix. P8-001 ACCEPTED_RESIDUAL_RISK for MVP; root UNCONFIRMED, underlying incident not FIXED. NFR03 latency PASS in controlled local routing only; reliability OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK. External LIVE scalability NOT_VERIFIED, NFR20 WAIVED, humans0. Unsuccessful JFR export preserved; tooling correction verified only by lifecycle controls, diagnostic cohort not rerun.
 
-Source/design committed before eachmeasurement; evidence commits remain separate because rawrunmetadata references exact sourcecommits. No squash/rewrite assumed. Owner reviews/authorizes publication and checks exactnewhead CI before merge; agent does not automaticallymerge. After owner merge verify mergedmainchecks separately. No claim currentlocalregression equals unpublishedremoteCI. P8-001/NFR03residualrisk requires explicitownerdecision; PRmerge alone is not incidentclosure.
+Preserve source/evidence commits because raw run metadata references exact source SHAs; retain120primary+120S1+330searches and all negative/historical evidence. Verify protected345files and all7cc020c immutable observations by hash. No production/frontend/workflow/UML/schema/security/algorithm changes.
+
+Verify actual push and PR GitHub Actions on the exact new SHA and report URLs/results in PR and final handoff. Frontend workflow has path filters; absence of a frontend run is not a new frontend test PASS. Full local172/60/11/16+4/18 results remain separately dated evidence. Stop for independent GitHub review and final owner merge approval; no automatic merge, Phase9/10 or deployment. After any later owner merge, main checks need separate verification.

@@ -1,12 +1,12 @@
 # Phase 8 independent review — final verification report (2026-12-06)
 
-งานตรวจตามขอบเขตที่อนุมัติเสร็จแล้ว ผลไม่ใช่การประกาศ incident fixed หรือ unconditional Phase8 approval.
+บันทึก owner acceptance สำหรับ MVP แล้ว โดยยังคง original root cause UNCONFIRMED และไม่จัด underlying incident เป็น FIXED. Independent GitHub review และ final merge approval ยังจำเป็น.
 
 ## 1. Merged baseline and independent review
 
-PR #9 merge เข้า main `610d0496562c41f07895f02b23e6c12c85a12f94` แล้ว ตรวจ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) ว่า PASS บน exact merged head จริง ผู้ใช้ยอมรับ Phase 8 แบบ conditional โดยยังรอ P8-001/NFR-03.
+ผู้ใช้อนุมัติ Phase 8 scoped residual risk สำหรับ MVP เมื่อ 2026-12-06 จาก reviewed commit `7cc020c2ed1a9262b616b333026464230c9e3731`. P8-001 = **ACCEPTED_RESIDUAL_RISK**, root cause = **UNCONFIRMED**, underlying incident **ไม่ใช่ FIXED**. Baseline main `610d049` / PR #9 และ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) PASS คงเดิม รอ independent GitHub review และ final merge approval สำหรับ branch นี้.
 
-Independent review ยืนยัน120completeallocationexperiments/30deterministicdatasets/identicalpairedhashes/52000requestobservations/18979simulatedallocations/actualproductionJava reuse. [Remote baseline evidence](merged-baseline-ci.json) แยกจาก local follow-up; ยังไม่มี remote CI ของ focused branch ที่ยังไม่ push.
+Independent review ยืนยัน120completeallocationexperiments/30deterministicdatasets/identicalpairedhashes/52000requestobservations/18979simulatedallocations/actualproductionJava reuse. [Remote baseline evidence](merged-baseline-ci.json) แยกจาก local follow-up; owner อนุมัติ publication แล้ว ตรวจ exact pushed commit CI และบันทึกผลใน GitHub PR/ final handoff โดยไม่อนุมานผลจาก local tests.
 
 ## 2. P8-001 causal findings
 
@@ -24,7 +24,7 @@ Evaluation-only observer ใช้ actual adapter/HttpClient/future/limited subs
 | closure-http-b | 100 | 4039.259 | 4714.547 | 4803.313 | 0 | 220000 | uninstrumented |
 | closure-http-diagnostic | 100 | 4164.474 | 4740.200 | 4779.728 | 0 | 220000 | excluded: observer/JFR |
 
-วัดเพิ่ม 330 searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม 660,000 provider calls พบ 0 partial responses. Worst measured p95 ของสอง uninstrumented cohorts = 4714.547 ms; NFR-03 latency target **PASS**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ reliability/exit ยัง **NOT_VERIFIED รอ owner ตัดสิน residual risk** ไม่ปิด incident อัตโนมัติ.
+วัดเพิ่ม 330 searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม 660,000 provider calls พบ 0 partial responses. Worst measured p95 ของสอง uninstrumented cohorts = 4714.547 ms; NFR-03 latency target **PASS**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ NFR-03 reliability gate = **OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK** ตาม owner decision เฉพาะ MVP. External LIVE routing scalability = **NOT_VERIFIED**. ไม่มีการอ้างว่า incident ถูกแก้หรือทดสอบ production scalability แล้ว.
 
 แต่ละsearch ตรวจeligible/unavailable/returned/partial/providerattemptsจริง โดยไม่truncate. Quantilesใช้linearinterpolation;แยก10warmupsออกจาก100measuredในแต่ละcohort. Raw counts/latencies, sourcecommit,providerbodyhashes,HTTPstatus/trace และ environment อยู่ใน [NFR03follow-up](nfr03-follow-up.json) และ experiments/results/closure-http-*. ก่อน/หลังแต่ละcohortตรวจ16persistedinvariants; countsและviolationsดูraw integrity.csv. Provider1ms/HTTP1.0/Content-Length และ adapterconnect2000/request5000/comparison15000/queue1000ms/concurrency4/mininterval0/retries0/2MB เท่าเดิม. Actual local MacM4/16GiB/JDK21.0.13.1+2/heap512MiB–2GiB/MySQLpinneddigest. Diagnosticcohortไม่ใช้ตัดสินlatencytargetเพราะobserver/JFR overhead. Shared development machine;ไม่อ้างexternalLIVEหรือproductioncapacity.
 
@@ -55,7 +55,7 @@ S1 เลือก originalจากrequest0คงที่ต่อtrip;คงs
 
 ## 5. Full regression and preservation
 
-Full regression รอบใหม่ PASS: Backend 172, Frontend unit 11, real-backend browser 16 + public browser 4, contracts 60, UML 18 ไม่มี failures/errors/skips หรือ hidden retries ในรอบนี้ Coverage: domain 98.77% / matching 96.22%. ตรวจ protected files 345 รายการและ original raw evidence ว่าคงเดิม.
+ผล full regression ที่เก็บไว้ก่อน owner acceptance (dated logs) PASS: Backend 172, Frontend unit 11, real-backend browser 16 + public browser 4, contracts 60, UML 18 ไม่มี failures/errors/skips หรือ hidden retries ในรอบนี้ Coverage: domain 98.77% / matching 96.22%. ตรวจ protected files 345 รายการและ original raw evidence ว่าคงเดิม.
 
 [Full regression commands/results](regression-summary.json) และ datedlogsอยู่ในfolderที่อ้างในsummary. Existing172backendtestsรวมbooking/adminconcurrency, actualMySQL/Flyway/security/CSRF. ไม่มีtestdeleted/skipped/retried. Pythonexperimenttests17, originalJava22assertions +196sensitivitypairchecks +4observerfaultcontrols +2JFRlifecyclecontrols. Demo3/bootstrap9, frontendlint/typecheck/build/generatedtypes check. [Development validation history](targeted-validation-history.json) เก็บ2failuresที่แก้ก่อนfullregression: newcontrolvariable compilecollision และการตีความlegacy0-byteJFRเป็นunexpectedparsefailure. หลังแก้sourceแล้วtargetedchecksผ่าน;ไม่มีautomaticretryและไม่มีผลbenchmarkถูกแทนที่. [Preservation audit](preservation-audit.json) เทียบ345protectedapplication/workflow/UML filesและoriginalrawinputs/results/testlogsกับ610d049. Historicalreports/v3/v4/5000probeอยู่ครบ. [Privacy review](privacy-review.json) ตรวจknownprivatecredentialvaluesโดยไม่แสดงค่า; currentexportsไม่มีhomepaths แต่originalarchivesบางไฟล์ยังมีpathsและGit historyไม่ได้purge.
 
@@ -75,8 +75,12 @@ python3 experiments/scripts/final_privacy_review.py
 
 Performancecohortsรันก่อนsensitivity/fullregression ไม่รันหนักพร้อมกัน. Existingregressionrunnerเรียก `python3 scripts/backend.py clean verify`, Pythondemo/bootstrap,60contracts,18UML และ frontendnpm/Playwrightครบ; rawcommand/exitsอยู่ในnewsummary. Actual Chrome executableใช้environmentตามเครื่อง. [Modifiedfiles](modified-files.txt): evaluation-onlyJava/Python/tests/design, newclosure/S1evidence, currentREADME/PLAN/PROGRESS/DecisionLog/NFR/report overlays;ไม่มีproduction/frontend/workflow/UML/dependencysourcechanges.
 
-## 7. Remaining limits and proposed Phase 8 exit decision
+## 7. Remaining limits and recorded Phase 8 owner acceptance
 
 NFR-20 คง **WAIVED for MVP** ผู้เข้าร่วมจริง 0 คน ไม่มี usability PASS. JFR ของ diagnostic cohort ใหม่ export ไม่สำเร็จตอน shutdown จึงไม่มี class/stack evidence ส่วนนั้น แต่เก็บ callback counter snapshot ครบ แก้ future dumpOnExit และตรวจผ่าน lifecycle controls โดยไม่รัน cohort ซ้ำ External LIVE capacity/truck suitability และ P7-007 palette documentation ยังเป็นข้อจำกัด ไม่เริ่ม Phase 9/10, deploy หรือ automatic merge. Current public exports ใช้ symbolic paths; ระบุ paths ใน archive เก่าโดยคง historical evidence เดิม.
 
-เสนอให้ owner ตรวจผลและตัดสิน **accept scoped residual risk for MVP** หรือคงP8-001/NFR03readinessgateเพื่อเก็บtargeteddiagnosticsเพิ่ม. การไม่reproduceในfinitecorrelatedsearchesไม่พิสูจน์zerofailureprobabilityหรือrootcause;ยังไม่ตั้งP8-001เป็นFIXED/CLOSEDและยังไม่เปลี่ยนNFR03เป็นunqualifiedPASS. หากownerยอมรับต้องบันทึกacceptedriskแยกจากlatencytargetPASS. No automaticmerge/Phase9/10/deployment. [Review/PRplan](PR-PLAN.md).
+ผู้ใช้อนุมัติ Phase 8 scoped residual risk สำหรับ MVP เมื่อ 2026-12-06 จาก reviewed commit `7cc020c2ed1a9262b616b333026464230c9e3731`. P8-001 = **ACCEPTED_RESIDUAL_RISK**, root cause = **UNCONFIRMED**, underlying incident **ไม่ใช่ FIXED**. Baseline main `610d049` / PR #9 และ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) PASS คงเดิม รอ independent GitHub review และ final merge approval สำหรับ branch นี้.
+
+วัดเพิ่ม 330 searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม 660,000 provider calls พบ 0 partial responses. Worst measured p95 ของสอง uninstrumented cohorts = 4714.547 ms; NFR-03 latency target **PASS**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ NFR-03 reliability gate = **OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK** ตาม owner decision เฉพาะ MVP. External LIVE routing scalability = **NOT_VERIFIED**. ไม่มีการอ้างว่า incident ถูกแก้หรือทดสอบ production scalability แล้ว.
+
+การไม่ reproduce ใน finite correlated searches ไม่พิสูจน์ zero-failure probability หรือ root cause. Owner ยอมรับ residual risk เฉพาะ MVP และอนุญาต publication/PR แล้ว ยังต้อง independent GitHub review กับ final merge approval. No automatic merge/Phase 9/10/deployment. [Owner acceptance](OWNER-ACCEPTANCE.md), [review/PR plan](PR-PLAN.md).

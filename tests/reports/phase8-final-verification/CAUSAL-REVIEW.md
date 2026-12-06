@@ -1,5 +1,15 @@
 # P8-001 causal review — 2026-12-06
 
+<!-- PHASE8-FINAL-VERIFICATION -->
+## Recorded owner acceptance — 2026-12-06
+
+ผู้ใช้อนุมัติ Phase 8 scoped residual risk สำหรับ MVP เมื่อ 2026-12-06 จาก reviewed commit `7cc020c2ed1a9262b616b333026464230c9e3731`. P8-001 = **ACCEPTED_RESIDUAL_RISK**, root cause = **UNCONFIRMED**, underlying incident **ไม่ใช่ FIXED**. Baseline main `610d049` / PR #9 และ Backend CI [47551045034](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034) PASS คงเดิม รอ independent GitHub review และ final merge approval สำหรับ branch นี้.
+
+วัดเพิ่ม 330 searches ที่ประเมินครบ 1,000 candidates ต่อครั้ง: 30 warmups + 300 measured searches โดยแยก diagnostic 100 measured searches ออกจากการตัดสิน latency target รวม 660,000 provider calls พบ 0 partial responses. Worst measured p95 ของสอง uninstrumented cohorts = 4714.547 ms; NFR-03 latency target **PASS**. เก็บ v3 partial 999/1,000 เดิมไว้ สาเหตุยัง **UNCONFIRMED** และ NFR-03 reliability gate = **OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK** ตาม owner decision เฉพาะ MVP. External LIVE routing scalability = **NOT_VERIFIED**. ไม่มีการอ้างว่า incident ถูกแก้หรือทดสอบ production scalability แล้ว.
+
+[Owner decision](OWNER-ACCEPTANCE.md). Historical causal evidence below remains unchanged; acceptance does not confirm a cause or fix.
+<!-- /PHASE8-FINAL-VERIFICATION -->
+
 สถานะ causal finding: **UNCONFIRMED**. เอกสารนี้ไม่ประกาศ incident fixed หรือเปลี่ยน production behavior.
 
 ## Original observation and preserved evidence
@@ -27,7 +37,7 @@ Actual adapter exercised against normal, malformed JSON, truncated Content-Lengt
 
 Normal complete-search cohorts and a separate diagnostic cohort use the unchanged conditions frozen in `experiments/design/PHASE8-FINAL-VERIFICATION.md`. Observer decorates existing HttpClient callbacks/futures and preserves original limits/handlers; private JFR and backend logs stay ignored. Public export excludes arbitrary messages, URI, headers, bodies, coordinates, credentials, sessions, CSRF and signed quotes. Diagnostic overhead excluded from NFR03 latency decision. Actual results and owner recommendation are in REPORT.md/nfr03-follow-up.json after execution.
 
-## Final follow-up observations — 2026-12-06
+## Historical pre-acceptance follow-up observations — 2026-12-06
 
 A/B fresh uninstrumented JVM cohorts: each10warmups+100measured complete1000-candidate searches, measuredp95=4689.93725445/4714.54726040ms. Diagnostic cohort:10+100complete searches;110000actualadaptercomparisons/220000clientfutures and completedbodies/80960000receivedbytes; providercompletedwrites220000/bytes80960000. No bodyerror/HTTPerror/lengthmismatch/unavailablecomparison. Across all3cohorts330searches/660000providerattempts,0partials; originalv3failure preserved.
 

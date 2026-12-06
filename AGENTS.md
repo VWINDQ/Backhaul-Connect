@@ -1,5 +1,9 @@
 # AGENTS.md — Backhaul Connect
 
+## Phase 8 final owner acceptance — 2026-12-06
+
+Owner explicitly accepts P8-001 scoped MVP residual risk at reviewed commit `7cc020c2ed1a9262b616b333026464230c9e3731`. P8-001=ACCEPTED_RESIDUAL_RISK; root cause=UNCONFIRMED; underlying incident is not FIXED. NFR03 latency PASS only in tested controlled local routing; reliability gate=OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK. External LIVE scalability NOT_VERIFIED. NFR20 WAIVED for MVP, actual humans0. Preserve all negative observations/120primary/120S1/330searches/diagnostic/history and failed JFR export. Tooling correction verified by lifecycle controls only; diagnostic cohort not rerun. User authorizes acceptance documentation, unchanged-evidence verification, commit/push on fix/phase8-final-verification and focused PR to main with exact-head Actions verification. Stop for independent GitHub review and final merge approval; no automatic merge, Phase9/10/deploy or application behavior changes. Decision: experiments/config/owner-acceptances.json. This current decision supersedes older pending-owner gates below only within MVP scope.
+
 ## Phase 8 final verification authorization — 2026-12-06
 
 Owner conditionally accepts merged PR9/main `610d0496562c41f07895f02b23e6c12c85a12f94` and authorizes focused `fix/phase8-final-verification`: investigate P8-001, separately verify NFR03 latency/reliability, additional trip-fixed synthetic sensitivity, documentation/privacy review and full regression. Preserve all historical evidence and production/frontend/workflow/UML/dependency/rule/security behavior. Evaluation-only diagnostics/local infrastructure; no public provider load, hidden retries, fabricated cause, automatic incident closure, merge, Phase9/10 or deployment. NFR20 remains WAIVED for MVP, actual humans0. See experiments/design/PHASE8-FINAL-VERIFICATION.md. This supersedes older branch restrictions only for this task.

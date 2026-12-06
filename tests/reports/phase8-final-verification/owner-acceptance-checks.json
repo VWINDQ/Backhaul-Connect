@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Owner acceptance reporting update; no benchmark or application source changes",
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s experiments/tests -v",
+      "result": "PASS",
+      "tests": 19
+    },
+    {
+      "command": "python3 scripts/validate-contract-artifacts.py",
+      "result": "PASS",
+      "contract_checks": 60
+    },
+    {
+      "command": "python3 scripts/validate-phase8-owner-acceptance.py",
+      "result": "PASS",
+      "protected_files_unchanged": 345,
+      "immutable_evidence_and_historical_files_unchanged": 1489,
+      "archived_report_snapshots": 11
+    },
+    {
+      "command": "python3 experiments/scripts/final_privacy_review.py",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "current_markdown_links_checked": 12,
+  "broken_links": 0,
+  "application_regression_rerun_locally": false,
+  "prior_full_regression": "tests/reports/phase8-final-verification/regression-summary.json",
+  "remote_exact_head_ci": "Verify after push and report actual results in PR/final handoff"
+}
