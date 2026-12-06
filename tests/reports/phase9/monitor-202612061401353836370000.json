@@ -1,0 +1,115 @@
+{
+  "observed_at_utc": "2026-12-06T14:01:35.383637+00:00",
+  "scope": "Local ARM64 Docker Desktop; bounded observation, no uptime/capacity claim",
+  "containers": [
+    {
+      "service": "backend",
+      "image_id": "sha256:78d6231d5aeb61f1728deb20f92fd2543e0cf5f85886d19b5a06bc34a9b8f83b",
+      "user": "10001:10001",
+      "health": "healthy",
+      "status": "running",
+      "started_at": "2026-12-06T14:01:26.039516754Z",
+      "restart_count": 0,
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "memory_limit_bytes": 1073741824,
+      "nano_cpus": 2000000000,
+      "published_ports": {
+        "8080/tcp": null
+      }
+    },
+    {
+      "service": "mysql",
+      "image_id": "sha256:e265929902e24d0ffd57e7cbd42a267ef27f92757f45fc77532b07d05ff1ec59",
+      "user": "mysql",
+      "health": "healthy",
+      "status": "running",
+      "started_at": "2026-12-06T13:49:24.618502379Z",
+      "restart_count": 0,
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "memory_limit_bytes": 1073741824,
+      "nano_cpus": 1000000000,
+      "published_ports": {
+        "3306/tcp": null,
+        "33060/tcp": null
+      }
+    },
+    {
+      "service": "proxy",
+      "image_id": "sha256:b90cfc207a4e127ee46c672f1625ceea39377665907355bec3a83fd4a4f726b1",
+      "user": "10001:10001",
+      "health": "healthy",
+      "status": "running",
+      "started_at": "2026-12-06T13:50:02.795741924Z",
+      "restart_count": 0,
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "memory_limit_bytes": 134217728,
+      "nano_cpus": 1000000000,
+      "published_ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8089"
+          }
+        ],
+        "8443/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "9443"
+          }
+        ]
+      }
+    }
+  ],
+  "stats": [
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.18%",
+      "Container": "ab9f915563c61585f993993a938972bd0dd956f3132f6b39ab45686002b2abf7",
+      "ID": "ab9f915563c6",
+      "MemPerc": "29.83%",
+      "MemUsage": "305.5MiB / 1GiB",
+      "Name": "backhaul-phase9-ed64e740-backend-1",
+      "NetIO": "49.2kB / 27kB",
+      "PIDs": "26"
+    },
+    {
+      "BlockIO": "35.2MB / 28.7MB",
+      "CPUPerc": "0.40%",
+      "Container": "98cef651118e6e979cac99ff8d7ca1bb682c23f1c0d82ba4ea3ea39f8efdee00",
+      "ID": "98cef651118e",
+      "MemPerc": "49.86%",
+      "MemUsage": "510.5MiB / 1GiB",
+      "Name": "backhaul-phase9-ed64e740-mysql-1",
+      "NetIO": "1.14MB / 2.61MB",
+      "PIDs": "43"
+    },
+    {
+      "BlockIO": "172kB / 4.1kB",
+      "CPUPerc": "0.00%",
+      "Container": "89c6ade2d2852db6800486b95d9145abd9e8a6037189c4057f166a332ce96a3f",
+      "ID": "89c6ade2d285",
+      "MemPerc": "18.82%",
+      "MemUsage": "24.09MiB / 128MiB",
+      "Name": "backhaul-phase9-ed64e740-proxy-1",
+      "NetIO": "1.08MB / 6.68MB",
+      "PIDs": "7"
+    }
+  ],
+  "database_select_one": true,
+  "database_connections": 3,
+  "host_disk_total_bytes": 494384795648,
+  "host_disk_free_bytes": 238885855232,
+  "encrypted_backup_age_hours": 0.204,
+  "offsite_verified": false,
+  "automatic_alerts_enabled": false,
+  "scheduled_backup_enabled": false
+}

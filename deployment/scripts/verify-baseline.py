@@ -15,14 +15,18 @@ ALLOWED=('docs/uml/17-deployment.puml',)
 
 def main():
     tree=subprocess.check_output(['git','ls-tree','-r','--full-tree',BASE],cwd=ROOT,text=True)
-    failures=[];count=0;inventory=hashlib.sha256();allowed=[]
+    failures=[];count=0;inventory=hashlib.sha256();allowed=[];entries=[]
     for line in tree.splitlines():
         metadata,path=line.split('\t',1);old=metadata.split()[2]
         if not (path.startswith(PREFIXES) or path in EXACT):continue
         if path in ALLOWED:allowed.append(path);continue
-        count+=1
-        file=ROOT/path
-        current=subprocess.check_output(['git','hash-object','--',path],cwd=ROOT,text=True).strip() if file.is_file() else None
+        if '\n' in path:raise ValueError('Unexpected baseline path delimiter')
+        entries.append((path,old))
+    existing=[path for path,old in entries if (ROOT/path).is_file()]
+    hashes=subprocess.check_output(['git','hash-object','--stdin-paths'],input='\n'.join(existing)+'\n',cwd=ROOT,text=True).splitlines()
+    actual=dict(zip(existing,hashes,strict=True))
+    for path,old in entries:
+        count+=1;current=actual.get(path)
         if current!=old:failures.append(path)
         inventory.update((path+'\0'+old+'\n').encode())
     data={'baseline':BASE,'protected_files_checked':count,'changed':failures,'status':'PASS' if not failures else 'FAIL',

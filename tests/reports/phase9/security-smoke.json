@@ -2,6 +2,7 @@
   "status": "PASS",
   "scope": "Local production containers; explicit local CA trust; no publicly trusted/external HTTPS claim",
   "checks": {
+    "http_to_https_redirect": 308,
     "/api/v1/health": 200,
     "/api/v1/me": 401,
     "/.env": 404,
@@ -24,27 +25,27 @@
   "bounded_http_timings": [
     {
       "path": "/api/v1/health",
-      "milliseconds": 31.164
+      "milliseconds": 16.194
     },
     {
       "path": "/api/v1/me",
-      "milliseconds": 20.194
+      "milliseconds": 15.315
     },
     {
       "path": "/.env",
-      "milliseconds": 2.411
+      "milliseconds": 2.83
     },
     {
       "path": "/.git/config",
-      "milliseconds": 1.666
+      "milliseconds": 1.909
     },
     {
       "path": "/deployment/config/environment.example",
-      "milliseconds": 1.592
+      "milliseconds": 1.619
     },
     {
       "path": "/actuator/health",
-      "milliseconds": 1.458
+      "milliseconds": 1.584
     }
   ],
   "secret_values_logged": false

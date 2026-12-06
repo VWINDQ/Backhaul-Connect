@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "exception_type": "AssertionError",
+  "stages": [
+    {
+      "stage": "BALANCED",
+      "http_status": 200,
+      "error_code": null
+    },
+    {
+      "stage": "DISTANCE",
+      "http_status": 200,
+      "error_code": null
+    },
+    {
+      "stage": "COST",
+      "http_status": 200,
+      "error_code": null
+    },
+    {
+      "stage": "create_unknown_fixture_request",
+      "http_status": 201,
+      "error_code": null,
+      "error_fields": []
+    }
+  ]
+}

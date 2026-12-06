@@ -1,0 +1,92 @@
+{
+  "observed_at_utc": "2026-12-06T13:56:02.927359+00:00",
+  "scope": "Local production containers, four sequential FIXTURE searches within unchanged12/actor/min; not Phase8 full-search benchmark or public-provider capacity",
+  "actual_provider_http_attempts": 0,
+  "hidden_retries": 0,
+  "public_provider_load": false,
+  "samples": [
+    {
+      "strategy": "BALANCED",
+      "http_status": 200,
+      "elapsed_ms": 25.544,
+      "search_fields": {
+        "requestId": "1",
+        "strategy": "BALANCED",
+        "evaluatedCount": 5,
+        "eligibleCount": 4,
+        "routingUnavailableCount": 0,
+        "partial": false,
+        "warnings": [],
+        "evaluatedAt": "2026-12-06T13:56:02.838183Z",
+        "sourceKinds": [
+          "FIXTURE"
+        ]
+      },
+      "server_order_trip_ids": [
+        "2",
+        "1",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "strategy": "DISTANCE",
+      "http_status": 200,
+      "elapsed_ms": 23.936,
+      "search_fields": {
+        "requestId": "1",
+        "strategy": "DISTANCE",
+        "evaluatedCount": 5,
+        "eligibleCount": 4,
+        "routingUnavailableCount": 0,
+        "partial": false,
+        "warnings": [],
+        "evaluatedAt": "2026-12-06T13:56:02.862123Z",
+        "sourceKinds": [
+          "FIXTURE"
+        ]
+      },
+      "server_order_trip_ids": [
+        "1",
+        "5",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "strategy": "COST",
+      "http_status": 200,
+      "elapsed_ms": 25.984,
+      "search_fields": {
+        "requestId": "1",
+        "strategy": "COST",
+        "evaluatedCount": 5,
+        "eligibleCount": 4,
+        "routingUnavailableCount": 0,
+        "partial": false,
+        "warnings": [],
+        "evaluatedAt": "2026-12-06T13:56:02.887165Z",
+        "sourceKinds": [
+          "FIXTURE"
+        ]
+      },
+      "server_order_trip_ids": [
+        "2",
+        "4",
+        "1",
+        "5"
+      ]
+    }
+  ],
+  "unsupported_fixture": {
+    "http_status": 503,
+    "error_code": "ROUTING_UNAVAILABLE",
+    "elapsed_ms": 20.345,
+    "counts": null,
+    "counts_reason": "All-unavailable503 error contract does not expose search counts",
+    "no_synthetic_fallback": true
+  },
+  "harness_correction": "Prior two smoke setup assertions incorrectly expected partial200 for all-unavailable; API08 requires503. Failure evidence retained; no application change or automatic retries.",
+  "percentiles": "Not estimated from this tiny smoke sample",
+  "external_live_capacity": "NOT_VERIFIED"
+}

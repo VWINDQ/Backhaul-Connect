@@ -50,6 +50,12 @@ def accounts():
 def main():
     checks={};latencies=[]
     try:
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs):return None
+        try:redirect=urllib.request.build_opener(NoRedirect).open('http://localhost:8089/api/v1/health',timeout=5)
+        except urllib.error.HTTPError as error:redirect=error
+        assert redirect.status==308 and redirect.headers['Location']=='https://localhost:9443/api/v1/health'
+        checks['http_to_https_redirect']=308
         anonymous=Client()
         for path,status in [('/api/v1/health',200),('/api/v1/me',401),('/.env',404),('/.git/config',404),('/deployment/config/environment.example',404),('/actuator/health',404)]:
             code,body,headers,elapsed=anonymous.call(path);assert code==status,(path,code)

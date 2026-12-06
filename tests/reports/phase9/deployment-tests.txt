@@ -13,6 +13,6 @@ test_rejects_unapproved_live_mode_for_synthetic_helpers (test_deployment_scripts
 test_rejects_weak_or_malformed_quote_key (test_deployment_scripts.DeploymentSafetyTests.test_rejects_weak_or_malformed_quote_key) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.756s
+Ran 13 tests in 0.791s
 
 OK

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Download only pinned official tool archives and verify SHA-256 before safe extraction/execution."""
 import hashlib
+import argparse
 import json
 import platform
 import tarfile
@@ -8,11 +9,13 @@ import urllib.request
 from common import ROOT,report,safe_failure
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--tool',choices=['all','trivy','gitleaks'],default='all');args=parser.parse_args()
     try:
         suffix={('Darwin','arm64'):'darwin',('Linux','x86_64'):'linux'}.get((platform.system(),platform.machine()))
         if suffix is None:raise ValueError('Unsupported host platform; add explicitly verified official archive first')
         tools=json.loads((ROOT/'deployment/config/security-tools.json').read_text());records=[]
         for name,tool in tools.items():
+            if args.tool!='all' and name!=args.tool:continue
             asset=next(a for a in tool['assets'] if ('macOS' in a['name'] or 'darwin' in a['name'])==(suffix=='darwin'))
             destination=ROOT/'.local-tools/security'/name/tool['version'];destination.mkdir(parents=True,exist_ok=True)
             archive=destination/asset['name']

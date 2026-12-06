@@ -1,10 +1,25 @@
 # Decision Log — Backhaul Connect
 
 <!-- PHASE9-CURRENT -->
-## Phase 9 — readiness in progress (2026-12-06)
+## Phase 9 — local preparation verified; public deployment BLOCKED (2026-12-06)
 
-PR #10 merged; approved baseline `be561e3328d93a8aea602ac791f88c2e5d33a128`, main Backend CI47621030434 PASS verified. Phase0–8 approved within recorded MVP scope; Phase9 sequential9.0–9.8 authorized on `feature/phase9-deployment`. Budget0THB; no cloud/server account currently available. FIXTURE academic demo selected under owner delegation; externalLIVEcapacity remains NOT_VERIFIED. Local production-container preparation in progress; no public URL or trusted public HTTPS verified yet. Phase10/automaticmerge/purchases remain unauthorized. Historical phase snapshots below are retained.
+Baseline PR #10 / main `be561e3328d93a8aea602ac791f88c2e5d33a128`; Backend CI47621030434 PASS. Work on `feature/phase9-deployment`, budget0 THB. Owner has no cloud account/server and delegates free routing choice: explicit synthetic FIXTURE demo.
+
+Local production containers, private persistent MySQL, HTTPS/session/CSRF/trusted-proxy checks, fresh synthetic import, encrypted backup/empty-target restore and compatible-image rollback are verified. Regression PASS:172 backend,60 contracts,11 frontend unit; all16 existing browser cases (including4 public) plus4 public separately;9 additional production-asset browser journeys. Domain LINE98.77% / matching96.22%. All historical Phase8 evidence and approved application/frontend source remain unchanged; only deployment UML17 is authorized to change.
+
+Public deployment remains **BLOCKED**: accountless Quick Tunnel provisioning returned HTTP429 on2026-12-06; no public URL/trusted public HTTPS exists. Hardened proxy still has2 High dependency advisories awaiting independent review; no automatic waiver. No permanent VM, offsite backup, external LIVE scalability, public uptime or Phase9 full approval is claimed. NFR-20 remains WAIVED/humans0; P8 root cause UNCONFIRMED/notFIXED. No Phase10 or automatic merge. Actual evidence and owner actions: [Phase9 report](../tests/reports/phase9/REPORT.md).
 <!-- /PHASE9-CURRENT -->
+
+### Phase9 deployment decisions (authorized scope; no requirement renumbering)
+
+| ID | Decision / status | Evidence / limitation |
+|---|---|---|
+| P9-HOST-01 | Budget0 THB; no owner account/server. Prepare temporary isolated local demo; permanent provisioning BLOCKED. | Quick Tunnel actual429, no automatic retry/public URL. Account/card/DNS/billing prerequisites remain owner-controlled. |
+| P9-ROUTE-01 | FIXTURE selected under owner delegation for academic demo. | Synthetic banner, finite tuples, all-unavailable503 preserved, no LIVE fallback or real-road/impact claim. |
+| P9-SEC-01 | Runtime hardening only; preserve Java/Spring/MySQL engine and approved application/security/schema semantics. | Separate DML/migration principals, strict private proxy alias, readonly/nonroot images, OS maintenance fixes and unused tool removal. |
+| P9-SEC-02 | Remaining2 High Caddy dependency advisories require independent review before public release. | No exploit/reachability conclusion, verified fix or residual-risk acceptance is recorded. |
+| P9-OPS-01 | Immutable compatible-image rollback and encrypted empty-target restore verified locally. | No schema downgrade, data deletion, offsite/HA/SLA claim. Backend restart requires login/CSRF initialization. |
+
 
 <!-- PHASE8-FINAL-VERIFICATION -->
 ## Current Phase 8 owner acceptance — 2026-12-06

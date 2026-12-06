@@ -1,0 +1,9 @@
+{
+  "own8082_acceptance_backend_stopped": true,
+  "fresh_seed_containers_stopped_volume_retained": true,
+  "hardened_restore_containers_stopped_volume_retained": true,
+  "original8081_backend_and13327_demo_untouched": true,
+  "active_local_rehearsal": "Dedicated loopback9443 stack retained for owner review",
+  "public_tunnel_active": false,
+  "old_failed_and_restore_volumes": "Retained; no volume deletion/prune"
+}

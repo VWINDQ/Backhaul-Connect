@@ -24,14 +24,20 @@ def main():
         for image in [previous,candidate]:jar_hashes.append(run(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--entrypoint','sha256sum',image,'/app/backend.jar']).stdout.split()[0])
         assert jar_hashes[0]==jar_hashes[1]
         stages=[]
+        smoke_spec=importlib.util.spec_from_file_location('security_smoke',ROOT/'deployment/scripts/security-smoke.py')
+        smoke=importlib.util.module_from_spec(smoke_spec);smoke_spec.loader.exec_module(smoke)
+        accounts=smoke.accounts()
         for label,image in [('candidate',candidate),('rollback',previous)]:
+            actor=smoke.Client();actor.login(accounts['BACKHAUL_DEMO_CARRIER_EMAIL'],accounts['BACKHAUL_DEMO_CARRIER_PASSWORD'])
+            assert actor.call('/api/v1/me')[0]==200
             DEFAULT_ENV.write_text('\n'.join('BACKHAUL_BACKEND_IMAGE='+image if line.startswith('BACKHAUL_BACKEND_IMAGE=') else line for line in original.splitlines())+'\n');DEFAULT_ENV.chmod(0o600)
             run(compose()+['up','-d','--wait','backend'])
             identifier=run(compose()+['ps','-q','backend']).stdout.strip()
             state=json.loads(run(['docker','inspect',identifier]).stdout)[0]
             assert state['Image']==image and state['State']['Health']['Status']=='healthy'
+            assert actor.call('/api/v1/me')[0]==401
             assert backup.snapshot(DEFAULT_ENV)==before
-            stages.append({'stage':label,'actual_image_id':state['Image'],'health':'healthy','database_counts_history_unchanged':True})
+            stages.append({'stage':label,'actual_image_id':state['Image'],'health':'healthy','database_counts_history_unchanged':True,'old_authenticated_session_after_restart':401})
         DEFAULT_ENV.write_text(original);DEFAULT_ENV.chmod(0o600)
         report('rollback-rehearsal.json',{'status':'PASS','previous_image_id':info['Id'],'candidate_image_id':candidate,'identical_application_jar_sha256':jar_hashes[0],
             'stages':stages,'database_restore_performed':False,'volume_deletion':False,'sessions':'Backend recreation logs sessions out; fresh authentication required',
