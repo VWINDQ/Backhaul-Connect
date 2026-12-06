@@ -1,0 +1,19 @@
+{
+  "tool": "Trivy0.77.0",
+  "results": [
+    {
+      "service": "backend",
+      "scanner_exit": 0
+    },
+    {
+      "service": "proxy",
+      "scanner_exit": 0
+    },
+    {
+      "service": "mysql",
+      "scanner_exit": 0
+    }
+  ],
+  "automatic_retry": false,
+  "uploaded_repository_data": false
+}

@@ -1,0 +1,163 @@
+{
+  "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+  "phase9_exit": "BLOCKED",
+  "requirement_ids_renumbered": false,
+  "entries": [
+    {
+      "requirement": "NFR-06",
+      "status": "PASS",
+      "scope": "Local unchanged application",
+      "evidence": "172 backend tests; approved BCrypt hashing and seeded hashes; bootstrap non-reset",
+      "limitations": "No plaintext credentials in Git/public artifacts; private operator environment is not a managed vault"
+    },
+    {
+      "requirement": "NFR-07",
+      "status": "PASS",
+      "scope": "Local HTTPS and remote CI",
+      "evidence": "Unauthorized401, login/session rotation, logout/restart401; full regression",
+      "limitations": "Public deployment not verified"
+    },
+    {
+      "requirement": "NFR-08",
+      "status": "PASS",
+      "scope": "Local HTTPS and remote CI",
+      "evidence": "Role403/ownership404 and approved admin safety/concurrency tests",
+      "limitations": "No bypass for Administrator"
+    },
+    {
+      "requirement": "NFR-09",
+      "status": "PASS",
+      "scope": "Local browser/API and remote CI",
+      "evidence": "Frontend/backend negative cases in unchanged16 browser and172 backend tests; operator13 safety tests",
+      "limitations": "Not an exhaustive fuzz campaign"
+    },
+    {
+      "requirement": "NFR-10",
+      "status": "PASS",
+      "scope": "Approved baseline preserved",
+      "evidence": "Parameterized ORM/query design unchanged; full architecture/MySQL regression and scoped DML user",
+      "limitations": "No new public injection penetration-test claim"
+    },
+    {
+      "requirement": "NFR-11",
+      "status": "PASS",
+      "scope": "Local application/production-browser journeys",
+      "evidence": "Redacted pre-acceptance/admin monitoring, authorized accepted views;9 production journeys and172 backend tests",
+      "limitations": "Finite FIXTURE has no road geometry; authorized geometry can remain null"
+    },
+    {
+      "requirement": "NFR-12",
+      "status": "NOT_VERIFIED",
+      "scope": "Internet deployment BLOCKED",
+      "evidence": "Tunnel provisioning429; no public URL; explicit local CA/hostname and browser leaf pin verified only locally",
+      "limitations": "No public trusted certificate, external browser acceptance, renewal or HSTS proof"
+    },
+    {
+      "requirement": "NFR-13",
+      "status": "PASS",
+      "scope": "Real MySQL regression and local restore",
+      "evidence": "Atomic booking/guard/migration tests; authenticated restored writes; unchanged schemas",
+      "limitations": "No cloud database or incompatible schema rollback verified"
+    },
+    {
+      "requirement": "NFR-14",
+      "status": "PASS",
+      "scope": "Real MySQL regression",
+      "evidence": "Existing booking/admin concurrency tests preserved;172 backend tests0failures/errors/skips",
+      "limitations": "Not a production-scale throughput benchmark"
+    },
+    {
+      "requirement": "NFR-15",
+      "status": "PASS",
+      "scope": "Local API error contract",
+      "evidence": "Sanitized error statuses/codes/trace IDs, no API stack trace/secret output, no-store",
+      "limitations": "Initial operator probe handling incident is explicitly disclosed in SECURITY-REVIEW; no value reproduced"
+    },
+    {
+      "requirement": "NFR-16",
+      "status": "PASS",
+      "scope": "Local FIXTURE/adapter regression",
+      "evidence": "Unknown tuple503ROUTING_UNAVAILABLE; approved partial/error behavior and booking integrity tests",
+      "limitations": "External LIVE reliability/scalability remains NOT_VERIFIED; no fallback or public provider load"
+    },
+    {
+      "requirement": "NFR-17",
+      "status": "PASS",
+      "scope": "Local audit/history",
+      "evidence": "Actual completed booking timeline and persisted status-event/FK validation",
+      "limitations": "Synthetic lifecycle only, no real shipments"
+    },
+    {
+      "requirement": "NFR-18",
+      "status": "PASS",
+      "scope": "Actual local Chrome,375/768/1440",
+      "evidence": "Existing responsive tests plus9 production-asset journeys/screenshots",
+      "limitations": "No external-host/device availability inference"
+    },
+    {
+      "requirement": "NFR-19",
+      "status": "NOT_VERIFIED",
+      "scope": "Full browser compatibility matrix incomplete",
+      "evidence": "Actual local Chrome/Playwright PASS; earlier historical browser reports retained",
+      "limitations": "Actual Safari/Edge were not executed in Phase9; WebKit evidence is not Safari certification"
+    },
+    {
+      "requirement": "NFR-20",
+      "status": "WAIVED",
+      "scope": "MVP owner decision preserved",
+      "evidence": "Recorded owner approval2026-12-05; actual humans0",
+      "limitations": "No usability score/completion rate/PASS invented"
+    },
+    {
+      "requirement": "NFR-21",
+      "status": "PASS",
+      "scope": "Local tested keyboard/form/reflow scope",
+      "evidence": "Existing accessibility case and production form/navigation checks; labels/skip links/status text",
+      "limitations": "VoiceOver and native browser zoom behavior not reverified; CSS reflow is not screen-reader proof"
+    },
+    {
+      "requirement": "NFR-22",
+      "status": "PASS",
+      "scope": "Approved baseline and architecture regression",
+      "evidence": "Business logic remains outside UI/controllers; protected1696 files and172 tests",
+      "limitations": "No new architecture or business-rule approval inferred"
+    },
+    {
+      "requirement": "NFR-23",
+      "status": "PASS",
+      "scope": "Approved baseline and architecture regression",
+      "evidence": "MatchingEngine strategy design unchanged; protected1696 files and172 tests",
+      "limitations": "No new architecture or business-rule approval inferred"
+    },
+    {
+      "requirement": "NFR-24",
+      "status": "PASS",
+      "scope": "Approved baseline and architecture regression",
+      "evidence": "Approved encapsulation/interfaces/module boundaries preserved; protected1696 files and172 tests",
+      "limitations": "No new architecture or business-rule approval inferred"
+    },
+    {
+      "requirement": "NFR-25",
+      "status": "PASS",
+      "scope": "Actual local full backend verify and remote CI",
+      "evidence": "Domain LINE98.77%;matching96.22%;required>=80%;JaCoCo checks PASS",
+      "limitations": "Instruction metrics recorded separately; no generated-test inflation"
+    },
+    {
+      "requirement": "NFR-26",
+      "status": "PASS",
+      "scope": "Deployment-preparation documentation",
+      "evidence": "Exact14 requested filenames, Thai user manual, actual manifests/reports,18 UML syntax/render17, current status/Decision Log",
+      "limitations": "Phase9 remains incomplete for public hosting/security gates; no Phase10 report/presentation"
+    }
+  ],
+  "phase8_scope_preserved": {
+    "NFR-03_latency": "PASS only in previously tested controlled local routing environment",
+    "NFR-03_reliability": "OWNER_ACCEPTED_SCOPED_RESIDUAL_RISK",
+    "external_live_capacity": "NOT_VERIFIED",
+    "P8-001": "ACCEPTED_RESIDUAL_RISK;rootUNCONFIRMED;notFIXED",
+    "NFR-20": "WAIVED;humans0"
+  },
+  "security_release_gate": "OPEN:2 High Caddy dependency advisories; no new owner waiver",
+  "interpretation": "PASS entries explicitly scoped to tested local/baseline evidence; no overall public production approval"
+}

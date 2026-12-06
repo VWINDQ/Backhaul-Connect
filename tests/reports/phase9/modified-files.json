@@ -1,0 +1,714 @@
+{
+  "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+  "file_count": 176,
+  "files": [
+    {
+      "status": "A",
+      "path": ".dockerignore"
+    },
+    {
+      "status": "A",
+      "path": ".github/workflows/deployment.yml"
+    },
+    {
+      "status": "M",
+      "path": ".gitignore"
+    },
+    {
+      "status": "M",
+      "path": "AGENTS.md"
+    },
+    {
+      "status": "M",
+      "path": "PLAN.md"
+    },
+    {
+      "status": "M",
+      "path": "PROGRESS.md"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "A",
+      "path": "deployment/compose/bootstrap.yaml"
+    },
+    {
+      "status": "A",
+      "path": "deployment/compose/local.yaml"
+    },
+    {
+      "status": "A",
+      "path": "deployment/compose/production.yaml"
+    },
+    {
+      "status": "A",
+      "path": "deployment/compose/restore.yaml"
+    },
+    {
+      "status": "A",
+      "path": "deployment/config/application-deployment.yaml"
+    },
+    {
+      "status": "A",
+      "path": "deployment/config/demo-notice.css"
+    },
+    {
+      "status": "A",
+      "path": "deployment/config/demo-notice.html"
+    },
+    {
+      "status": "A",
+      "path": "deployment/config/environment.example"
+    },
+    {
+      "status": "A",
+      "path": "deployment/config/images.json"
+    },
+    {
+      "status": "A",
+      "path": "deployment/config/security-tools.json"
+    },
+    {
+      "status": "A",
+      "path": "deployment/docker/DeploymentHealthcheck.java"
+    },
+    {
+      "status": "A",
+      "path": "deployment/docker/backend-entrypoint.sh"
+    },
+    {
+      "status": "A",
+      "path": "deployment/docker/backend.Dockerfile"
+    },
+    {
+      "status": "A",
+      "path": "deployment/docker/mysql.Dockerfile"
+    },
+    {
+      "status": "A",
+      "path": "deployment/docker/proxy.Dockerfile"
+    },
+    {
+      "status": "A",
+      "path": "deployment/mysql/init-users.sh"
+    },
+    {
+      "status": "A",
+      "path": "deployment/proxy/Caddyfile"
+    },
+    {
+      "status": "A",
+      "path": "deployment/proxy/Caddyfile.local"
+    },
+    {
+      "status": "A",
+      "path": "deployment/proxy/common.caddy"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/backup-negative-checks.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/backup.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/bootstrap-security-tools.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/browser-smoke.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/common.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/http-observations.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/import-synthetic.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/init-environment.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/monitor.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/proxy-client.mjs"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/proxy-trust-test.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/release-inventory.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/restored-client.mjs"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/rollback-rehearsal.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/security-smoke.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/tunnel.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/verify-baseline.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/verify-database.py"
+    },
+    {
+      "status": "A",
+      "path": "deployment/scripts/verify-restore-runtime.py"
+    },
+    {
+      "status": "M",
+      "path": "docs/11-DECISIONS.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/00-PHASE9-AUTHORIZATION.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/01-DEPLOYMENT-ARCHITECTURE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/02-HOSTING-COMPARISON.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/03-ENVIRONMENT-CONFIGURATION.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/04-SERVER-SETUP.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/05-PRODUCTION-DEPLOYMENT.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/06-SECURITY-CONFIGURATION.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/07-ROUTING-PROVIDER.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/08-DATABASE-BACKUP-RESTORE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/09-RELEASE-AND-ROLLBACK.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/10-MONITORING-AND-OPERATIONS.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/11-DEMO-GUIDE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/12-USER-MANUAL-TH.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/13-TROUBLESHOOTING.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/deployment/14-PHASE9-HANDOFF.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/uml/17-deployment.puml"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/READINESS.md"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/REPORT.md"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/RISKS.md"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/SECURITY-REVIEW.md"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/backend-regression.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/backup-create-20261206T081041Z.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/backup-create-20261206T134920Z.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/backup-negative-checks.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/backup-restore-20261206T081042Z.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/backup-restore-20261206T134940Z.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/baseline-manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/bounded-http-failure.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/bounded-http-observations.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-full-regression.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-1280px-landing-1280.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-1280px-login-1280.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-1440px-landing-1440.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-1440px-login-1440.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-375px-landing-375.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-375px-login-375.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-768px-landing-768.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/public-public-frontend-at-768px-login-768.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-booking-two-acto-8b5ec--complete-shipment-tracking-route-comparison.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-booking-two-acto-8b5ec--complete-shipment-tracking-tracking-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-dashboard-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-dashboard.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-incoming-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-trip-form.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-vehicle-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-impact-admin-Adm-3f9f1-es-an-idle-synthetic-member-impact-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-impact-admin-Adm-3f9f1-es-an-idle-synthetic-member-operations.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-shipper-Shipper--b3414-es-rankings-in-server-order-shipper-dashboard.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-shipper-Shipper--b3414-es-rankings-in-server-order-shipper-matching-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-before-hardening/real-demo-shipper-Shipper--b3414-es-rankings-in-server-order-shipper-request-form.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-module-failure.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-ui-simulation.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local-vite-helper-failure.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-1280px-landing-1280.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-1280px-login-1280.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-1440px-landing-1440.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-1440px-login-1440.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-375px-landing-375.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-375px-login-375.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-768px-landing-768.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/public-public-frontend-at-768px-login-768.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-booking-two-acto-8b5ec--complete-shipment-tracking-route-comparison.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-booking-two-acto-8b5ec--complete-shipment-tracking-tracking-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-dashboard-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-dashboard.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-incoming-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-trip-form.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-carrier-Carrier--1da04-nd-accepts-fixture-bookings-carrier-vehicle-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-impact-admin-Adm-3f9f1-es-an-idle-synthetic-member-impact-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-impact-admin-Adm-3f9f1-es-an-idle-synthetic-member-operations.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-shipper-Shipper--b3414-es-rankings-in-server-order-shipper-dashboard.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-shipper-Shipper--b3414-es-rankings-in-server-order-shipper-matching-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-local/real-demo-shipper-Shipper--b3414-es-rankings-in-server-order-shipper-request-form.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/browser-public.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/ci-evidence.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/cleanup.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/configuration-inventory.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-scan-execution.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-vulnerabilities-backend.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-vulnerabilities-before-backend.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-vulnerabilities-before-mysql.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-vulnerabilities-before-proxy.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-vulnerabilities-mysql.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/container-vulnerabilities-proxy.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/contracts.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/cost-manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/coverage.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/database-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/demo-scripts.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/deployment-tests.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/fail-closed.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/final-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/frontend-build.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/frontend-lint.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/frontend-typecheck.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/frontend-types.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/frontend-unit.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/generated-secret-check.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/hardened-restore-runtime.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/hardened-restored-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/maven-bootstrap.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/modified-files.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/monitor-202612061401353836370000.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/monitor.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/nfr-verification.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/npm-audit-summary.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/privacy-review.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/proxy-trust.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/readiness-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/release-manifest-before-hardening.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/release-manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/restore-runtime.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/restored-database-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/rollback-rehearsal-before-hardening.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/rollback-rehearsal.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/secret-scan.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/security-smoke-failure.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/security-smoke.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/security-tool-bootstrap.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/status.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/synthetic-import.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/tunnel-attempt-20261206.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/tunnel-tool.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/uml-syntax-headless.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/uml-syntax.txt"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/uml-validation.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/uml/17-deployment.png"
+    },
+    {
+      "status": "A",
+      "path": "tests/test_deployment_scripts.py"
+    }
+  ],
+  "application_source_changes": 0,
+  "frontend_source_changes": 0,
+  "schema_migration_changes": 0,
+  "existing_workflow_changes": 0
+}

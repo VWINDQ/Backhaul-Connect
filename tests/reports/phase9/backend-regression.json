@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "tests": 172,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": "SUCCESS",
+  "command": "python3 scripts/backend.py clean verify",
+  "coverage_packages": {
+    "com/backhaulconnect/vehicle/domain": {
+      "covered": 22,
+      "missed": 0
+    },
+    "com/backhaulconnect/matching/infrastructure": {
+      "covered": 34,
+      "missed": 1
+    },
+    "com/backhaulconnect/trip/domain": {
+      "covered": 46,
+      "missed": 0
+    },
+    "com/backhaulconnect/booking/domain": {
+      "covered": 47,
+      "missed": 2
+    },
+    "com/backhaulconnect/shared/domain": {
+      "covered": 69,
+      "missed": 0
+    },
+    "com/backhaulconnect/impact/domain": {
+      "covered": 65,
+      "missed": 2
+    },
+    "com/backhaulconnect/account/domain": {
+      "covered": 49,
+      "missed": 0
+    },
+    "com/backhaulconnect/admin/domain": {
+      "covered": 14,
+      "missed": 0
+    },
+    "com/backhaulconnect/matching/domain": {
+      "covered": 70,
+      "missed": 2
+    },
+    "com/backhaulconnect/matching/application": {
+      "covered": 134,
+      "missed": 8
+    },
+    "com/backhaulconnect/shipment/domain": {
+      "covered": 40,
+      "missed": 0
+    },
+    "com/backhaulconnect/matching/web": {
+      "covered": 42,
+      "missed": 0
+    }
+  }
+}

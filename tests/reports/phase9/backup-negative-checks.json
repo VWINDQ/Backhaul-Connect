@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "nonempty_target_refused": true,
+  "tampered_ciphertext_refused_before_sql": true,
+  "active_database_snapshot_unchanged": true,
+  "attempted_restore_overwrites": 0,
+  "negative_artifact": "Restricted local work directory only"
+}

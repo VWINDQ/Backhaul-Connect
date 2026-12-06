@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "Local production containers; explicit local CA trust; no publicly trusted/external HTTPS claim",
+  "checks": {
+    "http_to_https_redirect": 308,
+    "/api/v1/health": 200,
+    "/api/v1/me": 401,
+    "/.env": 404,
+    "/.git/config": 404,
+    "/deployment/config/environment.example": 404,
+    "/actuator/health": 404,
+    "security_headers": true,
+    "carrier_session_rotation_secure_cookie_csrf": true,
+    "shipper_session_rotation_secure_cookie_csrf": true,
+    "admin_session_rotation_secure_cookie_csrf": true,
+    "role_and_ownership": true,
+    "concurrent_csrf_initialized_writes": [
+      201,
+      201
+    ],
+    "administrator_self_suspension": 409,
+    "private_api_no_store": true,
+    "public_admin_registration_denied": 400
+  },
+  "bounded_http_timings": [
+    {
+      "path": "/api/v1/health",
+      "milliseconds": 16.194
+    },
+    {
+      "path": "/api/v1/me",
+      "milliseconds": 15.315
+    },
+    {
+      "path": "/.env",
+      "milliseconds": 2.83
+    },
+    {
+      "path": "/.git/config",
+      "milliseconds": 1.909
+    },
+    {
+      "path": "/deployment/config/environment.example",
+      "milliseconds": 1.619
+    },
+    {
+      "path": "/actuator/health",
+      "milliseconds": 1.584
+    }
+  ],
+  "secret_values_logged": false
+}

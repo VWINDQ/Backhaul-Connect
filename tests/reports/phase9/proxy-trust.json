@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Isolated local clients; 62 CSRF-rejected/limited requests, no password computation or public provider load",
+  "observations": [
+    {
+      "client_ip": "172.30.90.50",
+      "requests": 61,
+      "status_counts": {
+        "403": 60,
+        "429": 1
+      },
+      "spoofed_forward_headers_rejected": true,
+      "tls_chain_and_hostname_verified": true
+    },
+    {
+      "client_ip": "172.30.90.51",
+      "requests": 1,
+      "status_counts": {
+        "403": 1
+      },
+      "spoofed_forward_headers_rejected": true,
+      "tls_chain_and_hostname_verified": true
+    }
+  ],
+  "per_client_throttle_preserved": true,
+  "untrusted_forward_header_rotation_does_not_bypass_limit": true
+}

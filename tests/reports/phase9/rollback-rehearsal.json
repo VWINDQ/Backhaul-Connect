@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "previous_image_id": "sha256:78d6231d5aeb61f1728deb20f92fd2543e0cf5f85886d19b5a06bc34a9b8f83b",
+  "candidate_image_id": "sha256:b525fd10df3f7a66bae800fd1e54d2db202ccbaf3747fa483dc08eb8cebf109d",
+  "identical_application_jar_sha256": "4d85e66b74236448a992a290e40117d6e3484c8a00c102216cc538d441611b4d",
+  "stages": [
+    {
+      "stage": "candidate",
+      "actual_image_id": "sha256:b525fd10df3f7a66bae800fd1e54d2db202ccbaf3747fa483dc08eb8cebf109d",
+      "health": "healthy",
+      "database_counts_history_unchanged": true,
+      "old_authenticated_session_after_restart": 401
+    },
+    {
+      "stage": "rollback",
+      "actual_image_id": "sha256:78d6231d5aeb61f1728deb20f92fd2543e0cf5f85886d19b5a06bc34a9b8f83b",
+      "health": "healthy",
+      "database_counts_history_unchanged": true,
+      "old_authenticated_session_after_restart": 401
+    }
+  ],
+  "database_restore_performed": false,
+  "volume_deletion": false,
+  "sessions": "Backend recreation logs sessions out; fresh authentication required",
+  "scope": "Compatible deployment-label variants with identical approved application/schema; not proof for future incompatible migrations"
+}

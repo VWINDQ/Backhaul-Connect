@@ -1,0 +1,15 @@
+{
+  "attempted_at_utc": "2026-12-06T08:13:51Z",
+  "provider": "Cloudflare accountless Quick Tunnel",
+  "tool_version": "2026.12.0",
+  "status": "BLOCKED",
+  "http_status": 429,
+  "provider_error": "[10000] Tunnelstore request failed",
+  "public_url": null,
+  "public_https_verified": false,
+  "automatic_retry": false,
+  "account_created": false,
+  "billing_enabled": false,
+  "application_failure_observed": false,
+  "next_step": "Owner-provided eligible account/server or separately authorized later provider attempt; no secrets in chat. Continue isolated local verification."
+}

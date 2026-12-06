@@ -1,0 +1,18 @@
+test_backup_authentication_precedes_database_access (test_deployment_scripts.DeploymentSafetyTests.test_backup_authentication_precedes_database_access) ... ok
+test_encrypted_backup_roundtrip_to_empty_target (test_deployment_scripts.DeploymentSafetyTests.test_encrypted_backup_roundtrip_to_empty_target) ... ok
+test_nonempty_restore_never_executes_sql (test_deployment_scripts.DeploymentSafetyTests.test_nonempty_restore_never_executes_sql) ... ok
+test_private_file_creation_refuses_overwrite (test_deployment_scripts.DeploymentSafetyTests.test_private_file_creation_refuses_overwrite) ... ok
+test_rejects_duplicate_environment_keys (test_deployment_scripts.DeploymentSafetyTests.test_rejects_duplicate_environment_keys) ... ok
+test_rejects_group_readable_secrets (test_deployment_scripts.DeploymentSafetyTests.test_rejects_group_readable_secrets) ... ok
+test_rejects_insecure_cookie (test_deployment_scripts.DeploymentSafetyTests.test_rejects_insecure_cookie) ... ok
+test_rejects_non_synthetic_database (test_deployment_scripts.DeploymentSafetyTests.test_rejects_non_synthetic_database) ... ok
+test_rejects_shared_database_credentials (test_deployment_scripts.DeploymentSafetyTests.test_rejects_shared_database_credentials) ... ok
+test_rejects_shared_runtime_migration_principal (test_deployment_scripts.DeploymentSafetyTests.test_rejects_shared_runtime_migration_principal) ... ok
+test_rejects_sql_principal_injection (test_deployment_scripts.DeploymentSafetyTests.test_rejects_sql_principal_injection) ... ok
+test_rejects_unapproved_live_mode_for_synthetic_helpers (test_deployment_scripts.DeploymentSafetyTests.test_rejects_unapproved_live_mode_for_synthetic_helpers) ... ok
+test_rejects_weak_or_malformed_quote_key (test_deployment_scripts.DeploymentSafetyTests.test_rejects_weak_or_malformed_quote_key) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.791s
+
+OK

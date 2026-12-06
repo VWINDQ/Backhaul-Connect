@@ -1,0 +1,26 @@
+{
+  "approved_baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+  "branch": "feature/phase9-deployment",
+  "phase8_pr": 10,
+  "main_backend_ci": {
+    "run_id": 47621030434,
+    "head_sha": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "phase0_to8": "OWNER_APPROVED_WITH_RECORDED_MVP_SCOPE",
+  "phase9": "AUTHORIZED",
+  "phase10": "NOT_AUTHORIZED",
+  "budget_thb": 0,
+  "owner_has_cloud_or_server": false,
+  "routing_selection": "FIXTURE_ACADEMIC_DEMO",
+  "routing_owner_instruction": "อันไหนเหมาะกว่ากันก็เอาอันนั้น แบบฟรีด้วย",
+  "external_live_scalability": "NOT_VERIFIED",
+  "nfr20": "WAIVED",
+  "actual_human_participants": 0,
+  "p8_001": "ACCEPTED_RESIDUAL_RISK",
+  "p8_001_cause": "UNCONFIRMED",
+  "p8_underlying_fixed": false,
+  "jfr_export": "UNSUCCESSFUL",
+  "recorded_at_utc": "2026-12-06T07:37:11.951665+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-12-06T13:56:47.278077+00:00",
+  "branch": "feature/phase9-deployment",
+  "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+  "phase9": "PARTIAL_PUBLIC_DEPLOYMENT_BLOCKED",
+  "public_url": null,
+  "nfr12_public_https": "NOT_VERIFIED",
+  "proxy_high_advisories": 2,
+  "owner_cloud_account": false,
+  "nfr20": "WAIVED_FOR_MVP",
+  "actual_human_participants": 0,
+  "phase10_started": false,
+  "automatic_merge": false
+}

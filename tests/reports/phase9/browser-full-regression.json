@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "stats": {
+    "startTime": "2026-12-06T07:57:28.193Z",
+    "duration": 48282.081,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "suites": [
+    {
+      "file": "phase7-accessibility.spec.ts",
+      "cases": 1
+    },
+    {
+      "file": "phase7-booking.spec.ts",
+      "cases": 1
+    },
+    {
+      "file": "phase7-security.spec.ts",
+      "cases": 3
+    },
+    {
+      "file": "public.spec.ts",
+      "cases": 4
+    },
+    {
+      "file": "real-demo-auth.spec.ts",
+      "cases": 2
+    },
+    {
+      "file": "real-demo-booking.spec.ts",
+      "cases": 1
+    },
+    {
+      "file": "real-demo-carrier.spec.ts",
+      "cases": 1
+    },
+    {
+      "file": "real-demo-impact-admin.spec.ts",
+      "cases": 2
+    },
+    {
+      "file": "real-demo-shipper.spec.ts",
+      "cases": 1
+    }
+  ],
+  "retries": 0,
+  "mode": "Unchanged real-backend mode; 16 total includes 4 public cases; isolated copy at port8082",
+  "inventory_note": "Repository contains 16 combined cases, not 16 additional real-backend +4 public. Public suite is also run separately."
+}

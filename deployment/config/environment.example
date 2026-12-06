@@ -1,0 +1,21 @@
+# Placeholder template only. Use init-environment.py for independent random private values.
+BACKHAUL_DEPLOY_MARKER=SYNTHETIC_PHASE9
+BACKHAUL_DEPLOY_PROJECT=backhaul-phase9-<8hex>
+MYSQL_DATABASE=backhaul_demo_<8hex>
+MYSQL_USER=backhaul_app
+MYSQL_PASSWORD=<generated-private-secret>
+MYSQL_ROOT_PASSWORD=<independent-generated-private-secret>
+BACKHAUL_MIGRATION_USER=backhaul_migration
+BACKHAUL_MIGRATION_PASSWORD=<independent-generated-private-secret>
+BACKHAUL_QUOTE_SECRET=<base64-of-at-least32-random-bytes>
+BACKHAUL_COOKIE_SECURE=true
+BACKHAUL_ROUTING_MODE=FIXTURE
+BACKHAUL_ROUTING_BASE_URL=
+BACKHAUL_PUBLIC_HOST=<approved-hostname>
+BACKHAUL_BIND_ADDRESS=127.0.0.1
+BACKHAUL_HTTP_PORT=8089
+BACKHAUL_HTTPS_PORT=9443
+BACKHAUL_BACKEND_IMAGE=<immutable-reviewed-backend-image>
+BACKHAUL_PROXY_IMAGE=<immutable-reviewed-proxy-image>
+# Pin a built image ID/digest before release (see release manifest).
+BACKHAUL_MYSQL_IMAGE=backhaul/mysql:REPLACE_WITH_IMMUTABLE_RELEASE

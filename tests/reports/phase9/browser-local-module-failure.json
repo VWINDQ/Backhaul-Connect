@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "base_url": "https://localhost:9443",
+  "stats": {
+    "startTime": "2026-12-06T07:59:07.296Z",
+    "duration": 115.65699999999993,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "retries": 0,
+  "source_test_sha256": {
+    "public.spec.ts": "8484390bda715b78e785c0e621012d77f8ec774cb88f6d77426120b63a41cea2",
+    "real-demo-booking.spec.ts": "8a8429cd1e4de697ba788c7e7875c1e63dd140023845d55d00a198c773b56744",
+    "real-demo-impact-admin.spec.ts": "68cfacc6c17f7319dd6103730c689f3c727cc394b515befa9ce87329f4504041",
+    "real-demo-shipper.spec.ts": "037da62e6e048c1bcbf252899173accbf49ef6902d5e84d31bebbb8b4792deaf",
+    "real-demo-carrier.spec.ts": "bceb6e5e56fe75822564957bb8d7a476e7e767d14fbcaf0c29a8719d5868adad",
+    "fixtures.ts": "3fb0a329ec46657260527655b1ef2bc45c3978143e2738d4be46922cbf33761e",
+    "responsive.ts": "9aeb66203992e1a9177b2a26d34c251458a538f4df6cf64647a3f693be35b26d"
+  },
+  "production_assets": true,
+  "api_interception": false,
+  "basemap": "Controlled blank OSM tiles for automated checks only; no public tile load",
+  "tls_scope": "Explicit verified local CA + browser leaf SPKI allowlist",
+  "scope": "Deployment smoke; full unchanged 16 real-backend +4 public regression is recorded separately"
+}

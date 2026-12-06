@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "sha256_verified": true,
+  "hmac_verified": true,
+  "target_was_empty": true,
+  "snapshot": {
+    "table_counts": {
+      "backhaul_trips": 15,
+      "booking_status_events": 41,
+      "bookings": 15,
+      "business_write_guard": 1,
+      "flyway_schema_history": 4,
+      "impact_baselines": 1,
+      "shipment_requests": 16,
+      "users": 13,
+      "vehicle_cargo_categories": 24,
+      "vehicles": 17
+    },
+    "flyway_history_sha256": "1bbcb751964561273f36d726e5c23bc852f8cb83ce4742770801cba45d42ab70"
+  },
+  "duration_seconds": 1.221,
+  "source_unchanged": true
+}

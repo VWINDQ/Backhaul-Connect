@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "provenance": "Fresh approved local SyntheticDemoSeed; no development/experiment data",
+  "source_schema": "backhaul_demo_c0f428db",
+  "target_schema": "backhaul_demo_ed64e740",
+  "target_empty_before_import": true,
+  "duration_seconds": 0.292,
+  "credential_isolation": "Target database/quote secrets generated independently; role accounts intentionally provisioned from new synthetic demo",
+  "schedule": "Read seed manifest for actual future departure; never silently reset expired/shared data"
+}

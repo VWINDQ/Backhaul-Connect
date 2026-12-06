@@ -1,0 +1,28 @@
+{
+  "domain": {
+    "LINE": {
+      "covered": 482,
+      "missed": 6,
+      "percent": 98.77
+    },
+    "INSTRUCTION": {
+      "covered": 5137,
+      "missed": 133,
+      "percent": 97.48
+    },
+    "minimum_line_percent": 80
+  },
+  "matching": {
+    "LINE": {
+      "covered": 280,
+      "missed": 11,
+      "percent": 96.22
+    },
+    "INSTRUCTION": {
+      "covered": 2025,
+      "missed": 94,
+      "percent": 95.56
+    },
+    "minimum_line_percent": 80
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "recorded_at_utc": "2026-12-06T13:53:35.600129+00:00",
+  "inventory_source_commit": "63334dc0476f1ba6a42945f7630d9f61fe55da41",
+  "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+  "target": "Dedicated synthetic ARM64 local production-container rehearsal",
+  "images": {
+    "backend": {
+      "image_id": "sha256:78d6231d5aeb61f1728deb20f92fd2543e0cf5f85886d19b5a06bc34a9b8f83b",
+      "repo_digests": [
+        "backhaul/backend@sha256:78d6231d5aeb61f1728deb20f92fd2543e0cf5f85886d19b5a06bc34a9b8f83b"
+      ],
+      "size_bytes": 159295508,
+      "os": "linux",
+      "architecture": "arm64",
+      "build_source_commit": "c1ce1f2e208d092ea1f0f5f0f0403f530fe58340",
+      "created": "2026-12-06T13:45:52.441906878Z"
+    },
+    "proxy": {
+      "image_id": "sha256:b90cfc207a4e127ee46c672f1625ceea39377665907355bec3a83fd4a4f726b1",
+      "repo_digests": [
+        "backhaul/proxy@sha256:b90cfc207a4e127ee46c672f1625ceea39377665907355bec3a83fd4a4f726b1"
+      ],
+      "size_bytes": 27304314,
+      "os": "linux",
+      "architecture": "arm64",
+      "build_source_commit": "c1ce1f2e208d092ea1f0f5f0f0403f530fe58340",
+      "created": "2026-12-06T13:45:59.74015909Z"
+    },
+    "mysql": {
+      "image_id": "sha256:e265929902e24d0ffd57e7cbd42a267ef27f92757f45fc77532b07d05ff1ec59",
+      "repo_digests": [
+        "backhaul/mysql@sha256:e265929902e24d0ffd57e7cbd42a267ef27f92757f45fc77532b07d05ff1ec59"
+      ],
+      "size_bytes": 231599765,
+      "os": "linux",
+      "architecture": "arm64",
+      "build_source_commit": "d394cfb174fd02b4e1d5ee21f88ae3cfb491313f",
+      "created": "2026-12-06T13:47:59.783606006Z"
+    }
+  },
+  "config_sha256": {
+    "deployment/config/demo-notice.html": "f6038d41dfbecd363e637cedece763e220dfb90d65f61d3ac948334d11102c2f",
+    "deployment/config/environment.example": "8709589e3ce63fd12e1cf5e7066aa0973be703451bafe5ecf6a8fba77f6fc8b6",
+    "deployment/config/images.json": "1d3bc77319e1ebb459097f55dd1491dc772dd11708d1d9aedb5e82f01ce947e3",
+    "deployment/config/application-deployment.yaml": "e6a1c396b21f53fd5cae97ff83b50ca75cca005b366aac9f1284270231ec34a1",
+    "deployment/config/security-tools.json": "92cf8c9d423bd0ac7e732b15c12566d6fe432df8d80a7d298679bd2d6be8c0c6",
+    "deployment/config/demo-notice.css": "cf538b4d3664117034bd2d882d37831eb74393a48bdf3c6ccecaccb730a84536",
+    "deployment/compose/restore.yaml": "82b5080a844285b568bd89eff4cca96243801fcf5ca096cbc6209c5b13adee0e",
+    "deployment/compose/production.yaml": "e89735e617ac82be354afc5f9fbf997ca13ccbb5359da8408dd36da42e5689d5",
+    "deployment/compose/bootstrap.yaml": "ae13a49a87c230a44929c9da4080ec2efaaa25a5e7d24ee759ca1a41a6b05529",
+    "deployment/compose/local.yaml": "9b1be08ff2f6806e86f8c38520420720d013b0b5df3274ed5aaf6fe987a4ab69",
+    "deployment/proxy/common.caddy": "e706a4137fff5185ebfd405b7ac5dabc823b7483fe87d102cf4de8f3ddfc8270",
+    "deployment/proxy/Caddyfile.local": "3d0f5fff53d5c082695ec08bb688c8736830fad777068dcff23ae083f5b543a6",
+    "deployment/proxy/Caddyfile": "a1542c9137af846bc961f04fad338fbc8fa4f1d72f9b3662e330850d81400e47",
+    "deployment/docker/backend-entrypoint.sh": "cb50607573b119f04e2f5f0de17ed13484202ad128c12d73394aa93a2d201937",
+    "deployment/docker/DeploymentHealthcheck.java": "ea66b4175f829793989a536de9a6e021d0048d171f3b05fe209aac2d5e9195f1",
+    "deployment/docker/proxy.Dockerfile": "8d2d1a9a0b746f0658172d124945243457b5a77943ec44a7485f43044a59b534",
+    "deployment/docker/mysql.Dockerfile": "96c1e6c6ed44737dd9f7d43b72599bd5db8e9884c8c5c9aa03a5ccfebb3a7089",
+    "deployment/docker/backend.Dockerfile": "d71f40854951e856b5a8a80ef1a65787bd209c3b306b6f73b96bd1ff85bd8f85",
+    "deployment/mysql/init-users.sh": "15a7ad9eb3282fd5d39c33b718181c8e1a729fba8020ddb1de4a5bf3f0e7085f"
+  },
+  "migrations": "version\tdescription\tsuccess\n1\tcore and write guard\t1\n2\tbookings events and active keys\t1\n3\timmutable booking input snapshot\t1\n4\timpact baselines\t1\n",
+  "image_publication": "Local Docker images only; no registry push or paid hosting",
+  "application_source_changed": false
+}

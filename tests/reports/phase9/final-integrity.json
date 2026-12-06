@@ -1,0 +1,11 @@
+{
+  "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
+  "protected_files_checked": 1696,
+  "changed": [],
+  "status": "PASS",
+  "inventory_sha256": "3e050da17b97b72e7ac12ea2c4a08736f6c57816428e856dc8f66c8861318c24",
+  "explicit_deployment_diagram_exception": [
+    "docs/uml/17-deployment.puml"
+  ],
+  "scope": "All baseline backend/frontend/experiments/Phase8 reports/custom skills/UML except authorized17, existing workflows and bootstrap/seed scripts"
+}

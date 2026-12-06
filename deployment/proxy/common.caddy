@@ -1,0 +1,41 @@
+encode zstd gzip
+header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy strict-origin-when-cross-origin
+    Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+    -Server
+    -Strict-Transport-Security
+}
+@sensitive path /.env* /.git* /deployment/* /backend/* /actuator* /config/*
+handle @sensitive {
+    respond 404
+}
+@api path /api /api/* /v3/* /swagger-ui* /swagger-ui/*
+handle @api {
+    header Cache-Control "no-store"
+    reverse_proxy backend-private:8080 {
+        header_up -Forwarded
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+        header_up X-Forwarded-Port {http.request.port}
+        transport http {
+            dial_timeout 5s
+            response_header_timeout 90s
+        }
+    }
+}
+@hashed path /assets/*
+handle @hashed {
+    header Cache-Control "public, max-age=31536000, immutable"
+    root * /srv
+    file_server
+}
+handle {
+    header Cache-Control "no-cache"
+    root * /srv
+    try_files {path} /index.html
+    file_server
+}
