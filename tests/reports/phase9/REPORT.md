@@ -25,6 +25,8 @@
 
 Full regression ran separately from image packaging; Docker `-DskipTests package` does not stand in for regression. Existing workflows/application/frontend/dependency lockfiles/migrations/formulas/security semantics are unchanged. New deployment workflow verifies operator guards/protected files/Compose/Docker definitions/redacted secrets and unchanged frontend browser regression, with read-only permissions and no deploy credentials or artifact publication. Exact-head GitHub results are recorded in PR checks/CI handoff; do not infer remote PASS from local results.
 
+Remote first review head `0e0250e0381244c6a0b44a9aaae2c0deb4d3245b` ผ่านครบทั้ง push Backend47658748588 / Deployment47658748612 และ PR Backend47658817901 / Deployment47658817939, attempt1ทั้งหมด. Logsยืนยัน74unit+98integration=172,0failures/errors/skips,60contracts,11frontendunit,16browser. ดู [CI evidence](ci-evidence.json) และ [Draft PR #11](https://github.com/VWINDQ/Backhaul-Connect/pull/11). Final documentation-only commitตรวจcurrentheadแยกผ่านPRchecks; greenCIไม่ปิดpublichosting/securitygates.
+
 ## Hosting และ routing
 
 Owner ไม่มี account/server และงบใหม่0THB จึงเตรียม isolated local FIXTURE demo พร้อม temporary tunnel ตาม authorized OptionD. Official cloudflared2026.12.0 archive checksum verified; provisioningที่2026-12-06T08:13:51Z ได้ **HTTP429 / [10000] Tunnelstore request failed**. Process exited;ไม่มี URL,ไม่มี automatic retry,ไม่มี cloud account/card/billing/domain purchase. Public NFR-12 **NOT_VERIFIED**; local CA ไม่ใช่ public trust. Permanent account/region/capacity/DNS/firewall/SSH ยังไม่ตรวจจริง. Current local stackอยู่ที่ loopback HTTPS9443 สำหรับ owner review เท่านั้น.

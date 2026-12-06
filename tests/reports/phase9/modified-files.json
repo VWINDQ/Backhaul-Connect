@@ -1,6 +1,6 @@
 {
   "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
-  "file_count": 172,
+  "file_count": 175,
   "files": [
     {
       "status": "A",
@@ -492,6 +492,10 @@
     },
     {
       "status": "A",
+      "path": "tests/reports/phase9/ci-evidence.json"
+    },
+    {
+      "status": "A",
       "path": "tests/reports/phase9/cleanup.json"
     },
     {
@@ -580,6 +584,10 @@
     },
     {
       "status": "A",
+      "path": "tests/reports/phase9/generated-secret-check.json"
+    },
+    {
+      "status": "A",
       "path": "tests/reports/phase9/hardened-restore-runtime.json"
     },
     {
@@ -641,6 +649,10 @@
     {
       "status": "A",
       "path": "tests/reports/phase9/rollback-rehearsal.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/secret-scan.json"
     },
     {
       "status": "A",

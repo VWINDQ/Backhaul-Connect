@@ -11,3 +11,9 @@ Regression inventory:172backend,11unitfrontend,60contract,all16existingbrowserca
 Preserve Phase8 original observations: P8-001ACCEPTED_RESIDUAL_RISK,rootUNCONFIRMED/notFIXED;NFR03controlledlocalPASS/reliabilityowneraccepted,externalLIVENOT_VERIFIED;NFR20WAIVED/humans0;failedJFRshutdownexportandunexecuteddiagnosticrerunsremainhistorical. P7-007palette documentationdiscrepancyawaitsownerapproval;nofrontendredesign.
 
 Phase9exitrequiresactualtrustedpublicHTTPS,allrequiredlocal/deployedchecks,evidence,independentreviewandownerapproval. Ifa prerequisitecannotbeverified,reportPARTIAL/BLOCKEDspecificscopeinstead ofmarkingPhase9fullycomplete. PRtargetsmain;ownercontrolsthemergeandPhase10authorization.
+
+## GitHub review handoff
+
+[Draft PR #11](https://github.com/VWINDQ/Backhaul-Connect/pull/11) targets main. First review head `0e0250e0381244c6a0b44a9aaae2c0deb4d3245b` passed all four remote runs, attempt1: push Backend [47658748588](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47658748588), push Deployment preparation [47658748612](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47658748612), PR Backend [47658817901](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47658817901), PR Deployment preparation [47658817939](https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47658817939).
+
+Remote logs confirm74 unit+98 integration=172 backend tests,0 failures/errors/skips,60 contracts,11 frontend unit tests and16 browser cases. Packaging's explicit skipTests step is separate from the successful Backend regression job. Operator-safety also passed on push and PR. Machine-readable first-head evidence: `tests/reports/phase9/ci-evidence.json`. The final documentation-only handoff commit is checked separately on its exact current PR head; inspect current PR checks, not just these historical run links. No automatic merge or Phase9 full approval follows a green check. Public hosting429/no URL and2 High Caddy advisories remain open.

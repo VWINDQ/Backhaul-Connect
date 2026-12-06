@@ -8,6 +8,8 @@ Baseline PR #10 / main `be561e3328d93a8aea602ac791f88c2e5d33a128`; Backend CI476
 Local production containers, private persistent MySQL, HTTPS/session/CSRF/trusted-proxy checks, fresh synthetic import, encrypted backup/empty-target restore and compatible-image rollback are verified. Regression PASS:172 backend,60 contracts,11 frontend unit; all16 existing browser cases (including4 public) plus4 public separately;9 additional production-asset browser journeys. Domain LINE98.77% / matching96.22%. All historical Phase8 evidence and approved application/frontend source remain unchanged; only deployment UML17 is authorized to change.
 
 Public deployment remains **BLOCKED**: accountless Quick Tunnel provisioning returned HTTP429 on2026-12-06; no public URL/trusted public HTTPS exists. Hardened proxy still has2 High dependency advisories awaiting independent review; no automatic waiver. No permanent VM, offsite backup, external LIVE scalability, public uptime or Phase9 full approval is claimed. NFR-20 remains WAIVED/humans0; P8 root cause UNCONFIRMED/notFIXED. No Phase10 or automatic merge. Actual evidence and owner actions: [Phase9 report](tests/reports/phase9/REPORT.md).
+
+Review handoff: [Draft PR #11](https://github.com/VWINDQ/Backhaul-Connect/pull/11). First review head `0e0250e0381244c6a0b44a9aaae2c0deb4d3245b` passed push/PR Backend and Deployment preparation CI (four runs, attempt1); see `tests/reports/phase9/ci-evidence.json`. Final handoff commit checks are verified separately on current PR head. Public deployment and proxy-advisory gates remain open.
 <!-- /PHASE9-CURRENT -->
 
 <!-- PHASE8-FINAL-VERIFICATION -->
