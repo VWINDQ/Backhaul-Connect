@@ -18,9 +18,10 @@ def main():
         'BACKHAUL_QUOTE_SECRET':base64.b64encode(secrets.token_bytes(48)).decode(),'BACKHAUL_COOKIE_SECURE':'true',
         'BACKHAUL_ROUTING_MODE':'FIXTURE','BACKHAUL_ROUTING_BASE_URL':'','BACKHAUL_PUBLIC_HOST':'localhost',
         'BACKHAUL_BIND_ADDRESS':'127.0.0.1','BACKHAUL_HTTP_PORT':'8089','BACKHAUL_HTTPS_PORT':'9443',
-        'BACKHAUL_BACKEND_IMAGE':'backhaul/backend:phase9-local','BACKHAUL_PROXY_IMAGE':'backhaul/proxy:phase9-local'}
+        'BACKHAUL_BACKEND_IMAGE':'backhaul/backend:phase9-local','BACKHAUL_PROXY_IMAGE':'backhaul/proxy:phase9-local',
+        'BACKHAUL_MYSQL_IMAGE':'backhaul/mysql:phase9-local'}
     private_write(a.output,'# Private synthetic academic deployment; no real data or public default credentials.\n'+'\n'.join(f'{k}={v}' for k,v in values.items())+'\n')
-    private_write(WORK/'backup-key',secrets.token_urlsafe(64)+'\n')
+    private_write(a.output.with_suffix('.backup-key'),secrets.token_urlsafe(64)+'\n')
     print('Created exclusive0600 private deployment environment/backup key; secret values suppressed')
 
 

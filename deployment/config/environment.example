@@ -17,3 +17,5 @@ BACKHAUL_HTTP_PORT=8089
 BACKHAUL_HTTPS_PORT=9443
 BACKHAUL_BACKEND_IMAGE=<immutable-reviewed-backend-image>
 BACKHAUL_PROXY_IMAGE=<immutable-reviewed-proxy-image>
+# Pin a built image ID/digest before release (see release manifest).
+BACKHAUL_MYSQL_IMAGE=backhaul/mysql:REPLACE_WITH_IMMUTABLE_RELEASE
