@@ -1,0 +1,17 @@
+# Isolated restore rehearsal only; never apply this overlay to the active project.
+services:
+  mysql:
+    networks:
+      data: {ipv4_address: 172.30.93.30}
+  backend:
+    networks:
+      application: {ipv4_address: 172.30.92.20}
+      data: {ipv4_address: 172.30.93.20}
+  proxy:
+    networks:
+      application: {ipv4_address: 172.30.92.10}
+networks:
+  application:
+    ipam: {config: !override [{subnet: 172.30.92.0/24}]}
+  data:
+    ipam: {config: !override [{subnet: 172.30.93.0/24}]}

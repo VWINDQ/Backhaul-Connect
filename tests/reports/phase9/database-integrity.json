@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "Dedicated synthetic database; read-only post-import/restore validation",
+  "checks": {
+    "vehicles.owner_id.orphans": 0,
+    "vehicle_cargo_categories.vehicle_id.orphans": 0,
+    "backhaul_trips.vehicle_id.orphans": 0,
+    "shipment_requests.shipper_id.orphans": 0,
+    "bookings.trip_id.orphans": 0,
+    "bookings.request_id.orphans": 0,
+    "booking_status_events.booking_id.orphans": 0,
+    "booking_status_events.actor_user_id.orphans": 0,
+    "impact_baselines.booking_id.orphans": 0,
+    "active_request_duplicates": 0,
+    "active_trip_duplicates": 0,
+    "capacity_bounds": 0,
+    "reserved_capacity_equations": 0,
+    "booking_state_inconsistency": 0,
+    "failed_migrations": 0,
+    "active_administrators": 1
+  }
+}

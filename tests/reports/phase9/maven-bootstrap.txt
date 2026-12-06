@@ -1,0 +1,14 @@
+test_cache_hit_reverifies_zip_and_installs_at_actual_wrapper_lookup_path (test_maven_bootstrap.MavenBootstrapTest.test_cache_hit_reverifies_zip_and_installs_at_actual_wrapper_lookup_path) ... ok
+test_download_checksum_mismatch_fails_without_install_or_retry (test_maven_bootstrap.MavenBootstrapTest.test_download_checksum_mismatch_fails_without_install_or_retry) ... ok
+test_incomplete_response_is_retried_as_network_failure (test_maven_bootstrap.MavenBootstrapTest.test_incomplete_response_is_retried_as_network_failure) ... ok
+test_network_exception_reports_category_without_sensitive_details (test_maven_bootstrap.MavenBootstrapTest.test_network_exception_reports_category_without_sensitive_details) ... ok
+test_permanent_http_failure_is_not_retried_or_body_logged (test_maven_bootstrap.MavenBootstrapTest.test_permanent_http_failure_is_not_retried_or_body_logged) ... ok
+test_pinned_zip_cannot_extract_outside_distribution (test_maven_bootstrap.MavenBootstrapTest.test_pinned_zip_cannot_extract_outside_distribution) ... ok
+test_rate_limit_attempts_are_bounded_and_leave_no_partial_archive (test_maven_bootstrap.MavenBootstrapTest.test_rate_limit_attempts_are_bounded_and_leave_no_partial_archive) ... ok
+test_transient_http_failure_retries_only_download_and_reports_status (test_maven_bootstrap.MavenBootstrapTest.test_transient_http_failure_retries_only_download_and_reports_status) ... ok
+test_unpinned_or_credential_bearing_distribution_is_rejected_before_download (test_maven_bootstrap.MavenBootstrapTest.test_unpinned_or_credential_bearing_distribution_is_rejected_before_download) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.428s
+
+OK
