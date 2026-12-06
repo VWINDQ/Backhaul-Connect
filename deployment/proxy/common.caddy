@@ -9,7 +9,9 @@ header {
     -Strict-Transport-Security
 }
 @sensitive path /.env* /.git* /deployment/* /backend/* /actuator* /config/*
-respond @sensitive 404
+handle @sensitive {
+    respond 404
+}
 @api path /api /api/* /v3/* /swagger-ui* /swagger-ui/*
 handle @api {
     header Cache-Control "no-store"
