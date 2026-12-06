@@ -24,27 +24,27 @@
   "bounded_http_timings": [
     {
       "path": "/api/v1/health",
-      "milliseconds": 15.033
+      "milliseconds": 20.07
     },
     {
       "path": "/api/v1/me",
-      "milliseconds": 7.69
+      "milliseconds": 10.389
     },
     {
       "path": "/.env",
-      "milliseconds": 1.65
+      "milliseconds": 2.576
     },
     {
       "path": "/.git/config",
-      "milliseconds": 1.45
+      "milliseconds": 3.76
     },
     {
       "path": "/deployment/config/environment.example",
-      "milliseconds": 1.468
+      "milliseconds": 3.098
     },
     {
       "path": "/actuator/health",
-      "milliseconds": 1.449
+      "milliseconds": 1.783
     }
   ],
   "secret_values_logged": false
