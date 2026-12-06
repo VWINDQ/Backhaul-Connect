@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "missing_secrets",
+      "exit_code": 1,
+      "refused_before_java_start": true
+    },
+    {
+      "case": "insecure_cookie",
+      "exit_code": 1,
+      "refused_before_java_start": true
+    }
+  ],
+  "scope": "Isolated containers with no network/no valid credentials; no DB connections"
+}

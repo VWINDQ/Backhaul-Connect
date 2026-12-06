@@ -1,0 +1,30 @@
+{
+  "format": "backhaul-encrypted-backup-v1",
+  "created_at_utc": "2026-12-06T08:10:41.236122+00:00",
+  "source_project": "backhaul-phase9-ed64e740",
+  "source_database": "backhaul_demo_ed64e740",
+  "provenance": "SYNTHETIC_PHASE9",
+  "mysql_version": "8.4.13",
+  "snapshot": {
+    "table_counts": {
+      "backhaul_trips": 15,
+      "booking_status_events": 41,
+      "bookings": 15,
+      "business_write_guard": 1,
+      "flyway_schema_history": 4,
+      "impact_baselines": 1,
+      "shipment_requests": 16,
+      "users": 13,
+      "vehicle_cargo_categories": 24,
+      "vehicles": 17
+    },
+    "flyway_history_sha256": "1bbcb751964561273f36d726e5c23bc852f8cb83ce4742770801cba45d42ab70"
+  },
+  "cipher": "AES-256-CBC/OpenSSL-PBKDF2-SHA256-200000 + encrypt-then-HMAC-SHA256",
+  "kdf_salt": "4f6300f2ddbb33d2443e4dad3ab6a816",
+  "sha256": "d3eda207d53fd0f9cf18d5eda20e828ca8bdbce5a99b9624ed70ce466291a04e",
+  "bytes": 10864,
+  "duration_seconds": 1.252,
+  "offsite_verified": false,
+  "hmac_sha256": "849213a41fd2c716703134ffc31e559b7a6371f38a8b8a9b3f3aa8b8ed65c598"
+}

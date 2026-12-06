@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "existing_admin_password_status_phone_unchanged_by_bootstrap": true,
+  "application_startup": true,
+  "runtime": {
+    "authenticated_read": 200,
+    "representative_domain_write": 201,
+    "read_after_write": 200,
+    "role_denial": 403,
+    "credentials_logged": false
+  },
+  "bootstrap_overlay_removed": true,
+  "scope": "New isolated restore project; private HTTP network only, no public TLS claim"
+}

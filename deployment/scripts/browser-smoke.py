@@ -44,6 +44,21 @@ def main():
                 end=raw.index("  await page.getByRole('link', { name: 'กลับไปรายการ' }).click();",start)
                 raw=raw[:start]+"  // Transport-error UI simulation remains covered by unchanged regression; deployment uses real APIs only.\n"+raw[end:]
             if any('page.route(' in line and "'https://tile.openstreetmap.org/**'" not in line for line in raw.splitlines()):raise ValueError('Unexpected API interception in production journey')
+            if name=='fixtures.ts':
+                raw+='''
+// Deployment-only diagnostics: categorical events, never bodies/tokens/URLs.
+const fatalEvents = new WeakMap();
+test.beforeEach(async ({page}) => {
+  const events=[];fatalEvents.set(page,events);
+  page.on('pageerror', error => events.push('PAGE_ERROR:'+error.name));
+  page.on('console', message => {
+    const text=message.text();
+    if (/Content Security Policy|Content-Security-Policy|Refused to (load|execute|connect)/i.test(text)) events.push('CSP_VIOLATION');
+    if (/Mixed Content/i.test(text)) events.push('MIXED_CONTENT');
+  });
+});
+test.afterEach(async ({page}) => expect(fatalEvents.get(page)).toEqual([]));
+'''
             (cases/name).write_text(raw)
         env=os.environ.copy();args=[]
         if url.hostname=='localhost':
@@ -69,6 +84,7 @@ def main():
             'adaptations':['Private credential file path','Carrier setup uses same-origin fetch with initialized CSRF instead of Vite module','Shipper simulated error transport section remains in unchanged regression only; production smoke uses real APIs'],
             'basemap':'Controlled blank OSM tiles for automated checks only; no public tile load',
             'tls_scope':'Explicit verified local CA + browser leaf SPKI allowlist' if url.hostname=='localhost' else 'Default publicly trusted TLS validation',
+            'diagnostics':'Per-case default page: zero uncaught page errors, CSP or mixed-content diagnostics required',
             'scope':'Deployment smoke; full unchanged 16 real-backend +4 public regression is recorded separately'})
         destination=ROOT/'tests/reports/phase9'/('browser-'+a.name)
         destination.mkdir(exist_ok=True)
