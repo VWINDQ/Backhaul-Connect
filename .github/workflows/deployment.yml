@@ -1,0 +1,103 @@
+name: Deployment preparation checks
+on:
+  pull_request:
+    paths: ['deployment/**', 'docs/deployment/**', 'docs/uml/17-deployment.puml', 'tests/test_deployment_scripts.py', '.github/workflows/deployment.yml']
+  push:
+    branches: ['feature/phase9-deployment', 'main']
+    paths: ['deployment/**', 'docs/deployment/**', 'docs/uml/17-deployment.puml', 'tests/test_deployment_scripts.py', '.github/workflows/deployment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deployment-checks-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  operator-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify protected baseline and immutable Phase8 evidence
+        run: python3 deployment/scripts/verify-baseline.py
+      - name: Guarded environment and encrypted backup tests
+        run: python3 -m unittest discover -s tests -p 'test_deployment_scripts.py' -v
+      - name: Generate isolated configuration (no production credentials)
+        run: |
+          python3 deployment/scripts/init-environment.py
+          docker compose --env-file deployment/.work/deployment.env -f deployment/compose/production.yaml -f deployment/compose/local.yaml config --quiet
+          docker compose --env-file deployment/.work/deployment.env -f deployment/compose/production.yaml -f deployment/compose/restore.yaml config --quiet
+      - name: Check container build definitions
+        run: |
+          docker build --check -f deployment/docker/backend.Dockerfile .
+          docker build --check -f deployment/docker/proxy.Dockerfile .
+          docker build --check -f deployment/docker/mysql.Dockerfile .
+      - name: Bootstrap official checksum-pinned security tooling
+        run: python3 deployment/scripts/bootstrap-security-tools.py
+      - name: Redacted secret scan of Phase9 commits
+        run: .local-tools/security/gitleaks/v8.30.1/gitleaks git --redact=100 --no-banner --log-opts='be561e3328d93a8aea602ac791f88c2e5d33a128..HEAD' .
+  frontend-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '26.0.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21.0.13.1+2'
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .local-tools/maven-distributions
+          key: ${{ runner.os }}-${{ runner.arch }}-maven-zip-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .local-tools/m2
+          key: maven-deps-v1-${{ runner.os }}-${{ runner.arch }}-jdk21.0.13.1+2-${{ hashFiles('backend/**/pom.xml', 'backend/.mvn/settings.xml', 'backend/.mvn/wrapper/maven-wrapper.properties', 'scripts/backend.py') }}-phase9-browser
+          restore-keys: |
+            maven-deps-v1-${{ runner.os }}-${{ runner.arch }}-jdk21.0.13.1+2-${{ hashFiles('backend/**/pom.xml', 'backend/.mvn/settings.xml', 'backend/.mvn/wrapper/maven-wrapper.properties', 'scripts/backend.py') }}-verify
+            maven-deps-v1-${{ runner.os }}-${{ runner.arch }}-jdk21.0.13.1+2-${{ hashFiles('backend/**/pom.xml', 'backend/.mvn/settings.xml', 'backend/.mvn/wrapper/maven-wrapper.properties', 'scripts/backend.py') }}-browser
+      - name: Frontend build, unit and generated contracts
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run test
+          npm run build
+          node node_modules/openapi-typescript/bin/cli.js ../backend/src/main/resources/openapi/phase5.json -o src/api/generated/phase5.ts --check
+          npx playwright install --with-deps chromium
+      - name: Fresh synthetic acceptance database and backend
+        run: |
+          python3 scripts/bootstrap-maven.py
+          python3 scripts/backend.py -DskipTests package dependency:build-classpath -Dmdep.outputFile=target/demo-classpath.txt -DincludeScope=runtime
+          python3 scripts/init-demo-env.py
+          docker compose --env-file .env.demo -f compose.demo.yaml up -d --wait mysql
+          python3 scripts/seed-synthetic-demo.py
+          python3 frontend/scripts/run-acceptance-backend.py --env-file .env.demo > "$RUNNER_TEMP/backhaul-phase9-acceptance.log" 2>&1 &
+          python3 - <<'PY'
+          import time,urllib.request
+          for attempt in range(40):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8081/api/v1/health',timeout=2) as response:
+                      if response.status==200:break
+              except OSError:pass
+              time.sleep(1)
+          else:raise SystemExit('Read-only startup readiness not established')
+          PY
+      - name: All16 existing browser cases, zero retries
+        working-directory: frontend
+        env:
+          BACKHAUL_REAL_DEMO: '1'
+        run: npm run test:e2e -- --workers=1
+      - name: Stop only fresh acceptance containers, retain volume
+        if: always()
+        run: |
+          if test -f .env.demo; then
+            docker compose --env-file .env.demo -f compose.demo.yaml down
+          fi

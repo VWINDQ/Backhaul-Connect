@@ -1,5 +1,6 @@
 """Operator-only helpers. No eval, secret printing, automatic resets, public targets or shell tracing."""
 import json
+import base64
 import os
 from pathlib import Path
 import re
@@ -18,7 +19,7 @@ def read_env(path=DEFAULT_ENV):
     for line in path.read_text().splitlines():
         if not line or line.startswith('#'):continue
         key,sep,value=line.partition('=')
-        if not sep or not re.fullmatch(r'[A-Z][A-Z0-9_]*',key):raise ValueError('Invalid operator environment; values suppressed')
+        if not sep or not re.fullmatch(r'[A-Z][A-Z0-9_]*',key) or key in values:raise ValueError('Invalid/duplicate operator environment; values suppressed')
         values[key]=value
     if values.get('BACKHAUL_DEPLOY_MARKER')!='SYNTHETIC_PHASE9':raise ValueError('Dedicated Phase9 marker required')
     if not re.fullmatch(r'backhaul-phase9-[a-f0-9]{8}',values.get('BACKHAUL_DEPLOY_PROJECT','')):raise ValueError('Dedicated project name required')
@@ -27,6 +28,13 @@ def read_env(path=DEFAULT_ENV):
         if not re.fullmatch(r'[A-Za-z0-9_-]{32,80}',values.get(name,'')):raise ValueError('Strong generated credentials required; values suppressed')
     if len({values[n] for n in ['MYSQL_PASSWORD','MYSQL_ROOT_PASSWORD','BACKHAUL_MIGRATION_PASSWORD']})!=3:raise ValueError('Independent database credentials required')
     if values.get('BACKHAUL_COOKIE_SECURE')!='true':raise ValueError('Secure session cookie required')
+    for name in ['MYSQL_USER','BACKHAUL_MIGRATION_USER']:
+        if not re.fullmatch(r'[a-z][a-z0-9_]{0,31}',values.get(name,'')):raise ValueError('Safe dedicated database principal required')
+    if values['MYSQL_USER']==values['BACKHAUL_MIGRATION_USER']:raise ValueError('Runtime and migration principals must differ')
+    try:quote=base64.b64decode(values.get('BACKHAUL_QUOTE_SECRET',''),validate=True)
+    except ValueError:raise ValueError('Valid independent base64 quote key required') from None
+    if len(quote)<32:raise ValueError('Quote key must contain at least32 random bytes')
+    if values.get('BACKHAUL_ROUTING_MODE')!='FIXTURE':raise ValueError('These synthetic rehearsal helpers require explicit FIXTURE mode')
     return values
 
 
