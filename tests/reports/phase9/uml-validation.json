@@ -1,0 +1,11 @@
+{
+  "syntax_status": "PASS",
+  "diagram_count": 18,
+  "affected_diagram": "17-deployment.puml",
+  "render_status": "PASS",
+  "visual_inspection": "Reviewed local verified versus blocked public boundaries; readable PNG, no application architecture changes",
+  "png_sha256": "7de9b3e336ce4f851c42d7638cfa9e3a13462ad48431cb0004e909c23bc90ab2",
+  "command": "GRAPHVIZ_DOT=<LOCAL_GRAPHVIZ> java -Djava.awt.headless=true -jar <PINNED_PLANTUML> -checkonly docs/uml/*.puml",
+  "initial_non_headless_attempt_exit": 134,
+  "correction": "Explicit headless mode; original failure retained, no false syntax-failure claim"
+}

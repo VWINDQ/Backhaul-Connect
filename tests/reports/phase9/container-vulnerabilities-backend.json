@@ -1,7 +1,7 @@
 {
   "scanner": "Trivy0.77.0",
-  "scope": "Actual local immutable runtime image; advisory inventory, not exploit reproduction",
-  "image_id": "sha256:6f32c64b13c495b65d30076f8bd0dcedefbb5f8c6ed7c4c8dbf7496b56fc9d54",
+  "image_id": "sha256:78d6231d5aeb61f1728deb20f92fd2543e0cf5f85886d19b5a06bc34a9b8f83b",
+  "scope": "Hardened immutable runtime image; component inventory, not exploit reproduction",
   "severity_counts": {
     "MEDIUM": 79,
     "LOW": 15
@@ -854,5 +854,5 @@
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16599"
     }
   ],
-  "findings_disposition": "Review required; no automatic dependency/security waiver or version change"
+  "findings_disposition": "Remaining findings need triage/independent review; no automatic waiver"
 }

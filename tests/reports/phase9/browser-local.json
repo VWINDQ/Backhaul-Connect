@@ -2,8 +2,8 @@
   "status": "PASS",
   "base_url": "https://localhost:9443",
   "stats": {
-    "startTime": "2026-12-06T08:09:20.562Z",
-    "duration": 19696.553,
+    "startTime": "2026-12-06T13:51:06.127Z",
+    "duration": 46177.644,
     "expected": 9,
     "skipped": 0,
     "unexpected": 0,
@@ -28,5 +28,6 @@
   ],
   "basemap": "Controlled blank OSM tiles for automated checks only; no public tile load",
   "tls_scope": "Explicit verified local CA + browser leaf SPKI allowlist",
+  "diagnostics": "Per-case default page: zero uncaught page errors, CSP or mixed-content diagnostics required",
   "scope": "Deployment smoke; full unchanged 16 real-backend +4 public regression is recorded separately"
 }

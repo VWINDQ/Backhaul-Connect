@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-06",
+  "timezone": "Asia/Bangkok",
+  "authorized_budget_thb": 0,
+  "owner_cloud_account_available": false,
+  "owner_server_available": false,
+  "selected_path": "Temporary isolated local FIXTURE demo, online provisioning BLOCKED429",
+  "new_provider_billing_enrollment": false,
+  "payment_details_entered": false,
+  "provisioned_cloud_resources": [],
+  "additional_cloud_resource_spend_thb": 0,
+  "public_url": null,
+  "existing_host_power_internet_cost": "NOT_MEASURED; zero additional cloud spend is not a zero-TCO claim",
+  "permanent_alternative": "Oracle eligible Always Free VM subject to owner signup/identity/card checkpoint, actual regional capacity and quota verification",
+  "paid_fallback": {
+    "provider": "DigitalOcean Basic",
+    "compute_usd_month": 24,
+    "compute_thb_month_estimate": 817.32,
+    "tax_backup_ipv4_domain_overage": "NOT_VERIFIED; not an all-in quote",
+    "authorized": false
+  },
+  "fx": {
+    "source": "ECB",
+    "date": "2026-12-04",
+    "eur_thb": 36.783,
+    "eur_usd": 1.0801,
+    "usd_thb_cross": 34.0551800759189
+  },
+  "offsite_backup_verified": false,
+  "domain_purchased": false,
+  "tls_purchase": false
+}
