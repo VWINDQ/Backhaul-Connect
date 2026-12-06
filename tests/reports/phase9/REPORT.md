@@ -51,7 +51,7 @@ Bounded observationหลังrollback ณ 2026-12-06T14:01:35.383637+00:00: ba
 
 Actual commands: `python3 scripts/backend.py clean verify`; `python3 scripts/validate-contract-artifacts.py`; Python demo/bootstrap/deployment unittest discovery; frontend npm ci/lint/typecheck/test/build/OpenAPIcheck; all16 original browser cases+4 public separate; three Docker builds/buildchecks; Compose config/health; `deployment/scripts/security-smoke.py`, `proxy-trust-test.py`, `browser-smoke.py`, `backup.py`, `verify-database.py`, `verify-restore-runtime.py`, `backup-negative-checks.py`, `rollback-rehearsal.py`, `http-observations.py`, `monitor.py`, `verify-baseline.py`; pinned Trivy/Gitleaks; PlantUML headless18+render17. No hidden retries or public OSRM load.
 
-See `release-manifest.json` for image IDs/build-source commits/config hashes/migrations; `cost-manifest.json` and dated hosting comparison for verified0 additionalcloudspend versus unknown TCO/paidfallback; `modified-files.json` for complete file list; `docs/deployment/00–14` for owner authorization/runbooks/Thai manual/handoff. Private `.work` credentials/keys/dumps/browserrawlogs are deliberately absent from Git/public reports.
+See `release-manifest.json` for image IDs/build-source commits/config hashes/migrations; `cost-manifest.json` and dated hosting comparison for verified0 additionalcloudspend versus unknown TCO/paidfallback; `modified-files.json` for complete file list; `nfr-verification.json` for requirement-by-requirement tested scope; `docs/deployment/00–14` for owner authorization/runbooks/Thai manual/handoff. Private `.work` credentials/keys/dumps/browserrawlogs are deliberately absent from Git/public reports.
 
 ## Exit recommendation
 

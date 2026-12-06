@@ -1,6 +1,6 @@
 {
   "baseline": "be561e3328d93a8aea602ac791f88c2e5d33a128",
-  "file_count": 175,
+  "file_count": 176,
   "files": [
     {
       "status": "A",
@@ -220,15 +220,15 @@
     },
     {
       "status": "A",
-      "path": "docs/deployment/08-BACKUP-RESTORE.md"
+      "path": "docs/deployment/08-DATABASE-BACKUP-RESTORE.md"
     },
     {
       "status": "A",
-      "path": "docs/deployment/09-RELEASE-ROLLBACK.md"
+      "path": "docs/deployment/09-RELEASE-AND-ROLLBACK.md"
     },
     {
       "status": "A",
-      "path": "docs/deployment/10-MONITORING.md"
+      "path": "docs/deployment/10-MONITORING-AND-OPERATIONS.md"
     },
     {
       "status": "A",
@@ -236,7 +236,7 @@
     },
     {
       "status": "A",
-      "path": "docs/deployment/12-THAI-USER-MANUAL.md"
+      "path": "docs/deployment/12-USER-MANUAL-TH.md"
     },
     {
       "status": "A",
@@ -609,6 +609,10 @@
     {
       "status": "A",
       "path": "tests/reports/phase9/monitor.json"
+    },
+    {
+      "status": "A",
+      "path": "tests/reports/phase9/nfr-verification.json"
     },
     {
       "status": "A",
