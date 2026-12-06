@@ -1,0 +1,40 @@
+{
+  "attempts": [
+    {
+      "step": "New JFR lifecycle control targeted compilation",
+      "python_tests": 17,
+      "python_status": "PASS",
+      "java_compile_status": "FAIL",
+      "diagnostic": "Local variable mode shadowed existing mode in DiagnosticSelfTest.run",
+      "application_tests_executed": false,
+      "correction": "Rename new loop variable lifecycleMode; rerun only after code change",
+      "automatic_test_retries": 0
+    },
+    {
+      "step": "Lifecycle control after variable rename",
+      "python_tests": 17,
+      "python_status": "PASS",
+      "java_compile_status": "PASS",
+      "original_java_assertions": 22,
+      "observer_fault_controls": "PASS",
+      "lifecycle_legacy_control": "Created empty JFR; parser rejected0-bytefile with IOException",
+      "control_harness_status": "FAIL: expected legacy incomplete export not distinguished from fixed valid-export assertion",
+      "correction": "Count0byte/invalid legacy exports as retained=false; fixed mode still requires valid parsed marker",
+      "automatic_test_retries": 0
+    },
+    {
+      "step": "After correction to legacy negative-control interpretation",
+      "status": "PASS",
+      "python_tests": 17,
+      "original_java_assertions": 22,
+      "sensitivity_pairs": 196,
+      "adapter_controls": 4,
+      "lifecycle_controls": 2,
+      "legacy_export_retained": false,
+      "legacy_exception_class": "java.lang.IllegalStateException",
+      "fixed_valid_marker_count": 1,
+      "automatic_test_retries": 0
+    }
+  ],
+  "scope": "Visible development validation failure; no benchmark observations or original regression results replaced"
+}

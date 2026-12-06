@@ -1,0 +1,12 @@
+{
+  "application_jar_sha256": "4d85e66b74236448a992a290e40117d6e3484c8a00c102216cc538d441611b4d",
+  "jar_and_diagnostic_classpath_matching_application_classes_resources": 251,
+  "mismatches": [],
+  "java_version": [
+    "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)"
+  ],
+  "runtime_classpath_sha256": "8a2cd0736e4bdcc9888c130453e3bf7f81f3ced74c53d62ed89907823a648c8c",
+  "scope": "Built baseline application JAR and actual standalone diagnostic target/classes match; no experiment class enters production JAR. Source345-file preservation audited separately."
+}

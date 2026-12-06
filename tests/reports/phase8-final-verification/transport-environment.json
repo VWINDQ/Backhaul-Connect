@@ -1,0 +1,13 @@
+{
+  "captured_utc": "2026-12-05T18:30:47.258866+00:00",
+  "phase": "during closure-http-b; supplementary read-only observation, not original incident evidence",
+  "sysctl_exit": 0,
+  "ephemeral_configuration": [
+    "net.inet.ip.portrange.first: 49152",
+    "net.inet.ip.portrange.last: 65535",
+    "net.inet.tcp.msl: 15000"
+  ],
+  "tcp_stats_exit": 0,
+  "global_open_tcp_sockets": 15673,
+  "counter_limitation": "Other aggregate netstat packet/connection/timeout counters returned0 despite active workload; not usable as proof of zero transport errors. Global open sockets are not per-process original-v3 evidence. No addresses or connection identifiers exported. No setting changed."
+}

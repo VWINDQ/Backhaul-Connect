@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-12-05T18:31:07.548Z",
+  "pull_request": {
+    "number": 9,
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-05T17:59:52Z",
+    "merge_commit_sha": "610d0496562c41f07895f02b23e6c12c85a12f94",
+    "html_url": "https://github.com/VWINDQ/Backhaul-Connect/pull/9"
+  },
+  "run": {
+    "id": 47551045034,
+    "name": "Backend validation",
+    "head_sha": "610d0496562c41f07895f02b23e6c12c85a12f94",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/VWINDQ/Backhaul-Connect/actions/runs/47551045034",
+    "updated_at": "2026-12-05T18:01:53Z"
+  }
+}

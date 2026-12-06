@@ -1,0 +1,321 @@
+
+> backhaul-connect-frontend@0.1.0 test:e2e
+> playwright test e2e/public.spec.ts --workers=1 --reporter=json
+
+(node:50419) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{
+  "config": {
+    "configFile": "<repo>/frontend/playwright.config.ts",
+    "rootDir": "<repo>/frontend/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "<repo>/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "<repo>/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node node_modules/vite/bin/vite.js --port 5173 --strictPort",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "public.spec.ts",
+      "file": "public.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "public frontend at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 2
+                    }
+                  ],
+                  "startTime": "2026-12-05T18:51:56.038Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-d62904209fbfc114b779",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "public frontend at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 942,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T18:52:03.230Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-6691eb5b13f9d630f037",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "public frontend at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 0
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 5
+                    }
+                  ],
+                  "startTime": "2026-12-05T18:52:04.181Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-2b8acdc84b1d992c5263",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "public frontend at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 690,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "PG-01 must fit at 375px",
+                      "duration": 3
+                    },
+                    {
+                      "title": "PG-01 must fit at 768px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-01 must fit at 1440px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 375px",
+                      "duration": 1
+                    },
+                    {
+                      "title": "PG-02 register must fit at 768px",
+                      "duration": 2
+                    },
+                    {
+                      "title": "PG-02 register must fit at 1440px",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-05T18:52:04.871Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "349fc90c6061c792a808-52555d10ae4f8fb84f20",
+          "file": "public.spec.ts",
+          "line": 4,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T18:51:55.344Z",
+    "duration": 10288.493,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

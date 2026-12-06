@@ -1,0 +1,20 @@
+{
+  "exported_at_utc": "2026-12-05T18:48:01.593562+00:00",
+  "private_source_alias": "closure-http-diagnostic-counters.json (ignored runtime file)",
+  "source_sha256": "691170f6117fa09a764433619fbab632b23c2b6dceb8c83c031b2b139adbe154",
+  "source_commit": "9076766",
+  "reason": "Final snapshot saved before shutdown JFR export error; no application request or measurement repeated; original run.json retained unchanged",
+  "counters": {
+    "body_errors": 0,
+    "comparisons": 110000,
+    "completed_bodies": 220000,
+    "completed_comparisons": 110000,
+    "exception_classes": {},
+    "http_errors": 0,
+    "length_mismatches": 0,
+    "received_bytes": 80960000,
+    "requests": 220000,
+    "successful_futures": 220000,
+    "unavailable": 0
+  }
+}

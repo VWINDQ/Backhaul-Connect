@@ -1,0 +1,1103 @@
+{
+  "status": "CONDITIONALLY_ACCEPTED_PENDING_P8_001_OWNER_DECISION",
+  "baseline_commit": "42de829c8b47567a5f317f235b9d1891902a2b29",
+  "report_generation_parent": "af889ae9e90e81762cf5757d03537f2f37633369",
+  "audit": {
+    "status": "PASS",
+    "primary_complete_runs": 120,
+    "distinct_datasets": 30,
+    "request_observations": 52000,
+    "allocations": 18979,
+    "recorded_computation_samples": 1440,
+    "warmup_computation_samples": 384,
+    "production_source_and_uml_diff": "EMPTY",
+    "allocation_price_capacity_detour_null_invariants": "PASS",
+    "route_hash_identical_across_four_strategies": "PASS",
+    "manifest_and_tsv_checksums": "PASS",
+    "scope": "Arithmetic/provenance/count/scope audit. Actual policy/scoring executed in Java; no Python reimplementation used for algorithm outcomes."
+  },
+  "regression": {
+    "status": "PASS",
+    "started_at": "2026-12-05T18:50:33.668930+00:00",
+    "steps": [
+      {
+        "name": "backend-clean-verify",
+        "command": [
+          "python3",
+          "scripts/backend.py",
+          "clean",
+          "verify"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:50:33.668933+00:00",
+        "ended_at": "2026-12-05T18:51:35.103109+00:00"
+      },
+      {
+        "name": "python-demo",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_demo_scripts.py",
+          "-v"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:35.103167+00:00",
+        "ended_at": "2026-12-05T18:51:35.214753+00:00"
+      },
+      {
+        "name": "python-bootstrap",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_maven_bootstrap.py",
+          "-v"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:35.214777+00:00",
+        "ended_at": "2026-12-05T18:51:38.110557+00:00"
+      },
+      {
+        "name": "uml-syntax",
+        "command": [
+          "<repo>/.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home/bin/java",
+          "-Djava.awt.headless=true",
+          "-jar",
+          "<repo>/.local-tools/downloads/plantuml.jar",
+          "-checkonly",
+          "<repo>/docs/uml/01-use-case.puml",
+          "<repo>/docs/uml/02-domain-model.puml",
+          "<repo>/docs/uml/03-domain-class.puml",
+          "<repo>/docs/uml/04-matching-class.puml",
+          "<repo>/docs/uml/05-application-class.puml",
+          "<repo>/docs/uml/06-seq-matching.puml",
+          "<repo>/docs/uml/07-seq-submit-booking.puml",
+          "<repo>/docs/uml/08-seq-accept-booking.puml",
+          "<repo>/docs/uml/09-seq-cancel-booking.puml",
+          "<repo>/docs/uml/10-seq-tracking.puml",
+          "<repo>/docs/uml/11-activity-matching.puml",
+          "<repo>/docs/uml/12-activity-booking.puml",
+          "<repo>/docs/uml/13-state-booking.puml",
+          "<repo>/docs/uml/14-state-trip.puml",
+          "<repo>/docs/uml/15-state-request.puml",
+          "<repo>/docs/uml/16-component.puml",
+          "<repo>/docs/uml/17-deployment.puml",
+          "<repo>/docs/uml/18-erd.puml"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:38.110614+00:00",
+        "ended_at": "2026-12-05T18:51:39.223919+00:00"
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "python3",
+          "scripts/validate-contract-artifacts.py"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:39.223956+00:00",
+        "ended_at": "2026-12-05T18:51:39.331588+00:00"
+      },
+      {
+        "name": "backend-runtime-classpath",
+        "command": [
+          "python3",
+          "scripts/backend.py",
+          "dependency:build-classpath",
+          "-Dmdep.outputFile=target/phase8-classpath.txt",
+          "-DincludeScope=runtime"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:39.331611+00:00",
+        "ended_at": "2026-12-05T18:51:40.453492+00:00"
+      },
+      {
+        "name": "experiment-tests",
+        "command": [
+          "python3",
+          "experiments/run.py",
+          "test"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:40.453516+00:00",
+        "ended_at": "2026-12-05T18:51:42.931059+00:00"
+      },
+      {
+        "name": "frontend-install",
+        "command": [
+          "npm",
+          "ci"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:42.931086+00:00",
+        "ended_at": "2026-12-05T18:51:47.425817+00:00"
+      },
+      {
+        "name": "frontend-lint",
+        "command": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:47.425869+00:00",
+        "ended_at": "2026-12-05T18:51:48.219676+00:00"
+      },
+      {
+        "name": "frontend-typecheck",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:48.219699+00:00",
+        "ended_at": "2026-12-05T18:51:49.846114+00:00"
+      },
+      {
+        "name": "frontend-unit",
+        "command": [
+          "npm",
+          "test"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:49.846146+00:00",
+        "ended_at": "2026-12-05T18:51:51.282909+00:00"
+      },
+      {
+        "name": "frontend-build",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:51.282934+00:00",
+        "ended_at": "2026-12-05T18:51:54.380192+00:00"
+      },
+      {
+        "name": "frontend-types",
+        "command": [
+          "node",
+          "node_modules/openapi-typescript/bin/cli.js",
+          "../backend/src/main/resources/openapi/phase5.json",
+          "-o",
+          "src/api/generated/phase5.ts",
+          "--check"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:54.380216+00:00",
+        "ended_at": "2026-12-05T18:51:54.676300+00:00"
+      },
+      {
+        "name": "browser-public",
+        "command": [
+          "npm",
+          "run",
+          "test:e2e",
+          "--",
+          "e2e/public.spec.ts",
+          "--workers=1",
+          "--reporter=json"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:51:54.676326+00:00",
+        "ended_at": "2026-12-05T18:52:05.650453+00:00"
+      },
+      {
+        "name": "browser-real-backend",
+        "command": [
+          "npm",
+          "run",
+          "test:e2e",
+          "--",
+          "--workers=1",
+          "--reporter=json"
+        ],
+        "cwd": "frontend",
+        "exit_code": 0,
+        "started_at": "2026-12-05T18:52:05.650528+00:00",
+        "ended_at": "2026-12-05T18:52:53.215353+00:00"
+      }
+    ],
+    "retry_count": 0,
+    "backend": {
+      "tests": 172,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "coverage": {
+      "domain": 98.77049180327869,
+      "domain_lines": {
+        "covered": 482,
+        "missed": 6
+      },
+      "matching": 96.21993127147766,
+      "matching_lines": {
+        "covered": 280,
+        "missed": 11
+      }
+    },
+    "contract_checks": 60,
+    "uml_diagrams": 18,
+    "frontend_unit_tests": 11,
+    "browser_reports": {
+      "browser-public": {
+        "expected": 4,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "browser-real-backend": {
+        "expected": 16,
+        "unexpected": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "evidence_folder": "tests/reports/phase8-final-verification/regression-20261205T185033",
+    "ended_at": "2026-12-05T18:52:53.236031+00:00"
+  },
+  "nfr": [
+    {
+      "id": "NFR-01",
+      "approved_target": "General REST API p95 <=1 second",
+      "status": "PASS",
+      "method": "RealHTTP perendpoint10warmup+100measured plus separate normal-load endpoints/statuses",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "per_endpoint_rows": 15,
+        "worst_p95_ms": 216.2184253,
+        "normal_load_endpoint_groups_with_n_below100": 48,
+        "threshold_ms": 1000
+      },
+      "evidence_paths": [
+        "experiments/analysis/http-summary.csv",
+        "experiments/results/http-v4/http.csv"
+      ],
+      "limitations": "Declared primary general REST and profile PATCH100 observations each; normal-load lifecycle writes have lower per-endpoint N, reported separately. Local shared hardware only.",
+      "follow_up": "Owner independent review;localdeclaredscope only,no productioncapacity extrapolation"
+    },
+    {
+      "id": "NFR-02",
+      "approved_target": "Matching computation p95 <=2 seconds for500trips with route metrics ready",
+      "status": "PASS",
+      "method": "ActualJava policy/strategies/ranking,3JVMforks x30measured at500entering;8warmups excluded;FFprefix explicit",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "fork_strategy_groups": 12,
+        "worst_p95_ms": 3.8554060999999993,
+        "threshold_ms": 2000,
+        "entering_candidates": 500
+      },
+      "evidence_paths": [
+        "experiments/analysis/computation-summary.csv",
+        "experiments/results/computation-v1"
+      ],
+      "limitations": "3separate JVM forks;FF short-circuit explicit;precomputed synthetic metrics, no HTTP/DB. Warmups not replications; GC count recorded, GC-time not captured in primary harness.",
+      "follow_up": "Owner independent review;localdeclaredscope only,no productioncapacity extrapolation"
+    },
+    {
+      "id": "NFR-03",
+      "approved_target": "Full matching results p95 <=10 seconds on defined test set when routing responds normally",
+      "status": "NOT_VERIFIED",
+      "method": "RealSpring/MySQL/session completecandidate search; controlledlocalHTTP1ms/concurrency4/0retries; v3/v4cohorts retained separately",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "scenario_rows": 5,
+        "measured_cohorts": [
+          {
+            "experiment_id": "http-v3",
+            "scenario": "matching-100-measured",
+            "n": 100,
+            "p95_ms": 533.21264585
+          },
+          {
+            "experiment_id": "http-v3",
+            "scenario": "matching-1000-measured",
+            "n": 70,
+            "p95_ms": 4966.42219345
+          },
+          {
+            "experiment_id": "http-v3",
+            "scenario": "matching-20-measured",
+            "n": 100,
+            "p95_ms": 195.04226875
+          },
+          {
+            "experiment_id": "http-v3",
+            "scenario": "matching-500-measured",
+            "n": 100,
+            "p95_ms": 2185.48142775
+          },
+          {
+            "experiment_id": "http-v4",
+            "scenario": "matching-1000-measured",
+            "n": 100,
+            "p95_ms": 4800.3308295
+          }
+        ],
+        "latency_target_status": "PASS",
+        "routing_unavailable_comparisons_in_v3_v4": 1,
+        "worst_p95_ms": 4966.42219345,
+        "threshold_ms": 10000,
+        "independent_review_follow_up": {
+          "cohorts": [
+            {
+              "run_id": "closure-http-a",
+              "diagnostic": false,
+              "warmup": true,
+              "n": 10,
+              "expected_candidates_per_search": 1000,
+              "evaluated_count_values": [
+                1000
+              ],
+              "eligible_count_values": [
+                1000
+              ],
+              "unavailable_comparisons": 0,
+              "partial_responses": 0,
+              "provider_calls": 20000,
+              "provider_calls_per_search_values": [
+                2000
+              ],
+              "provider_completed_writes": 20000,
+              "provider_write_errors": 0,
+              "http_errors": 0,
+              "latency_ms": {
+                "p50": 4391.670688,
+                "p95": 4518.5540269,
+                "p99": 4540.64127178
+              }
+            },
+            {
+              "run_id": "closure-http-a",
+              "diagnostic": false,
+              "warmup": false,
+              "n": 100,
+              "expected_candidates_per_search": 1000,
+              "evaluated_count_values": [
+                1000
+              ],
+              "eligible_count_values": [
+                1000
+              ],
+              "unavailable_comparisons": 0,
+              "partial_responses": 0,
+              "provider_calls": 200000,
+              "provider_calls_per_search_values": [
+                2000
+              ],
+              "provider_completed_writes": 200000,
+              "provider_write_errors": 0,
+              "http_errors": 0,
+              "latency_ms": {
+                "p50": 4622.9866665,
+                "p95": 4689.93725445,
+                "p99": 4720.70868033
+              }
+            },
+            {
+              "run_id": "closure-http-b",
+              "diagnostic": false,
+              "warmup": true,
+              "n": 10,
+              "expected_candidates_per_search": 1000,
+              "evaluated_count_values": [
+                1000
+              ],
+              "eligible_count_values": [
+                1000
+              ],
+              "unavailable_comparisons": 0,
+              "partial_responses": 0,
+              "provider_calls": 20000,
+              "provider_calls_per_search_values": [
+                2000
+              ],
+              "provider_completed_writes": 20000,
+              "provider_write_errors": 0,
+              "http_errors": 0,
+              "latency_ms": {
+                "p50": 3787.4541875,
+                "p95": 4087.23311685,
+                "p99": 4103.25245697
+              }
+            },
+            {
+              "run_id": "closure-http-b",
+              "diagnostic": false,
+              "warmup": false,
+              "n": 100,
+              "expected_candidates_per_search": 1000,
+              "evaluated_count_values": [
+                1000
+              ],
+              "eligible_count_values": [
+                1000
+              ],
+              "unavailable_comparisons": 0,
+              "partial_responses": 0,
+              "provider_calls": 200000,
+              "provider_calls_per_search_values": [
+                2000
+              ],
+              "provider_completed_writes": 200000,
+              "provider_write_errors": 0,
+              "http_errors": 0,
+              "latency_ms": {
+                "p50": 4039.2586245,
+                "p95": 4714.547260400001,
+                "p99": 4803.312773250001
+              }
+            },
+            {
+              "run_id": "closure-http-diagnostic",
+              "diagnostic": true,
+              "warmup": true,
+              "n": 10,
+              "expected_candidates_per_search": 1000,
+              "evaluated_count_values": [
+                1000
+              ],
+              "eligible_count_values": [
+                1000
+              ],
+              "unavailable_comparisons": 0,
+              "partial_responses": 0,
+              "provider_calls": 20000,
+              "provider_calls_per_search_values": [
+                2000
+              ],
+              "provider_completed_writes": 20000,
+              "provider_write_errors": 0,
+              "http_errors": 0,
+              "latency_ms": {
+                "p50": 3826.22225,
+                "p95": 3951.7732124999998,
+                "p99": 3997.0177425
+              }
+            },
+            {
+              "run_id": "closure-http-diagnostic",
+              "diagnostic": true,
+              "warmup": false,
+              "n": 100,
+              "expected_candidates_per_search": 1000,
+              "evaluated_count_values": [
+                1000
+              ],
+              "eligible_count_values": [
+                1000
+              ],
+              "unavailable_comparisons": 0,
+              "partial_responses": 0,
+              "provider_calls": 200000,
+              "provider_calls_per_search_values": [
+                2000
+              ],
+              "provider_completed_writes": 200000,
+              "provider_write_errors": 0,
+              "http_errors": 0,
+              "latency_ms": {
+                "p50": 4164.474042,
+                "p95": 4740.19974375,
+                "p99": 4779.72770792
+              }
+            }
+          ],
+          "quantile_method": "numpy linear interpolation; ms; per-cohort not independent road/provider replications",
+          "latency_target_ms": 10000,
+          "latency_target_status": "PASS",
+          "worst_uninstrumented_measured_p95_ms": 4714.547260400001,
+          "complete_search_reliability_status": "NOT_VERIFIED_PENDING_OWNER_DECISION",
+          "causal_status": "UNCONFIRMED",
+          "incident_status": "OPEN_PENDING_OWNER_RISK_ACCEPTANCE_OR_FURTHER_INVESTIGATION",
+          "observer_final": {
+            "body_errors": 0,
+            "comparisons": 110000,
+            "completed_bodies": 220000,
+            "completed_comparisons": 110000,
+            "exception_classes": {},
+            "http_errors": 0,
+            "length_mismatches": 0,
+            "received_bytes": 80960000,
+            "requests": 220000,
+            "successful_futures": 220000,
+            "unavailable": 0
+          },
+          "diagnostic_surfaced_parsing_or_route_validation_failures": 0,
+          "parsing_error_interpretation": "All successful actual compare returns completed production JSON/geometry/metric/dataset validation. Handled internal JFR throws are reported separately, not treated as failed parses. With any unavailable comparison, category requires per-failure review.",
+          "jfr_export_status": "MISSING_DUE_DIAGNOSTIC_SHUTDOWN_FAILURE",
+          "jfr_routing_stack_event_count": null,
+          "jfr_routing_exception_classes": null,
+          "original_partial_retained": {
+            "run": "http-v3",
+            "measured_1000_search": 70,
+            "eligible": 999,
+            "unavailable": 1,
+            "partial": true,
+            "provider_attempts": 2000
+          },
+          "residual_risk": "Non-reproduction in finite local cohorts cannot prove zero failure rate, original cause or external LIVE capacity. Requests are correlated; no independent-binomial confidence guarantee."
+        }
+      },
+      "evidence_paths": [
+        "experiments/results/http-v3/searches.csv",
+        "experiments/results/http-v4/searches.csv",
+        "experiments/results/STUDY-INDEX.json",
+        "tests/reports/phase8/BUG-REGISTER.md",
+        "tests/reports/phase8-final-verification/REPORT.md"
+      ],
+      "limitations": "Controlled1ms loopback provider, concurrency4/retries0; complete20/100/500/1000 searches. Observed v3 partial999/1000 remains unresolved P8-001; latency target reported separately, completion/reliability gate NOT_VERIFIED until causal review. Completed v3 scenarios and v4 remaining work have separate run provenance. External LIVE NOT_VERIFIED; no production-capacity claim.",
+      "follow_up": "MergedPR9/main610d049 conditionally accepted; follow-up finite cohorts do not self-close P8-001. Owner residual-risk decision required; cause UNCONFIRMED."
+    },
+    {
+      "id": "NFR-04",
+      "approved_target": "20concurrentusers without data errors or load-related failures",
+      "status": "PASS",
+      "method": "Independent sessions/readinessbarriers; mixedjourneys1/5/10/20clients and supplemental fullsearch36operations,peak20;per-levelintegrity",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "supplemental_full_search_workload": {
+          "actual_full_searches": 36,
+          "independent_sessions_max": 20,
+          "integrity_checks": 64,
+          "partial_searches": 0,
+          "http_failures": 0
+        },
+        "max_simultaneous_clients": 20,
+        "normal_http_operations": 705,
+        "normal_failures": 0,
+        "invariant_checks": 80,
+        "violations": 0
+      },
+      "evidence_paths": [
+        "experiments/results/http-v4/load-levels.csv",
+        "experiments/results/http-v4/integrity.csv",
+        "experiments/results/http-search-load-v1/search-load-levels.csv",
+        "experiments/results/http-search-load-v1/integrity.csv",
+        "tests/reports/phase8/persisted-cohort-audit.json"
+      ],
+      "limitations": "20independent clients with40role accounts/sessions; bounded arrival/think time, independent resources; no claim for arbitrary production load; intentional409/503 separate.",
+      "follow_up": "Owner independent review;localdeclaredscope only,no productioncapacity extrapolation"
+    },
+    {
+      "id": "NFR-05",
+      "approved_target": "Test1000persistedtrips and2000persistedrequests",
+      "status": "PASS",
+      "method": "ActualMySQL initialcounts/config/storage/EXPLAIN + realowned/adminpagination/filter and booking/tracking/impactworkflows",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "source": "SYNTHETIC_PHASE8",
+        "trips": 1000,
+        "requests": 2000,
+        "carriers": 20,
+        "shippers": 20,
+        "administrator_id": 41,
+        "departure_at": "2027-01-04T01:00:00Z",
+        "generated_at": "2026-12-05T01:23:15.951446Z"
+      },
+      "evidence_paths": [
+        "experiments/results/http-v4/database-before.tsv",
+        "experiments/results/http-v4/seed-manifest.json",
+        "experiments/results/http-v4/explain.tsv",
+        "experiments/results/fixture-v1/pagination-integrity.json"
+      ],
+      "limitations": "Actual fresh MySQL counts plus pagination/matching/booking/tracking/impact/admin/EXPLAIN/storage. Initial allOPEN, status mix created through real lifecycle; local DB only.",
+      "follow_up": "Owner independent review;localdeclaredscope only,no productioncapacity extrapolation"
+    },
+    {
+      "id": "NFR-20",
+      "approved_target": ">=80%testers complete defined core tasks (participant-level frozen role tasks)",
+      "status": "WAIVED",
+      "method": "Owner-approved MVP waiver; no human usability measurement or substitute success claim",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "actual_participants": 0,
+        "usability_validated": false,
+        "owner_approval": {
+          "id": "MVP-WAIVER-NFR-20-20261205",
+          "requirement_id": "NFR-20",
+          "status": "WAIVED",
+          "scope": "MVP",
+          "approved_by": "PROJECT_OWNER",
+          "approved_on": "2026-12-05",
+          "approval_text": "อนุมัติยกเว้น NFR-20 สำหรับ MVP",
+          "original_target": ">=80% testers complete defined core tasks",
+          "reason": "Owner explicitly excludes actual-human usability evaluation from this MVP scope.",
+          "actual_participants": 0,
+          "usability_validated": false,
+          "effect": "NFR-20 is not a mandatory MVP exit gate; original ID/target/history retained; WAIVED is not PASS.",
+          "excluded_from_waiver": [
+            "NFR-03",
+            "P8-001",
+            "independent review",
+            "Phase9/10/deployment/merge authorization"
+          ]
+        }
+      },
+      "evidence_paths": [
+        "experiments/config/mvp-waivers.json",
+        "experiments/design/MVP-WAIVER.md",
+        "docs/24-USABILITY-EVALUATION.md"
+      ],
+      "limitations": "Owner explicitly waived NFR-20 for MVP only on2026-12-05. Original target/history retained; no human evidence, task success rate, questionnaire score or usability PASS. Other NFRs/P8-001/review remain unchanged.",
+      "follow_up": "No mandatory human study for this MVP; retain original target and optional study kit; waiver is not PASS"
+    },
+    {
+      "id": "NFR-25",
+      "approved_target": ">=80%linecoverage fordomainandmatchinglogic",
+      "status": "PASS",
+      "method": "Completebackendcleanverify/JaCoCo XML;domainandmatching independentlycomputed;allpreservedregressions",
+      "environment_evidence": "tests/reports/phase8/ENVIRONMENT-RUNTIME.json and per-run source/environment metadata",
+      "dataset": "30syntheticprimarydatasets foralgorithm;separateactual1000/2000MySQL forHTTP;humanN0",
+      "evidence": {
+        "status": "PASS",
+        "started_at": "2026-12-05T18:50:33.668930+00:00",
+        "steps": [
+          {
+            "name": "backend-clean-verify",
+            "command": [
+              "python3",
+              "scripts/backend.py",
+              "clean",
+              "verify"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:50:33.668933+00:00",
+            "ended_at": "2026-12-05T18:51:35.103109+00:00"
+          },
+          {
+            "name": "python-demo",
+            "command": [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-p",
+              "test_demo_scripts.py",
+              "-v"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:35.103167+00:00",
+            "ended_at": "2026-12-05T18:51:35.214753+00:00"
+          },
+          {
+            "name": "python-bootstrap",
+            "command": [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-p",
+              "test_maven_bootstrap.py",
+              "-v"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:35.214777+00:00",
+            "ended_at": "2026-12-05T18:51:38.110557+00:00"
+          },
+          {
+            "name": "uml-syntax",
+            "command": [
+              "<repo>/.local-tools/jdk/jdk-21.0.13.1+2/Contents/Home/bin/java",
+              "-Djava.awt.headless=true",
+              "-jar",
+              "<repo>/.local-tools/downloads/plantuml.jar",
+              "-checkonly",
+              "<repo>/docs/uml/01-use-case.puml",
+              "<repo>/docs/uml/02-domain-model.puml",
+              "<repo>/docs/uml/03-domain-class.puml",
+              "<repo>/docs/uml/04-matching-class.puml",
+              "<repo>/docs/uml/05-application-class.puml",
+              "<repo>/docs/uml/06-seq-matching.puml",
+              "<repo>/docs/uml/07-seq-submit-booking.puml",
+              "<repo>/docs/uml/08-seq-accept-booking.puml",
+              "<repo>/docs/uml/09-seq-cancel-booking.puml",
+              "<repo>/docs/uml/10-seq-tracking.puml",
+              "<repo>/docs/uml/11-activity-matching.puml",
+              "<repo>/docs/uml/12-activity-booking.puml",
+              "<repo>/docs/uml/13-state-booking.puml",
+              "<repo>/docs/uml/14-state-trip.puml",
+              "<repo>/docs/uml/15-state-request.puml",
+              "<repo>/docs/uml/16-component.puml",
+              "<repo>/docs/uml/17-deployment.puml",
+              "<repo>/docs/uml/18-erd.puml"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:38.110614+00:00",
+            "ended_at": "2026-12-05T18:51:39.223919+00:00"
+          },
+          {
+            "name": "contracts",
+            "command": [
+              "python3",
+              "scripts/validate-contract-artifacts.py"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:39.223956+00:00",
+            "ended_at": "2026-12-05T18:51:39.331588+00:00"
+          },
+          {
+            "name": "backend-runtime-classpath",
+            "command": [
+              "python3",
+              "scripts/backend.py",
+              "dependency:build-classpath",
+              "-Dmdep.outputFile=target/phase8-classpath.txt",
+              "-DincludeScope=runtime"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:39.331611+00:00",
+            "ended_at": "2026-12-05T18:51:40.453492+00:00"
+          },
+          {
+            "name": "experiment-tests",
+            "command": [
+              "python3",
+              "experiments/run.py",
+              "test"
+            ],
+            "cwd": ".",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:40.453516+00:00",
+            "ended_at": "2026-12-05T18:51:42.931059+00:00"
+          },
+          {
+            "name": "frontend-install",
+            "command": [
+              "npm",
+              "ci"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:42.931086+00:00",
+            "ended_at": "2026-12-05T18:51:47.425817+00:00"
+          },
+          {
+            "name": "frontend-lint",
+            "command": [
+              "npm",
+              "run",
+              "lint"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:47.425869+00:00",
+            "ended_at": "2026-12-05T18:51:48.219676+00:00"
+          },
+          {
+            "name": "frontend-typecheck",
+            "command": [
+              "npm",
+              "run",
+              "typecheck"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:48.219699+00:00",
+            "ended_at": "2026-12-05T18:51:49.846114+00:00"
+          },
+          {
+            "name": "frontend-unit",
+            "command": [
+              "npm",
+              "test"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:49.846146+00:00",
+            "ended_at": "2026-12-05T18:51:51.282909+00:00"
+          },
+          {
+            "name": "frontend-build",
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:51.282934+00:00",
+            "ended_at": "2026-12-05T18:51:54.380192+00:00"
+          },
+          {
+            "name": "frontend-types",
+            "command": [
+              "node",
+              "node_modules/openapi-typescript/bin/cli.js",
+              "../backend/src/main/resources/openapi/phase5.json",
+              "-o",
+              "src/api/generated/phase5.ts",
+              "--check"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:54.380216+00:00",
+            "ended_at": "2026-12-05T18:51:54.676300+00:00"
+          },
+          {
+            "name": "browser-public",
+            "command": [
+              "npm",
+              "run",
+              "test:e2e",
+              "--",
+              "e2e/public.spec.ts",
+              "--workers=1",
+              "--reporter=json"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:51:54.676326+00:00",
+            "ended_at": "2026-12-05T18:52:05.650453+00:00"
+          },
+          {
+            "name": "browser-real-backend",
+            "command": [
+              "npm",
+              "run",
+              "test:e2e",
+              "--",
+              "--workers=1",
+              "--reporter=json"
+            ],
+            "cwd": "frontend",
+            "exit_code": 0,
+            "started_at": "2026-12-05T18:52:05.650528+00:00",
+            "ended_at": "2026-12-05T18:52:53.215353+00:00"
+          }
+        ],
+        "retry_count": 0,
+        "backend": {
+          "tests": 172,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "coverage": {
+          "domain": 98.77049180327869,
+          "domain_lines": {
+            "covered": 482,
+            "missed": 6
+          },
+          "matching": 96.21993127147766,
+          "matching_lines": {
+            "covered": 280,
+            "missed": 11
+          }
+        },
+        "contract_checks": 60,
+        "uml_diagrams": 18,
+        "frontend_unit_tests": 11,
+        "browser_reports": {
+          "browser-public": {
+            "expected": 4,
+            "unexpected": 0,
+            "flaky": 0,
+            "skipped": 0
+          },
+          "browser-real-backend": {
+            "expected": 16,
+            "unexpected": 0,
+            "flaky": 0,
+            "skipped": 0
+          }
+        },
+        "evidence_folder": "tests/reports/phase8-final-verification/regression-20261205T185033",
+        "ended_at": "2026-12-05T18:52:53.236031+00:00"
+      },
+      "evidence_paths": [
+        "tests/reports/phase8/regression-summary.json"
+      ],
+      "limitations": "Full baseline tests unchanged; experiment harness excluded from production coverage.",
+      "follow_up": "Owner independent review;localdeclaredscope only,no productioncapacity extrapolation"
+    }
+  ],
+  "actual_human_participants": 0,
+  "scope_waivers": {
+    "NFR-20": {
+      "id": "MVP-WAIVER-NFR-20-20261205",
+      "requirement_id": "NFR-20",
+      "status": "WAIVED",
+      "scope": "MVP",
+      "approved_by": "PROJECT_OWNER",
+      "approved_on": "2026-12-05",
+      "approval_text": "อนุมัติยกเว้น NFR-20 สำหรับ MVP",
+      "original_target": ">=80% testers complete defined core tasks",
+      "reason": "Owner explicitly excludes actual-human usability evaluation from this MVP scope.",
+      "actual_participants": 0,
+      "usability_validated": false,
+      "effect": "NFR-20 is not a mandatory MVP exit gate; original ID/target/history retained; WAIVED is not PASS.",
+      "excluded_from_waiver": [
+        "NFR-03",
+        "P8-001",
+        "independent review",
+        "Phase9/10/deployment/merge authorization"
+      ]
+    }
+  },
+  "open_gates": [
+    "P8-001 causal/reliability residual-risk decision by owner; no automatic closure"
+  ],
+  "application_source_modified": false,
+  "frontend_source_modified": false,
+  "schema_security_guard_or_business_rules_modified": false,
+  "public_provider_load_tested": false,
+  "limitations": "Local synthetic data/controlled provider;no unconditionalPhase8approval;see docs23/24 and preserved failure history",
+  "dataset_reproduction": {
+    "status": "PASS",
+    "datasets": 30,
+    "files_compared": 90,
+    "byte_identical": true,
+    "method": "Actual CLI regenerated all30datasets with frozenconfig intoexclusiveignoredoutput; compared every90TSV/manifest file against archivedinputs. No primary measurement rerun/replacement."
+  },
+  "privacy_scope_audit": {
+    "status": "PASS",
+    "private_credential_values_checked": 13,
+    "exact_credential_matches": 0,
+    "files_scanned": 1464,
+    "participant_templates": "header-only",
+    "private_runtime_and_human_folders": "ignored",
+    "production_diff_empty": true,
+    "source_whitespace_check": "PASS",
+    "owned_benchmark_mysql": "stopped;volume/data retained;existingdev/demo unchanged",
+    "approved_scope_paths_only": true,
+    "final_audit_at_utc": "2026-12-05T03:57:28.247777+00:00"
+  },
+  "routing_diagnostic": {
+    "comparisons": 5000,
+    "unavailable": 0,
+    "exception_class_counts": {
+      "java.io.IOException": 10001,
+      "java.lang.NoSuchMethodError": 14,
+      "java.nio.channels.CancelledKeyException": 1,
+      "java.nio.channels.ClosedChannelException": 20005
+    },
+    "transport_exception_class_counts": {
+      "java.io.IOException": 10000
+    },
+    "limitations": "Separate JFR-instrumented diagnostic, not NFR latency evidence. Internal exception events may be handled normally; class counts alone do not establish the cause of http-v3 partial response. No retries or production changes; no auth/session/password/quote values."
+  },
+  "evidence_source_commit": "349db6945eb091efe8562f72a8e2153cd3ecab02",
+  "publication": {
+    "primary_phase8": {
+      "pull_request": 9,
+      "merged": true,
+      "main_commit": "610d0496562c41f07895f02b23e6c12c85a12f94",
+      "main_backend_ci_run": 47551045034,
+      "main_backend_ci": "PASS"
+    },
+    "focused_follow_up": {
+      "branch": "fix/phase8-final-verification",
+      "published": false,
+      "new_head_remote_ci": "NOT_RUN",
+      "automatic_merge": false
+    }
+  },
+  "benchmark_resources": "ownedtemporarybackend/provider/MySQL stopped;benchmarkvolume/dataretained;existingdev/demo preserved",
+  "chart_validation": {
+    "status": "PASS",
+    "figures": 15,
+    "png": 15,
+    "svg": 15,
+    "dpi": 300,
+    "byte_identical_regeneration": true,
+    "files_compared": 30,
+    "visual_review": "All15figures inspected in two contact sheets; fullsearch figure individually reviewed. Labels/units/N/CI/coverage/negative/null/evidence-gap captions visible. No overlapping duplicate run bars;fixedsourcewrapping,stableSVGhashsalt/noDate andlocalignoredfontcache.",
+    "observations_unchanged": true,
+    "owner_waiver_overlay": "NFR20WAIVEDforMVP2026-12-05;onlyfigures12–14changed,15pairsregeneratebyteidentically"
+  },
+  "waiver_validation": {
+    "status": "PASS",
+    "decision_id": "MVP-WAIVER-NFR-20-20261205",
+    "scope": "MVP",
+    "nfr20_status": "WAIVED",
+    "original_target_retained": true,
+    "usability_validated": false,
+    "actual_participants": 0,
+    "python_experiment_tests": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    },
+    "other_nfr_rows_unchanged": true,
+    "p8_001_still_open": true,
+    "raw_measurement_hashes_unchanged": true,
+    "frozen_config_and_datasets_unchanged": true,
+    "application_frontend_dependencies_uml_unchanged": true,
+    "historical_pre_waiver_reports": "tests/reports/phase8/history/pre-nfr20-waiver-af889ae9",
+    "historical_regression_reports": "preserved;notrerun or relabeled",
+    "chart_regeneration": {
+      "png": 15,
+      "svg": 15,
+      "byte_identical": true,
+      "changed_figures": [
+        12,
+        13,
+        14
+      ],
+      "visual_review": "CurrentNFRtableWAIVED;humanfiguresstateMVPwaiver/zeroactualparticipants/nousabilityPASS"
+    },
+    "full_backend_frontend_regression_rerun": false,
+    "reason": "Only authorized MVP scope/reporting logic/docs changed; targeted14tests/status/hash/regeneration/linkchecks sufficient."
+  },
+  "merged_baseline": "610d0496562c41f07895f02b23e6c12c85a12f94",
+  "merged_pr": 9,
+  "main_backend_ci": {
+    "run_id": 47551045034,
+    "head_sha": "610d0496562c41f07895f02b23e6c12c85a12f94",
+    "conclusion": "success"
+  },
+  "independent_review_status": "CONDITIONAL_ACCEPTANCE_PENDING_P8_001_NFR03",
+  "closure_evidence": "tests/reports/phase8-final-verification/verification-summary.json",
+  "phase8_final_verification": {
+    "nfr03_latency_target_status": "PASS",
+    "nfr03_reliability": "NOT_VERIFIED_PENDING_OWNER_DECISION",
+    "causal_status": "UNCONFIRMED",
+    "sensitivity_model": "S1_TRIP_FIXED_ORIGINAL_V1_SIGNED_INCREMENT"
+  },
+  "primary_report_generation_parent": "af889ae9e90e81762cf5757d03537f2f37633369",
+  "follow_up_report_generation_parent": "d946511fa1183664a29645793c26dc8fbd0b0204"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "files_scanned": 2049,
+  "private_credential_values_checked": 13,
+  "credential_match_files": [],
+  "current_public_home_path_files": [],
+  "historical_home_path_files": [
+    {
+      "path": "tests/reports/phase8/history/pre-nfr20-waiver-af889ae9/experiments/analysis/nfr-evaluation.json",
+      "home_path_occurrences": 20
+    },
+    {
+      "path": "tests/reports/phase8/history/pre-nfr20-waiver-af889ae9/tests/reports/phase8/nfr-evaluation.json",
+      "home_path_occurrences": 20
+    },
+    {
+      "path": "tests/reports/phase8/history/pre-nfr20-waiver-af889ae9/tests/reports/phase8/verification-summary.json",
+      "home_path_occurrences": 40
+    },
+    {
+      "path": "tests/reports/phase8/regression-20261205T022437/backend-clean-verify.txt",
+      "home_path_occurrences": 17
+    },
+    {
+      "path": "tests/reports/phase8/regression-20261205T022437/backend-runtime-classpath.txt",
+      "home_path_occurrences": 1
+    },
+    {
+      "path": "tests/reports/phase8/regression-20261205T022437/browser-public.txt",
+      "home_path_occurrences": 4
+    },
+    {
+      "path": "tests/reports/phase8/regression-20261205T022437/browser-real-backend.txt",
+      "home_path_occurrences": 4
+    },
+    {
+      "path": "tests/reports/phase8/regression-20261205T022437/frontend-unit.txt",
+      "home_path_occurrences": 1
+    },
+    {
+      "path": "tests/reports/phase8/regression-20261205T022437/summary.json",
+      "home_path_occurrences": 20
+    }
+  ],
+  "historical_action": "Original archived reports retain workstation paths in the explicitly listed old JSON/log files; no raw evidence/history rewritten. Current/new public exports use symbolic paths; Git history is not purged.",
+  "private_artifacts": "db/environment credentials, backend logs and rawJFR remain ignored; no human data/real participants",
+  "scope": "Exact known-secret value scan and home-path review, not proof no arbitrary confidential data exists."
+}
