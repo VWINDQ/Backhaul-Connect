@@ -12,7 +12,7 @@
 !frontend/index.html
 !frontend/tsconfig*.json
 !frontend/vite.config.ts
-!frontend/eslint.config.js
+!frontend/eslint.config.mjs
 !frontend/src/
 !frontend/src/**
 !frontend/public/
