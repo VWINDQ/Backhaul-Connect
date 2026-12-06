@@ -1,0 +1,39 @@
+# External deployment-only profile; approved application source/defaults remain unchanged.
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  flyway:
+    user: ${BACKHAUL_MIGRATION_USER}
+    password: ${BACKHAUL_MIGRATION_PASSWORD}
+    enabled: true
+    clean-disabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+server:
+  shutdown: graceful
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
+  tomcat:
+    threads:
+      max: 40
+      min-spare: 4
+    remoteip:
+      internal-proxies: '172\.30\.90\.10'
+      trusted-proxies: ''
+      remote-ip-header: X-Forwarded-For
+      protocol-header: X-Forwarded-Proto
+      host-header: X-Forwarded-Host
+      port-header: X-Forwarded-Port
+management:
+  endpoints:
+    enabled-by-default: false

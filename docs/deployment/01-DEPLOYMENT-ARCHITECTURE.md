@@ -1,0 +1,9 @@
+# Deployment architecture — prepared, not publicly deployed
+
+One browserHTTPSorigin → Caddy staticReactdist / preservedAPIreverseproxy → singleSpringBootbackend → privatepersistentMySQL. Separateprivateapplication/dataDocker networks;onlyproxyhostports;backendoutboundnetworkforapprovedprovideronly. Fixedproxy172.30.90.10trustedbyTomcatnativeRemoteIpValve;clientForwardedremoved andXForwardedFor/Proto/Host/Portoverwrittenbyproxy. Actualspoofing/per-client tests requiredbeforePASS.
+
+Non-root/read-onlyruntimecontainers,boundedtmpfs/CPU/memory/logrotation,TLSstoragepersistent,DBvolumeindependent. ApplicationDMLuserandFlywayDDLuserseparate;rootoperator-only. NoDockerSocket/privilegedapplicationcontainer,Kubernetes,Redis,JWTornewbusinessservice. Resourceallocation1GiBbackend/1GiBMySQL/128MiBproxy isplanningconfigurationnotcloudminimum;measureactualRSS/diskbeforehostchoice.
+
+Local rehearsal uses localhost8443internalCA exposedonly127.0.0.1:9443;notpublictrustedHTTPS. ProductionCaddyconfigrequiresapprovedhostname/DNS/ports/certissuance;noverifiedpublicURLyet. ExplicitFIXTUREacademicdemo chosen by delegatedownerdecision;staticdeployment-onlynoticeplus existing source labels;noLIVEfallbackorcommercialshipmentclaim. Publicregistration/operationalprivacy/CSRFretainexistingsemantics;preferinvitedreviewers.
+
+Refs:[Caddyreverseproxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy),[Boot4.1serverconfiguration](https://docs.spring.io/spring-boot/4.1/how-to/webserver.html). Existing17deploymentUMLwillbeupdatedtoshowpreparedversusverifiedstate.

@@ -1,0 +1,4 @@
+# Rehearsal-only: internal CA is not evidence of publicly trusted HTTPS.
+services:
+  proxy:
+    command: ["run", "--config", "/etc/backhaul/Caddyfile.local", "--adapter", "caddyfile"]

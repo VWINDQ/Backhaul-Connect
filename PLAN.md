@@ -1,5 +1,11 @@
 # Milestone Plan — Backhaul Connect
 
+<!-- PHASE9-CURRENT -->
+## Phase 9 — readiness in progress (2026-12-06)
+
+PR #10 merged; approved baseline `be561e3328d93a8aea602ac791f88c2e5d33a128`, main Backend CI47621030434 PASS verified. Phase0–8 approved within recorded MVP scope; Phase9 sequential9.0–9.8 authorized on `feature/phase9-deployment`. Budget0THB; no cloud/server account currently available. FIXTURE academic demo selected under owner delegation; externalLIVEcapacity remains NOT_VERIFIED. Local production-container preparation in progress; no public URL or trusted public HTTPS verified yet. Phase10/automaticmerge/purchases remain unauthorized. Historical phase snapshots below are retained.
+<!-- /PHASE9-CURRENT -->
+
 <!-- PHASE8-FINAL-VERIFICATION -->
 ## Current Phase 8 owner acceptance — 2026-12-06
 

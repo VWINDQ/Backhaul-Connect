@@ -1,0 +1,7 @@
+# Explicit operator-only invocation on the dedicated database; remove this overlay after provisioning.
+services:
+  backend:
+    environment:
+      BACKHAUL_ADMIN_EMAIL: ${BACKHAUL_ADMIN_EMAIL:?Set private bootstrap email}
+      BACKHAUL_ADMIN_PASSWORD: ${BACKHAUL_ADMIN_PASSWORD:?Set private bootstrap password}
+      BACKHAUL_ADMIN_PHONE: ${BACKHAUL_ADMIN_PHONE:?Set synthetic approved contact}
