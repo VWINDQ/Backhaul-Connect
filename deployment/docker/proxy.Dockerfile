@@ -16,6 +16,7 @@ LABEL org.opencontainers.image.source="https://github.com/VWINDQ/Backhaul-Connec
 RUN addgroup -g 10001 backhaul && adduser -D -u 10001 -G backhaul -H backhaul && mkdir -p /data /config && chown -R 10001:10001 /data /config
 COPY --from=build --chmod=0444 /workspace/frontend/dist /srv
 COPY --chmod=0444 deployment/proxy/ /etc/backhaul/
+RUN find /srv /etc/backhaul -type d -exec chmod 0555 {} +
 ENV XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
 USER 10001:10001
 EXPOSE 8080 8443

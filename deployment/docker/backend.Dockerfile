@@ -21,6 +21,7 @@ COPY --from=build --chmod=0444 /workspace/backend/target/backend-0.0.1.jar /app/
 COPY --from=build --chmod=0444 /health/DeploymentHealthcheck.class /app/health/DeploymentHealthcheck.class
 COPY --chmod=0444 deployment/config/application-deployment.yaml /app/config/application-deployment.yaml
 COPY --chmod=0555 deployment/docker/backend-entrypoint.sh /app/entrypoint.sh
+RUN chmod 0555 /app /app/config /app/health
 ENV SPRING_PROFILES_ACTIVE=deployment SPRING_CONFIG_ADDITIONAL_LOCATION=file:/app/config/ SERVER_PORT=8080 HOME=/tmp
 USER 10001:10001
 EXPOSE 8080
